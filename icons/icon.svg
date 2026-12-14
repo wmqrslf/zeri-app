@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" width="192" height="192" role="img" aria-label="择日">
+  <rect width="192" height="192" rx="40" fill="#1d3a3a"/>
+  <circle cx="96" cy="96" r="62" fill="none" stroke="#c8b98f" stroke-width="2" opacity=".65"/>
+  <circle cx="96" cy="96" r="50" fill="none" stroke="#c8b98f" stroke-width="1" opacity=".4"/>
+  <!-- 朱砂印 -->
+  <rect x="112" y="40" width="40" height="40" rx="6" fill="#b5392c"/>
+  <text x="132" y="68" font-size="22" fill="#fff" text-anchor="middle" font-family="serif">吉</text>
+  <!-- 中心篆意「日」 -->
+  <rect x="70" y="70" width="52" height="52" rx="8" fill="none" stroke="#f2ede0" stroke-width="6"/>
+  <line x1="96" y1="70" x2="96" y2="122" stroke="#f2ede0" stroke-width="6"/>
+  <!-- 底部位置纹 -->
+  <path d="M60 150 H132" stroke="#c8b98f" stroke-width="2" opacity=".7"/>
+  <circle cx="60" cy="150" r="4" fill="#b5392c"/>
+  <circle cx="132" cy="150" r="4" fill="#b5392c"/>
+</svg>
