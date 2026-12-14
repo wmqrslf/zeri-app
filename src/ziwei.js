@@ -1,0 +1,354 @@
+/**
+ * ziwei.js — 紫微斗数核心排盘引擎（务实简化版，十四主星 + 十二宫，纯函数无 DOM 依赖）
+ *
+ * 【典籍依据】luckclub.cn 紫微斗数古籍：
+ *   /ziwei/001/《斗数发微论》：白玉蟾「观天斗数与五星不同…吉星入垣则为吉，凶星失地则为凶。
+ *     命逢紫微非特寿而且荣…官禄遇紫府，富而且贵。田宅遇破军，先破后成。福德遇空劫，奔走无力。」
+ *   /ziwei/002/《斗数骨髓赋》：「太极星曜，乃群宿众星之主…定看五行之宫位…立命可知贵贱，
+ *     安身便晓根基…七杀朝斗，爵禄荣昌。紫府同宫，终身福厚…府相朝垣，食禄万钟…
+ *     机、月、同、梁作吏人。辰戌应嫌陷巨门。」「巨、破、擎羊性必刚；府、相、同、梁性必好；
+ *     火、劫、空、贪性不常；昌曲禄机清秀巧，阴阳左右最慈祥；武、破、贪、贞冲合，局全固贵。」
+ *   /ziwei/006/《玄微论》（陈希夷）：「要看得垣失垣，专论入庙失庙…命身遇紫府，叠积金银；
+ *     二主逢劫空，衣食不足…科权禄拱，定为擎柱之高人…同梁守命，男得纯阳中正之心。」
+ *   /ziwei/007/《增补太微赋》：「凶不皆凶，吉无纯吉。主强宾弱可保无虞，主弱宾强凶危立见…
+ *     身命最嫌羊陀七杀…运限逢吉曜平生动用和谐，命坐凶乡一世求谋龃龉。」
+ *   原文摘录存档：docs/协纪原文/紫微斗数-典籍摘录.md
+ *
+ * 【排盘算法（通行简化口径，流派有异）】
+ *   1) 命宫：寅宫起正月，顺数至生月，再从该宫子时起逆数至生时。
+ *   2) 五行局：由命宫干支纳音定（水二、木三、金四、土五、火六）。
+ *   3) 紫微星：按「局数 × 商 + 余数」简化推宫（详见 locateZiwei，精确起法请用专业软件）。
+ *   4) 十四主星：紫微星系与天府星系各按固定相对次序顺逆安放。
+ *
+ * 【边界】术数文化层，非确定性预测，不构成现实决策依据。
+ */
+
+// 内嵌数据表与 data/ziwei-tables.json 同源；无 DOM 环境下可直接运行，避免 fetch 依赖。
+const TABLES = {
+  mainStars: {
+    '紫微': { system: '紫微系', element: '土', nature: '帝星，尊贵、领导、统御；得地则吉，遇煞则劳', verdict: '吉', keywords: ['尊贵', '领导', '统御', '格局'] },
+    '天机': { system: '紫微系', element: '木', nature: '智慧、谋略、变动、机敏；善筹划而多思虑', verdict: '平', keywords: ['智慧', '谋略', '变动', '机敏'] },
+    '太阳': { system: '紫微系', element: '火', nature: '光明、博爱、名望、奉献；庙旺则贵，陷地则劳', verdict: '吉', keywords: ['光明', '名望', '博爱', '贵显'] },
+    '武曲': { system: '紫微系', element: '金', nature: '财星，刚毅、决断、行动；主财禄亦主刚克', verdict: '吉', keywords: ['财禄', '刚毅', '决断', '行动'] },
+    '天同': { system: '紫微系', element: '水', nature: '福星，温和、仁善、享受；性柔喜安逸', verdict: '吉', keywords: ['福气', '温和', '仁善', '安逸'] },
+    '廉贞': { system: '紫微系', element: '火', nature: '囚星，才艺、交际、感情浓烈；得地积富，陷地孤寒', verdict: '平', keywords: ['才艺', '交际', '感情', '囚'] },
+    '天府': { system: '天府系', element: '土', nature: '库星，稳健、包容、富贵；为衣禄之神，入仕亨通', verdict: '吉', keywords: ['富足', '稳重', '包容', '库藏'] },
+    '太阴': { system: '天府系', element: '水', nature: '月星，内敛、细腻、财富；庙旺快乐，陷地飘荡', verdict: '吉', keywords: ['内敛', '细腻', '财富', '阴柔'] },
+    '贪狼': { system: '天府系', element: '木', nature: '正桃花，欲望、才艺、交际；加煞陷地则浮荡', verdict: '平', keywords: ['欲望', '才艺', '交际', '桃花'] },
+    '巨门': { system: '天府系', element: '水', nature: '暗星，口舌、疑滞、辨析；陷地主是非唇舌', verdict: '凶', keywords: ['口舌', '疑滞', '辨析', '是非'] },
+    '天相': { system: '天府系', element: '水', nature: '印星，辅佐、忠厚、衣禄；入仕亨通', verdict: '吉', keywords: ['辅佐', '忠厚', '衣禄', '亨通'] },
+    '天梁': { system: '天府系', element: '土', nature: '荫星，清高、庇护、公正；陷地飘荡孤独', verdict: '吉', keywords: ['清高', '庇护', '公正', '荫佑'] },
+    '七杀': { system: '天府系', element: '金', nature: '将星，刚烈、独立、权威；旺宫富贵，遇煞刑伤', verdict: '凶', keywords: ['刚烈', '独立', '权威', '刑伤'] },
+    '破军': { system: '天府系', element: '水', nature: '破耗星，开创、破旧立新、变动；先破后成', verdict: '凶', keywords: ['开创', '破耗', '变动', '先破后成'] }
+  },
+  palaces: {
+    '命宫': { meaning: '先天禀赋与一生格局的核心起点，立命可知贵贱', verdictBase: '平' },
+    '兄弟': { meaning: '兄弟姐妹及同辈人际缘分（巨门到此，古诀主兄弟无义）', verdictBase: '平' },
+    '夫妻': { meaning: '婚姻配偶与亲密关系（杀星临之，古诀主妻子不和）', verdictBase: '平' },
+    '子女': { meaning: '子嗣与下属缘分、教养关系（刑杀守之，古诀主子难奉老）', verdictBase: '平' },
+    '财帛': { meaning: '钱财来源与聚散（诸凶照之，古诀主聚散无常）', verdictBase: '平' },
+    '疾厄': { meaning: '身体健康与情绪隐患（羊陀守之，古诀主眼目昏盲）', verdictBase: '平' },
+    '迁移': { meaning: '外出、迁移、外界环境与出行际遇（火铃到此，古诀主长途寂寞）', verdictBase: '平' },
+    '奴仆': { meaning: '部属、朋友与人际助力（恶星应之，古诀主奴仆无助）', verdictBase: '平' },
+    '官禄': { meaning: '事业、功名与职场发展（紫府临之，古诀主富而且贵）', verdictBase: '平' },
+    '田宅': { meaning: '家宅、不动产与家庭根基（破军临之，古诀主先破后成）', verdictBase: '平' },
+    '福德': { meaning: '精神享受、兴趣与福泽（空劫临之，古诀主奔走无力）', verdictBase: '平' },
+    '父母': { meaning: '父母长辈、先天庇护与文书（相貌宫加刑杀，古诀主刑克难免）', verdictBase: '平' }
+  },
+  wuxingJu: {
+    '水二局': { name: '水二局', number: 2, element: '水' },
+    '木三局': { name: '木三局', number: 3, element: '木' },
+    '金四局': { name: '金四局', number: 4, element: '金' },
+    '土五局': { name: '土五局', number: 5, element: '土' },
+    '火六局': { name: '火六局', number: 6, element: '火' }
+  }
+};
+
+const ZHI = ['子', '丑', '寅', '卯', '辰', '巳', '午', '未', '申', '酉', '戌', '亥'];
+const GAN = ['甲', '乙', '丙', '丁', '戊', '己', '庚', '辛', '壬', '癸'];
+const PALACE_NAMES = ['命宫', '兄弟', '夫妻', '子女', '财帛', '疾厄', '迁移', '奴仆', '官禄', '田宅', '福德', '父母'];
+// 纳音（六十甲子序，每两项共一纳音）——通行纳音表
+const NAYIN_GROUPS = [
+  '海中金', '炉中火', '大林木', '路旁土', '剑锋金', '山头火',
+  '涧下水', '城头土', '白蜡金', '杨柳木', '泉中水', '屋上土',
+  '霹雳火', '松柏木', '长流水', '沙中金', '山下火', '平地木',
+  '壁上土', '金箔金', '覆灯火', '天河水', '大驿土', '钗钏金',
+  '桑柘木', '大溪水', '沙中土', '天上火', '石榴木', '大海水'
+];
+const NAYIN = NAYIN_GROUPS.flatMap((x) => [x, x]);
+// 紫微星系：自紫微起逆行安六星；天府星系：与紫微相对顺行安八星（通行起例）
+const ZIWEI_SERIES = ['紫微', '天机', '太阳', '武曲', '天同', '廉贞'];
+const TIANFU_SERIES = ['天府', '太阴', '贪狼', '巨门', '天相', '天梁', '七杀', '破军'];
+// 简化亮度表：据《斗数骨髓赋》《玄微论》「入庙/失地」通说取象（非精确亮度表）
+const BRIGHT = {
+  '紫微': { 庙: ['午'], 旺: ['寅', '申', '子', '辰', '戌'], 陷: ['卯', '酉'] },
+  '天机': { 旺: ['寅', '卯', '巳', '亥'], 陷: ['辰', '戌'] },
+  '太阳': { 庙: ['午'], 旺: ['寅', '卯', '辰', '巳'], 陷: ['申', '酉', '戌', '亥', '子'] },
+  '武曲': { 旺: ['辰', '戌', '丑', '未', '寅', '申'], 陷: ['卯', '酉', '巳', '亥'] },
+  '天同': { 旺: ['寅', '申', '卯', '巳'], 陷: ['辰', '戌', '午'] },
+  '廉贞': { 旺: ['寅', '申', '午', '亥'], 陷: ['巳', '子', '辰', '戌'] },
+  '天府': { 庙: ['戌'], 旺: ['寅', '申', '子', '辰'], 陷: ['卯', '酉'] },
+  '太阴': { 庙: ['亥'], 旺: ['子', '丑', '申', '酉', '戌'], 陷: ['卯', '辰', '巳', '午'] },
+  '贪狼': { 旺: ['寅', '申', '辰', '戌', '子', '丑'], 陷: ['巳', '亥', '卯', '酉'] },
+  '巨门': { 旺: ['子', '寅', '卯', '辰', '巳', '申', '酉', '戌', '亥'], 陷: ['午', '丑', '未'] },
+  '天相': { 旺: ['寅', '申', '辰', '戌'], 陷: ['卯', '酉', '巳', '亥'] },
+  '天梁': { 旺: ['午', '寅', '申'], 陷: ['巳', '亥', '辰', '戌'] },
+  '七杀': { 旺: ['寅', '申', '子', '午'], 陷: ['卯', '酉', '辰', '戌'] },
+  '破军': { 旺: ['子', '午', '寅', '申'], 陷: ['卯', '酉', '辰', '戌', '巳', '亥'] }
+};
+
+const SOURCE = 'luckclub.cn 紫微斗数古籍《斗数发微论》《斗数骨髓赋》《玄微论》《增补太微赋》原文（见 docs/协纪原文/紫微斗数-典籍摘录.md）；排盘起例据通行简化口径';
+const BOUNDARY = '术数文化层，非确定性预测，不构成现实决策依据；简化排盘，流派有异，精确排盘请用专业软件。';
+
+/** 统一边界说明（可单独调用） */
+export function boundaryNote() {
+  return BOUNDARY;
+}
+
+const mod = (n, m) => ((n % m) + m) % m;
+
+/** 时辰（0–23 的小时数）→ 地支索引：子=0 … 亥=11 */
+function hourZhiIndex(hour) {
+  if (!Number.isFinite(hour)) return 0;
+  const h = mod(Math.round(Number(hour)), 24);
+  if (h === 23 || h === 0) return 0;
+  return Math.floor((h + 1) / 2);
+}
+
+/** 命宫：寅宫（索引2）起正月顺数至生月，再自该宫子时逆数至生时 */
+function mingGongIndex(lunarMonth, hour) {
+  const monthPos = mod(2 + (lunarMonth - 1), 12);
+  return mod(monthPos - hourZhiIndex(hour), 12);
+}
+
+/** 六十甲子纳音 → 五行局 */
+function wuxingJuFromGanzhi(gzIndex) {
+  const naYin = NAYIN[mod(gzIndex, 60)];
+  const el = (naYin.match(/[金木水火土]/) || ['土'])[0];
+  return ({ 水: '水二局', 木: '木三局', 金: '金四局', 土: '土五局', 火: '火六局' })[el] || '土五局';
+}
+
+/**
+ * 紫微星落宫（简化口径，流派有异）：
+ * 取「局数 × 商 + 余数」定位：商取生日除局数向下取整，余数即余数；
+ * 自命宫顺行 (商 + (余数>0 ? 余数 : 局数)) 宫，对宫亦纳入参考，取通行定宫。
+ * 精确起法请用专业软件。
+ */
+function locateZiwei(mingIdx, juNum, lunarDay) {
+  const day = Math.max(1, Math.min(30, Math.round(Number(lunarDay) || 1)));
+  const quotient = Math.floor(day / juNum);
+  const remainder = day % juNum;
+  const steps = mod(quotient + remainder, 12);
+  return mod(mingIdx + steps, 12);
+}
+
+// 地支五行（墓库从土、四生四败从本气）——用于星级「得垣/失垣」简化推定
+const ZHI_ELEMENT = {
+  '子': '水', '丑': '土', '寅': '木', '卯': '木', '辰': '土', '巳': '火',
+  '午': '火', '未': '土', '申': '金', '酉': '金', '戌': '土', '亥': '水'
+};
+const SHENG = { '木': '火', '火': '土', '土': '金', '金': '水', '水': '木' }; // 我生
+const KE = { '木': '土', '土': '水', '水': '火', '火': '金', '金': '木' };   // 我克
+const SHENG_WO = { '木': '水', '火': '木', '土': '火', '金': '土', '水': '金' }; // 宫生星
+
+/** 星曜亮度（简化取象，据「入庙/失地、得垣/失垣」通说；非精确亮度表） */
+function brightnessOf(starName, zhi) {
+  const table = BRIGHT[starName] || {};
+  for (const [level, list] of Object.entries(table)) {
+    if (Array.isArray(list) && list.includes(zhi)) return level;
+  }
+  const starEl = (TABLES.mainStars[starName] || {}).element;
+  const gongEl = ZHI_ELEMENT[zhi];
+  if (!starEl || !gongEl) return '平';
+  if (starEl === gongEl) return '旺';           // 同气得垣
+  if (SHENG_WO[starEl] === gongEl) return '利'; // 宫生星，得生扶
+  if (SHENG[starEl] === gongEl) return '平';    // 星生宫，泄气
+  if (KE[starEl] === gongEl || KE[gongEl] === starEl) return '陷'; // 相克失垣
+  return '平';
+}
+
+/**
+ * 公历 → 农历（仅 ctx.solar=true 时使用）。
+ * 优先复用项目内 src/lunar-convert.js（只读动态 import；其反向查表可验证农历）；
+ * 若环境无该模块或查不到，则回落到 src/calendar.js 的 lunarFromDate（引力/天文口径）。
+ */
+async function toLunar(ctx) {
+  const year = Number(ctx.year);
+  const month = Number(ctx.month);
+  const day = Number(ctx.day);
+  try {
+    const lc = await import('./lunar-convert.js');
+    const convert = (lc.LunarConvert || lc.default || lc).lunarToSolar;
+    // 在公历前后各约 1 年窗口内反查匹配的农历（含闰月分支）
+    for (let ly = year - 1; ly <= year + 1; ly++) {
+      for (let lm = 1; lm <= 12; lm++) {
+        for (const leap of [false, true]) {
+          const probe = convert(ly, lm, 15, leap);
+          if (!probe || !probe.found) continue;
+          // 逐日核对：以该农历月十五的公历日为锚，前后 31 天内找同月同日
+          const anchor = new Date(probe.y, probe.m - 1, probe.d);
+          for (let delta = -31; delta <= 31; delta++) {
+            const cur = new Date(anchor.getTime());
+            cur.setDate(cur.getDate() + delta);
+            if (cur.getFullYear() !== year || cur.getMonth() + 1 !== month || cur.getDate() !== day) continue;
+            const hit = convert(ly, lm, Math.max(1, Math.min(30, 15 + delta)), leap);
+            // 用锚点推算日序更稳妥：直接对候选日做一次精确反查
+            for (let ld = 1; ld <= 30; ld++) {
+              const r = convert(ly, lm, ld, leap);
+              if (r && r.found && r.y === year && r.m === month && r.d === day) {
+                return { year: ly, month: lm, day: ld, isLeap: leap };
+              }
+            }
+          }
+        }
+      }
+    }
+  } catch (_) { /* 模块缺失或调用失败：回落 */ }
+
+  try {
+    const cal = await import('./calendar.js');
+    const l = cal.lunarFromDate(year, month, day);
+    if (l) {
+      const f = (v) => (v && typeof v === 'object' ? (v.year != null ? v : (v.lunarYear != null ? {
+        year: v.lunarYear, month: v.lunarMonth, day: v.lunarDay, isLeap: Boolean(v.isLeap || v.leap)
+      } : null)) : null);
+      const obj = f(l);
+      if (obj) return { year: Number(obj.year), month: Number(obj.month), day: Number(obj.day), isLeap: Boolean(obj.isLeap) };
+    }
+  } catch (_) { /* 再回落：原样返回 */ }
+
+  return { year, month, day, isLeap: false };
+}
+
+/** 由落宫星曜与星性给出一宫的吉凶裁决（并列出星曜） */
+function palaceVerdict(mainStarNames) {
+  if (!mainStarNames.length) return { verdict: '平', note: '本宫无十四主星，取宫位本义，吉凶平看。' };
+  let score = 0;
+  const notes = [];
+  for (const name of mainStarNames) {
+    const v = (TABLES.mainStars[name] || {}).verdict;
+    score += v === '吉' ? 1 : (v === '凶' ? -1 : 0);
+  }
+  const verdict = score > 0 ? '吉' : (score < 0 ? '凶' : '平');
+  const note = verdict === '吉'
+    ? '主星得地，古诀多云吉；但需参三方四正、庙旺陷落与运限，不可执一星定论。'
+    : (verdict === '凶'
+      ? '主星带凶性或陷地，古诀多警戒；然「凶不皆凶」，须综合会合与得垣失垣。'
+      : '主星性质吉凶相杂或中性，须结合三方四正与运限细断。');
+  return { verdict, note };
+}
+
+/**
+ * paipan(ctx) — 紫微斗数排盘
+ * ctx = { year, month, day, hour, lunar?:boolean, solar?:boolean, name? }
+ * 默认按农历输入；ctx.solar=true 时按公历输入并内部换算为农历。
+ */
+export async function paipan(ctx = {}) {
+  if (!ctx || typeof ctx !== 'object') throw new TypeError('paipan: ctx 须为对象');
+  const hour = ctx.hour == null ? 12 : Number(ctx.hour);
+  let lunar;
+  if (ctx.solar === true || ctx.lunar === false) {
+    lunar = await toLunar(ctx);
+  } else {
+    lunar = {
+      year: Number(ctx.year), month: Number(ctx.month), day: Number(ctx.day),
+      isLeap: Boolean(ctx.isLeap)
+    };
+  }
+  if (![lunar.year, lunar.month, lunar.day].every(Number.isFinite)) {
+    throw new TypeError('paipan: 年月日须为数字');
+  }
+  const lm = Math.max(1, Math.min(12, Math.round(lunar.month)));
+  const mingIdx = mingGongIndex(lm, hour);
+  // 命宫干支纳音定五行局（简化：以命宫地支配当年天干取纳音，流派有异）
+  const yearGanIdx = mod(lunar.year - 4, 10);
+  let gzIdx = 0;
+  for (let i = 0; i < 60; i++) {
+    if (i % 10 === yearGanIdx && i % 12 === mingIdx) { gzIdx = i; break; }
+  }
+  const juName = wuxingJuFromGanzhi(gzIdx);
+  const juNum = TABLES.wuxingJu[juName].number;
+  const ziweiIdx = locateZiwei(mingIdx, juNum, lunar.day);
+
+  const starList = [];
+  ZIWEI_SERIES.forEach((name, i) => {
+    const zhiIdx = mod(ziweiIdx - i, 12);
+    const def = TABLES.mainStars[name];
+    starList.push({
+      name, system: '紫微系', zhi: ZHI[zhiIdx],
+      brightness: brightnessOf(name, ZHI[zhiIdx]),
+      nature: def.nature
+    });
+  });
+  // 天府系：以紫微的对宫起天府（寅申、卯酉…对冲），顺行安八星
+  const tianfuIdx = mod(ziweiIdx + 6, 12);
+  TIANFU_SERIES.forEach((name, i) => {
+    const zhiIdx = mod(tianfuIdx + i, 12);
+    const def = TABLES.mainStars[name];
+    starList.push({
+      name, system: '天府系', zhi: ZHI[zhiIdx],
+      brightness: brightnessOf(name, ZHI[zhiIdx]),
+      nature: def.nature
+    });
+  });
+  // 紫微系与天府系各 6 + 8 = 14 星，各落一宫（本简化版不排辅佐煞化）
+  // gong 按「命宫地支」起十二宫顺排：命宫地支即第 0 宫，顺行十二宫
+  starList.forEach((s) => {
+    const offset = mod(ZHI.indexOf(s.zhi) - mingIdx, 12);
+    s.gong = PALACE_NAMES[offset];
+  });
+
+  const palaces = PALACE_NAMES.map((name, i) => {
+    const zhi = ZHI[mod(mingIdx + i, 12)];
+    const mainStars = starList.filter((s) => s.zhi === zhi).map((s) => s.name);
+    const v = palaceVerdict(mainStars);
+    return {
+      name, zhi, mainStars, verdict: v.verdict,
+      note: `${TABLES.palaces[name].meaning}。${v.note}`
+    };
+  });
+
+  const mingZhi = ZHI[mingIdx];
+  const mingStars = palaces[0].mainStars;
+  const summary = `此盘命宫在${mingZhi}${mingStars.length ? '，坐' + mingStars.join('、') : '，无十四主星坐守'}，${juName}。` +
+    '据《斗数骨髓赋》「立命可知贵贱，安身便晓根基」，命宫为格局起点；' +
+    '《玄微论》云「要看得垣失垣，专论入庙失庙」，吉凶须合三方四正与运限参看，' +
+    '「凶不皆凶，吉无纯吉」（《增补太微赋》），不可执一星定论。' + BOUNDARY;
+
+  return {
+    lunar: { year: lunar.year, month: lm, day: lunar.day, hour, isLeap: Boolean(lunar.isLeap) },
+    name: ctx.name || '',
+    mingGong: { zhi: mingZhi, name: '命宫' },
+    wuxingJu: { name: juName, number: juNum },
+    stars: starList.map(({ name, system, gong, zhi, brightness, nature }) => ({
+      name, system, gong, zhi, ...(brightness ? { brightness } : {}), nature
+    })),
+    palaces,
+    summary,
+    source: SOURCE,
+    boundary: BOUNDARY
+  };
+}
+
+/** palaceReading(pan, palaceName) — 单宫解读 */
+export function palaceReading(pan, palaceName) {
+  const palaces = Array.isArray(pan && pan.palaces) ? pan.palaces : [];
+  const palace = palaces.find((p) => p && (p.name === palaceName || p.zhi === palaceName));
+  const name = palace ? palace.name : String(palaceName || '');
+  const stars = palace ? palace.mainStars.slice() : [];
+  const verdict = palace ? palace.verdict : '平';
+  const detail = palace
+    ? `${name}在${palace.zhi}，${stars.length ? '主星：' + stars.join('、') : '无十四主星'}。${palace.note}`
+    : `未在命盘中找到「${palaceName}」宫，仅作中性说明。`;
+  return {
+    palace: name,
+    stars,
+    verdict,
+    detail: `${detail}（《斗数骨髓赋》「论命必推星善恶」，须合三方四正、入庙失庙与运限参看。）${BOUNDARY}`,
+    source: SOURCE,
+    boundary: BOUNDARY
+  };
+}
+
+export const Ziwei = { paipan, palaceReading, boundaryNote };
+export default Ziwei;
