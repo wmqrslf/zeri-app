@@ -1,0 +1,95 @@
+{
+  "_source": "luckclub.cn《梅花易数》在线原文（2026-12-13 抓取）：卷一·象数易理篇之一/之二 https://luckclub.cn/meihua/002/003/（周易卦数、五行生克、八宫所属五行、卦以八除、爻以六除、互卦起例、年月日时起例、字占、观梅占）；卷二·体用生克篇 https://luckclub.cn/meihua/002/004/（占卜总诀、先天后天论、体用总诀、人事占、求财占）；卷三·断占总诀篇 https://luckclub.cn/meihua/002/005/（体用互变之诀、占卦诀、占卜克应之诀、变卦式八则）。原文摘录见 docs/协纪原文/梅花易数-典籍摘录.md。",
+  "_note": "文化层实用简化表。八卦数/五行/卦象取《梅花易数》卷一通说（与六爻八卦表一致：乾兑金、坤艮土、震巽木、坎水、离火）；六十四卦名取八宫通行序列（与 data/liuyao-tables.json 的 baGong 同口径，便于跨模块复用）。体用生克取卷二「体用总诀」：体克用、用生体、比和为吉向，体生用为泄气、用克体为不吉；互卦为中间之应、变卦为结尾之应。应期仅按卦数/动爻数给数日/数周/数月的宽泛范围，非时间点预测。原文「占卜之道，要变通」「推数不推理，是不得也」；同一卦象不同流派可有不同结论。所有倾向为文化参考，非确定性预测，不构成现实决策依据。",
+
+  "baGua": {
+    "乾": { "element": "金", "image": "天", "nature": "刚健", "number": 1, "yinyang": "阳", "bits": "111" },
+    "兑": { "element": "金", "image": "泽", "nature": "悦/口舌", "number": 2, "yinyang": "阴", "bits": "110" },
+    "离": { "element": "火", "image": "火", "nature": "明/丽", "number": 3, "yinyang": "阴", "bits": "101" },
+    "震": { "element": "木", "image": "雷", "nature": "动", "number": 4, "yinyang": "阳", "bits": "100" },
+    "巽": { "element": "木", "image": "风", "nature": "入/渐", "number": 5, "yinyang": "阴", "bits": "011" },
+    "坎": { "element": "水", "image": "水", "nature": "陷/险", "number": 6, "yinyang": "阳", "bits": "010" },
+    "艮": { "element": "土", "image": "山", "nature": "止", "number": 7, "yinyang": "阳", "bits": "001" },
+    "坤": { "element": "土", "image": "地", "nature": "顺/厚载", "number": 8, "yinyang": "阴", "bits": "000" }
+  },
+
+  "tiYongRules": {
+    "source": "《梅花易数》卷二·体用总诀 / 卷三·体用互变之诀",
+    "tiDefinition": "动爻所在之经卦为用，另一卦为体（原典「动者为用，静者为体」）。",
+    "yongDefinition": "用卦为所占之事、外部力量。",
+    "relations": {
+      "体克用": { "verdict": "吉", "score": 1, "note": "体克用，诸事吉；我方可驾驭所问之事，倾向顺遂。" },
+      "用生体": { "verdict": "吉", "score": 1, "note": "用生体，有进益之喜；外部条件倾向辅助主体。" },
+      "比和": { "verdict": "平", "score": 0, "note": "体用比和，百事顺遂（倾向平稳和顺，非确定结果）。" },
+      "体生用": { "verdict": "平偏耗", "score": -0.5, "note": "体生用为之泄气，有耗失之患；主体倾向付出较多。" },
+      "用克体": { "verdict": "凶", "score": -1, "note": "用克体，诸事凶；外部力量倾向压制主体。" }
+    },
+    "huBianWeight": {
+      "hu": 0.25,
+      "bian": 0.35,
+      "note": "互卦为事之中间、变卦为事之终；以互/变与体的生克关系做加权，权重仅为简化设定。"
+    },
+    "yingqi": {
+      "basis": "《梅花易数》卷三·占卜克应之诀：应之期远则以年、近则以月、又近则以日；行则应速、坐则应迟；吉期看生体之卦、凶期看克体之卦。",
+      "byNumber": [
+        { "max": 2, "range": "约 1–3 日", "unit": "日" },
+        { "max": 4, "range": "约 2–5 日", "unit": "日" },
+        { "max": 6, "range": "约 3–7 日", "unit": "日" },
+        { "max": 8, "range": "约 1–2 周", "unit": "周" },
+        { "max": 12, "range": "约 2–4 周", "unit": "周" },
+        { "max": 24, "range": "约 1–2 月", "unit": "月" }
+      ],
+      "beyond": "约 2–3 月或更久",
+      "note": "仅为文化层宽泛范围，非时间点预测；实际迟速受事项性质与现实条件影响。"
+    },
+    "boundary": "梅花易数文化层简化版：非确定性预测，不构成现实决策依据；流派有异，原文待考，不编页码。"
+  },
+
+  "gua64": [
+    { "name": "乾为天", "upper": "乾", "lower": "乾" }, { "name": "天风姤", "upper": "乾", "lower": "巽" },
+    { "name": "天山遁", "upper": "乾", "lower": "艮" }, { "name": "天地否", "upper": "乾", "lower": "坤" },
+    { "name": "风地观", "upper": "巽", "lower": "坤" }, { "name": "山地剥", "upper": "艮", "lower": "坤" },
+    { "name": "火地晋", "upper": "离", "lower": "坤" }, { "name": "火天大有", "upper": "离", "lower": "乾" },
+    { "name": "坎为水", "upper": "坎", "lower": "坎" }, { "name": "水泽节", "upper": "坎", "lower": "兑" },
+    { "name": "水雷屯", "upper": "坎", "lower": "震" }, { "name": "水火既济", "upper": "坎", "lower": "离" },
+    { "name": "泽火革", "upper": "兑", "lower": "离" }, { "name": "雷火丰", "upper": "震", "lower": "离" },
+    { "name": "地火明夷", "upper": "坤", "lower": "离" }, { "name": "地水师", "upper": "坤", "lower": "坎" },
+    { "name": "艮为山", "upper": "艮", "lower": "艮" }, { "name": "山火贲", "upper": "艮", "lower": "离" },
+    { "name": "山天大畜", "upper": "艮", "lower": "乾" }, { "name": "山泽损", "upper": "艮", "lower": "兑" },
+    { "name": "火泽睽", "upper": "离", "lower": "兑" }, { "name": "天泽履", "upper": "乾", "lower": "兑" },
+    { "name": "风泽中孚", "upper": "巽", "lower": "兑" }, { "name": "风山渐", "upper": "巽", "lower": "艮" },
+    { "name": "震为雷", "upper": "震", "lower": "震" }, { "name": "雷地豫", "upper": "震", "lower": "坤" },
+    { "name": "雷水解", "upper": "震", "lower": "坎" }, { "name": "雷风恒", "upper": "震", "lower": "巽" },
+    { "name": "地风升", "upper": "坤", "lower": "巽" }, { "name": "水风井", "upper": "坎", "lower": "巽" },
+    { "name": "泽风大过", "upper": "兑", "lower": "巽" }, { "name": "泽雷随", "upper": "兑", "lower": "震" },
+    { "name": "巽为风", "upper": "巽", "lower": "巽" }, { "name": "风天小畜", "upper": "巽", "lower": "乾" },
+    { "name": "风火家人", "upper": "巽", "lower": "离" }, { "name": "风雷益", "upper": "巽", "lower": "震" },
+    { "name": "天雷无妄", "upper": "乾", "lower": "震" }, { "name": "火雷噬嗑", "upper": "离", "lower": "震" },
+    { "name": "山雷颐", "upper": "艮", "lower": "震" }, { "name": "山风蛊", "upper": "艮", "lower": "巽" },
+    { "name": "离为火", "upper": "离", "lower": "离" }, { "name": "火山旅", "upper": "离", "lower": "艮" },
+    { "name": "火风鼎", "upper": "离", "lower": "巽" }, { "name": "火水未济", "upper": "离", "lower": "坎" },
+    { "name": "山水蒙", "upper": "艮", "lower": "坎" }, { "name": "风水涣", "upper": "巽", "lower": "坎" },
+    { "name": "天水讼", "upper": "乾", "lower": "坎" }, { "name": "天火同人", "upper": "乾", "lower": "离" },
+    { "name": "坤为地", "upper": "坤", "lower": "坤" }, { "name": "地雷复", "upper": "坤", "lower": "震" },
+    { "name": "地泽临", "upper": "坤", "lower": "兑" }, { "name": "地天泰", "upper": "坤", "lower": "乾" },
+    { "name": "雷天大壮", "upper": "震", "lower": "乾" }, { "name": "泽天夬", "upper": "兑", "lower": "乾" },
+    { "name": "水天需", "upper": "坎", "lower": "乾" }, { "name": "水地比", "upper": "坎", "lower": "坤" },
+    { "name": "兑为泽", "upper": "兑", "lower": "兑" }, { "name": "泽水困", "upper": "兑", "lower": "坎" },
+    { "name": "泽地萃", "upper": "兑", "lower": "坤" }, { "name": "泽山咸", "upper": "兑", "lower": "艮" },
+    { "name": "水山蹇", "upper": "坎", "lower": "艮" }, { "name": "地山谦", "upper": "坤", "lower": "艮" },
+    { "name": "雷山小过", "upper": "震", "lower": "艮" }, { "name": "雷泽归妹", "upper": "震", "lower": "兑" }
+  ],
+
+  "numberToGua": { "1": "乾", "2": "兑", "3": "离", "4": "震", "5": "巽", "6": "坎", "7": "艮", "8": "坤" },
+
+  "zhiToNumber": {
+    "子": 1, "丑": 2, "寅": 3, "卯": 4, "辰": 5, "巳": 6,
+    "午": 7, "未": 8, "申": 9, "酉": 10, "戌": 11, "亥": 12
+  },
+
+  "wuxing": {
+    "SHENG": { "木": "火", "火": "土", "土": "金", "金": "水", "水": "木" },
+    "KE": { "木": "土", "土": "水", "水": "火", "火": "金", "金": "木" },
+    "note": "五行相生相克取《梅花易数》卷一通说，与六爻模块一致。"
+  }
+}

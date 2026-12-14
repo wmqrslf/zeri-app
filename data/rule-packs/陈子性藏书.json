@@ -1,0 +1,8011 @@
+{
+  "id": "chenzixing",
+  "name": "陈子性藏书",
+  "source": "《陈子性藏书》（旧题陈子性，传统通书类）",
+  "version": "1.0",
+  "note": "本派文献传世版本复杂、条文互有出入，规则条数少于前两包；凡歌诀原文不能确证者一律写「（原文待考，按通行口诀）」，出处仅标到书名/歌诀级别，不编造页码。与协纪、通行黄历有异者，请三包对照使用，仅供参考。",
+  "rules": [
+    {
+      "id": "czx-jiaqu-ji_yuepo",
+      "affair": "jiaqu",
+      "when": {
+        "sha": "月破"
+      },
+      "verdict": "忌",
+      "weight": 9,
+      "reason": "陈子性藏书以月破为嫁娶大忌。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "czx-jiaqu-ji_shousi",
+      "affair": "jiaqu",
+      "when": {
+        "sha": "受死"
+      },
+      "verdict": "忌",
+      "weight": 8,
+      "reason": "受死日不宜婚嫁。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "czx-jiaqu-ji_hongsha",
+      "affair": "jiaqu",
+      "when": {
+        "sha": "红沙"
+      },
+      "verdict": "忌",
+      "weight": 8,
+      "reason": "红沙忌嫁娶。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "czx-jiaqu-ji_shiedabai",
+      "affair": "jiaqu",
+      "when": {
+        "sha": "十恶大败"
+      },
+      "verdict": "忌",
+      "weight": 8,
+      "reason": "十恶大败忌婚嫁。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《协纪辩方书》参《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "czx-jiaqu-yi_tiande",
+      "affair": "jiaqu",
+      "when": {
+        "shensha": "天德"
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "天德日宜嫁娶。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "czx-jiaqu-yi_yuede",
+      "affair": "jiaqu",
+      "when": {
+        "shensha": "月德"
+      },
+      "verdict": "宜",
+      "weight": 7,
+      "reason": "月德日宜嫁娶。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "czx-jiaqu-yi_chengkai",
+      "affair": "jiaqu",
+      "when": {
+        "any": [
+          {
+            "jianshu": "成"
+          },
+          {
+            "jianshu": "开"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "成开二日宜婚嫁。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "czx-jiaqu-yi_tianshe",
+      "affair": "jiaqu",
+      "when": {
+        "shensha": "天赦"
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "天赦日可婚嫁。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《协纪辩方书》参《陈子性藏书》"
+    },
+    {
+      "id": "czx-nacai-ji_yuepo",
+      "affair": "nacai",
+      "when": {
+        "sha": "月破"
+      },
+      "verdict": "忌",
+      "weight": 9,
+      "reason": "月破日不宜纳采。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "czx-nacai-ji_hongsha",
+      "affair": "nacai",
+      "when": {
+        "sha": "红沙"
+      },
+      "verdict": "忌",
+      "weight": 7,
+      "reason": "红沙日不宜纳采。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "czx-nacai-ji_sili",
+      "affair": "nacai",
+      "when": {
+        "any": [
+          {
+            "shensha": "四离"
+          },
+          {
+            "shensha": "四绝"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 7,
+      "reason": "四离四绝日不宜六礼。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "czx-nacai-yi_tiande",
+      "affair": "nacai",
+      "when": {
+        "shensha": "天德"
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "天德日宜纳采。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "czx-nacai-yi_yuede",
+      "affair": "nacai",
+      "when": {
+        "shensha": "月德"
+      },
+      "verdict": "宜",
+      "weight": 7,
+      "reason": "月德日宜纳采。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "czx-nacai-yi_chengding",
+      "affair": "nacai",
+      "when": {
+        "any": [
+          {
+            "jianshu": "成"
+          },
+          {
+            "jianshu": "定"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "成日定日宜纳采。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "czx-nacai-yi_tianxi",
+      "affair": "nacai",
+      "when": {
+        "shensha": "天喜"
+      },
+      "verdict": "宜",
+      "weight": 7,
+      "reason": "天喜日宜纳采。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "czx-yixi-ji_yuepo",
+      "affair": "yixi",
+      "when": {
+        "sha": "月破"
+      },
+      "verdict": "忌",
+      "weight": 9,
+      "reason": "月破日不宜移徙。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "czx-yixi-ji_shousi",
+      "affair": "yixi",
+      "when": {
+        "sha": "受死"
+      },
+      "verdict": "忌",
+      "weight": 7,
+      "reason": "受死日不宜移徙。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "czx-yixi-ji_yanggongji",
+      "affair": "yixi",
+      "when": {
+        "sha": "杨公忌"
+      },
+      "verdict": "忌",
+      "weight": 7,
+      "reason": "杨公忌日不宜移徙。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "czx-yixi-yi_kai",
+      "affair": "yixi",
+      "when": {
+        "jianshu": "开"
+      },
+      "verdict": "宜",
+      "weight": 9,
+      "reason": "开日宜移徙。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "czx-yixi-yi_cheng",
+      "affair": "yixi",
+      "when": {
+        "jianshu": "成"
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "成日宜移徙。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "czx-yixi-yi_yima",
+      "affair": "yixi",
+      "when": {
+        "shensha": "驿马"
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "驿马日宜移徙。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "czx-yixi-yi_tiande",
+      "affair": "yixi",
+      "when": {
+        "shensha": "天德"
+      },
+      "verdict": "宜",
+      "weight": 7,
+      "reason": "天德日宜移徙。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "czx-ruzhai-ji_yuepo",
+      "affair": "ruzhai",
+      "when": {
+        "sha": "月破"
+      },
+      "verdict": "忌",
+      "weight": 9,
+      "reason": "月破日不宜入宅。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "czx-ruzhai-ji_shousi",
+      "affair": "ruzhai",
+      "when": {
+        "sha": "受死"
+      },
+      "verdict": "忌",
+      "weight": 7,
+      "reason": "受死日不宜入宅。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "czx-ruzhai-ji_wuhuang",
+      "affair": "ruzhai",
+      "when": {
+        "direction": "五黄方"
+      },
+      "verdict": "忌",
+      "weight": 7,
+      "reason": "五黄方不宜入宅。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "czx-ruzhai-yi_kai",
+      "affair": "ruzhai",
+      "when": {
+        "jianshu": "开"
+      },
+      "verdict": "宜",
+      "weight": 9,
+      "reason": "开日宜入宅。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "czx-ruzhai-yi_cheng",
+      "affair": "ruzhai",
+      "when": {
+        "jianshu": "成"
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "成日宜入宅。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "czx-ruzhai-yi_ding",
+      "affair": "ruzhai",
+      "when": {
+        "jianshu": "定"
+      },
+      "verdict": "宜",
+      "weight": 7,
+      "reason": "定日宜入宅。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "czx-ruzhai-yi_tiande",
+      "affair": "ruzhai",
+      "when": {
+        "shensha": "天德"
+      },
+      "verdict": "宜",
+      "weight": 7,
+      "reason": "天德日宜入宅。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "czx-anchuang-ji_yuepo",
+      "affair": "anchuang",
+      "when": {
+        "sha": "月破"
+      },
+      "verdict": "忌",
+      "weight": 9,
+      "reason": "月破日不宜安床。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "czx-anchuang-ji_chongsang",
+      "affair": "anchuang",
+      "when": {
+        "sha": "重丧"
+      },
+      "verdict": "忌",
+      "weight": 7,
+      "reason": "重丧日不宜安床。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "czx-anchuang-ji_hongsha",
+      "affair": "anchuang",
+      "when": {
+        "sha": "红沙"
+      },
+      "verdict": "忌",
+      "weight": 7,
+      "reason": "红沙日不宜安床。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "czx-anchuang-yi_wei",
+      "affair": "anchuang",
+      "when": {
+        "jianshu": "危"
+      },
+      "verdict": "宜",
+      "weight": 9,
+      "reason": "危日宜安床。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "czx-anchuang-yi_ding",
+      "affair": "anchuang",
+      "when": {
+        "jianshu": "定"
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "定日宜安床。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "czx-anchuang-yi_tianxi",
+      "affair": "anchuang",
+      "when": {
+        "shensha": "天喜"
+      },
+      "verdict": "宜",
+      "weight": 7,
+      "reason": "天喜日宜安床。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "czx-anchuang-yi_fude",
+      "affair": "anchuang",
+      "when": {
+        "shensha": "福德"
+      },
+      "verdict": "宜",
+      "weight": 6,
+      "reason": "福德日宜安床。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "czx-kaishi-ji_yuepo",
+      "affair": "kaishi",
+      "when": {
+        "sha": "月破"
+      },
+      "verdict": "忌",
+      "weight": 9,
+      "reason": "月破日不宜开市。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "czx-kaishi-ji_dahao",
+      "affair": "kaishi",
+      "when": {
+        "sha": "大耗"
+      },
+      "verdict": "忌",
+      "weight": 8,
+      "reason": "大耗日不宜开市。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "czx-kaishi-ji_shie",
+      "affair": "kaishi",
+      "when": {
+        "sha": "十恶大败"
+      },
+      "verdict": "忌",
+      "weight": 8,
+      "reason": "十恶大败日不宜开市。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "czx-kaishi-yi_chengkai",
+      "affair": "kaishi",
+      "when": {
+        "any": [
+          {
+            "jianshu": "成"
+          },
+          {
+            "jianshu": "开"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 9,
+      "reason": "成日开日宜开市。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "czx-kaishi-yi_man",
+      "affair": "kaishi",
+      "when": {
+        "jianshu": "满"
+      },
+      "verdict": "宜",
+      "weight": 7,
+      "reason": "满日宜开市。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "czx-kaishi-yi_tiancang",
+      "affair": "kaishi",
+      "when": {
+        "shensha": "天仓"
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "天仓日宜开市。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "czx-kaishi-yi_tiande",
+      "affair": "kaishi",
+      "when": {
+        "shensha": "天德"
+      },
+      "verdict": "宜",
+      "weight": 7,
+      "reason": "天德日宜开市。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "czx-jiaoyi-ji_yuepo",
+      "affair": "jiaoyi",
+      "when": {
+        "sha": "月破"
+      },
+      "verdict": "忌",
+      "weight": 9,
+      "reason": "月破日不宜交易。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "czx-jiaoyi-ji_dahao",
+      "affair": "jiaoyi",
+      "when": {
+        "sha": "大耗"
+      },
+      "verdict": "忌",
+      "weight": 8,
+      "reason": "大耗日不宜交易。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "czx-jiaoyi-ji_jiesha",
+      "affair": "jiaoyi",
+      "when": {
+        "sha": "劫煞"
+      },
+      "verdict": "忌",
+      "weight": 7,
+      "reason": "劫煞日不宜交易。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "czx-jiaoyi-yi_chengding",
+      "affair": "jiaoyi",
+      "when": {
+        "any": [
+          {
+            "jianshu": "成"
+          },
+          {
+            "jianshu": "定"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 9,
+      "reason": "成日定日宜交易立券。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "czx-jiaoyi-yi_kai",
+      "affair": "jiaoyi",
+      "when": {
+        "jianshu": "开"
+      },
+      "verdict": "宜",
+      "weight": 7,
+      "reason": "开日宜交易。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "czx-jiaoyi-yi_tiancang",
+      "affair": "jiaoyi",
+      "when": {
+        "shensha": "天仓"
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "天仓日宜交易。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "czx-jiaoyi-yi_tiande",
+      "affair": "jiaoyi",
+      "when": {
+        "shensha": "天德"
+      },
+      "verdict": "宜",
+      "weight": 7,
+      "reason": "天德日宜交易。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "czx-jisi-ji_yuepo",
+      "affair": "jisi",
+      "when": {
+        "sha": "月破"
+      },
+      "verdict": "忌",
+      "weight": 9,
+      "reason": "月破日不宜祭祀。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "czx-jisi-ji_chongsang",
+      "affair": "jisi",
+      "when": {
+        "sha": "重丧"
+      },
+      "verdict": "忌",
+      "weight": 7,
+      "reason": "重丧日不宜祭祀。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "czx-jisi-yi_tiande",
+      "affair": "jisi",
+      "when": {
+        "shensha": "天德"
+      },
+      "verdict": "宜",
+      "weight": 9,
+      "reason": "天德日宜祭祀。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "czx-jisi-yi_yuede",
+      "affair": "jisi",
+      "when": {
+        "shensha": "月德"
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "月德日宜祭祀。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "czx-jisi-yi_tianshe",
+      "affair": "jisi",
+      "when": {
+        "shensha": "天赦"
+      },
+      "verdict": "宜",
+      "weight": 9,
+      "reason": "天赦日宜祭祀。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "czx-jisi-yi_chengkai",
+      "affair": "jisi",
+      "when": {
+        "any": [
+          {
+            "jianshu": "成"
+          },
+          {
+            "jianshu": "开"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "成日开日宜祭祀。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "czx-jisi-yi_tianwu",
+      "affair": "jisi",
+      "when": {
+        "shensha": "天巫"
+      },
+      "verdict": "宜",
+      "weight": 7,
+      "reason": "天巫日宜祭祀。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "czx-qifu-ji_yuepo",
+      "affair": "qifu",
+      "when": {
+        "sha": "月破"
+      },
+      "verdict": "忌",
+      "weight": 9,
+      "reason": "月破日不宜祈福。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "czx-qifu-ji_shie",
+      "affair": "qifu",
+      "when": {
+        "sha": "十恶大败"
+      },
+      "verdict": "忌",
+      "weight": 7,
+      "reason": "十恶大败日不宜祈福。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "czx-qifu-yi_tiande",
+      "affair": "qifu",
+      "when": {
+        "shensha": "天德"
+      },
+      "verdict": "宜",
+      "weight": 9,
+      "reason": "天德日宜祈福。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "czx-qifu-yi_yuede",
+      "affair": "qifu",
+      "when": {
+        "shensha": "月德"
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "月德日宜祈福。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "czx-qifu-yi_tianshe",
+      "affair": "qifu",
+      "when": {
+        "shensha": "天赦"
+      },
+      "verdict": "宜",
+      "weight": 9,
+      "reason": "天赦日宜祈福。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "czx-qifu-yi_fude",
+      "affair": "qifu",
+      "when": {
+        "shensha": "福德"
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "福德日宜祈福。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "czx-qifu-yi_chengkai",
+      "affair": "qifu",
+      "when": {
+        "any": [
+          {
+            "jianshu": "成"
+          },
+          {
+            "jianshu": "开"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "成日开日宜祈福。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "czx-dongtu-ji_yuepo",
+      "affair": "dongtu",
+      "when": {
+        "sha": "月破"
+      },
+      "verdict": "忌",
+      "weight": 9,
+      "reason": "月破日不宜动土。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "czx-dongtu-ji_sansha",
+      "affair": "dongtu",
+      "when": {
+        "direction": "三煞方"
+      },
+      "verdict": "忌",
+      "weight": 9,
+      "reason": "三煞方不宜动土。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "czx-dongtu-ji_tufu",
+      "affair": "dongtu",
+      "when": {
+        "shensha": "土府"
+      },
+      "verdict": "忌",
+      "weight": 8,
+      "reason": "土府日不宜动土。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "czx-dongtu-yi_kai",
+      "affair": "dongtu",
+      "when": {
+        "jianshu": "开"
+      },
+      "verdict": "宜",
+      "weight": 9,
+      "reason": "开日宜动土。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "czx-dongtu-yi_cheng",
+      "affair": "dongtu",
+      "when": {
+        "jianshu": "成"
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "成日宜动土。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "czx-dongtu-yi_tiande",
+      "affair": "dongtu",
+      "when": {
+        "shensha": "天德"
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "天德日宜动土。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "czx-dongtu-yi_tianshe",
+      "affair": "dongtu",
+      "when": {
+        "shensha": "天赦"
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "天赦日宜动土。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "czx-anzang-ji_chongsang",
+      "affair": "anzang",
+      "when": {
+        "sha": "重丧"
+      },
+      "verdict": "忌",
+      "weight": 10,
+      "reason": "重丧日安葬大忌。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "czx-anzang-ji_furi",
+      "affair": "anzang",
+      "when": {
+        "sha": "复日"
+      },
+      "verdict": "忌",
+      "weight": 7,
+      "reason": "复日安葬各书有异，本派忌之。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "czx-anzang-ji_yuepo",
+      "affair": "anzang",
+      "when": {
+        "sha": "月破"
+      },
+      "verdict": "忌",
+      "weight": 8,
+      "reason": "月破日不宜安葬。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "czx-anzang-yi_cheng",
+      "affair": "anzang",
+      "when": {
+        "jianshu": "成"
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "成日宜安葬。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "czx-anzang-yi_wei",
+      "affair": "anzang",
+      "when": {
+        "jianshu": "危"
+      },
+      "verdict": "宜",
+      "weight": 6,
+      "reason": "危日可安葬。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "czx-anzang-yi_bi",
+      "affair": "anzang",
+      "when": {
+        "jianshu": "闭"
+      },
+      "verdict": "宜",
+      "weight": 7,
+      "reason": "闭日宜埋穴。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "czx-anzang-yi_tiande",
+      "affair": "anzang",
+      "when": {
+        "shensha": "天德"
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "天德日宜安葬。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "czx-chuxing-ji_yanggongji",
+      "affair": "chuxing",
+      "when": {
+        "sha": "杨公忌"
+      },
+      "verdict": "忌",
+      "weight": 9,
+      "reason": "杨公忌日不宜出行。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "czx-chuxing-ji_yuepo",
+      "affair": "chuxing",
+      "when": {
+        "sha": "月破"
+      },
+      "verdict": "忌",
+      "weight": 8,
+      "reason": "月破日不宜出行。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "czx-chuxing-ji_hongsha",
+      "affair": "chuxing",
+      "when": {
+        "sha": "红沙"
+      },
+      "verdict": "忌",
+      "weight": 7,
+      "reason": "红沙日不宜出行。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "czx-chuxing-yi_yima",
+      "affair": "chuxing",
+      "when": {
+        "shensha": "驿马"
+      },
+      "verdict": "宜",
+      "weight": 9,
+      "reason": "驿马日宜出行。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "czx-chuxing-yi_tianyi",
+      "affair": "chuxing",
+      "when": {
+        "shensha": "天乙贵人"
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "天乙贵人日宜出行。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "czx-chuxing-yi_tiande",
+      "affair": "chuxing",
+      "when": {
+        "shensha": "天德"
+      },
+      "verdict": "宜",
+      "weight": 7,
+      "reason": "天德日宜出行。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "czx-chuxing-yi_tianshe",
+      "affair": "chuxing",
+      "when": {
+        "shensha": "天赦"
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "天赦日宜出行。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-wenming-01-ji-yuepo",
+      "affair": "wenming",
+      "when": {
+        "sha": "月破"
+      },
+      "verdict": "忌",
+      "weight": 10,
+      "reason": "问名逢月破，月建冲破，婚议主破散不成。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-wenming-02-ji-shousi",
+      "affair": "wenming",
+      "when": {
+        "sha": "受死"
+      },
+      "verdict": "忌",
+      "weight": 8,
+      "reason": "问名遇受死日，生气断绝，婚事难续。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-wenming-03-ji-hongsha-sili-sijue",
+      "affair": "wenming",
+      "when": {
+        "any": [
+          {
+            "sha": "红沙"
+          },
+          {
+            "shensha": "四离"
+          },
+          {
+            "shensha": "四绝"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 8,
+      "reason": "问名忌红沙血光及四离四绝离散之气。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-wenming-04-ji-shiedabai-yinyangcuo",
+      "affair": "wenming",
+      "when": {
+        "any": [
+          {
+            "sha": "十恶大败"
+          },
+          {
+            "sha": "阴阳错"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 8,
+      "reason": "问名忌十恶大败之破败与阴阳错之反复。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-wenming-05-yi-tiande-yuede-tianxi",
+      "affair": "wenming",
+      "when": {
+        "any": [
+          {
+            "shensha": "天德"
+          },
+          {
+            "shensha": "月德"
+          },
+          {
+            "shensha": "天喜"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 9,
+      "reason": "问名得天德、月德、天喜，主喜事和合。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-naji-01-ji-yuepo",
+      "affair": "naji",
+      "when": {
+        "sha": "月破"
+      },
+      "verdict": "忌",
+      "weight": 10,
+      "reason": "纳吉逢月破，月建冲破，婚议主破散不成。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-naji-02-ji-shousi",
+      "affair": "naji",
+      "when": {
+        "sha": "受死"
+      },
+      "verdict": "忌",
+      "weight": 8,
+      "reason": "纳吉遇受死日，生气断绝，婚事难续。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-naji-03-ji-hongsha-sili-sijue",
+      "affair": "naji",
+      "when": {
+        "any": [
+          {
+            "sha": "红沙"
+          },
+          {
+            "shensha": "四离"
+          },
+          {
+            "shensha": "四绝"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 8,
+      "reason": "纳吉忌红沙血光及四离四绝离散之气。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-naji-04-ji-shiedabai-yinyangcuo",
+      "affair": "naji",
+      "when": {
+        "any": [
+          {
+            "sha": "十恶大败"
+          },
+          {
+            "sha": "阴阳错"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 8,
+      "reason": "纳吉忌十恶大败之破败与阴阳错之反复。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-naji-05-yi-tiande-yuede-tianxi",
+      "affair": "naji",
+      "when": {
+        "any": [
+          {
+            "shensha": "天德"
+          },
+          {
+            "shensha": "月德"
+          },
+          {
+            "shensha": "天喜"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 9,
+      "reason": "纳吉得天德、月德、天喜，主喜事和合。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-nazheng-01-ji-yuepo",
+      "affair": "nazheng",
+      "when": {
+        "sha": "月破"
+      },
+      "verdict": "忌",
+      "weight": 10,
+      "reason": "纳征逢月破，月建冲破，婚议主破散不成。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-nazheng-02-ji-shousi",
+      "affair": "nazheng",
+      "when": {
+        "sha": "受死"
+      },
+      "verdict": "忌",
+      "weight": 8,
+      "reason": "纳征遇受死日，生气断绝，婚事难续。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-nazheng-03-ji-hongsha-sili-sijue",
+      "affair": "nazheng",
+      "when": {
+        "any": [
+          {
+            "sha": "红沙"
+          },
+          {
+            "shensha": "四离"
+          },
+          {
+            "shensha": "四绝"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 8,
+      "reason": "纳征忌红沙血光及四离四绝离散之气。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-nazheng-04-ji-shiedabai-yinyangcuo",
+      "affair": "nazheng",
+      "when": {
+        "any": [
+          {
+            "sha": "十恶大败"
+          },
+          {
+            "sha": "阴阳错"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 8,
+      "reason": "纳征忌十恶大败之破败与阴阳错之反复。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-nazheng-05-yi-tiande-yuede-tianxi",
+      "affair": "nazheng",
+      "when": {
+        "any": [
+          {
+            "shensha": "天德"
+          },
+          {
+            "shensha": "月德"
+          },
+          {
+            "shensha": "天喜"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 9,
+      "reason": "纳征得天德、月德、天喜，主喜事和合。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-qingqi-01-ji-yuepo",
+      "affair": "qingqi",
+      "when": {
+        "sha": "月破"
+      },
+      "verdict": "忌",
+      "weight": 10,
+      "reason": "请期逢月破，月建冲破，婚议主破散不成。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-qingqi-02-ji-shousi",
+      "affair": "qingqi",
+      "when": {
+        "sha": "受死"
+      },
+      "verdict": "忌",
+      "weight": 8,
+      "reason": "请期遇受死日，生气断绝，婚事难续。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-qingqi-03-ji-hongsha-sili-sijue",
+      "affair": "qingqi",
+      "when": {
+        "any": [
+          {
+            "sha": "红沙"
+          },
+          {
+            "shensha": "四离"
+          },
+          {
+            "shensha": "四绝"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 8,
+      "reason": "请期忌红沙血光及四离四绝离散之气。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-qingqi-04-ji-shiedabai-yinyangcuo",
+      "affair": "qingqi",
+      "when": {
+        "any": [
+          {
+            "sha": "十恶大败"
+          },
+          {
+            "sha": "阴阳错"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 8,
+      "reason": "请期忌十恶大败之破败与阴阳错之反复。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-qingqi-05-yi-tiande-yuede-tianxi",
+      "affair": "qingqi",
+      "when": {
+        "any": [
+          {
+            "shensha": "天德"
+          },
+          {
+            "shensha": "月德"
+          },
+          {
+            "shensha": "天喜"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 9,
+      "reason": "请期得天德、月德、天喜，主喜事和合。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-qinying-01-ji-yuepo",
+      "affair": "qinying",
+      "when": {
+        "sha": "月破"
+      },
+      "verdict": "忌",
+      "weight": 10,
+      "reason": "亲迎逢月破，月建冲破，婚议主破散不成。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-qinying-02-ji-shousi",
+      "affair": "qinying",
+      "when": {
+        "sha": "受死"
+      },
+      "verdict": "忌",
+      "weight": 8,
+      "reason": "亲迎遇受死日，生气断绝，婚事难续。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-qinying-03-ji-hongsha-sili-sijue",
+      "affair": "qinying",
+      "when": {
+        "any": [
+          {
+            "sha": "红沙"
+          },
+          {
+            "shensha": "四离"
+          },
+          {
+            "shensha": "四绝"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 8,
+      "reason": "亲迎忌红沙血光及四离四绝离散之气。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-qinying-04-ji-shiedabai-yinyangcuo",
+      "affair": "qinying",
+      "when": {
+        "any": [
+          {
+            "sha": "十恶大败"
+          },
+          {
+            "sha": "阴阳错"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 8,
+      "reason": "亲迎忌十恶大败之破败与阴阳错之反复。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-qinying-05-yi-tiande-yuede-tianxi",
+      "affair": "qinying",
+      "when": {
+        "any": [
+          {
+            "shensha": "天德"
+          },
+          {
+            "shensha": "月德"
+          },
+          {
+            "shensha": "天喜"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 9,
+      "reason": "亲迎得天德、月德、天喜，主喜事和合。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-dingmeng-01-ji-yuepo",
+      "affair": "dingmeng",
+      "when": {
+        "sha": "月破"
+      },
+      "verdict": "忌",
+      "weight": 10,
+      "reason": "订盟逢月破，月建冲破，婚议主破散不成。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-dingmeng-02-ji-shousi",
+      "affair": "dingmeng",
+      "when": {
+        "sha": "受死"
+      },
+      "verdict": "忌",
+      "weight": 8,
+      "reason": "订盟遇受死日，生气断绝，婚事难续。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-dingmeng-03-ji-hongsha-sili-sijue",
+      "affair": "dingmeng",
+      "when": {
+        "any": [
+          {
+            "sha": "红沙"
+          },
+          {
+            "shensha": "四离"
+          },
+          {
+            "shensha": "四绝"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 8,
+      "reason": "订盟忌红沙血光及四离四绝离散之气。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-dingmeng-04-ji-shiedabai-yinyangcuo",
+      "affair": "dingmeng",
+      "when": {
+        "any": [
+          {
+            "sha": "十恶大败"
+          },
+          {
+            "sha": "阴阳错"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 8,
+      "reason": "订盟忌十恶大败之破败与阴阳错之反复。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-dingmeng-05-yi-tiande-yuede-tianxi",
+      "affair": "dingmeng",
+      "when": {
+        "any": [
+          {
+            "shensha": "天德"
+          },
+          {
+            "shensha": "月德"
+          },
+          {
+            "shensha": "天喜"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 9,
+      "reason": "订盟得天德、月德、天喜，主喜事和合。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-potu-01-ji-tufu-dinang",
+      "affair": "potu",
+      "when": {
+        "any": [
+          {
+            "shensha": "土府"
+          },
+          {
+            "shensha": "土符"
+          },
+          {
+            "shensha": "地囊"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 9,
+      "reason": "破土犯土府、土符、地囊等土煞，主工程不利。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-potu-02-ji-sansha-wuhuang-taisui",
+      "affair": "potu",
+      "when": {
+        "any": [
+          {
+            "direction": "三煞方"
+          },
+          {
+            "direction": "五黄方"
+          },
+          {
+            "direction": "太岁方"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 9,
+      "reason": "破土坐三煞、五黄、太岁方，犯之大凶。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-potu-03-ji-yuepo-suipo",
+      "affair": "potu",
+      "when": {
+        "any": [
+          {
+            "sha": "月破"
+          },
+          {
+            "sha": "岁破"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 9,
+      "reason": "月破岁破之日破土，土气冲犯。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-potu-04-yi-chengding",
+      "affair": "potu",
+      "when": {
+        "any": [
+          {
+            "jianshu": "成"
+          },
+          {
+            "jianshu": "定"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "成日定日主成就安定，破土可用。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-potu-05-yi-tiande",
+      "affair": "potu",
+      "when": {
+        "shensha": "天德"
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "天德吉神可解土煞，破土得之吉。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-qiji-01-ji-tufu-dinang",
+      "affair": "qiji",
+      "when": {
+        "any": [
+          {
+            "shensha": "土府"
+          },
+          {
+            "shensha": "土符"
+          },
+          {
+            "shensha": "地囊"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 9,
+      "reason": "起基动土犯土煞，主基址不稳。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-qiji-02-ji-sansha-wuhuang",
+      "affair": "qiji",
+      "when": {
+        "any": [
+          {
+            "direction": "三煞方"
+          },
+          {
+            "direction": "五黄方"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 9,
+      "reason": "起基坐三煞五黄之方，营造大忌。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-qiji-03-ji-yuepo",
+      "affair": "qiji",
+      "when": {
+        "sha": "月破"
+      },
+      "verdict": "忌",
+      "weight": 9,
+      "reason": "月破日起基，土气冲破。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-qiji-04-yi-chengkai",
+      "affair": "qiji",
+      "when": {
+        "any": [
+          {
+            "jianshu": "成"
+          },
+          {
+            "jianshu": "开"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "成日开日宜起基，主基业稳固。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-qiji-05-yi-tiande",
+      "affair": "qiji",
+      "when": {
+        "shensha": "天德"
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "天德临日起基，诸凶可解。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-shangliang-01-ji-tufu-dinang",
+      "affair": "shangliang",
+      "when": {
+        "any": [
+          {
+            "shensha": "土府"
+          },
+          {
+            "shensha": "土符"
+          },
+          {
+            "shensha": "地囊"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 8,
+      "reason": "上梁逢土煞，主屋体不安。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-shangliang-02-ji-sansha-wuhuang-taisui",
+      "affair": "shangliang",
+      "when": {
+        "any": [
+          {
+            "direction": "三煞方"
+          },
+          {
+            "direction": "五黄方"
+          },
+          {
+            "direction": "太岁方"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 9,
+      "reason": "上梁坐三煞、五黄、太岁方忌之。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-shangliang-03-ji-yuepo-shousi",
+      "affair": "shangliang",
+      "when": {
+        "any": [
+          {
+            "sha": "月破"
+          },
+          {
+            "sha": "受死"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 8,
+      "reason": "月破受死之日上梁，主营造不利。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-shangliang-04-yi-chengding",
+      "affair": "shangliang",
+      "when": {
+        "any": [
+          {
+            "jianshu": "成"
+          },
+          {
+            "jianshu": "定"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "成日定日主成就安定，宜上梁。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-shangliang-05-yi-tiande",
+      "affair": "shangliang",
+      "when": {
+        "shensha": "天德"
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "天德吉神，上梁可解诸忌。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-anmen-01-ji-wuhuang-sansha",
+      "affair": "anmen",
+      "when": {
+        "any": [
+          {
+            "direction": "五黄方"
+          },
+          {
+            "direction": "三煞方"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 9,
+      "reason": "安门逢五黄三煞方，气口受煞。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-anmen-02-ji-tufu-dinang",
+      "affair": "anmen",
+      "when": {
+        "any": [
+          {
+            "shensha": "土府"
+          },
+          {
+            "shensha": "土符"
+          },
+          {
+            "shensha": "地囊"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 8,
+      "reason": "安门犯土煞，主门户不宁。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-anmen-03-ji-yuepo",
+      "affair": "anmen",
+      "when": {
+        "sha": "月破"
+      },
+      "verdict": "忌",
+      "weight": 9,
+      "reason": "月破日安门，宅气冲破。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-anmen-04-yi-chengding",
+      "affair": "anmen",
+      "when": {
+        "any": [
+          {
+            "jianshu": "成"
+          },
+          {
+            "jianshu": "定"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "成日定日宜安门，主门户安定。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-anmen-05-yi-tiande",
+      "affair": "anmen",
+      "when": {
+        "shensha": "天德"
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "天德吉神，安门得之吉。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-xiuzao-01-ji-tufu-dinang",
+      "affair": "xiuzao",
+      "when": {
+        "any": [
+          {
+            "shensha": "土府"
+          },
+          {
+            "shensha": "土符"
+          },
+          {
+            "shensha": "地囊"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 9,
+      "reason": "修造犯土煞，主工程反复。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-xiuzao-02-ji-sansha-wuhuang-taisui",
+      "affair": "xiuzao",
+      "when": {
+        "any": [
+          {
+            "direction": "三煞方"
+          },
+          {
+            "direction": "五黄方"
+          },
+          {
+            "direction": "太岁方"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 9,
+      "reason": "修造坐三煞五黄太岁方，大忌。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-xiuzao-03-ji-yuepo",
+      "affair": "xiuzao",
+      "when": {
+        "sha": "月破"
+      },
+      "verdict": "忌",
+      "weight": 9,
+      "reason": "月破日修造，土气不和。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-xiuzao-04-yi-chengkai",
+      "affair": "xiuzao",
+      "when": {
+        "any": [
+          {
+            "jianshu": "成"
+          },
+          {
+            "jianshu": "开"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "成日开日宜修造，工成事妥。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-xiuzao-05-yi-tiande",
+      "affair": "xiuzao",
+      "when": {
+        "shensha": "天德"
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "天德吉神，修造可解凶煞。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-gaiwu-01-ji-tufu-dinang",
+      "affair": "gaiwu",
+      "when": {
+        "any": [
+          {
+            "shensha": "土府"
+          },
+          {
+            "shensha": "土符"
+          },
+          {
+            "shensha": "地囊"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 8,
+      "reason": "盖屋犯土煞，主屋体不安。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-gaiwu-02-ji-sansha-wuhuang",
+      "affair": "gaiwu",
+      "when": {
+        "any": [
+          {
+            "direction": "三煞方"
+          },
+          {
+            "direction": "五黄方"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 9,
+      "reason": "盖屋坐三煞五黄方，营造忌之。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-gaiwu-03-ji-yuepo",
+      "affair": "gaiwu",
+      "when": {
+        "sha": "月破"
+      },
+      "verdict": "忌",
+      "weight": 8,
+      "reason": "月破日盖屋，主工事破败。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-gaiwu-04-yi-chengding",
+      "affair": "gaiwu",
+      "when": {
+        "any": [
+          {
+            "jianshu": "成"
+          },
+          {
+            "jianshu": "定"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "成日定日宜盖屋，主屋宇安定。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-gaiwu-05-yi-tiande",
+      "affair": "gaiwu",
+      "when": {
+        "shensha": "天德"
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "天德吉神，盖屋得之吉。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-zaocang-01-ji-tufu-dinang",
+      "affair": "zaocang",
+      "when": {
+        "any": [
+          {
+            "shensha": "土府"
+          },
+          {
+            "shensha": "土符"
+          },
+          {
+            "shensha": "地囊"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 8,
+      "reason": "造仓犯土煞，主仓廪不固。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-zaocang-02-ji-yuepo-dahao",
+      "affair": "zaocang",
+      "when": {
+        "any": [
+          {
+            "sha": "月破"
+          },
+          {
+            "sha": "大耗"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 8,
+      "reason": "月破大耗之日造仓，主蓄积耗散。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-zaocang-03-ji-sansha-wuhuang",
+      "affair": "zaocang",
+      "when": {
+        "any": [
+          {
+            "direction": "三煞方"
+          },
+          {
+            "direction": "五黄方"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 8,
+      "reason": "造仓坐三煞五黄方忌之。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-zaocang-04-yi-chengding",
+      "affair": "zaocang",
+      "when": {
+        "any": [
+          {
+            "jianshu": "成"
+          },
+          {
+            "jianshu": "定"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "成日定日宜造仓，主仓储稳固。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-zaocang-05-yi-tiancang",
+      "affair": "zaocang",
+      "when": {
+        "shensha": "天仓"
+      },
+      "verdict": "宜",
+      "weight": 9,
+      "reason": "天仓吉神，造仓得之主丰收积蓄。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-zhudi-01-ji-tufu-dinang",
+      "affair": "zhudi",
+      "when": {
+        "any": [
+          {
+            "shensha": "土府"
+          },
+          {
+            "shensha": "土符"
+          },
+          {
+            "shensha": "地囊"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 9,
+      "reason": "筑堤犯土煞，主堤防不固。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-zhudi-02-ji-sansha-wuhuang",
+      "affair": "zhudi",
+      "when": {
+        "any": [
+          {
+            "direction": "三煞方"
+          },
+          {
+            "direction": "五黄方"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 8,
+      "reason": "筑堤坐三煞五黄方，水土工程忌之。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-zhudi-03-ji-yuepo",
+      "affair": "zhudi",
+      "when": {
+        "sha": "月破"
+      },
+      "verdict": "忌",
+      "weight": 8,
+      "reason": "月破日筑堤，主工事破败。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-zhudi-04-yi-chengding",
+      "affair": "zhudi",
+      "when": {
+        "any": [
+          {
+            "jianshu": "成"
+          },
+          {
+            "jianshu": "定"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "成日定日宜筑堤，主堤坝稳固。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-zhudi-05-yi-tiande",
+      "affair": "zhudi",
+      "when": {
+        "shensha": "天德"
+      },
+      "verdict": "宜",
+      "weight": 7,
+      "reason": "天德吉神，筑堤可解土煞。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-juejing-01-ji-tufu-dinang",
+      "affair": "juejing",
+      "when": {
+        "any": [
+          {
+            "shensha": "土府"
+          },
+          {
+            "shensha": "土符"
+          },
+          {
+            "shensha": "地囊"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 9,
+      "reason": "掘井犯土煞，主水源不利。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-juejing-02-ji-yuepo",
+      "affair": "juejing",
+      "when": {
+        "sha": "月破"
+      },
+      "verdict": "忌",
+      "weight": 8,
+      "reason": "月破日掘井，主井泉枯竭。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-juejing-03-ji-sansha-wuhuang",
+      "affair": "juejing",
+      "when": {
+        "any": [
+          {
+            "direction": "三煞方"
+          },
+          {
+            "direction": "五黄方"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 8,
+      "reason": "掘井坐三煞五黄方忌之。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-juejing-04-yi-tiancang-shengqi",
+      "affair": "juejing",
+      "when": {
+        "any": [
+          {
+            "shensha": "天仓"
+          },
+          {
+            "shensha": "生气"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "天仓、生气主水源丰沛，掘井宜之。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-juejing-05-yi-jing",
+      "affair": "juejing",
+      "when": {
+        "xiu": "井"
+      },
+      "verdict": "宜",
+      "weight": 7,
+      "reason": "井宿主水井饮食，掘井得之吉。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-zaoqiao-01-ji-yuepo",
+      "affair": "zaoqiao",
+      "when": {
+        "sha": "月破"
+      },
+      "verdict": "忌",
+      "weight": 9,
+      "reason": "月破日造桥，主桥梁不固。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-zaoqiao-02-ji-tufu-dinang",
+      "affair": "zaoqiao",
+      "when": {
+        "any": [
+          {
+            "shensha": "土府"
+          },
+          {
+            "shensha": "土符"
+          },
+          {
+            "shensha": "地囊"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 8,
+      "reason": "造桥犯土煞，主桥基不稳。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-zaoqiao-03-ji-sansha-wuhuang",
+      "affair": "zaoqiao",
+      "when": {
+        "any": [
+          {
+            "direction": "三煞方"
+          },
+          {
+            "direction": "五黄方"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 8,
+      "reason": "造桥坐三煞五黄方，水陆工程忌之。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-zaoqiao-04-yi-chengding",
+      "affair": "zaoqiao",
+      "when": {
+        "any": [
+          {
+            "jianshu": "成"
+          },
+          {
+            "jianshu": "定"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "成日定日宜造桥，主工程成就。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-zaoqiao-05-yi-tiande",
+      "affair": "zaoqiao",
+      "when": {
+        "shensha": "天德"
+      },
+      "verdict": "宜",
+      "weight": 7,
+      "reason": "天德吉神，造桥利涉大川。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-qizuan-01-ji-chongsang",
+      "affair": "qizuan",
+      "when": {
+        "sha": "重丧"
+      },
+      "verdict": "忌",
+      "weight": 10,
+      "reason": "启攒逢重丧，主再有丧事，阴事大忌。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-qizuan-02-ji-furi-yinyangcuo",
+      "affair": "qizuan",
+      "when": {
+        "any": [
+          {
+            "sha": "复日"
+          },
+          {
+            "sha": "阴阳错"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 8,
+      "reason": "启攒忌复日反覆与阴阳错失序。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-qizuan-03-ji-xueren-yuepo",
+      "affair": "qizuan",
+      "when": {
+        "any": [
+          {
+            "sha": "血刃"
+          },
+          {
+            "sha": "月破"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 8,
+      "reason": "启攒忌血刃血光与月破冲散。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-qizuan-04-yi-weidingcheng",
+      "affair": "qizuan",
+      "when": {
+        "any": [
+          {
+            "jianshu": "危"
+          },
+          {
+            "jianshu": "定"
+          },
+          {
+            "jianshu": "成"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "危日、定日、成日宜启攒，主丧事安稳。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-qizuan-05-yi-bi",
+      "affair": "qizuan",
+      "when": {
+        "jianshu": "闭"
+      },
+      "verdict": "宜",
+      "weight": 6,
+      "reason": "闭日宜埋穴筑堤，启攒可用。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-libei-01-ji-chongsang",
+      "affair": "libei",
+      "when": {
+        "sha": "重丧"
+      },
+      "verdict": "忌",
+      "weight": 10,
+      "reason": "立碑逢重丧，主再有丧事，阴事大忌。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-libei-02-ji-furi-yinyangcuo",
+      "affair": "libei",
+      "when": {
+        "any": [
+          {
+            "sha": "复日"
+          },
+          {
+            "sha": "阴阳错"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 8,
+      "reason": "立碑忌复日反覆与阴阳错失序。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-libei-03-ji-xueren-yuepo",
+      "affair": "libei",
+      "when": {
+        "any": [
+          {
+            "sha": "血刃"
+          },
+          {
+            "sha": "月破"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 8,
+      "reason": "立碑忌血刃血光与月破冲散。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-libei-04-yi-weidingcheng",
+      "affair": "libei",
+      "when": {
+        "any": [
+          {
+            "jianshu": "危"
+          },
+          {
+            "jianshu": "定"
+          },
+          {
+            "jianshu": "成"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "危日、定日、成日宜立碑，主丧事安稳。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-libei-05-yi-bi",
+      "affair": "libei",
+      "when": {
+        "jianshu": "闭"
+      },
+      "verdict": "宜",
+      "weight": 6,
+      "reason": "闭日宜埋穴筑堤，立碑可用。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-rulian-01-ji-chongsang",
+      "affair": "rulian",
+      "when": {
+        "sha": "重丧"
+      },
+      "verdict": "忌",
+      "weight": 10,
+      "reason": "入殓逢重丧，主再有丧事，阴事大忌。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-rulian-02-ji-furi-yinyangcuo",
+      "affair": "rulian",
+      "when": {
+        "any": [
+          {
+            "sha": "复日"
+          },
+          {
+            "sha": "阴阳错"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 8,
+      "reason": "入殓忌复日反覆与阴阳错失序。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-rulian-03-ji-xueren-yuepo",
+      "affair": "rulian",
+      "when": {
+        "any": [
+          {
+            "sha": "血刃"
+          },
+          {
+            "sha": "月破"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 8,
+      "reason": "入殓忌血刃血光与月破冲散。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-rulian-04-yi-weidingcheng",
+      "affair": "rulian",
+      "when": {
+        "any": [
+          {
+            "jianshu": "危"
+          },
+          {
+            "jianshu": "定"
+          },
+          {
+            "jianshu": "成"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "危日、定日、成日宜入殓，主丧事安稳。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-rulian-05-yi-bi",
+      "affair": "rulian",
+      "when": {
+        "jianshu": "闭"
+      },
+      "verdict": "宜",
+      "weight": 6,
+      "reason": "闭日宜埋穴筑堤，入殓可用。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-yijiu-01-ji-chongsang",
+      "affair": "yijiu",
+      "when": {
+        "sha": "重丧"
+      },
+      "verdict": "忌",
+      "weight": 10,
+      "reason": "移柩逢重丧，主再有丧事，阴事大忌。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-yijiu-02-ji-furi-yinyangcuo",
+      "affair": "yijiu",
+      "when": {
+        "any": [
+          {
+            "sha": "复日"
+          },
+          {
+            "sha": "阴阳错"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 8,
+      "reason": "移柩忌复日反覆与阴阳错失序。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-yijiu-03-ji-xueren-yuepo",
+      "affair": "yijiu",
+      "when": {
+        "any": [
+          {
+            "sha": "血刃"
+          },
+          {
+            "sha": "月破"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 8,
+      "reason": "移柩忌血刃血光与月破冲散。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-yijiu-04-yi-weidingcheng",
+      "affair": "yijiu",
+      "when": {
+        "any": [
+          {
+            "jianshu": "危"
+          },
+          {
+            "jianshu": "定"
+          },
+          {
+            "jianshu": "成"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "危日、定日、成日宜移柩，主丧事安稳。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-yijiu-05-yi-bi",
+      "affair": "yijiu",
+      "when": {
+        "jianshu": "闭"
+      },
+      "verdict": "宜",
+      "weight": 6,
+      "reason": "闭日宜埋穴筑堤，移柩可用。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-qiuci-01-ji-yuepo-sili-sijue",
+      "affair": "qiuci",
+      "when": {
+        "any": [
+          {
+            "sha": "月破"
+          },
+          {
+            "shensha": "四离"
+          },
+          {
+            "shensha": "四绝"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 8,
+      "reason": "求嗣忌月破与四离四绝，气机不正。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-qiuci-02-ji-shousi",
+      "affair": "qiuci",
+      "when": {
+        "sha": "受死"
+      },
+      "verdict": "忌",
+      "weight": 7,
+      "reason": "求嗣遇受死日，诚意难达。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-qiuci-03-yi-tiande-yuede",
+      "affair": "qiuci",
+      "when": {
+        "any": [
+          {
+            "shensha": "天德"
+          },
+          {
+            "shensha": "月德"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 9,
+      "reason": "求嗣得天德月德，感应最灵。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-qiuci-04-yi-tianshe",
+      "affair": "qiuci",
+      "when": {
+        "shensha": "天赦"
+      },
+      "verdict": "宜",
+      "weight": 9,
+      "reason": "天赦日百无禁忌，求嗣最宜。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-qiuci-05-yi-tianwu-fude",
+      "affair": "qiuci",
+      "when": {
+        "any": [
+          {
+            "shensha": "天巫"
+          },
+          {
+            "shensha": "福德"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "天巫主巫祝灵验、福德主福泽，求嗣宜之。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-kaiguang-01-ji-yuepo-sili-sijue",
+      "affair": "kaiguang",
+      "when": {
+        "any": [
+          {
+            "sha": "月破"
+          },
+          {
+            "shensha": "四离"
+          },
+          {
+            "shensha": "四绝"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 8,
+      "reason": "开光忌月破与四离四绝，气机不正。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-kaiguang-02-ji-shousi",
+      "affair": "kaiguang",
+      "when": {
+        "sha": "受死"
+      },
+      "verdict": "忌",
+      "weight": 7,
+      "reason": "开光遇受死日，诚意难达。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-kaiguang-03-yi-tiande-yuede",
+      "affair": "kaiguang",
+      "when": {
+        "any": [
+          {
+            "shensha": "天德"
+          },
+          {
+            "shensha": "月德"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 9,
+      "reason": "开光得天德月德，感应最灵。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-kaiguang-04-yi-tianshe",
+      "affair": "kaiguang",
+      "when": {
+        "shensha": "天赦"
+      },
+      "verdict": "宜",
+      "weight": 9,
+      "reason": "天赦日百无禁忌，开光最宜。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-kaiguang-05-yi-tianwu-fude",
+      "affair": "kaiguang",
+      "when": {
+        "any": [
+          {
+            "shensha": "天巫"
+          },
+          {
+            "shensha": "福德"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "天巫主巫祝灵验、福德主福泽，开光宜之。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-suxiang-01-ji-yuepo-sili-sijue",
+      "affair": "suxiang",
+      "when": {
+        "any": [
+          {
+            "sha": "月破"
+          },
+          {
+            "shensha": "四离"
+          },
+          {
+            "shensha": "四绝"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 8,
+      "reason": "塑像忌月破与四离四绝，气机不正。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-suxiang-02-ji-shousi",
+      "affair": "suxiang",
+      "when": {
+        "sha": "受死"
+      },
+      "verdict": "忌",
+      "weight": 7,
+      "reason": "塑像遇受死日，诚意难达。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-suxiang-03-yi-tiande-yuede",
+      "affair": "suxiang",
+      "when": {
+        "any": [
+          {
+            "shensha": "天德"
+          },
+          {
+            "shensha": "月德"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 9,
+      "reason": "塑像得天德月德，感应最灵。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-suxiang-04-yi-tianshe",
+      "affair": "suxiang",
+      "when": {
+        "shensha": "天赦"
+      },
+      "verdict": "宜",
+      "weight": 9,
+      "reason": "天赦日百无禁忌，塑像最宜。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-suxiang-05-yi-tianwu-fude",
+      "affair": "suxiang",
+      "when": {
+        "any": [
+          {
+            "shensha": "天巫"
+          },
+          {
+            "shensha": "福德"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "天巫主巫祝灵验、福德主福泽，塑像宜之。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-zhaijiao-01-ji-yuepo-sili-sijue",
+      "affair": "zhaijiao",
+      "when": {
+        "any": [
+          {
+            "sha": "月破"
+          },
+          {
+            "shensha": "四离"
+          },
+          {
+            "shensha": "四绝"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 8,
+      "reason": "斋醮忌月破与四离四绝，气机不正。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-zhaijiao-02-ji-shousi",
+      "affair": "zhaijiao",
+      "when": {
+        "sha": "受死"
+      },
+      "verdict": "忌",
+      "weight": 7,
+      "reason": "斋醮遇受死日，诚意难达。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-zhaijiao-03-yi-tiande-yuede",
+      "affair": "zhaijiao",
+      "when": {
+        "any": [
+          {
+            "shensha": "天德"
+          },
+          {
+            "shensha": "月德"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 9,
+      "reason": "斋醮得天德月德，感应最灵。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-zhaijiao-04-yi-tianshe",
+      "affair": "zhaijiao",
+      "when": {
+        "shensha": "天赦"
+      },
+      "verdict": "宜",
+      "weight": 9,
+      "reason": "天赦日百无禁忌，斋醮最宜。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-zhaijiao-05-yi-tianwu-fude",
+      "affair": "zhaijiao",
+      "when": {
+        "any": [
+          {
+            "shensha": "天巫"
+          },
+          {
+            "shensha": "福德"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "天巫主巫祝灵验、福德主福泽，斋醮宜之。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-choushen-01-ji-yuepo-sili-sijue",
+      "affair": "choushen",
+      "when": {
+        "any": [
+          {
+            "sha": "月破"
+          },
+          {
+            "shensha": "四离"
+          },
+          {
+            "shensha": "四绝"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 8,
+      "reason": "酬神忌月破与四离四绝，气机不正。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-choushen-02-ji-shousi",
+      "affair": "choushen",
+      "when": {
+        "sha": "受死"
+      },
+      "verdict": "忌",
+      "weight": 7,
+      "reason": "酬神遇受死日，诚意难达。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-choushen-03-yi-tiande-yuede",
+      "affair": "choushen",
+      "when": {
+        "any": [
+          {
+            "shensha": "天德"
+          },
+          {
+            "shensha": "月德"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 9,
+      "reason": "酬神得天德月德，感应最灵。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-choushen-04-yi-tianshe",
+      "affair": "choushen",
+      "when": {
+        "shensha": "天赦"
+      },
+      "verdict": "宜",
+      "weight": 9,
+      "reason": "天赦日百无禁忌，酬神最宜。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-choushen-05-yi-tianwu-fude",
+      "affair": "choushen",
+      "when": {
+        "any": [
+          {
+            "shensha": "天巫"
+          },
+          {
+            "shensha": "福德"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "天巫主巫祝灵验、福德主福泽，酬神宜之。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-ruxue-01-ji-yuepo-shiedabai",
+      "affair": "ruxue",
+      "when": {
+        "any": [
+          {
+            "sha": "月破"
+          },
+          {
+            "sha": "十恶大败"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 8,
+      "reason": "入学忌月破与十恶大败，主前程破败。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-ruxue-02-yi-wenchang",
+      "affair": "ruxue",
+      "when": {
+        "shensha": "文昌"
+      },
+      "verdict": "宜",
+      "weight": 9,
+      "reason": "文昌主文章功名，入学宜之。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-ruxue-03-yi-lushen",
+      "affair": "ruxue",
+      "when": {
+        "shensha": "禄神"
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "禄神主俸禄财禄，入学得之吉。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-ruxue-04-yi-tianyi",
+      "affair": "ruxue",
+      "when": {
+        "shensha": "天乙贵人"
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "天乙贵人主得人扶助，入学宜。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-ruxue-05-yi-chengkai",
+      "affair": "ruxue",
+      "when": {
+        "any": [
+          {
+            "jianshu": "成"
+          },
+          {
+            "jianshu": "开"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 7,
+      "reason": "成日开日主成就开通，入学可用。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-guanji-01-ji-yuepo-shiedabai",
+      "affair": "guanji",
+      "when": {
+        "any": [
+          {
+            "sha": "月破"
+          },
+          {
+            "sha": "十恶大败"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 8,
+      "reason": "冠笄忌月破与十恶大败，主前程破败。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-guanji-02-yi-wenchang",
+      "affair": "guanji",
+      "when": {
+        "shensha": "文昌"
+      },
+      "verdict": "宜",
+      "weight": 9,
+      "reason": "文昌主文章功名，冠笄宜之。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-guanji-03-yi-lushen",
+      "affair": "guanji",
+      "when": {
+        "shensha": "禄神"
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "禄神主俸禄财禄，冠笄得之吉。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-guanji-04-yi-tianyi",
+      "affair": "guanji",
+      "when": {
+        "shensha": "天乙贵人"
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "天乙贵人主得人扶助，冠笄宜。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-guanji-05-yi-chengkai",
+      "affair": "guanji",
+      "when": {
+        "any": [
+          {
+            "jianshu": "成"
+          },
+          {
+            "jianshu": "开"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 7,
+      "reason": "成日开日主成就开通，冠笄可用。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-furen-01-ji-yuepo-shiedabai",
+      "affair": "furen",
+      "when": {
+        "any": [
+          {
+            "sha": "月破"
+          },
+          {
+            "sha": "十恶大败"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 8,
+      "reason": "赴任忌月破与十恶大败，主前程破败。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-furen-02-yi-wenchang",
+      "affair": "furen",
+      "when": {
+        "shensha": "文昌"
+      },
+      "verdict": "宜",
+      "weight": 9,
+      "reason": "文昌主文章功名，赴任宜之。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-furen-03-yi-lushen",
+      "affair": "furen",
+      "when": {
+        "shensha": "禄神"
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "禄神主俸禄财禄，赴任得之吉。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-furen-04-yi-tianyi",
+      "affair": "furen",
+      "when": {
+        "shensha": "天乙贵人"
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "天乙贵人主得人扶助，赴任宜。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-furen-05-yi-chengkai",
+      "affair": "furen",
+      "when": {
+        "any": [
+          {
+            "jianshu": "成"
+          },
+          {
+            "jianshu": "开"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 7,
+      "reason": "成日开日主成就开通，赴任可用。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-jiangui-01-ji-yuepo-shiedabai",
+      "affair": "jiangui",
+      "when": {
+        "any": [
+          {
+            "sha": "月破"
+          },
+          {
+            "sha": "十恶大败"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 8,
+      "reason": "见贵忌月破与十恶大败，主前程破败。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-jiangui-02-yi-wenchang",
+      "affair": "jiangui",
+      "when": {
+        "shensha": "文昌"
+      },
+      "verdict": "宜",
+      "weight": 9,
+      "reason": "文昌主文章功名，见贵宜之。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-jiangui-03-yi-lushen",
+      "affair": "jiangui",
+      "when": {
+        "shensha": "禄神"
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "禄神主俸禄财禄，见贵得之吉。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-jiangui-04-yi-tianyi",
+      "affair": "jiangui",
+      "when": {
+        "shensha": "天乙贵人"
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "天乙贵人主得人扶助，见贵宜。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-jiangui-05-yi-chengkai",
+      "affair": "jiangui",
+      "when": {
+        "any": [
+          {
+            "jianshu": "成"
+          },
+          {
+            "jianshu": "开"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 7,
+      "reason": "成日开日主成就开通，见贵可用。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-qiuzhi-01-ji-yuepo-shiedabai",
+      "affair": "qiuzhi",
+      "when": {
+        "any": [
+          {
+            "sha": "月破"
+          },
+          {
+            "sha": "十恶大败"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 8,
+      "reason": "求职忌月破与十恶大败，主前程破败。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-qiuzhi-02-yi-wenchang",
+      "affair": "qiuzhi",
+      "when": {
+        "shensha": "文昌"
+      },
+      "verdict": "宜",
+      "weight": 9,
+      "reason": "文昌主文章功名，求职宜之。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-qiuzhi-03-yi-lushen",
+      "affair": "qiuzhi",
+      "when": {
+        "shensha": "禄神"
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "禄神主俸禄财禄，求职得之吉。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-qiuzhi-04-yi-tianyi",
+      "affair": "qiuzhi",
+      "when": {
+        "shensha": "天乙贵人"
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "天乙贵人主得人扶助，求职宜。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-qiuzhi-05-yi-chengkai",
+      "affair": "qiuzhi",
+      "when": {
+        "any": [
+          {
+            "jianshu": "成"
+          },
+          {
+            "jianshu": "开"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 7,
+      "reason": "成日开日主成就开通，求职可用。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-liquan-01-ji-yuepo-dahao-xiaohao",
+      "affair": "liquan",
+      "when": {
+        "any": [
+          {
+            "sha": "月破"
+          },
+          {
+            "sha": "大耗"
+          },
+          {
+            "sha": "小耗"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 9,
+      "reason": "立券忌月破与大耗小耗，主破财。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-liquan-02-ji-shiedabai",
+      "affair": "liquan",
+      "when": {
+        "sha": "十恶大败"
+      },
+      "verdict": "忌",
+      "weight": 8,
+      "reason": "十恶大败主耗散，立券忌之。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-liquan-03-yi-tiancang-shengqi",
+      "affair": "liquan",
+      "when": {
+        "any": [
+          {
+            "shensha": "天仓"
+          },
+          {
+            "shensha": "生气"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "天仓主积聚、生气主活力，立券宜之。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-liquan-04-yi-jinlong-lushen",
+      "affair": "liquan",
+      "when": {
+        "any": [
+          {
+            "shensha": "金匮"
+          },
+          {
+            "shensha": "禄神"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "金匮主财宝、禄神主财禄，立券得之吉。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-liquan-05-yi-chengkai",
+      "affair": "liquan",
+      "when": {
+        "any": [
+          {
+            "jianshu": "成"
+          },
+          {
+            "jianshu": "开"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "成日开日主成就流通，立券宜。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-chuhuo-01-ji-yuepo-dahao-xiaohao",
+      "affair": "chuhuo",
+      "when": {
+        "any": [
+          {
+            "sha": "月破"
+          },
+          {
+            "sha": "大耗"
+          },
+          {
+            "sha": "小耗"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 9,
+      "reason": "出货忌月破与大耗小耗，主破财。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-chuhuo-02-ji-shiedabai",
+      "affair": "chuhuo",
+      "when": {
+        "sha": "十恶大败"
+      },
+      "verdict": "忌",
+      "weight": 8,
+      "reason": "十恶大败主耗散，出货忌之。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-chuhuo-03-yi-tiancang-shengqi",
+      "affair": "chuhuo",
+      "when": {
+        "any": [
+          {
+            "shensha": "天仓"
+          },
+          {
+            "shensha": "生气"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "天仓主积聚、生气主活力，出货宜之。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-chuhuo-04-yi-jinlong-lushen",
+      "affair": "chuhuo",
+      "when": {
+        "any": [
+          {
+            "shensha": "金匮"
+          },
+          {
+            "shensha": "禄神"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "金匮主财宝、禄神主财禄，出货得之吉。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-chuhuo-05-yi-chengkai",
+      "affair": "chuhuo",
+      "when": {
+        "any": [
+          {
+            "jianshu": "成"
+          },
+          {
+            "jianshu": "开"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "成日开日主成就流通，出货宜。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-zaocheqi-01-ji-yuepo-dahao-xiaohao",
+      "affair": "zaocheqi",
+      "when": {
+        "any": [
+          {
+            "sha": "月破"
+          },
+          {
+            "sha": "大耗"
+          },
+          {
+            "sha": "小耗"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 9,
+      "reason": "造车器忌月破与大耗小耗，主破财。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-zaocheqi-02-ji-shiedabai",
+      "affair": "zaocheqi",
+      "when": {
+        "sha": "十恶大败"
+      },
+      "verdict": "忌",
+      "weight": 8,
+      "reason": "十恶大败主耗散，造车器忌之。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-zaocheqi-03-yi-tiancang-shengqi",
+      "affair": "zaocheqi",
+      "when": {
+        "any": [
+          {
+            "shensha": "天仓"
+          },
+          {
+            "shensha": "生气"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "天仓主积聚、生气主活力，造车器宜之。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-zaocheqi-04-yi-jinlong-lushen",
+      "affair": "zaocheqi",
+      "when": {
+        "any": [
+          {
+            "shensha": "金匮"
+          },
+          {
+            "shensha": "禄神"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "金匮主财宝、禄神主财禄，造车器得之吉。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-zaocheqi-05-yi-chengkai",
+      "affair": "zaocheqi",
+      "when": {
+        "any": [
+          {
+            "jianshu": "成"
+          },
+          {
+            "jianshu": "开"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "成日开日主成就流通，造车器宜。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-chengchuan-01-ji-yuepo-yanggongji",
+      "affair": "chengchuan",
+      "when": {
+        "any": [
+          {
+            "sha": "月破"
+          },
+          {
+            "sha": "杨公忌"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 9,
+      "reason": "乘船忌月破与杨公忌，主行程不利。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-chengchuan-02-ji-hongsha",
+      "affair": "chengchuan",
+      "when": {
+        "sha": "红沙"
+      },
+      "verdict": "忌",
+      "weight": 8,
+      "reason": "红沙主血光，乘船宜避。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-chengchuan-03-yi-yima-tiande",
+      "affair": "chengchuan",
+      "when": {
+        "any": [
+          {
+            "shensha": "驿马"
+          },
+          {
+            "shensha": "天德"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 9,
+      "reason": "驿马主奔走、天德解厄，乘船宜之。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-chengchuan-04-yi-huangdao",
+      "affair": "chengchuan",
+      "when": {
+        "huangdao": "黄道"
+      },
+      "verdict": "宜",
+      "weight": 6,
+      "reason": "黄道日气机清吉，乘船可择。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-chengchuan-05-yi-chengkai",
+      "affair": "chengchuan",
+      "when": {
+        "any": [
+          {
+            "jianshu": "成"
+          },
+          {
+            "jianshu": "开"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 7,
+      "reason": "成日开日主成就开通，乘船宜。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-muyang-01-ji-yuepo-yanggongji",
+      "affair": "muyang",
+      "when": {
+        "any": [
+          {
+            "sha": "月破"
+          },
+          {
+            "sha": "杨公忌"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 9,
+      "reason": "牧养忌月破与杨公忌，主行程不利。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-muyang-02-ji-hongsha",
+      "affair": "muyang",
+      "when": {
+        "sha": "红沙"
+      },
+      "verdict": "忌",
+      "weight": 8,
+      "reason": "红沙主血光，牧养宜避。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-muyang-03-yi-yima-tiande",
+      "affair": "muyang",
+      "when": {
+        "any": [
+          {
+            "shensha": "驿马"
+          },
+          {
+            "shensha": "天德"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 9,
+      "reason": "驿马主奔走、天德解厄，牧养宜之。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-muyang-04-yi-huangdao",
+      "affair": "muyang",
+      "when": {
+        "huangdao": "黄道"
+      },
+      "verdict": "宜",
+      "weight": 6,
+      "reason": "黄道日气机清吉，牧养可择。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-muyang-05-yi-chengkai",
+      "affair": "muyang",
+      "when": {
+        "any": [
+          {
+            "jianshu": "成"
+          },
+          {
+            "jianshu": "开"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 7,
+      "reason": "成日开日主成就开通，牧养宜。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-naxu-01-ji-yuepo-yanggongji",
+      "affair": "naxu",
+      "when": {
+        "any": [
+          {
+            "sha": "月破"
+          },
+          {
+            "sha": "杨公忌"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 9,
+      "reason": "纳畜忌月破与杨公忌，主行程不利。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-naxu-02-ji-hongsha",
+      "affair": "naxu",
+      "when": {
+        "sha": "红沙"
+      },
+      "verdict": "忌",
+      "weight": 8,
+      "reason": "红沙主血光，纳畜宜避。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-naxu-03-yi-yima-tiande",
+      "affair": "naxu",
+      "when": {
+        "any": [
+          {
+            "shensha": "驿马"
+          },
+          {
+            "shensha": "天德"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 9,
+      "reason": "驿马主奔走、天德解厄，纳畜宜之。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-naxu-04-yi-huangdao",
+      "affair": "naxu",
+      "when": {
+        "huangdao": "黄道"
+      },
+      "verdict": "宜",
+      "weight": 6,
+      "reason": "黄道日气机清吉，纳畜可择。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-naxu-05-yi-chengkai",
+      "affair": "naxu",
+      "when": {
+        "any": [
+          {
+            "jianshu": "成"
+          },
+          {
+            "jianshu": "开"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 7,
+      "reason": "成日开日主成就开通，纳畜宜。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-zaizhong-01-ji-yuepo-yanggongji",
+      "affair": "zaizhong",
+      "when": {
+        "any": [
+          {
+            "sha": "月破"
+          },
+          {
+            "sha": "杨公忌"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 9,
+      "reason": "栽种忌月破与杨公忌，主行程不利。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-zaizhong-02-ji-hongsha",
+      "affair": "zaizhong",
+      "when": {
+        "sha": "红沙"
+      },
+      "verdict": "忌",
+      "weight": 8,
+      "reason": "红沙主血光，栽种宜避。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-zaizhong-03-yi-yima-tiande",
+      "affair": "zaizhong",
+      "when": {
+        "any": [
+          {
+            "shensha": "驿马"
+          },
+          {
+            "shensha": "天德"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 9,
+      "reason": "驿马主奔走、天德解厄，栽种宜之。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-zaizhong-04-yi-huangdao",
+      "affair": "zaizhong",
+      "when": {
+        "huangdao": "黄道"
+      },
+      "verdict": "宜",
+      "weight": 6,
+      "reason": "黄道日气机清吉，栽种可择。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-zaizhong-05-yi-chengkai",
+      "affair": "zaizhong",
+      "when": {
+        "any": [
+          {
+            "jianshu": "成"
+          },
+          {
+            "jianshu": "开"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 7,
+      "reason": "成日开日主成就开通，栽种宜。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-famu-01-ji-yuepo-yanggongji",
+      "affair": "famu",
+      "when": {
+        "any": [
+          {
+            "sha": "月破"
+          },
+          {
+            "sha": "杨公忌"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 9,
+      "reason": "伐木忌月破与杨公忌，主行程不利。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-famu-02-ji-hongsha",
+      "affair": "famu",
+      "when": {
+        "sha": "红沙"
+      },
+      "verdict": "忌",
+      "weight": 8,
+      "reason": "红沙主血光，伐木宜避。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-famu-03-yi-yima-tiande",
+      "affair": "famu",
+      "when": {
+        "any": [
+          {
+            "shensha": "驿马"
+          },
+          {
+            "shensha": "天德"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 9,
+      "reason": "驿马主奔走、天德解厄，伐木宜之。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-famu-04-yi-huangdao",
+      "affair": "famu",
+      "when": {
+        "huangdao": "黄道"
+      },
+      "verdict": "宜",
+      "weight": 6,
+      "reason": "黄道日气机清吉，伐木可择。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-famu-05-yi-chengkai",
+      "affair": "famu",
+      "when": {
+        "any": [
+          {
+            "jianshu": "成"
+          },
+          {
+            "jianshu": "开"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 7,
+      "reason": "成日开日主成就开通，伐木宜。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-qushui-01-ji-yuepo-yanggongji",
+      "affair": "qushui",
+      "when": {
+        "any": [
+          {
+            "sha": "月破"
+          },
+          {
+            "sha": "杨公忌"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 9,
+      "reason": "取水忌月破与杨公忌，主行程不利。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-qushui-02-ji-hongsha",
+      "affair": "qushui",
+      "when": {
+        "sha": "红沙"
+      },
+      "verdict": "忌",
+      "weight": 8,
+      "reason": "红沙主血光，取水宜避。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-qushui-03-yi-yima-tiande",
+      "affair": "qushui",
+      "when": {
+        "any": [
+          {
+            "shensha": "驿马"
+          },
+          {
+            "shensha": "天德"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 9,
+      "reason": "驿马主奔走、天德解厄，取水宜之。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-qushui-04-yi-huangdao",
+      "affair": "qushui",
+      "when": {
+        "huangdao": "黄道"
+      },
+      "verdict": "宜",
+      "weight": 6,
+      "reason": "黄道日气机清吉，取水可择。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-qushui-05-yi-chengkai",
+      "affair": "qushui",
+      "when": {
+        "any": [
+          {
+            "jianshu": "成"
+          },
+          {
+            "jianshu": "开"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 7,
+      "reason": "成日开日主成就开通，取水宜。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-yiliao-01-ji-xueren-shousi",
+      "affair": "yiliao",
+      "when": {
+        "any": [
+          {
+            "sha": "血刃"
+          },
+          {
+            "sha": "受死"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 8,
+      "reason": "医疗忌血刃血光与受死，主病难愈。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-yiliao-02-ji-siqi",
+      "affair": "yiliao",
+      "when": {
+        "sha": "死气"
+      },
+      "verdict": "忌",
+      "weight": 7,
+      "reason": "死气主衰败，医疗忌之。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-yiliao-03-yi-tianyiyisheng",
+      "affair": "yiliao",
+      "when": {
+        "shensha": "天医"
+      },
+      "verdict": "宜",
+      "weight": 9,
+      "reason": "天医主医病有效，医疗最宜。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-yiliao-04-yi-shengqi",
+      "affair": "yiliao",
+      "when": {
+        "shensha": "生气"
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "生气主生机活力，医疗宜之。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-yiliao-05-yi-chu",
+      "affair": "yiliao",
+      "when": {
+        "jianshu": "除"
+      },
+      "verdict": "宜",
+      "weight": 7,
+      "reason": "除日宜扫除疗病，医疗可用。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-zhenjiu-01-ji-xueren-shousi",
+      "affair": "zhenjiu",
+      "when": {
+        "any": [
+          {
+            "sha": "血刃"
+          },
+          {
+            "sha": "受死"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 8,
+      "reason": "针灸忌血刃血光与受死，主病难愈。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-zhenjiu-02-ji-siqi",
+      "affair": "zhenjiu",
+      "when": {
+        "sha": "死气"
+      },
+      "verdict": "忌",
+      "weight": 7,
+      "reason": "死气主衰败，针灸忌之。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-zhenjiu-03-yi-tianyiyisheng",
+      "affair": "zhenjiu",
+      "when": {
+        "shensha": "天医"
+      },
+      "verdict": "宜",
+      "weight": 9,
+      "reason": "天医主医病有效，针灸最宜。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-zhenjiu-04-yi-shengqi",
+      "affair": "zhenjiu",
+      "when": {
+        "shensha": "生气"
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "生气主生机活力，针灸宜之。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-zhenjiu-05-yi-chu",
+      "affair": "zhenjiu",
+      "when": {
+        "jianshu": "除"
+      },
+      "verdict": "宜",
+      "weight": 7,
+      "reason": "除日宜扫除疗病，针灸可用。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-kanbing-01-ji-xueren-shousi",
+      "affair": "kanbing",
+      "when": {
+        "any": [
+          {
+            "sha": "血刃"
+          },
+          {
+            "sha": "受死"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 8,
+      "reason": "看病忌血刃血光与受死，主病难愈。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-kanbing-02-ji-siqi",
+      "affair": "kanbing",
+      "when": {
+        "sha": "死气"
+      },
+      "verdict": "忌",
+      "weight": 7,
+      "reason": "死气主衰败，看病忌之。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-kanbing-03-yi-tianyiyisheng",
+      "affair": "kanbing",
+      "when": {
+        "shensha": "天医"
+      },
+      "verdict": "宜",
+      "weight": 9,
+      "reason": "天医主医病有效，看病最宜。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-kanbing-04-yi-shengqi",
+      "affair": "kanbing",
+      "when": {
+        "shensha": "生气"
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "生气主生机活力，看病宜之。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-kanbing-05-yi-chu",
+      "affair": "kanbing",
+      "when": {
+        "jianshu": "除"
+      },
+      "verdict": "宜",
+      "weight": 7,
+      "reason": "除日宜扫除疗病，看病可用。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-cisong-01-ji-yuepo-dahao",
+      "affair": "cisong",
+      "when": {
+        "any": [
+          {
+            "sha": "月破"
+          },
+          {
+            "sha": "大耗"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 8,
+      "reason": "词讼忌月破大耗，主争讼破财。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-cisong-02-ji-shiedabai",
+      "affair": "cisong",
+      "when": {
+        "sha": "十恶大败"
+      },
+      "verdict": "忌",
+      "weight": 7,
+      "reason": "十恶大败主破败，词讼忌之。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-cisong-03-ji-huangdao-heidao",
+      "affair": "cisong",
+      "when": {
+        "any": [
+          {
+            "shensha": "朱雀"
+          },
+          {
+            "shensha": "勾陈"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 6,
+      "reason": "朱雀主口舌、勾陈主牢狱，词讼忌之。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-cisong-04-yi-tiande-yuede",
+      "affair": "cisong",
+      "when": {
+        "any": [
+          {
+            "shensha": "天德"
+          },
+          {
+            "shensha": "月德"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 7,
+      "reason": "天德月德解厄，词讼得之可缓。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-cisong-05-yi-tianshe",
+      "affair": "cisong",
+      "when": {
+        "shensha": "天赦"
+      },
+      "verdict": "宜",
+      "weight": 7,
+      "reason": "天赦日百无禁忌，词讼可求宽宥。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-buzhuo-01-ji-yuepo-sili-sijue",
+      "affair": "buzhuo",
+      "when": {
+        "any": [
+          {
+            "sha": "月破"
+          },
+          {
+            "shensha": "四离"
+          },
+          {
+            "shensha": "四绝"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 7,
+      "reason": "捕捉忌月破与四离四绝，气机不正。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-buzhuo-02-ji-shiedabai",
+      "affair": "buzhuo",
+      "when": {
+        "sha": "十恶大败"
+      },
+      "verdict": "忌",
+      "weight": 6,
+      "reason": "十恶大败日捕捉忌之。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-buzhuo-03-yi-zhi",
+      "affair": "buzhuo",
+      "when": {
+        "jianshu": "执"
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "执日宜捕捉，为建除家定说。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-buzhuo-04-yi-bi-shen",
+      "affair": "buzhuo",
+      "when": {
+        "any": [
+          {
+            "jianshu": "执"
+          },
+          {
+            "shensha": "豹尾"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 7,
+      "reason": "毕宿主捕猎，执日宜捕捉结网。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-buzhuo-05-yi-tiande",
+      "affair": "buzhuo",
+      "when": {
+        "shensha": "天德"
+      },
+      "verdict": "宜",
+      "weight": 6,
+      "reason": "天德吉神，捕捉可用。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-jiewang-01-ji-yuepo-sili-sijue",
+      "affair": "jiewang",
+      "when": {
+        "any": [
+          {
+            "sha": "月破"
+          },
+          {
+            "shensha": "四离"
+          },
+          {
+            "shensha": "四绝"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 7,
+      "reason": "结网忌月破与四离四绝。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-jiewang-02-ji-shiedabai",
+      "affair": "jiewang",
+      "when": {
+        "sha": "十恶大败"
+      },
+      "verdict": "忌",
+      "weight": 6,
+      "reason": "十恶大败日结网忌之。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-jiewang-03-yi-zhi",
+      "affair": "jiewang",
+      "when": {
+        "jianshu": "执"
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "执日宜结网捕捉。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-jiewang-04-yi-bi",
+      "affair": "jiewang",
+      "when": {
+        "jianshu": "执"
+      },
+      "verdict": "宜",
+      "weight": 7,
+      "reason": "毕宿主捕猎雨泽，执日宜结网。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-jiewang-05-yi-tiande",
+      "affair": "jiewang",
+      "when": {
+        "shensha": "天德"
+      },
+      "verdict": "宜",
+      "weight": 6,
+      "reason": "天德吉神，结网可用。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-anjixie-01-ji-yuepo-tufu",
+      "affair": "anjixie",
+      "when": {
+        "any": [
+          {
+            "sha": "月破"
+          },
+          {
+            "shensha": "土府"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 8,
+      "reason": "安机械忌月破土府，主机器不宁。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-anjixie-02-ji-shiedabai",
+      "affair": "anjixie",
+      "when": {
+        "sha": "十恶大败"
+      },
+      "verdict": "忌",
+      "weight": 7,
+      "reason": "十恶大败日安机械忌之。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-anjixie-03-yi-zhen",
+      "affair": "anjixie",
+      "when": {
+        "xiu": "轸"
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "轸宿主车马机械，宜安机械、造车器。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-anjixie-04-yi-chengding",
+      "affair": "anjixie",
+      "when": {
+        "any": [
+          {
+            "jianshu": "成"
+          },
+          {
+            "jianshu": "定"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 7,
+      "reason": "成日定日主成就安定，宜安机械。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-anjixie-05-yi-tiande",
+      "affair": "anjixie",
+      "when": {
+        "shensha": "天德"
+      },
+      "verdict": "宜",
+      "weight": 6,
+      "reason": "天德吉神，安机械可用。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-chaixie-01-ji-yuepo-tufu",
+      "affair": "chaixie",
+      "when": {
+        "any": [
+          {
+            "sha": "月破"
+          },
+          {
+            "shensha": "土府"
+          },
+          {
+            "shensha": "地囊"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 8,
+      "reason": "拆卸忌月破土府地囊，主工事不利。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-chaixie-02-ji-shiedabai",
+      "affair": "chaixie",
+      "when": {
+        "sha": "十恶大败"
+      },
+      "verdict": "忌",
+      "weight": 7,
+      "reason": "十恶大败日拆卸忌之。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-chaixie-03-yi-chu",
+      "affair": "chaixie",
+      "when": {
+        "jianshu": "除"
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "除日宜拆卸，为建除家定说。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-chaixie-04-yi-po",
+      "affair": "chaixie",
+      "when": {
+        "jianshu": "破"
+      },
+      "verdict": "宜",
+      "weight": 7,
+      "reason": "破日宜破屋坏垣，拆卸可用。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-chaixie-05-yi-tiande",
+      "affair": "chaixie",
+      "when": {
+        "shensha": "天德"
+      },
+      "verdict": "宜",
+      "weight": 6,
+      "reason": "天德吉神，拆卸可用。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-pingzhi-01-ji-yuepo-sili-sijue",
+      "affair": "pingzhi",
+      "when": {
+        "any": [
+          {
+            "sha": "月破"
+          },
+          {
+            "shensha": "四离"
+          },
+          {
+            "shensha": "四绝"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 7,
+      "reason": "平治道涂忌月破与四离四绝。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-pingzhi-02-ji-shiedabai",
+      "affair": "pingzhi",
+      "when": {
+        "sha": "十恶大败"
+      },
+      "verdict": "忌",
+      "weight": 6,
+      "reason": "十恶大败日平治道涂忌之。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-pingzhi-03-yi-ping",
+      "affair": "pingzhi",
+      "when": {
+        "jianshu": "平"
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "平日宜平治道涂，为建除家定说。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-pingzhi-04-yi-chengkai",
+      "affair": "pingzhi",
+      "when": {
+        "any": [
+          {
+            "jianshu": "成"
+          },
+          {
+            "jianshu": "开"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 7,
+      "reason": "成日开日主开通，平治道涂宜。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-pingzhi-05-yi-tiande",
+      "affair": "pingzhi",
+      "when": {
+        "shensha": "天德"
+      },
+      "verdict": "宜",
+      "weight": 6,
+      "reason": "天德吉神，平治道涂可用。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-nacai-01-ji-yuepo-dahao-xiaohao",
+      "affair": "nacai_cai",
+      "when": {
+        "any": [
+          {
+            "sha": "月破"
+          },
+          {
+            "sha": "大耗"
+          },
+          {
+            "sha": "小耗"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 9,
+      "reason": "纳财忌月破与大耗小耗，主破财。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-nacai-02-ji-shiedabai",
+      "affair": "nacai_cai",
+      "when": {
+        "sha": "十恶大败"
+      },
+      "verdict": "忌",
+      "weight": 8,
+      "reason": "十恶大败主耗散，纳财忌之。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-nacai-03-yi-tiancang-shengqi",
+      "affair": "nacai_cai",
+      "when": {
+        "any": [
+          {
+            "shensha": "天仓"
+          },
+          {
+            "shensha": "生气"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "天仓主积聚、生气主活力，纳财宜之。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-nacai-04-yi-jinlong-lushen",
+      "affair": "nacai_cai",
+      "when": {
+        "any": [
+          {
+            "shensha": "金匮"
+          },
+          {
+            "shensha": "禄神"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "金匮主财宝、禄神主财禄，纳财得之吉。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-nacai-05-yi-chengkai",
+      "affair": "nacai_cai",
+      "when": {
+        "any": [
+          {
+            "jianshu": "成"
+          },
+          {
+            "jianshu": "开"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "成日开日主成就流通，纳财宜。",
+      "sourceText": "（原文待考，按通行口诀）",
+      "source": "《陈子性藏书》（流派有异）"
+    },
+    {
+      "id": "cz-qiuzhi_mianshi-yi1",
+      "affair": "qiuzhi_mianshi",
+      "when": {
+        "any": [
+          {
+            "shensha": "文昌"
+          },
+          {
+            "shensha": "天乙贵人"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 9,
+      "reason": "藏书条文未载此类现代事项，据通例引申：文昌主文章、天乙主贵人扶助，求职面试得之易获赏识。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-qiuzhi_mianshi-yi2",
+      "affair": "qiuzhi_mianshi",
+      "when": {
+        "shensha": "禄神"
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "藏书条文未载此类现代事项，据通例引申：禄神主俸禄职位，求职面试宜之。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-qiuzhi_mianshi-yi3",
+      "affair": "qiuzhi_mianshi",
+      "when": {
+        "any": [
+          {
+            "jianshu": "成"
+          },
+          {
+            "jianshu": "开"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 7,
+      "reason": "藏书条文未载此类现代事项，据通例引申：成日开日主成就开通，面试求职可用。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-qiuzhi_mianshi-ji1",
+      "affair": "qiuzhi_mianshi",
+      "when": {
+        "any": [
+          {
+            "sha": "月破"
+          },
+          {
+            "sha": "十恶大败"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 9,
+      "reason": "藏书条文未载此类现代事项，据通例引申：月破十恶大败主破败，求职忌之。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-tiaocao_cizhi-yi1",
+      "affair": "tiaocao_cizhi",
+      "when": {
+        "any": [
+          {
+            "shensha": "驿马"
+          },
+          {
+            "jianshu": "除"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "藏书条文未载此类现代事项，据通例引申：驿马主奔走变动、除日主去旧，跳槽辞职宜之。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-tiaocao_cizhi-yi2",
+      "affair": "tiaocao_cizhi",
+      "when": {
+        "any": [
+          {
+            "shensha": "天德"
+          },
+          {
+            "shensha": "月德"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 7,
+      "reason": "藏书条文未载此类现代事项，据通例引申：德神解厄，离职转换可得顺遂。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-tiaocao_cizhi-yi3",
+      "affair": "tiaocao_cizhi",
+      "when": {
+        "jianshu": "定"
+      },
+      "verdict": "宜",
+      "weight": 6,
+      "reason": "藏书条文未载此类现代事项，据通例引申：定日主安定，交接离职宜。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-tiaocao_cizhi-ji1",
+      "affair": "tiaocao_cizhi",
+      "when": {
+        "any": [
+          {
+            "sha": "月破"
+          },
+          {
+            "sha": "受死"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 8,
+      "reason": "藏书条文未载此类现代事项，据通例引申：月破受死主破败衰绝，辞职宜避。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-shengzhi-yi1",
+      "affair": "shengzhi",
+      "when": {
+        "any": [
+          {
+            "shensha": "禄神"
+          },
+          {
+            "shensha": "天乙贵人"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 9,
+      "reason": "藏书条文未载此类现代事项，据通例引申：禄神主俸禄、天乙主提拔，升职晋升宜之。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-shengzhi-yi2",
+      "affair": "shengzhi",
+      "when": {
+        "shensha": "文昌"
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "藏书条文未载此类现代事项，据通例引申：文昌主功名文书，晋升考核宜。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-shengzhi-yi3",
+      "affair": "shengzhi",
+      "when": {
+        "jianshu": "成"
+      },
+      "verdict": "宜",
+      "weight": 7,
+      "reason": "藏书条文未载此类现代事项，据通例引申：成日主成就，升职可得。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-shengzhi-ji1",
+      "affair": "shengzhi",
+      "when": {
+        "any": [
+          {
+            "sha": "月破"
+          },
+          {
+            "sha": "十恶大败"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 8,
+      "reason": "藏书条文未载此类现代事项，据通例引申：月破十恶大败主破败，晋升忌之。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-chuangye-yi1",
+      "affair": "chuangye",
+      "when": {
+        "any": [
+          {
+            "shensha": "天德"
+          },
+          {
+            "shensha": "月德"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 9,
+      "reason": "藏书条文未载此类现代事项，据通例引申：天德月德为至吉德神，创业开办企业得之诸事顺遂。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-chuangye-yi2",
+      "affair": "chuangye",
+      "when": {
+        "any": [
+          {
+            "jianshu": "成"
+          },
+          {
+            "jianshu": "开"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 9,
+      "reason": "藏书条文未载此类现代事项，据通例引申：成日开日主成就开通，开业创司宜之。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-chuangye-yi3",
+      "affair": "chuangye",
+      "when": {
+        "any": [
+          {
+            "shensha": "天仓"
+          },
+          {
+            "shensha": "禄神"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "藏书条文未载此类现代事项，据通例引申：天仓主积聚、禄神主财禄，创业宜之。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-chuangye-ji1",
+      "affair": "chuangye",
+      "when": {
+        "any": [
+          {
+            "sha": "月破"
+          },
+          {
+            "sha": "大耗"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 9,
+      "reason": "藏书条文未载此类现代事项，据通例引申：月破大耗主破财，创业忌之。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-qianlaodong-yi1",
+      "affair": "qianlaodong",
+      "when": {
+        "any": [
+          {
+            "jianshu": "成"
+          },
+          {
+            "jianshu": "定"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 9,
+      "reason": "藏书条文未载此类现代事项，据通例引申：成日定日主契约成就安定，签劳动合同宜之。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-qianlaodong-yi2",
+      "affair": "qianlaodong",
+      "when": {
+        "any": [
+          {
+            "shensha": "天德"
+          },
+          {
+            "shensha": "月德"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 7,
+      "reason": "藏书条文未载此类现代事项，据通例引申：德神解厄，签约得之顺遂。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-qianlaodong-yi3",
+      "affair": "qianlaodong",
+      "when": {
+        "shensha": "天仓"
+      },
+      "verdict": "宜",
+      "weight": 7,
+      "reason": "藏书条文未载此类现代事项，据通例引申：天仓主积蓄，签约得之利长期。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-qianlaodong-ji1",
+      "affair": "qianlaodong",
+      "when": {
+        "any": [
+          {
+            "sha": "月破"
+          },
+          {
+            "sha": "十恶大败"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 9,
+      "reason": "藏书条文未载此类现代事项，据通例引申：月破十恶大败主契约破损，签约忌之。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-tanpan-yi1",
+      "affair": "tanpan",
+      "when": {
+        "any": [
+          {
+            "shensha": "天乙贵人"
+          },
+          {
+            "shensha": "月德"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 9,
+      "reason": "藏书条文未载此类现代事项，据通例引申：天乙主得人扶助、月德主和合，商务谈判宜之。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-tanpan-yi2",
+      "affair": "tanpan",
+      "when": {
+        "jianshu": "成"
+      },
+      "verdict": "宜",
+      "weight": 7,
+      "reason": "藏书条文未载此类现代事项，据通例引申：成日主成就，谈判易达共识。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-tanpan-yi3",
+      "affair": "tanpan",
+      "when": {
+        "shensha": "天仓"
+      },
+      "verdict": "宜",
+      "weight": 6,
+      "reason": "藏书条文未载此类现代事项，据通例引申：天仓主财货积聚，商务洽谈宜。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-tanpan-ji1",
+      "affair": "tanpan",
+      "when": {
+        "any": [
+          {
+            "sha": "月破"
+          },
+          {
+            "sha": "劫煞"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 8,
+      "reason": "藏书条文未载此类现代事项，据通例引申：月破主破散、劫煞主劫夺，谈判忌之。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-kehu_baifang-yi1",
+      "affair": "kehu_baifang",
+      "when": {
+        "any": [
+          {
+            "shensha": "驿马"
+          },
+          {
+            "shensha": "天乙贵人"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 9,
+      "reason": "藏书条文未载此类现代事项，据通例引申：驿马主奔走、天乙主贵人，客户拜访宜之。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-kehu_baifang-yi2",
+      "affair": "kehu_baifang",
+      "when": {
+        "any": [
+          {
+            "jianshu": "成"
+          },
+          {
+            "jianshu": "定"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 7,
+      "reason": "藏书条文未载此类现代事项，据通例引申：成日定日主成就安定，拜访易有所得。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-kehu_baifang-yi3",
+      "affair": "kehu_baifang",
+      "when": {
+        "huangdao": "黄道"
+      },
+      "verdict": "宜",
+      "weight": 6,
+      "reason": "藏书条文未载此类现代事项，据通例引申：黄道日拜访可择。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-kehu_baifang-ji1",
+      "affair": "kehu_baifang",
+      "when": {
+        "any": [
+          {
+            "sha": "杨公忌"
+          },
+          {
+            "sha": "月破"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 8,
+      "reason": "藏书条文未载此类现代事项，据通例引申：杨公忌月破主不利，拜访宜避。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-kaoshi_zheng-yi1",
+      "affair": "kaoshi_zheng",
+      "when": {
+        "shensha": "文昌"
+      },
+      "verdict": "宜",
+      "weight": 10,
+      "reason": "藏书条文未载此类现代事项，据通例引申：文昌主文章功名，考试考证最宜。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-kaoshi_zheng-yi2",
+      "affair": "kaoshi_zheng",
+      "when": {
+        "any": [
+          {
+            "jianshu": "成"
+          },
+          {
+            "jianshu": "开"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "藏书条文未载此类现代事项，据通例引申：成日开日主成就开通，考试宜之。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-kaoshi_zheng-yi3",
+      "affair": "kaoshi_zheng",
+      "when": {
+        "any": [
+          {
+            "shensha": "天乙贵人"
+          },
+          {
+            "shensha": "禄神"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 7,
+      "reason": "藏书条文未载此类现代事项，据通例引申：天乙贵人主扶助、禄神主功禄，考试宜。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-kaoshi_zheng-ji1",
+      "affair": "kaoshi_zheng",
+      "when": {
+        "any": [
+          {
+            "sha": "月破"
+          },
+          {
+            "sha": "十恶大败"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 9,
+      "reason": "藏书条文未载此类现代事项，据通例引申：月破十恶大败主破败，考试忌之。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-kaihu_licai-yi1",
+      "affair": "kaihu_licai",
+      "when": {
+        "any": [
+          {
+            "shensha": "天仓"
+          },
+          {
+            "shensha": "禄神"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 9,
+      "reason": "藏书条文未载此类现代事项，据通例引申：天仓主财货积聚、禄神主财禄，开户理财宜之。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-kaihu_licai-yi2",
+      "affair": "kaihu_licai",
+      "when": {
+        "jianshu": "成"
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "藏书条文未载此类现代事项，据通例引申：成日主成就，开户理财可得。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-kaihu_licai-yi3",
+      "affair": "kaihu_licai",
+      "when": {
+        "shensha": "天德"
+      },
+      "verdict": "宜",
+      "weight": 7,
+      "reason": "藏书条文未载此类现代事项，据通例引申：天德吉神，理财得之安稳。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-kaihu_licai-ji1",
+      "affair": "kaihu_licai",
+      "when": {
+        "any": [
+          {
+            "sha": "大耗"
+          },
+          {
+            "sha": "小耗"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 9,
+      "reason": "藏书条文未载此类现代事项，据通例引申：大小耗主破财损耗，理财忌之。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-touzi-yi1",
+      "affair": "touzi",
+      "when": {
+        "any": [
+          {
+            "shensha": "天仓"
+          },
+          {
+            "shensha": "金匮"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 9,
+      "reason": "藏书条文未载此类现代事项，据通例引申：天仓主积聚、金匮主财宝，投资签约宜之。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-touzi-yi2",
+      "affair": "touzi",
+      "when": {
+        "any": [
+          {
+            "jianshu": "成"
+          },
+          {
+            "jianshu": "定"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "藏书条文未载此类现代事项，据通例引申：成日定日主契约成就安定，投资宜之。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-touzi-yi3",
+      "affair": "touzi",
+      "when": {
+        "shensha": "禄神"
+      },
+      "verdict": "宜",
+      "weight": 7,
+      "reason": "藏书条文未载此类现代事项，据通例引申：禄神主财禄，投资可得利。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-touzi-ji1",
+      "affair": "touzi",
+      "when": {
+        "any": [
+          {
+            "sha": "大耗"
+          },
+          {
+            "sha": "小耗"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 10,
+      "reason": "藏书条文未载此类现代事项，据通例引申：大小耗主耗财，投资大忌。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-goufang-yi1",
+      "affair": "goufang",
+      "when": {
+        "any": [
+          {
+            "jianshu": "成"
+          },
+          {
+            "jianshu": "定"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 9,
+      "reason": "藏书条文未载此类现代事项，据通例引申：成日定日主契约成就安定，购房签约宜之。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-goufang-yi2",
+      "affair": "goufang",
+      "when": {
+        "shensha": "天德"
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "藏书条文未载此类现代事项，据通例引申：天德吉神，购房可解诸忌。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-goufang-yi3",
+      "affair": "goufang",
+      "when": {
+        "shensha": "天仓"
+      },
+      "verdict": "宜",
+      "weight": 7,
+      "reason": "藏书条文未载此类现代事项，据通例引申：天仓主田宅积蓄，购房宜之。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-goufang-ji1",
+      "affair": "goufang",
+      "when": {
+        "any": [
+          {
+            "sha": "月破"
+          },
+          {
+            "sha": "十恶大败"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 9,
+      "reason": "藏书条文未载此类现代事项，据通例引申：月破十恶大败主破败，购房忌之。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-maifang-yi1",
+      "affair": "maifang",
+      "when": {
+        "any": [
+          {
+            "jianshu": "成"
+          },
+          {
+            "jianshu": "开"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 9,
+      "reason": "藏书条文未载此类现代事项，据通例引申：成日开日主成就开通，卖房过户宜之。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-maifang-yi2",
+      "affair": "maifang",
+      "when": {
+        "any": [
+          {
+            "shensha": "驿马"
+          },
+          {
+            "shensha": "天德"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 7,
+      "reason": "藏书条文未载此类现代事项，据通例引申：驿马主流通、天德解厄，卖房宜之。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-maifang-yi3",
+      "affair": "maifang",
+      "when": {
+        "sha": "大耗"
+      },
+      "verdict": "忌",
+      "weight": 9,
+      "reason": "藏书条文未载此类现代事项，据通例引申：大耗主破财，卖房忌之。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-maifang-ji1",
+      "affair": "maifang",
+      "when": {
+        "sha": "月破"
+      },
+      "verdict": "忌",
+      "weight": 8,
+      "reason": "藏书条文未载此类现代事项，据通例引申：月破主破散，交易不成。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-daikuan-yi1",
+      "affair": "daikuan",
+      "when": {
+        "any": [
+          {
+            "shensha": "禄神"
+          },
+          {
+            "shensha": "天仓"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 9,
+      "reason": "藏书条文未载此类现代事项，据通例引申：禄神主财禄、天仓主积聚，贷款融资宜之。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-daikuan-yi2",
+      "affair": "daikuan",
+      "when": {
+        "jianshu": "成"
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "藏书条文未载此类现代事项，据通例引申：成日主成就，贷款易获批。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-daikuan-yi3",
+      "affair": "daikuan",
+      "when": {
+        "shensha": "天乙贵人"
+      },
+      "verdict": "宜",
+      "weight": 7,
+      "reason": "藏书条文未载此类现代事项，据通例引申：天乙主贵人扶助，贷款可得助力。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-daikuan-ji1",
+      "affair": "daikuan",
+      "when": {
+        "any": [
+          {
+            "sha": "大耗"
+          },
+          {
+            "sha": "月破"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 9,
+      "reason": "藏书条文未载此类现代事项，据通例引申：大耗月破主破财，贷款忌之。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-huansai-yi1",
+      "affair": "huansai",
+      "when": {
+        "any": [
+          {
+            "jianshu": "除"
+          },
+          {
+            "jianshu": "定"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "藏书条文未载此类现代事项，据通例引申：除日主去旧、定日主安定，还债清账宜之。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-huansai-yi2",
+      "affair": "huansai",
+      "when": {
+        "shensha": "天仓"
+      },
+      "verdict": "宜",
+      "weight": 7,
+      "reason": "藏书条文未载此类现代事项，据通例引申：天仓主财货，还债后积聚可复。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-huansai-yi3",
+      "affair": "huansai",
+      "when": {
+        "shensha": "天德"
+      },
+      "verdict": "宜",
+      "weight": 6,
+      "reason": "藏书条文未载此类现代事项，据通例引申：天德吉神，还债可得顺遂。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-huansai-ji1",
+      "affair": "huansai",
+      "when": {
+        "any": [
+          {
+            "sha": "大耗"
+          },
+          {
+            "sha": "月破"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 9,
+      "reason": "藏书条文未载此类现代事项，据通例引申：大耗月破主破财，还债忌之。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-baoshui-yi1",
+      "affair": "baoshui",
+      "when": {
+        "any": [
+          {
+            "jianshu": "成"
+          },
+          {
+            "jianshu": "定"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "藏书条文未载此类现代事项，据通例引申：成日定日主成就安定，报税结算宜之。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-baoshui-yi2",
+      "affair": "baoshui",
+      "when": {
+        "shensha": "天仓"
+      },
+      "verdict": "宜",
+      "weight": 7,
+      "reason": "藏书条文未载此类现代事项，据通例引申：天仓主财货积聚，报税宜之。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-baoshui-yi3",
+      "affair": "baoshui",
+      "when": {
+        "shensha": "文昌"
+      },
+      "verdict": "宜",
+      "weight": 6,
+      "reason": "藏书条文未载此类现代事项，据通例引申：文昌主文书，填报申报宜。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-baoshui-ji1",
+      "affair": "baoshui",
+      "when": {
+        "any": [
+          {
+            "sha": "大耗"
+          },
+          {
+            "sha": "月破"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 8,
+      "reason": "藏书条文未载此类现代事项，据通例引申：大耗月破主破财，报税忌之。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-zufang-yi1",
+      "affair": "zufang",
+      "when": {
+        "any": [
+          {
+            "jianshu": "成"
+          },
+          {
+            "jianshu": "定"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "藏书条文未载此类现代事项，据通例引申：成日定日主契约成就安定，租房签约宜之。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-zufang-yi2",
+      "affair": "zufang",
+      "when": {
+        "any": [
+          {
+            "shensha": "天德"
+          },
+          {
+            "shensha": "月德"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 7,
+      "reason": "藏书条文未载此类现代事项，据通例引申：德神解厄，租居得之安稳。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-zufang-yi3",
+      "affair": "zufang",
+      "when": {
+        "huangdao": "黄道"
+      },
+      "verdict": "宜",
+      "weight": 6,
+      "reason": "藏书条文未载此类现代事项，据通例引申：黄道日租房可择。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-zufang-ji1",
+      "affair": "zufang",
+      "when": {
+        "any": [
+          {
+            "sha": "月破"
+          },
+          {
+            "sha": "受死"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 9,
+      "reason": "藏书条文未载此类现代事项，据通例引申：月破受死主破败衰绝，租房忌之。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-zhuangxiu-yi1",
+      "affair": "zhuangxiu",
+      "when": {
+        "any": [
+          {
+            "shensha": "土府"
+          },
+          {
+            "shensha": "土符"
+          },
+          {
+            "shensha": "地囊"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 10,
+      "reason": "藏书条文未载此类现代事项，据通例引申：土府土符地囊为土煞，装修动土犯之主工程不利。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-zhuangxiu-yi2",
+      "affair": "zhuangxiu",
+      "when": {
+        "any": [
+          {
+            "direction": "三煞方"
+          },
+          {
+            "direction": "五黄方"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 9,
+      "reason": "藏书条文未载此类现代事项，据通例引申：坐三煞五黄之方装修，主灾病损耗。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-zhuangxiu-yi3",
+      "affair": "zhuangxiu",
+      "when": {
+        "sha": "月破"
+      },
+      "verdict": "忌",
+      "weight": 9,
+      "reason": "藏书条文未载此类现代事项，据通例引申：月破日装修，土气冲破。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-zhuangxiu-ji1",
+      "affair": "zhuangxiu",
+      "when": {
+        "any": [
+          {
+            "jianshu": "成"
+          },
+          {
+            "jianshu": "开"
+          },
+          {
+            "jianshu": "定"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "藏书条文未载此类现代事项，据通例引申：成日开日定日主成就安定，装修宜之。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-fangwu_xiushan-yi1",
+      "affair": "fangwu_xiushan",
+      "when": {
+        "any": [
+          {
+            "shensha": "土府"
+          },
+          {
+            "shensha": "地囊"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 9,
+      "reason": "藏书条文未载此类现代事项，据通例引申：土府地囊主地气不利，房屋修缮忌之。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-fangwu_xiushan-yi2",
+      "affair": "fangwu_xiushan",
+      "when": {
+        "sha": "月破"
+      },
+      "verdict": "忌",
+      "weight": 8,
+      "reason": "藏书条文未载此类现代事项，据通例引申：月破日修缮，工事破败。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-fangwu_xiushan-yi3",
+      "affair": "fangwu_xiushan",
+      "when": {
+        "any": [
+          {
+            "jianshu": "成"
+          },
+          {
+            "jianshu": "定"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "藏书条文未载此类现代事项，据通例引申：成日定日主成就安定，修缮宜之。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-fangwu_xiushan-ji1",
+      "affair": "fangwu_xiushan",
+      "when": {
+        "shensha": "天德"
+      },
+      "verdict": "宜",
+      "weight": 7,
+      "reason": "藏书条文未载此类现代事项，据通例引申：天德吉神，修缮可解土煞。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-anzhuang_jiadian-yi1",
+      "affair": "anzhuang_jiadian",
+      "when": {
+        "any": [
+          {
+            "jianshu": "定"
+          },
+          {
+            "jianshu": "成"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "藏书条文未载此类现代事项，据通例引申：定日成日主安定成就，安装家电宜之。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-anzhuang_jiadian-yi2",
+      "affair": "anzhuang_jiadian",
+      "when": {
+        "shensha": "天德"
+      },
+      "verdict": "宜",
+      "weight": 7,
+      "reason": "藏书条文未载此类现代事项，据通例引申：天德吉神，安装得之安稳。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-anzhuang_jiadian-yi3",
+      "affair": "anzhuang_jiadian",
+      "when": {
+        "huangdao": "黄道"
+      },
+      "verdict": "宜",
+      "weight": 6,
+      "reason": "藏书条文未载此类现代事项，据通例引申：黄道日安装可择。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-anzhuang_jiadian-ji1",
+      "affair": "anzhuang_jiadian",
+      "when": {
+        "any": [
+          {
+            "sha": "月破"
+          },
+          {
+            "direction": "五黄方"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 8,
+      "reason": "藏书条文未载此类现代事项，据通例引申：月破五黄方安装家电主不宁。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-gouzhi_jiaju-yi1",
+      "affair": "gouzhi_jiaju",
+      "when": {
+        "any": [
+          {
+            "jianshu": "成"
+          },
+          {
+            "jianshu": "定"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "藏书条文未载此类现代事项，据通例引申：成日定日主成就安定，购置家具宜之。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-gouzhi_jiaju-yi2",
+      "affair": "gouzhi_jiaju",
+      "when": {
+        "any": [
+          {
+            "shensha": "天仓"
+          },
+          {
+            "shensha": "福德"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 7,
+      "reason": "藏书条文未载此类现代事项，据通例引申：天仓主积聚、福德主福泽，购置家具宜。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-gouzhi_jiaju-yi3",
+      "affair": "gouzhi_jiaju",
+      "when": {
+        "huangdao": "黄道"
+      },
+      "verdict": "宜",
+      "weight": 6,
+      "reason": "藏书条文未载此类现代事项，据通例引申：黄道日购置可择。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-gouzhi_jiaju-ji1",
+      "affair": "gouzhi_jiaju",
+      "when": {
+        "any": [
+          {
+            "sha": "月破"
+          },
+          {
+            "sha": "受死"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 8,
+      "reason": "藏书条文未载此类现代事项，据通例引申：月破受死主破败衰绝，购置忌之。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-an_chuanghu-yi1",
+      "affair": "an_chuanghu",
+      "when": {
+        "any": [
+          {
+            "jianshu": "定"
+          },
+          {
+            "jianshu": "成"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "藏书条文未载此类现代事项，据通例引申：定日成日主安定成就，安窗户宜之。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-an_chuanghu-yi2",
+      "affair": "an_chuanghu",
+      "when": {
+        "shensha": "天德"
+      },
+      "verdict": "宜",
+      "weight": 7,
+      "reason": "藏书条文未载此类现代事项，据通例引申：天德吉神，安门窗可解煞。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-an_chuanghu-yi3",
+      "affair": "an_chuanghu",
+      "when": {
+        "huangdao": "黄道"
+      },
+      "verdict": "宜",
+      "weight": 6,
+      "reason": "藏书条文未载此类现代事项，据通例引申：黄道日安窗可择。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-an_chuanghu-ji1",
+      "affair": "an_chuanghu",
+      "when": {
+        "any": [
+          {
+            "direction": "三煞方"
+          },
+          {
+            "direction": "五黄方"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 9,
+      "reason": "藏书条文未载此类现代事项，据通例引申：三煞五黄方安窗，气口受煞。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-dasao-yi1",
+      "affair": "dasao",
+      "when": {
+        "any": [
+          {
+            "jianshu": "除"
+          },
+          {
+            "jianshu": "危"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "藏书条文未载此类现代事项，据通例引申：除日主扫除去旧、危日宜安床祭祀，打扫宜之。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-dasao-yi2",
+      "affair": "dasao",
+      "when": {
+        "shensha": "福德"
+      },
+      "verdict": "宜",
+      "weight": 6,
+      "reason": "藏书条文未载此类现代事项，据通例引申：福德主福泽，扫除后居家安宁。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-dasao-yi3",
+      "affair": "dasao",
+      "when": {
+        "huangdao": "黄道"
+      },
+      "verdict": "宜",
+      "weight": 5,
+      "reason": "藏书条文未载此类现代事项，据通例引申：黄道日扫除可择。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-dasao-ji1",
+      "affair": "dasao",
+      "when": {
+        "any": [
+          {
+            "sha": "月破"
+          },
+          {
+            "sha": "杨公忌"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 7,
+      "reason": "藏书条文未载此类现代事项，据通例引申：月破杨公忌日诸事不宜，扫除宜避。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-nuanfang-yi1",
+      "affair": "nuanfang",
+      "when": {
+        "any": [
+          {
+            "jianshu": "成"
+          },
+          {
+            "jianshu": "开"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 9,
+      "reason": "藏书条文未载此类现代事项，据通例引申：成日开日主成就开通，乔迁暖房宜之。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-nuanfang-yi2",
+      "affair": "nuanfang",
+      "when": {
+        "any": [
+          {
+            "shensha": "天喜"
+          },
+          {
+            "shensha": "福德"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "藏书条文未载此类现代事项，据通例引申：天喜主喜庆、福德主福泽，暖房宴客宜。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-nuanfang-yi3",
+      "affair": "nuanfang",
+      "when": {
+        "huangdao": "黄道"
+      },
+      "verdict": "宜",
+      "weight": 6,
+      "reason": "藏书条文未载此类现代事项，据通例引申：黄道日暖房可择。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-nuanfang-ji1",
+      "affair": "nuanfang",
+      "when": {
+        "any": [
+          {
+            "sha": "月破"
+          },
+          {
+            "sha": "受死"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 9,
+      "reason": "藏书条文未载此类现代事项，据通例引申：月破受死主破败衰绝，暖房忌之。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-gouche-yi1",
+      "affair": "gouche",
+      "when": {
+        "any": [
+          {
+            "shensha": "驿马"
+          },
+          {
+            "shensha": "天德"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 9,
+      "reason": "藏书条文未载此类现代事项，据通例引申：驿马主奔走、天德解厄，买车提车宜之。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-gouche-yi2",
+      "affair": "gouche",
+      "when": {
+        "jianshu": "成"
+      },
+      "verdict": "宜",
+      "weight": 7,
+      "reason": "藏书条文未载此类现代事项，据通例引申：成日主成就，购车可得。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-gouche-yi3",
+      "affair": "gouche",
+      "when": {
+        "huangdao": "黄道"
+      },
+      "verdict": "宜",
+      "weight": 6,
+      "reason": "藏书条文未载此类现代事项，据通例引申：黄道日购车可择。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-gouche-ji1",
+      "affair": "gouche",
+      "when": {
+        "any": [
+          {
+            "sha": "月破"
+          },
+          {
+            "sha": "受死"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 8,
+      "reason": "藏书条文未载此类现代事项，据通例引申：月破受死主破败，买车忌之。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-kaojiazhao-yi1",
+      "affair": "kaojiazhao",
+      "when": {
+        "any": [
+          {
+            "shensha": "文昌"
+          },
+          {
+            "shensha": "驿马"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 9,
+      "reason": "藏书条文未载此类现代事项，据通例引申：文昌主文书考试、驿马主奔走，考驾照宜之。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-kaojiazhao-yi2",
+      "affair": "kaojiazhao",
+      "when": {
+        "any": [
+          {
+            "jianshu": "成"
+          },
+          {
+            "jianshu": "开"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 7,
+      "reason": "藏书条文未载此类现代事项，据通例引申：成日开日主成就开通，考试宜之。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-kaojiazhao-yi3",
+      "affair": "kaojiazhao",
+      "when": {
+        "huangdao": "黄道"
+      },
+      "verdict": "宜",
+      "weight": 6,
+      "reason": "藏书条文未载此类现代事项，据通例引申：黄道日考试可择。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-kaojiazhao-ji1",
+      "affair": "kaojiazhao",
+      "when": {
+        "any": [
+          {
+            "sha": "月破"
+          },
+          {
+            "sha": "十恶大败"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 8,
+      "reason": "藏书条文未载此类现代事项，据通例引申：月破十恶大败主破败，考试忌之。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-changtu_zijia-yi1",
+      "affair": "changtu_zijia",
+      "when": {
+        "any": [
+          {
+            "shensha": "驿马"
+          },
+          {
+            "huangdao": "黄道"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 9,
+      "reason": "藏书条文未载此类现代事项，据通例引申：驿马主奔走、黄道日气机清吉，长途自驾宜之。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-changtu_zijia-yi2",
+      "affair": "changtu_zijia",
+      "when": {
+        "shensha": "天德"
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "藏书条文未载此类现代事项，据通例引申：天德吉神，长途行车可解厄。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-changtu_zijia-yi3",
+      "affair": "changtu_zijia",
+      "when": {
+        "jianshu": "成"
+      },
+      "verdict": "宜",
+      "weight": 6,
+      "reason": "藏书条文未载此类现代事项，据通例引申：成日主成就，自驾可达。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-changtu_zijia-ji1",
+      "affair": "changtu_zijia",
+      "when": {
+        "any": [
+          {
+            "sha": "杨公忌"
+          },
+          {
+            "sha": "月破"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 9,
+      "reason": "藏书条文未载此类现代事项，据通例引申：杨公忌月破主不测之祸，自驾忌之。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-feiji-yi1",
+      "affair": "feiji",
+      "when": {
+        "any": [
+          {
+            "shensha": "驿马"
+          },
+          {
+            "shensha": "天德"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 9,
+      "reason": "藏书条文未载此类现代事项，据通例引申：驿马主远行、天德解厄，乘飞机宜之。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-feiji-yi2",
+      "affair": "feiji",
+      "when": {
+        "huangdao": "黄道"
+      },
+      "verdict": "宜",
+      "weight": 7,
+      "reason": "藏书条文未载此类现代事项，据通例引申：黄道日气机清吉，乘机可择。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-feiji-yi3",
+      "affair": "feiji",
+      "when": {
+        "shensha": "天乙贵人"
+      },
+      "verdict": "宜",
+      "weight": 6,
+      "reason": "藏书条文未载此类现代事项，据通例引申：天乙贵人护佑，旅途逢凶化吉。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-feiji-ji1",
+      "affair": "feiji",
+      "when": {
+        "any": [
+          {
+            "sha": "杨公忌"
+          },
+          {
+            "sha": "月破"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 9,
+      "reason": "藏书条文未载此类现代事项，据通例引申：杨公忌月破主不利，乘机忌之。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-gaotie-yi1",
+      "affair": "gaotie",
+      "when": {
+        "any": [
+          {
+            "shensha": "驿马"
+          },
+          {
+            "huangdao": "黄道"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "藏书条文未载此类现代事项，据通例引申：驿马主奔走、黄道日清吉，乘高铁宜之。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-gaotie-yi2",
+      "affair": "gaotie",
+      "when": {
+        "shensha": "天德"
+      },
+      "verdict": "宜",
+      "weight": 7,
+      "reason": "藏书条文未载此类现代事项，据通例引申：天德吉神，旅途安稳。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-gaotie-yi3",
+      "affair": "gaotie",
+      "when": {
+        "jianshu": "成"
+      },
+      "verdict": "宜",
+      "weight": 6,
+      "reason": "藏书条文未载此类现代事项，据通例引申：成日主成就，出行可达。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-gaotie-ji1",
+      "affair": "gaotie",
+      "when": {
+        "any": [
+          {
+            "sha": "月破"
+          },
+          {
+            "sha": "杨公忌"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 8,
+      "reason": "藏书条文未载此类现代事项，据通例引申：月破杨公忌主行程不利，乘高铁忌之。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-cheliang_baoyang-yi1",
+      "affair": "cheliang_baoyang",
+      "when": {
+        "any": [
+          {
+            "jianshu": "除"
+          },
+          {
+            "jianshu": "定"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "藏书条文未载此类现代事项，据通例引申：除日主去旧、定日主安定，车辆保养宜之。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-cheliang_baoyang-yi2",
+      "affair": "cheliang_baoyang",
+      "when": {
+        "shensha": "天德"
+      },
+      "verdict": "宜",
+      "weight": 6,
+      "reason": "藏书条文未载此类现代事项，据通例引申：天德吉神，保养得之顺遂。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-cheliang_baoyang-yi3",
+      "affair": "cheliang_baoyang",
+      "when": {
+        "huangdao": "黄道"
+      },
+      "verdict": "宜",
+      "weight": 5,
+      "reason": "藏书条文未载此类现代事项，据通例引申：黄道日保养可择。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-cheliang_baoyang-ji1",
+      "affair": "cheliang_baoyang",
+      "when": {
+        "any": [
+          {
+            "sha": "月破"
+          },
+          {
+            "sha": "血刃"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 8,
+      "reason": "藏书条文未载此类现代事项，据通例引申：月破血刃主损伤，车辆检修忌之。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-xiangqin-yi1",
+      "affair": "xiangqin",
+      "when": {
+        "any": [
+          {
+            "shensha": "天喜"
+          },
+          {
+            "xiu": "房"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 9,
+      "reason": "藏书条文未载此类现代事项，据通例引申：天喜主婚喜、房宿主婚姻人伦，相亲相看宜之。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-xiangqin-yi2",
+      "affair": "xiangqin",
+      "when": {
+        "any": [
+          {
+            "jianshu": "成"
+          },
+          {
+            "jianshu": "定"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 7,
+      "reason": "藏书条文未载此类现代事项，据通例引申：成日定日主成就安定，相亲宜之。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-xiangqin-yi3",
+      "affair": "xiangqin",
+      "when": {
+        "huangdao": "黄道"
+      },
+      "verdict": "宜",
+      "weight": 6,
+      "reason": "藏书条文未载此类现代事项，据通例引申：黄道日相亲可择。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-xiangqin-ji1",
+      "affair": "xiangqin",
+      "when": {
+        "any": [
+          {
+            "sha": "月破"
+          },
+          {
+            "sha": "红沙"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 9,
+      "reason": "藏书条文未载此类现代事项，据通例引申：月破红沙主破散血光，相亲忌之。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-dinghun-yi1",
+      "affair": "dinghun",
+      "when": {
+        "any": [
+          {
+            "shensha": "天喜"
+          },
+          {
+            "shensha": "天德"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 9,
+      "reason": "藏书条文未载此类现代事项，据通例引申：天喜主喜事、天德解厄，订婚宜之。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-dinghun-yi2",
+      "affair": "dinghun",
+      "when": {
+        "any": [
+          {
+            "jianshu": "定"
+          },
+          {
+            "jianshu": "成"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "藏书条文未载此类现代事项，据通例引申：定日成日主婚约安定成就，订婚宜之。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-dinghun-yi3",
+      "affair": "dinghun",
+      "when": {
+        "shensha": "月德"
+      },
+      "verdict": "宜",
+      "weight": 7,
+      "reason": "藏书条文未载此类现代事项，据通例引申：月德主和合，订婚得之吉。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-dinghun-ji1",
+      "affair": "dinghun",
+      "when": {
+        "any": [
+          {
+            "sha": "红沙"
+          },
+          {
+            "sha": "月破"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 9,
+      "reason": "藏书条文未载此类现代事项，据通例引申：红沙月破主血光破散，订婚大忌。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-lingzheng-yi1",
+      "affair": "lingzheng",
+      "when": {
+        "any": [
+          {
+            "shensha": "天喜"
+          },
+          {
+            "shensha": "天德"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 9,
+      "reason": "藏书条文未载此类现代事项，据通例引申：天喜主婚喜、天德至吉，领证宜之。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-lingzheng-yi2",
+      "affair": "lingzheng",
+      "when": {
+        "any": [
+          {
+            "jianshu": "成"
+          },
+          {
+            "jianshu": "定"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "藏书条文未载此类现代事项，据通例引申：成日定日主婚姻成就安定，领证宜之。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-lingzheng-yi3",
+      "affair": "lingzheng",
+      "when": {
+        "shensha": "月德"
+      },
+      "verdict": "宜",
+      "weight": 7,
+      "reason": "藏书条文未载此类现代事项，据通例引申：月德主和合，登记得之吉。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-lingzheng-ji1",
+      "affair": "lingzheng",
+      "when": {
+        "any": [
+          {
+            "sha": "月破"
+          },
+          {
+            "sha": "红沙"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 9,
+      "reason": "藏书条文未载此类现代事项，据通例引申：月破红沙主破散血光，领证忌之。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-beiyun-yi1",
+      "affair": "beiyun",
+      "when": {
+        "any": [
+          {
+            "shensha": "天喜"
+          },
+          {
+            "shensha": "生气"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 9,
+      "reason": "藏书条文未载此类现代事项，据通例引申：天喜主孕喜、生气主生机，备孕宜之。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-beiyun-yi2",
+      "affair": "beiyun",
+      "when": {
+        "xiu": "尾"
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "藏书条文未载此类现代事项，据通例引申：尾宿主子孙后嗣，备孕宜之。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-beiyun-yi3",
+      "affair": "beiyun",
+      "when": {
+        "shensha": "福德"
+      },
+      "verdict": "宜",
+      "weight": 7,
+      "reason": "藏书条文未载此类现代事项，据通例引申：福德主福泽，备孕得之有助。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-beiyun-ji1",
+      "affair": "beiyun",
+      "when": {
+        "any": [
+          {
+            "sha": "月破"
+          },
+          {
+            "sha": "受死"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 8,
+      "reason": "藏书条文未载此类现代事项，据通例引申：月破受死主破败衰绝，备孕忌之。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-manyue-yi1",
+      "affair": "manyue",
+      "when": {
+        "any": [
+          {
+            "shensha": "天德"
+          },
+          {
+            "shensha": "天喜"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 9,
+      "reason": "藏书条文未载此类现代事项，据通例引申：天德至吉、天喜主喜庆，新生儿满月宜之。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-manyue-yi2",
+      "affair": "manyue",
+      "when": {
+        "any": [
+          {
+            "jianshu": "成"
+          },
+          {
+            "jianshu": "定"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 7,
+      "reason": "藏书条文未载此类现代事项，据通例引申：成日定日主成就安定，满月宴宜之。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-manyue-yi3",
+      "affair": "manyue",
+      "when": {
+        "shensha": "福德"
+      },
+      "verdict": "宜",
+      "weight": 6,
+      "reason": "藏书条文未载此类现代事项，据通例引申：福德主福泽，满月得之吉庆。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-manyue-ji1",
+      "affair": "manyue",
+      "when": {
+        "any": [
+          {
+            "sha": "月破"
+          },
+          {
+            "sha": "受死"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 8,
+      "reason": "藏书条文未载此类现代事项，据通例引申：月破受死主破败，满月忌之。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-tijian-yi1",
+      "affair": "tijian",
+      "when": {
+        "shensha": "天医"
+      },
+      "verdict": "宜",
+      "weight": 10,
+      "reason": "藏书条文未载此类现代事项，据通例引申：天医主医病有效，体检宜之。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-tijian-yi2",
+      "affair": "tijian",
+      "when": {
+        "shensha": "生气"
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "藏书条文未载此类现代事项，据通例引申：生气主生机活力，体检得之安康。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-tijian-yi3",
+      "affair": "tijian",
+      "when": {
+        "huangdao": "黄道"
+      },
+      "verdict": "宜",
+      "weight": 5,
+      "reason": "藏书条文未载此类现代事项，据通例引申：黄道日体检可择。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-tijian-ji1",
+      "affair": "tijian",
+      "when": {
+        "any": [
+          {
+            "sha": "血刃"
+          },
+          {
+            "sha": "死气"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 8,
+      "reason": "藏书条文未载此类现代事项，据通例引申：血刃主血光、死气主衰败，体检忌之。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-shoushu-yi1",
+      "affair": "shoushu",
+      "when": {
+        "shensha": "天医"
+      },
+      "verdict": "宜",
+      "weight": 10,
+      "reason": "藏书条文未载此类现代事项，据通例引申：天医主医药有效，手术最宜。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-shoushu-yi2",
+      "affair": "shoushu",
+      "when": {
+        "shensha": "生气"
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "藏书条文未载此类现代事项，据通例引申：生气主生机，手术得之康复顺利。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-shoushu-yi3",
+      "affair": "shoushu",
+      "when": {
+        "huangdao": "黄道"
+      },
+      "verdict": "宜",
+      "weight": 5,
+      "reason": "藏书条文未载此类现代事项，据通例引申：黄道日手术可择。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-shoushu-ji1",
+      "affair": "shoushu",
+      "when": {
+        "any": [
+          {
+            "sha": "血刃"
+          },
+          {
+            "sha": "受死"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 10,
+      "reason": "藏书条文未载此类现代事项，据通例引申：血刃主血光、受死主衰绝，手术大忌。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-yimiao-yi1",
+      "affair": "yimiao",
+      "when": {
+        "shensha": "天医"
+      },
+      "verdict": "宜",
+      "weight": 9,
+      "reason": "藏书条文未载此类现代事项，据通例引申：天医主医病防疾，接种疫苗宜之。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-yimiao-yi2",
+      "affair": "yimiao",
+      "when": {
+        "shensha": "生气"
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "藏书条文未载此类现代事项，据通例引申：生气主生机，接种后得之安康。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-yimiao-yi3",
+      "affair": "yimiao",
+      "when": {
+        "huangdao": "黄道"
+      },
+      "verdict": "宜",
+      "weight": 5,
+      "reason": "藏书条文未载此类现代事项，据通例引申：黄道日接种可择。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-yimiao-ji1",
+      "affair": "yimiao",
+      "when": {
+        "any": [
+          {
+            "sha": "血刃"
+          },
+          {
+            "sha": "死气"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 8,
+      "reason": "藏书条文未载此类现代事项，据通例引申：血刃死气主血光衰败，接种忌之。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-xinli-yi1",
+      "affair": "xinli",
+      "when": {
+        "any": [
+          {
+            "shensha": "天医"
+          },
+          {
+            "shensha": "福德"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 9,
+      "reason": "藏书条文未载此类现代事项，据通例引申：天医主疗疾、福德主福泽，心理咨询宜之。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-xinli-yi2",
+      "affair": "xinli",
+      "when": {
+        "shensha": "天喜"
+      },
+      "verdict": "宜",
+      "weight": 7,
+      "reason": "藏书条文未载此类现代事项，据通例引申：天喜主喜乐，疏导情绪宜之。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-xinli-yi3",
+      "affair": "xinli",
+      "when": {
+        "huangdao": "黄道"
+      },
+      "verdict": "宜",
+      "weight": 5,
+      "reason": "藏书条文未载此类现代事项，据通例引申：黄道日咨询可择。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-xinli-ji1",
+      "affair": "xinli",
+      "when": {
+        "any": [
+          {
+            "sha": "死气"
+          },
+          {
+            "sha": "血刃"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 7,
+      "reason": "藏书条文未载此类现代事项，据通例引申：死气血刃主衰败血光，咨询宜避。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-baoxian-yi1",
+      "affair": "baoxian",
+      "when": {
+        "any": [
+          {
+            "shensha": "天仓"
+          },
+          {
+            "shensha": "禄神"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 9,
+      "reason": "藏书条文未载此类现代事项，据通例引申：天仓主积聚、禄神主财禄，投保宜之。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-baoxian-yi2",
+      "affair": "baoxian",
+      "when": {
+        "any": [
+          {
+            "jianshu": "成"
+          },
+          {
+            "jianshu": "定"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "藏书条文未载此类现代事项，据通例引申：成日定日主契约成就安定，投保宜之。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-baoxian-yi3",
+      "affair": "baoxian",
+      "when": {
+        "shensha": "天德"
+      },
+      "verdict": "宜",
+      "weight": 6,
+      "reason": "藏书条文未载此类现代事项，据通例引申：天德吉神，投保得之安稳。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-baoxian-ji1",
+      "affair": "baoxian",
+      "when": {
+        "any": [
+          {
+            "sha": "大耗"
+          },
+          {
+            "sha": "小耗"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 9,
+      "reason": "藏书条文未载此类现代事项，据通例引申：大小耗主破财，投保忌之。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-shuma-yi1",
+      "affair": "shuma",
+      "when": {
+        "any": [
+          {
+            "jianshu": "开"
+          },
+          {
+            "jianshu": "成"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "藏书条文未载此类现代事项，据通例引申：开日主开通、成日主成就，数码购新宜之。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-shuma-yi2",
+      "affair": "shuma",
+      "when": {
+        "shensha": "天德"
+      },
+      "verdict": "宜",
+      "weight": 7,
+      "reason": "藏书条文未载此类现代事项，据通例引申：天德吉神，购新得之顺遂。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-shuma-yi3",
+      "affair": "shuma",
+      "when": {
+        "huangdao": "黄道"
+      },
+      "verdict": "宜",
+      "weight": 6,
+      "reason": "藏书条文未载此类现代事项，据通例引申：黄道日购新可择。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-shuma-ji1",
+      "affair": "shuma",
+      "when": {
+        "any": [
+          {
+            "sha": "月破"
+          },
+          {
+            "sha": "大耗"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 8,
+      "reason": "藏书条文未载此类现代事项，据通例引申：月破大耗主破财，购新忌之。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-shangxian-yi1",
+      "affair": "shangxian",
+      "when": {
+        "any": [
+          {
+            "jianshu": "开"
+          },
+          {
+            "jianshu": "成"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 9,
+      "reason": "藏书条文未载此类现代事项，据通例引申：开日主开通、成日主成就，产品上线宜之。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-shangxian-yi2",
+      "affair": "shangxian",
+      "when": {
+        "huangdao": "黄道"
+      },
+      "verdict": "宜",
+      "weight": 7,
+      "reason": "藏书条文未载此类现代事项，据通例引申：黄道日气机清吉，上线可择。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-shangxian-yi3",
+      "affair": "shangxian",
+      "when": {
+        "shensha": "天德"
+      },
+      "verdict": "宜",
+      "weight": 7,
+      "reason": "藏书条文未载此类现代事项，据通例引申：天德吉神，上线得之顺遂。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-shangxian-ji1",
+      "affair": "shangxian",
+      "when": {
+        "any": [
+          {
+            "sha": "月破"
+          },
+          {
+            "sha": "四离"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 8,
+      "reason": "藏书条文未载此类现代事项，据通例引申：月破主破散、四离主离散，上线忌之。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-qianhetong-yi1",
+      "affair": "qianhetong",
+      "when": {
+        "any": [
+          {
+            "jianshu": "成"
+          },
+          {
+            "jianshu": "定"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 9,
+      "reason": "藏书条文未载此类现代事项，据通例引申：成日定日主契约成就安定，签合同宜之。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-qianhetong-yi2",
+      "affair": "qianhetong",
+      "when": {
+        "any": [
+          {
+            "shensha": "天德"
+          },
+          {
+            "shensha": "天仓"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 7,
+      "reason": "藏书条文未载此类现代事项，据通例引申：天德解厄、天仓主积聚，签约宜之。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-qianhetong-yi3",
+      "affair": "qianhetong",
+      "when": {
+        "huangdao": "黄道"
+      },
+      "verdict": "宜",
+      "weight": 6,
+      "reason": "藏书条文未载此类现代事项，据通例引申：黄道日签约可择。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-qianhetong-ji1",
+      "affair": "qianhetong",
+      "when": {
+        "any": [
+          {
+            "sha": "月破"
+          },
+          {
+            "sha": "十恶大败"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 9,
+      "reason": "藏书条文未载此类现代事项，据通例引申：月破十恶大败主契约破败，签约忌之。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-litigation-yi1",
+      "affair": "litigation",
+      "when": {
+        "any": [
+          {
+            "shensha": "天德"
+          },
+          {
+            "shensha": "天赦"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 8,
+      "reason": "藏书条文未载此类现代事项，据通例引申：天德解厄、天赦百无禁忌，诉讼可求宽宥。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-litigation-yi2",
+      "affair": "litigation",
+      "when": {
+        "jianshu": "成"
+      },
+      "verdict": "宜",
+      "weight": 6,
+      "reason": "藏书条文未载此类现代事项，据通例引申：成日主成就，诉讼可得结果。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-litigation-yi3",
+      "affair": "litigation",
+      "when": {
+        "huangdao": "黄道"
+      },
+      "verdict": "宜",
+      "weight": 5,
+      "reason": "藏书条文未载此类现代事项，据通例引申：黄道日诉讼可择。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-litigation-ji1",
+      "affair": "litigation",
+      "when": {
+        "any": [
+          {
+            "sha": "月破"
+          },
+          {
+            "sha": "大耗"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 9,
+      "reason": "藏书条文未载此类现代事项，据通例引申：月破大耗主破财，诉讼忌之。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-zhuanli-yi1",
+      "affair": "zhuanli",
+      "when": {
+        "any": [
+          {
+            "shensha": "文昌"
+          },
+          {
+            "xiu": "壁"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 9,
+      "reason": "藏书条文未载此类现代事项，据通例引申：文昌主文章、壁宿主图籍，商标专利申请宜之。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-zhuanli-yi2",
+      "affair": "zhuanli",
+      "when": {
+        "any": [
+          {
+            "jianshu": "成"
+          },
+          {
+            "jianshu": "定"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 7,
+      "reason": "藏书条文未载此类现代事项，据通例引申：成日定日主成就安定，申请宜之。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-zhuanli-yi3",
+      "affair": "zhuanli",
+      "when": {
+        "huangdao": "黄道"
+      },
+      "verdict": "宜",
+      "weight": 5,
+      "reason": "藏书条文未载此类现代事项，据通例引申：黄道日申请可择。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-zhuanli-ji1",
+      "affair": "zhuanli",
+      "when": {
+        "any": [
+          {
+            "sha": "月破"
+          },
+          {
+            "sha": "十恶大败"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 8,
+      "reason": "藏书条文未载此类现代事项，据通例引申：月破十恶大败主破败，申请忌之。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-chongwu-yi1",
+      "affair": "chongwu",
+      "when": {
+        "any": [
+          {
+            "shensha": "天仓"
+          },
+          {
+            "shensha": "生气"
+          }
+        ]
+      },
+      "verdict": "宜",
+      "weight": 9,
+      "reason": "藏书条文未载此类现代事项，据通例引申：天仓主积聚、生气主生机，宠物领养宜之。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-chongwu-yi2",
+      "affair": "chongwu",
+      "when": {
+        "xiu": "尾"
+      },
+      "verdict": "宜",
+      "weight": 7,
+      "reason": "藏书条文未载此类现代事项，据通例引申：尾宿主子孙繁衍，领养宜之。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-chongwu-yi3",
+      "affair": "chongwu",
+      "when": {
+        "huangdao": "黄道"
+      },
+      "verdict": "宜",
+      "weight": 5,
+      "reason": "藏书条文未载此类现代事项，据通例引申：黄道日领养可择。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    },
+    {
+      "id": "cz-chongwu-ji1",
+      "affair": "chongwu",
+      "when": {
+        "any": [
+          {
+            "sha": "月破"
+          },
+          {
+            "sha": "受死"
+          }
+        ]
+      },
+      "verdict": "忌",
+      "weight": 8,
+      "reason": "藏书条文未载此类现代事项，据通例引申：月破受死主破败衰绝，领养忌之。",
+      "sourceText": "（原文待考，陈子性藏书未见此类现代事项，按通行口诀引申应用）",
+      "source": "《陈子性藏书》未见明文，按传统择日义例引申（现代场景）"
+    }
+  ]
+}
