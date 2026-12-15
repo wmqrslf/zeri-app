@@ -209,7 +209,7 @@ const state = {
 };
 
 const DATA = { affairs: [], shenshaDefs: [], packs: [], missing: [], yiji: { jianshu: [], xiu: [], huangdao: [], shichen: [] }, hourTable: null, jiuxingTables: null };
-const ENGINE = { ZR: null, Shensha: null, ShenshaDetail: null, RuleEngine: null, Hunyin: null, HunyinSchools: null, CalendarModes: null, QimenMethods: null, Compass: null, Shichen: null, Yiji: null, Fangwei: null, Yuejiang: null, Qizheng: null, QizhengApp: null, ScoreEnhance: null, Fenjin: null, Zaozang: null, Bulong: null, Master: null, Taiyang: null, Kege: null, Zaoming: null, Ephemeris: null, Report: null, Recommend: null, Qimen: null, Xuankong: null, Wuhuang: null, Applicability: null, Duanyu: null, Huangli: null, Longshui: null, Liuren: null, LiurenJingduan: null, Taiyi: null, Cases: null, Auditor: null, Dashboard: null, Plugins: null, Exporter: null, ICS: null, Backup: null, Explanation: null, Document: null, MultiChart: null, Yingqi: null, Tiaohou: null, KesiDiagnosis: null, RiskAudit: null, ExecutionGuide: null, PlainTerms: null, Canonical: null, AnnualCustoms: null, Sunrise: null, GeneralTaboo: null, Youshen: null, HourTable: null, Suishen: null, Chunniu: null, ShichenJiuxing: null, RishenTable: null, QiliAtlas: null, Classics: null, KeArchive: null, Knowledge: null, Dahui: null, Yanjian: null, Guiren: null, Xiuzao: null, RiBiao: null, Tianke: null, Zhisha: null, Wangxiang: null, Hongfan: null, Minggua: null, YouNian: null, NajiaSanhe: null, CompassSensorMath: null, YingqiPrecision: null, HunyinTiming: null, AnnualOverview: null, ZaofuGods: null, Xiaoliuren: null, ScenarioForecast: null, DateScreener: null, CalendarHeatmap: null, MultiAffair: null, LunarConvert: null, WeddingSchedule: null, DecisionAdvisor: null, Ziwei: null, Liuyao: null, Naming: null, Dream: null, Meihua: null, ThreeNeedles: null, Yancuo: null, LiuyaoEnhance: null, LiuyaoFushen: null, LiuyaoFushenDetail: null, GuaShen: null, ready: false, error: null };
+const ENGINE = { ZR: null, Shensha: null, ShenshaDetail: null, RuleEngine: null, Hunyin: null, HunyinSchools: null, CalendarModes: null, QimenMethods: null, Compass: null, Shichen: null, Yiji: null, Fangwei: null, Yuejiang: null, Qizheng: null, QizhengApp: null, ScoreEnhance: null, Fenjin: null, Zaozang: null, Bulong: null, Master: null, Taiyang: null, Kege: null, Zaoming: null, Ephemeris: null, Report: null, Recommend: null, Qimen: null, Xuankong: null, Wuhuang: null, Applicability: null, Duanyu: null, Huangli: null, Longshui: null, Liuren: null, LiurenJingduan: null, Taiyi: null, Cases: null, Auditor: null, Dashboard: null, Plugins: null, Exporter: null, ICS: null, Backup: null, Explanation: null, Document: null, MultiChart: null, Yingqi: null, Tiaohou: null, KesiDiagnosis: null, RiskAudit: null, ExecutionGuide: null, PlainTerms: null, Canonical: null, AnnualCustoms: null, Sunrise: null, GeneralTaboo: null, Youshen: null, HourTable: null, Suishen: null, Chunniu: null, ShichenJiuxing: null, RishenTable: null, QiliAtlas: null, Classics: null, KeArchive: null, Knowledge: null, Dahui: null, Yanjian: null, Guiren: null, Xiuzao: null, RiBiao: null, Tianke: null, Zhisha: null, Wangxiang: null, Hongfan: null, Minggua: null, YouNian: null, NajiaSanhe: null, CompassSensorMath: null, YingqiPrecision: null, HunyinTiming: null, AnnualOverview: null, ZaofuGods: null, Xiaoliuren: null, ScenarioForecast: null, DateScreener: null, CalendarHeatmap: null, MultiAffair: null, LunarConvert: null, WeddingSchedule: null, DecisionAdvisor: null, Ziwei: null, ZiweiPatterns: null, Liuyao: null, Naming: null, Dream: null, Meihua: null, ThreeNeedles: null, Yancuo: null, LiuyaoEnhance: null, LiuyaoFushen: null, LiuyaoFushenDetail: null, GuaShen: null, ready: false, error: null };
 
 const PACK_SOURCES = [
   { id: 'xieji', name: '协纪辩方书', file: 'data/rule-packs/xieji.json' },
@@ -474,6 +474,7 @@ async function loadEngine() {
         ENGINE.WeddingSchedule = mod.WeddingSchedule || null;
         // 平台三模块：紫微斗数 / 六爻纳甲 / 决策测算；缺失时保持 null，UI 走优雅降级
         ENGINE.Ziwei = mod.Ziwei || null;
+        ENGINE.ZiweiPatterns = mod.ZiweiPatterns || null;
         ENGINE.Liuyao = mod.Liuyao || null;
         ENGINE.DecisionAdvisor = mod.DecisionAdvisor || null;
         // 阶段二：起名/梦境/梅花；黄历、方位、玄空、命卦、年度总览、修造吉神已在上文挂载
@@ -3372,11 +3373,24 @@ function renderHourTablePrecision(box, info, affairId) {
       `<span class="ht-pick__meta"><span class="tag ${kindOf(it.verdict) ? 'tag--' + kindOf(it.verdict) : ''}">${esc(it.verdict || '')}</span> ${esc(it.score ?? '—')} 分</span></div>`
   ).join('') : '<div class="empty-state">暂无。</div>';
 
+  // 一日吉凶时间轴：12 时辰按 verdict 着色、按 score 定高度，一眼看出哪个时段好
+  const timelineHtml = r.all.map((it, i) => {
+    const k = kindOf(it.verdict);
+    const sc = Math.max(0, Math.min(100, Number(it.score) || 0));
+    const cls = k === 'good' ? 'good' : k === 'bad' ? 'bad' : 'flat';
+    return `<button type="button" class="ht-tl__cell ht-tl__cell--${cls}" data-tl="${i}" ` +
+      `title="${esc(it.zhi || '')}时 ${esc(it.ganZhi || '')} · ${esc(it.verdict || '')} · ${sc}分">` +
+      `<span class="ht-tl__bar" style="height:${Math.round(20 + sc * 0.8)}%"></span>` +
+      `<span class="ht-tl__zhi">${esc((it.zhi || '').charAt(0))}</span></button>`;
+  }).join('');
+
   box.innerHTML =
     `<details class="card ht-card">` +
       `<summary class="ht-card__head"><span class="ht-card__title">时辰宜忌精表 <small class="card__sub">十二时辰评分 · Top3 最佳 · 避忌3 · 依据链可展开</small></span><span class="tag">${esc(affair || '通用')}</span></summary>` +
       `<div class="ht-card__body">` +
         `<p class="ht-boundary">文化层推演，非古籍逐时原文。据日干支、时干支与神煞（贵人/禄/文昌/六合三合/冲害刑/旬空）关系推演，非古籍逐时原文照录。</p>` +
+        `<div class="ht-tl"><div class="ht-tl__label">一日十二时辰吉凶（点柱看依据）</div><div class="ht-tl__row">${timelineHtml}</div>` +
+          `<div class="ht-tl__legend"><span class="ht-tl__lg ht-tl__lg--good">吉</span><span class="ht-tl__lg ht-tl__lg--flat">平</span><span class="ht-tl__lg ht-tl__lg--bad">凶</span></div></div>` +
         `<div class="ht-picks-grid">` +
           `<div class="ht-picks-col"><h4 class="ht-picks-title ht-picks-title--best">Top3 最佳</h4>${top3Html}</div>` +
           `<div class="ht-picks-col"><h4 class="ht-picks-title ht-picks-title--avoid">避忌 3 个</h4>${avoid3Html}</div>` +
@@ -3386,6 +3400,18 @@ function renderHourTablePrecision(box, info, affairId) {
         `<p class="ht-boundary ht-boundary--foot">${esc(boundary)}</p>` +
       `</div>` +
     `</details>`;
+
+  // 时间轴 → 对应时辰详情：用委托，避免每次重建后重复绑定
+  box.onclick = (e) => {
+    const cell = e.target.closest && e.target.closest('[data-tl]');
+    if (!cell) return;
+    const idx = Number(cell.dataset.tl);
+    const target = box.querySelectorAll('.ht-cell')[idx];
+    if (target) {
+      target.open = true;
+      try { target.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (err) { /* 老浏览器忽略 */ }
+    }
+  };
 }
 
 /**
@@ -11285,11 +11311,25 @@ function renderZiweiResult() {
       const rd = ENGINE.Ziwei.palaceReading(pan, state.ui.ziweiPalace);
       readingHtml = `<div class="zw-reading"><h4>${esc(rd.palace)} · ${esc(rd.verdict)}</h4><p>${esc(rd.detail)}</p>` +
         `<small class="zw-source">来源：${esc(rd.source || '')}</small></div>`;
-    } catch (e) { readingHtml = ''; }
+  } catch (e) { readingHtml = ''; }
+  }
+  // 主星格局（斗数骨髓赋原文）：主流软件常展示，本 APP 只判十四主星可定者
+  let patternHtml = '';
+  if (ENGINE.ZiweiPatterns && typeof ENGINE.ZiweiPatterns.patternsOf === 'function') {
+    try {
+      const ps = ENGINE.ZiweiPatterns.patternsOf(pan) || [];
+      if (ps.length) {
+        patternHtml = '<div class="zw-patterns"><h4>主星格局（据《斗数骨髓赋》）</h4>' + ps.map((x) =>
+          `<details class="zw-pattern"><summary><b>${esc(x.name)}</b> <span class="tag">${esc(x.verdict)}</span></summary>` +
+          `<p>${esc(x.quote)}</p><small class="zw-source">出处：${esc(x.source)}</small></details>`
+        ).join('') + '</div>';
+      }
+    } catch (e) { /* 格局判定失败不影响排盘展示 */ }
   }
   box.innerHTML =
     `<div class="zw-meta">${meta}</div>` +
     (pan.summary ? `<p class="zw-summary">${esc(pan.summary)}</p>` : '') +
+    patternHtml +
     `<div class="zw-grid">${grid}</div>` +
     readingHtml +
     (pan.source ? `<p class="zw-source">来源：${esc(pan.source)}</p>` : '');

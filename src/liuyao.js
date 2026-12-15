@@ -31,6 +31,7 @@ import { dayGanzhiIndex, ganzhiMonthIndex, GAN, ZHI } from './calendar.js';
 import { annotateYaos as enhanceAnnotateYaos } from './liuyao-enhance.js';
 import { fushenOf as fushenOfEngine } from './liuyao-fushen.js';
 import { guaShenOf as guaShenOfEngine } from './gua-shen.js';
+import { annotateJinTui as annotateJinTuiEngine } from './liuyao-jin-tui.js';
 
 /** 模块默认数据表（loadTables 注入）；为 null 时用内嵌 FALLBACK */
 let DEFAULT_TABLES = null;
@@ -172,7 +173,7 @@ export function boundaryNote() {
   return [
     '【边界说明】六爻纳甲属术数文化层研究，非确定性预测，不构成现实决策依据。',
     '本实现为有典籍依据的实用简化版：依据《卜筮正宗》《增删卜易》《黄金策》《卜筮全书》的纳甲、六亲、世应、六神与用神取法；世应用八宫简化表，旺衰只取月建/日辰/动爻对用神的简化生克加权。',
-    '旬空、月破、暗动已按京房/火珠林通例标注（见 liuyao-enhance.js）；伏神/飞神在用神不上卦时按京房八宫通例取本宫纯卦对应爻（见 liuyao-fushen.js），各派对其应期细则有异；卦身、三合、进退神、应期等细则仍未纳入；同一卦象不同流派可有不同结论。',
+    '旬空、月破、暗动已按京房/火珠林通例标注（见 liuyao-enhance.js）；伏神/飞神在用神不上卦时按京房八宫通例取本宫纯卦对应爻（见 liuyao-fushen.js）；动爻进退神按同类支进退标注（见 liuyao-jin-tui.js）；各派对上述应期细则有异；卦身、三合、应期等细则仍未纳入；同一卦象不同流派可有不同结论。',
     '所有吉凶倾向与建议仅供文化理解与结构化思考参考，不作实战依据；不可用于医疗、投资、婚姻、法律、工程安全等现实决策。原文待考，不编页码，不宣称权威。',
   ].join('');
 }
@@ -453,6 +454,23 @@ export function cast(ctx = {}) {
     };
   });
 
+  // 动爻进退神：按变卦上下卦纳甲取变爻地支，与本卦动爻地支比较（主流软件标配）
+  let jinTui = [];
+  if (changing.length && bianInfo && bianInfo.upper && bianInfo.lower) {
+    try {
+      const naOf = (trigram, isInner, pos) => {
+        const row = (tables && tables.naJia && tables.naJia[trigram]) || {};
+        const side = isInner ? (row.inner || {}) : (row.outer || {});
+        const zhiList = (Array.isArray(side) ? side : (side.zhi || NA_JIA[trigram][isInner ? 'inner' : 'outer']));
+        return zhiList[pos % 3] || NA_JIA[trigram][isInner ? 'inner' : 'outer'][pos % 3];
+      };
+      const changedZhi = naJia.map((y, i) => i < 3
+        ? naOf(bianInfo.lower, true, i)
+        : naOf(bianInfo.upper, false, i - 3));
+      jinTui = annotateJinTuiEngine(naJia, changedZhi);
+    } catch (e) { /* 变卦纳甲缺失时跳过，不影响排盘 */ }
+  }
+
   // 2026-12 补强：主流六爻软件标配的旬空/月破/暗动（规则无门派争议，见 liuyao-enhance.js）
   const enhance = enhanceAnnotateYaos(naJia, dayGan, dayZhi, monthZhi);
   enhance.yaos.forEach((y, i) => { naJia[i].kong = y.kong; naJia[i].po = y.po; naJia[i].anDong = y.anDong; naJia[i].status = y.status; });
@@ -512,6 +530,7 @@ export function cast(ctx = {}) {
       `旺衰依据：${yongScore.reasons.join('；')}`,
       `世应依据：${sy.text}`,
       `动爻依据：${dongSummary(pan)}`,
+      ...(jinTui.length ? [`动化进退：${jinTui.map((x) => `第${x.yao}爻${x.from}化${x.to}为${x.type}`).join('；')}（只标进退之象，不替吉凶，各派应期细则有异）。`] : []),
       `爻状态（旬空/月破/暗动）：${yaoStateSummary.text}`,
       `典籍口径：纳甲（${SRC.naJia}）；六亲（${SRC.liuQin}）；世应（${SRC.shiYing}）；六神（${SRC.liuShen}）；用神（${SRC.yongShen}）；吉凶权衡（${SRC.judge}）。`,
     ].join('\n'),
@@ -535,6 +554,7 @@ export function cast(ctx = {}) {
     gong: guInfo.gong, gongElement: guInfo.element, guaType: guInfo.type,
     yaoState: pan.yaoState,
     guaShen,
+    jinTui,
     detail,
     timeline,
     note: notes.join(' '),
