@@ -13381,6 +13381,8 @@ async function bootInner() {
   applyTheme(state.settings.theme);
   renderA11yForm();
   await loadEngine();
+  // 首页干支只依赖历法引擎，先渲染：即使后续 2.5MB 数据加载慢/失败，首页也不停在「加载中」
+  try { renderToday(); } catch (e) { console.warn('首页干支提前渲染失败', e); }
   await loadData();
   refreshBanner();
 
@@ -13448,7 +13450,6 @@ async function bootInner() {
   renderAffairList();
   renderPackList();
   updateWizSummary();
-  renderToday();
   renderCalendar();
   renderResults();
   renderProfileLists();

@@ -2024,21 +2024,23 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script type="module" src="./app.js"></script>
-  <!-- 保险：仅当脚本根本没执行（表单初值都未写入，典型 file:// 或 JS 被拦截）才提示。
-       慢设备上数据加载可能超过数秒，不能仅凭「加载中」就误报未初始化。 -->
+  <!-- 保险诊断：若 15 秒后仍未渲染，显示真实状态（而非笼统「未能加载」），便于手机端定位。
+       慢设备加载可能超过数秒；只有确实没渲染才提示，且提示会说明卡在哪一步。 -->
   <script>
     setTimeout(function () {
       var g = document.getElementById('todayGanzhi');
-      var d = document.getElementById('dateFrom');
-      // 脚本已启动的标志：bootInner 会给 #dateFrom 填入日期。仍为空 => 大概率 file:// 或模块脚本未执行。
-      var neverStarted = d && !d.value;
-      if (g && g.textContent.indexOf('加载中') >= 0 && neverStarted) {
-        g.textContent = '未能加载：请用 http://127.0.0.1:8000 打开（勿双击文件），或检查浏览器是否拦截了模块脚本';
+      if (g && g.textContent.indexOf('加载中') >= 0) {
+        var d = document.getElementById('dateFrom');
+        var started = d && d.value; // bootInner 会给 #dateFrom 填日期
+        var msg = started
+          ? '页面仍在处理数据（可能较慢），请稍候；若长时间不动可刷新重试。'
+          : '主程序未启动：请用本地服务器或 HTTPS 地址打开（勿双击文件），并确认浏览器允许模块脚本。';
+        g.textContent = msg;
         var b = document.getElementById('engineBanner');
         var t = document.getElementById('engineBannerText');
-        if (b && t) { t.textContent = '主程序未启动：请用本地服务器（http://127.0.0.1:8000）打开本页，勿双击 index.html'; b.hidden = false; }
+        if (b && t) { t.textContent = msg; b.hidden = false; }
       }
-    }, 12000);
+    }, 15000);
   </script>
 </body>
 </html>
