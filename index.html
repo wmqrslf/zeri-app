@@ -160,7 +160,6 @@
           </div>
           <p class="hint" id="hlNotice" hidden>黄历数据/引擎加载中或缺失，以下为占位；其余页面不受影响。</p>
           <div id="huangliContent"></div>
-          <p class="disclaimer">黄历宜忌源自传统通书与民俗，各版本口径有异，仅供文化研究参考，不构成决策依据。</p>
         </div>
 
         <!-- 协纪新增：岁时纪事（民俗文化层，引擎缺失优雅降级） -->
@@ -175,7 +174,6 @@
               <button type="button" id="annualRefresh" class="btn btn--sm">重新推算</button>
             </div>
             <div id="annualCustomsContent" class="annual-list"><div class="empty-state">岁时纪事加载中…</div></div>
-            <p class="disclaimer">民俗文化层，气象以科学为准；各书口径有异，仅供文化研究参考。</p>
           </div>
         </details>
 
@@ -190,7 +188,6 @@
               <label class="field">年份<input type="number" id="chunniuYear" min="1900" max="2100" step="1" inputmode="numeric" placeholder="如 2026"></label>
             </div>
             <div id="chunniuContent" class="chunniu-content"><div class="empty-state">春牛经加载中…</div></div>
-            <p class="disclaimer">岁时民俗展示，与择日吉凶无关；属文化层，不构成现实决策依据。</p>
           </div>
         </details>
       </div>
@@ -220,7 +217,7 @@
             <span class="tool-card__caret" aria-hidden="true">▾</span>
           </summary>
           <div class="decision-suite__body">
-            <p class="hint" style="margin-top:0">三个模块互为联动：点热力图日期可填入下方筛选与合择区间；筛选结果「查看该日」可回到热力图看详情。所有结果均为非确定性文化层参考，不构成现实决策依据。</p>
+            <p class="hint" style="margin-top:0">三个模块互为联动：点热力图日期可填入下方筛选与合择区间；筛选结果「查看该日」可回到热力图看详情。</p>
 
             <!-- 模块一：月历热力图 -->
             <section class="decision-card" id="decisionHeatmapCard">
@@ -239,9 +236,7 @@
               <div id="hmLegend" class="hm-legend"></div>
               <div class="weekdays hm-weekdays" aria-hidden="true"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div>
               <div id="hmGrid" class="calendar-grid hm-grid" role="grid" aria-label="月历热力图"><div class="empty-state">热力图加载中…</div></div>
-              <p class="legend" id="hmStats"></p>
               <div id="hmDayDetail" class="hm-day-detail"><div class="empty-state">点按上方日期查看当天干支、建除、神煞、宜忌证据与评分。</div></div>
-              <p class="decision-boundary" id="hmBoundary"></p>
             </section>
 
             <!-- 模块二：候选吉日筛选 -->
@@ -260,7 +255,6 @@
               <button type="button" id="dsRun" class="btn btn--primary btn--block">筛选候选吉日</button>
               <div id="dsSummary" class="decision-summary"></div>
               <div id="dsResult" class="decision-result"><div class="empty-state">设置区间与事项后点「筛选候选吉日」。</div></div>
-              <p class="decision-boundary" id="dsBoundary"></p>
             </section>
 
             <!-- 模块三：多事项合择 -->
@@ -279,13 +273,12 @@
               <button type="button" id="coRun" class="btn btn--primary btn--block">开始合择</button>
               <div id="coSummary" class="decision-summary"></div>
               <div id="coResult" class="decision-result"><div class="empty-state">选好事项与区间后点「开始合择」。</div></div>
-              <p class="decision-boundary" id="coBoundary"></p>
             </section>
 
             <!-- 决策落地闭环：把候选结果接入存档 / 日历 / 对比（文化层） -->
             <section class="decision-card decision-landing" id="decisionLandingCard">
               <h3 class="decision-card__title">落地闭环 <small class="card__sub">候选结果 → 存档 / 日历 / 对比</small></h3>
-              <p class="hint" style="margin-top:0">在上方任一候选或详情下方点「存档」「加日历」「对比」后，在这里统一查看与导出。所有内容均为民俗文化层参考，不构成现实决策依据。</p>
+              <p class="hint" style="margin-top:0">在上方任一候选或详情下方点「存档」「加日历」「对比」后，在这里统一查看与导出。</p>
               <div class="decision-landing__bar" id="decisionLandingBar">
                 <div class="decision-landing__group">
                   <span class="decision-landing__label" id="decisionIcsCount">已选 0 项</span>
@@ -302,7 +295,6 @@
                 <summary class="decision-compare-view__summary">对比结果（展开查看）</summary>
                 <div id="decisionCompareResult"></div>
               </details>
-              <p class="decision-boundary" id="decisionLandingBoundary">以上存档、日历提醒与对比结果均为民俗文化层的非确定性参考，仅供回溯、复盘与文化研究，不构成现实决策依据；不替代师承口传与专业意见。</p>
             </section>
           </div>
         </details>
@@ -374,7 +366,6 @@
               <button type="button" id="wizPreviewChart" class="btn btn--sm">排八字预览</button>
             </div>
             <div id="wizChartPreview" class="chart-preview" hidden></div>
-            <p class="hint">神煞主事领域与化解方式均属民俗文化层，各书有异。</p>
             <label class="field" style="margin-top:8px">或：主命年支（简化，不填八字时用）
               <select id="wizMing"><option value="">不指定</option></select>
             </label>
@@ -411,7 +402,6 @@
               <button type="button" id="wiz2PreviewChart" class="btn btn--sm">排八字预览</button>
             </div>
             <div id="wiz2ChartPreview" class="chart-preview" hidden></div>
-            <p class="hint">神煞主事领域与化解方式均属民俗文化层，各书有异。</p>
           </details>
 
           <label class="field">坐山（营造丧葬用）
@@ -440,7 +430,7 @@
           <!-- 第七批：三式择时（六壬 / 太乙），按选定日期与事项调用各自引擎 -->
           <div class="sanshi-wrap">
             <h3 class="sanshi-title">三式择时 <small class="card__sub">六壬 · 太乙 · 文化层简化口径</small></h3>
-            <p class="hint" style="margin-top:0">沿用上方「选定日期」与「择办事项」。三式择时为<strong>三式文化层，简化口径，不作实战依据</strong>；各派口诀互有出入，仅供文化研究参考。</p>
+            <p class="hint" style="margin-top:0">沿用上方「选定日期」与「择办事项」。三式择时为<strong>三式文化层，简化口径，不作实战依据</strong></p>
             <details class="card sanshi-card" id="liurenCard">
               <summary class="sanshi-card__head">
                 <span class="sanshi-card__name">六壬择时 <small>四课三传 · 月将加时</small></span>
@@ -515,7 +505,6 @@
               <button type="button" id="rerunWizard" class="chip">重算</button>
             </div>
           </div>
-          <p class="hint" id="resultsNote"></p>
           <!-- 多方案对比：勾选 2-3 个候选日进入对比 -->
           <div class="compare-bar">
             <span class="compare-bar__label" id="compareCount">已选 0 / 3</span>
@@ -676,7 +665,7 @@
               <button type="button" id="xiuzaoRefresh" class="btn btn--sm">重新推算</button>
             </div>
             <div id="xiuzaoResult"><div class="empty-state">选择坐山与农历月后自动推算修造择方。</div></div>
-            <p class="disclaimer">此为修造择方文化层参考，坐山「犯煞」为宽口径比对（含卦位↔四正地支等价），不等于分金精判，不作施工依据。</p>
+            <p class="disclaimer">此为修造择方文化层参考，坐山「犯煞」为宽口径比对（含卦位↔四正地支等价），不等于分金精判</p>
           </div>
         </details>
 
@@ -729,7 +718,6 @@
           </div>
           <div id="shenshaSummary" class="ss-summary" hidden></div>
           <div id="shenshaList" class="shensha-list"></div>
-          <p class="hint">神煞主事领域与化解方式均属民俗文化层，各书有异。</p>
         </div>
 
         <div class="card">
@@ -797,7 +785,6 @@
             <button type="button" id="docDownloadBtn" class="btn btn--sm">下载文书</button>
           </div>
           <div class="doc-preview" id="docPreview"><div class="empty-state">选择格式后点「生成文书」，在此预览。</div></div>
-          <p class="hint doc-boundary">本文书为民俗文化层格式文书，不构成现实决策依据；内容由规则推演生成，不替代师承与专业判断。</p>
         </div>
 
         <details class="card master-card">
@@ -825,9 +812,8 @@
             <button type="button" id="exportReportWord" class="btn">Word(.doc)</button>
           </div>
           <p class="hint">「打印 / PDF」在系统打印对话框中选「另存为 PDF」即可存成 PDF；「Word(.doc)」下载可由 Word 打开的 HTML 格式 .doc 文件。两者依赖报告导出引擎，缺失时会提示降级。</p>
-          <p class="hint">报告汇总所选流派、辩证裁决、十二时辰、方位、分金、补龙扶山相主、太阳制煞、课格、三位一体与大师级定课的全部结论与依据链，仅供文化研究与留档参考。</p>
+          <p class="hint">报告汇总所选流派、辩证裁决、十二时辰、方位、分金、补龙扶山相主、太阳制煞、课格、三位一体与大师级定课的全部结论与依据链</p>
         </div>
-        <p class="disclaimer">结果为传统术数规则推演，仅供民俗文化研究与参考，不构成决策依据。</p>
       </div>
     </section>
 
@@ -860,7 +846,6 @@
               <button type="button" id="annualOverviewRefresh" class="btn btn--sm">重新推算</button>
             </div>
             <div id="annualOverviewResult"><div class="empty-state">输入年份后展开卡片或点「重新推算」，查看该年 24 山方位总览。</div></div>
-            <p class="disclaimer">算法汇总非年表原文，各书有异，原文待考，民俗文化层，不作施工依据。</p>
 
             <!-- 年度修造吉神方（协纪年表四组吉神）：与上方 24 山总览共用 #annualYear / 重新推算 -->
             <div class="zaofu-gods-section" id="zaofuGodsSection">
@@ -873,21 +858,20 @@
 
         <div class="card xz-entry-card">
           <h2 class="card__title">修造择方（协纪卷八） <small class="card__sub">三元九星 · 八项煞方 · 坐山犯煞</small></h2>
-          <p class="hint" style="margin-top:0">按年元九星、逐月入中与八项修方煞，宽口径比对坐山是否犯煞；文化层参考，不等于分金精判，不作施工依据。</p>
           <button type="button" id="openXiuzaoFromDirection" class="btn btn--block">前往日详情查看修造择方 →</button>
         </div>
 
         <!-- 山家洪范五行（协纪卷二本原二；引擎缺失优雅降级） -->
         <div class="card hongfan-card" id="hongfanCard">
           <h2 class="card__title">山家洪范五行 <small class="card__sub">协纪卷二本原二 · 二十四山洪范大五行 · 墓库 · 年月克山家</small></h2>
-          <p class="hint" style="margin-top:0">选坐山看该山洪范五行与墓库，并按年份干支经「墓龙变运」判「年月克山家」（年干五鼠遁顺数丑辰未戌取墓运纳音，年月纳音克之即为克山家）；冬至后金山（丑墓）按下一年干换运已落实，其余各山不变。洪范大五行为文化层，不作施工依据。</p>
+          <p class="hint" style="margin-top:0">选坐山看该山洪范五行与墓库，并按年份干支经「墓龙变运」判「年月克山家」（年干五鼠遁顺数丑辰未戌取墓运纳音，年月纳音克之即为克山家）；冬至后金山（丑墓）按下一年干换运已落实，其余各山不变。洪范大五行为文化层</p>
           <label class="field">坐山（二十四山）
             <select id="hongfanShan">
               <option value="子">子</option><option value="癸">癸</option><option value="申">申</option><option value="辰">辰</option><option value="甲">甲</option><option value="卯">卯</option><option value="乙">乙</option><option value="寅">寅</option><option value="艮">艮</option><option value="亥">亥</option><option value="壬">壬</option><option value="戌">戌</option><option value="辛">辛</option><option value="酉">酉</option><option value="庚">庚</option><option value="丙">丙</option><option value="午">午</option><option value="丁">丁</option><option value="未">未</option><option value="坤">坤</option><option value="巽">巽</option><option value="巳">巳</option><option value="乾">乾</option><option value="丑">丑</option>
             </select>
           </label>
           <div id="hongfanContent" class="hongfan-content"><div class="empty-state">洪范五行计算中或引擎未就绪。</div></div>
-          <p class="disclaimer">洪范大五行为文化层；墓龙变运按卷二原文以年干五鼠遁推四墓墓运纳音判定，冬至后仅金山（丑墓）换运。各书有异，不作施工依据。</p>
+          <p class="disclaimer">洪范大五行为文化层；墓龙变运按卷二原文以年干五鼠遁推四墓墓运纳音判定，冬至后仅金山（丑墓）换运。各书有异</p>
         </div>
 
         <!-- 八卦纳甲三合（协纪卷二本原二照录 + 卷三十一按语「存而不取」） -->
@@ -905,7 +889,7 @@
             <button type="button" id="evalZuoshan" class="btn">评估坐山</button>
           </div>
           <div id="zuoshanResult" class="zuoshan-result"><div class="empty-state">输入坐山后点「评估坐山」，查看是否犯太岁、岁破、三煞、五黄，及贵人到山到向。</div></div>
-          <p class="hint">坐山分金、兼向与玄空飞星精确排盘涉及师承口传与三元九运，本页只按通书口径粗判，仅供文化研究参考。</p>
+          <p class="hint">坐山分金、兼向与玄空飞星精确排盘涉及师承口传与三元九运，本页只按通书口径粗判</p>
         </div>
 
         <div class="card qizheng-card">
@@ -918,7 +902,7 @@
         <!-- 第七批：来龙水法理气 -->
         <div class="card longshui-card">
           <h2 class="card__title">来龙水法理气 <small class="card__sub">来龙方位 · 水口 · 坐山 · 三合水法（理气文化层）</small></h2>
-          <p class="hint" style="margin-top:0"><strong>来龙须峦头实测、水口须现场测定，本模块仅理气文化层推演。</strong>按用户输入的二十四山方位，结合坐山做五行生克、水口零正与三合局损益的简化演示，不作施工依据。</p>
+          <p class="hint" style="margin-top:0"><strong>来龙须峦头实测、水口须现场测定，本模块仅理气文化层推演。</strong>按用户输入的二十四山方位，结合坐山做五行生克、水口零正与三合局损益的简化演示</p>
           <label class="field">来龙方位
             <select id="longshuiLongShan"><option value="">请选择来龙方位（二十四山）</option></select>
           </label>
@@ -977,7 +961,6 @@
                   <li><strong>核对磁偏角</strong>：真北与磁北差一个磁偏角（各地每年不同）；读数为磁北时，按当地当年磁偏角填入上方补偿框。</li>
                   <li><strong>确认传感器口径</strong>：若状态栏显示「相对方向（非真北）」，说明浏览器只给了相对朝向，盘面仅相对设备初始方向转动，不是真北；此时须以手动方式校准。</li>
                 </ol>
-                <p class="hint">以上为通用排查与民俗文化层展示；罗盘读数受设备与环境限制，正式坐向请以专业罗盘与实地测定为准，不构成现实决策依据。</p>
               </div>
             </details>
             <p class="compass-sensor-note">手机转向依赖设备方向传感器与浏览器权限；iOS 需点「随手机转动」授权，须 HTTPS 或 localhost；磁力计受环境影响有误差，正式定向请用专业罗盘。相对方向模式下盘面仅随设备初始朝向转动，不是真北。无传感器时手动输入仍可用。</p>
@@ -995,9 +978,8 @@
           <div class="compass-three-compare" id="compassThreeCompare" aria-live="polite">
             <h3 class="compass-three-compare__title">三针对照 <small>同一方位角 · 只切读取层，盘面朝向不变</small></h3>
             <div id="compassThreeTable" class="compass-three-table"></div>
-            <p class="compass-three-compare__boundary" id="compassThreeBoundary"></p>
           </div>
-          <p class="hint">罗盘度数涉及师承口传与实测精度，本模拟器仅作文化层演示，不作施工依据。</p>
+          <p class="hint">罗盘度数涉及师承口传与实测精度，本模拟器仅作文化层演示</p>
         </div>
       </div>
     </section>
@@ -1068,7 +1050,6 @@
               <label class="field">农历月<select id="hyMaleLMonth"></select></label>
               <label class="field">农历日<select id="hyMaleLDay"></select></label>
             </div>
-            <p class="hint hy-lunar-hint" id="hyMaleLunarHint" hidden></p>
           </div>
           <label class="field">出生时辰
             <select id="hyMaleHour">
@@ -1118,7 +1099,6 @@
               <label class="field">农历月<select id="hyFemaleLMonth"></select></label>
               <label class="field">农历日<select id="hyFemaleLDay"></select></label>
             </div>
-            <p class="hint hy-lunar-hint" id="hyFemaleLunarHint" hidden></p>
           </div>
           <label class="field">出生时辰
             <select id="hyFemaleHour">
@@ -1141,7 +1121,6 @@
         </div>
 
         <p class="hint">时辰不明时选「未知 / 不指定」：引擎将缺少时柱，相关分项可能降权或省略，结论仅供参考。真太阳时与子时换日策略沿用「我的 → 历法设置」中的设定。</p>
-        <p class="hint hy-boundary-note" id="hyBoundaryNote" hidden></p>
         <button type="button" id="runHunyin" class="btn btn--primary btn--block">开始合婚</button>
 
         <!-- 结果 -->
@@ -1191,7 +1170,7 @@
         </div>
       </header>
       <div class="scroll-body">
-        <p class="hint" style="margin-top:0"><strong>案例为民俗文化层演绎，仅供文化研究。</strong>收录传统择日文化中流传的典型课式与故事，具体史实与典籍原文待考，不构成现实决策依据。</p>
+        <p class="hint" style="margin-top:0"><strong>案例为民俗文化层演绎，仅供文化研究。</strong>收录传统择日文化中流传的典型课式与故事，具体史实与典籍原文待考</p>
         <label class="search-box">
           <span aria-hidden="true">⌕</span>
           <input type="search" id="caseSearch" placeholder="搜索案例标题、描述、启示、标签" autocomplete="off">
@@ -1218,7 +1197,6 @@
         <p class="col-label" id="caseListLabel">案例列表</p>
         <div id="caseList" class="case-list"><div class="empty-state">案例库加载中或数据缺失。</div></div>
         <div id="caseDetail" class="case-detail card" hidden></div>
-        <p class="disclaimer">案例为民俗文化层演绎，具体史实与典籍原文待考，仅供文化研究与对照学习，不构成现实决策依据。</p>
       </div>
     </section>
 
@@ -1238,7 +1216,7 @@
             <span class="tool-card__caret" aria-hidden="true">▾</span>
           </summary>
           <div class="tool-card__body ke-archive-card__body">
-            <p class="hint" style="margin-top:0">把当前查看的日课（日期、事项、四柱、结论、文书等）留档到本机，便于回溯复盘。档案为<strong>文化层留档</strong>，仅供研究与对照，不构成现实决策依据。</p>
+            <p class="hint" style="margin-top:0">把当前查看的日课（日期、事项、四柱、结论、文书等）留档到本机，便于回溯复盘。档案为<strong>文化层留档</strong>，仅供研究与对照</p>
             <div id="keArchiveStats" class="ka-stats"><div class="empty-state">档案统计加载中…</div></div>
             <div class="ka-actions">
               <button type="button" id="keArchiveSaveBtn" class="btn btn--primary btn--sm">保存当前日课</button>
@@ -1264,7 +1242,7 @@
             <span class="tool-card__caret" aria-hidden="true">▾</span>
           </summary>
           <div class="tool-card__body knowledge-card__body">
-            <p class="hint" style="margin-top:0">APP 内仅展示文档<strong>索引与摘要</strong>，不读取 md 原文；完整文档请见项目 <code>docs/</code> 目录。内容为文献资料与民俗文化层，不构成现实决策依据。</p>
+            <p class="hint" style="margin-top:0">APP 内仅展示文档<strong>索引与摘要</strong>，不读取 md 原文；完整文档请见项目 <code>docs/</code> 目录。内容为文献资料与民俗文化层</p>
             <div id="knowledgeStats" class="kc-stats"><div class="empty-state">索引统计加载中…</div></div>
             <label class="search-box kc-search">
               <span aria-hidden="true">⌕</span>
@@ -1272,7 +1250,6 @@
             </label>
             <div id="knowledgeTopics" class="kc-topics" role="tablist" aria-label="文档主题" hidden></div>
             <div id="knowledgeResult" class="kc-result"><div class="empty-state">输入关键词检索，或按上方主题浏览；未加载索引时显示占位。</div></div>
-            <p class="disclaimer">知识中心为项目文档索引与考据背景说明，内容属文献资料与民俗文化层，不构成现实决策依据。</p>
           </div>
         </details>
 
@@ -1288,7 +1265,6 @@
               <button type="button" id="annualRefreshProfile" class="btn btn--sm">重新推算</button>
             </div>
             <div id="annualCustomsProfileContent" class="annual-list"><div class="empty-state">岁时纪事加载中…</div></div>
-            <p class="disclaimer">民俗文化层，气象以科学为准；各书口径有异，仅供文化研究参考。</p>
           </div>
         </details>
 
@@ -1304,7 +1280,6 @@
               <button type="button" id="suishenRefresh" class="btn btn--sm">重新推算</button>
             </div>
             <div id="suishenContent" class="suishen-content"><div class="empty-state">岁神与干支雅称加载中…</div></div>
-            <p class="disclaimer">民俗文化层，岁神起例各书有异；岁干合、岁枝德为典籍存目、非通行历日神煞，不构成现实决策依据。</p>
           </div>
         </details>
 
@@ -1335,7 +1310,6 @@
               <button type="button" class="seg__btn" data-group="时神" role="tab" aria-selected="false">时神</button>
             </div>
             <div id="qiliAtlasContent" class="qili-atlas__content"><div class="empty-state">图谱数据加载中或数据缺失，其余功能不受影响。</div></div>
-            <p class="disclaimer">起例出处见各条标注；归类为文化展示近似，原文与口径各书有异，仅供文化研究参考，不构成现实决策依据。</p>
           </div>
         </details>
 
@@ -1362,7 +1336,6 @@
               </div>
               <div id="classicsBoundary" class="classics-boundary" hidden></div>
               <div id="classicsResult" class="classics-result"><div class="empty-state">输入关键词或选择卷次以检索原文；引擎/数据缺失时显示占位。</div></div>
-              <p class="disclaimer">原文属文献资料，术数结论属民俗文化层；文字按在线本摘录保留，各版本有异，不构成现实决策依据。</p>
             </div>
 
             <!-- 点校本全文模式：36卷点校原文，全文关键词检索 + 按卷浏览 -->
@@ -1377,7 +1350,6 @@
               </label>
               <div id="classicsFullBoundary" class="classics-boundary">点校本据流芳阁整理校对文本，异体字保留（嵗=岁、隂=阴、寳=宝、夘=卯）；属文献资料，术数结论为民俗文化层。</div>
               <div id="classicsFullResult" class="classics-result"><div class="empty-state">选择卷次浏览全文，或输入关键词在全书中检索定位。</div></div>
-              <p class="disclaimer">点校本为文献资料，异体字按整理本保留；术数结论属民俗文化层，不构成现实决策依据。</p>
             </div>
           </div>
         </details>
@@ -1426,7 +1398,6 @@
             <span class="tool-card__caret" aria-hidden="true">▾</span>
           </summary>
           <div class="tool-card__body minggua-card__body">
-            <p class="hint" style="margin-top:0">按出生年份与性别起九宫命卦，并列出八宅游年四吉方与四凶方；白话方位取自通行罗盘口径。八宅表各书有异，文化层参考，不构成现实决策依据。</p>
             <div class="field-row">
               <label class="field">出生年份<input type="number" id="mingguaYear" min="1900" max="2100" step="1" inputmode="numeric" placeholder="如 1990"></label>
               <label class="field">性别
@@ -1437,7 +1408,6 @@
               </label>
             </div>
             <div id="mingguaContent" class="minggua-content"><div class="empty-state">命卦数据加载中或引擎未就绪，展开后自动重试。</div></div>
-            <p class="disclaimer">八宅表各书有异，文化层参考，不构成现实决策依据。</p>
           </div>
         </details>
 
@@ -1583,11 +1553,9 @@
                 <label class="field">规则包 JSON（rule-pack 必填；module 可留空）
                   <textarea id="pluginPackJson" rows="6" placeholder='{"id":"mypack","name":"我的规则包","rules":[...]}' spellcheck="false"></textarea>
                 </label>
-                <p class="hint" id="pluginFormNotice" hidden></p>
                 <button type="button" id="registerPluginBtn" class="btn btn--primary btn--block">校验并注册</button>
               </div>
             </details>
-            <p class="plugin-boundary" id="pluginBoundary"></p>
           </div>
         </details>
 
@@ -1600,7 +1568,6 @@
           <div class="tool-card__body">
             <p class="hint" style="margin-top:0">引擎提供稳定的函数门面（<code>import API from './src/api.js'</code>），隐藏内部模块细节，便于第三方集成；本卡片仅作说明，不在页面调用。</p>
             <div id="apiInfoBox" class="api-info-box"><div class="empty-state">开放 API 信息加载中…</div></div>
-            <p class="disclaimer">文化民俗层工具集，不构成现实决策依据。</p>
           </div>
         </details>
 
@@ -1697,7 +1664,6 @@
           </div>
         </details>
         <div id="ziweiResult" class="zw-result"><div class="empty-state">填写农历（或公历）年月日与时辰后点「排盘」。</div></div>
-        <p class="zw-boundary" id="ziweiBoundary"></p>
       </div>
     </section>
 
@@ -1732,7 +1698,6 @@
           </div>
         </details>
         <div id="liuyaoResult" class="ly-result"><div class="empty-state">填写所问之事与日期后点「起卦排盘」；六爻留空则随机起卦。</div></div>
-        <p class="ly-boundary" id="liuyaoBoundary"></p>
       </div>
     </section>
 
@@ -1745,7 +1710,6 @@
         </div>
       </header>
       <div class="scroll-body">
-        <p class="pt-banner">以下测算为非确定性文化层参考，不承诺任何现实结果；投资、法律、医疗、工程安全等请以专业意见与现实条件为准。</p>
         <div class="seg seg--wide dm-tabs" id="decisionTabs" role="tablist" aria-label="决策测算分类">
           <button type="button" class="seg__btn is-active" data-tab="timing">投资时机</button>
           <button type="button" class="seg__btn" data-tab="project">项目评估</button>
@@ -1796,7 +1760,6 @@
           </details>
           <div id="dmOutlookResult" class="dm-result"><div class="empty-state">填写事件名称与起始日期后点「展望事态」。</div></div>
         </div>
-        <p class="dm-boundary" id="dmBoundary"></p>
       </div>
     </section>
 
@@ -1809,7 +1772,6 @@
         </div>
       </header>
       <div class="scroll-body">
-        <p class="pt-banner">五格剖象为近代传入的民俗方法，各流派有异；五行补益复用子平喜用简化推断。姓名对人生无科学实证，仅供文化参考，不构成现实决策依据。</p>
         <details class="card" open>
           <summary class="tool-card__head"><span class="card__title" style="margin:0">姓名分析</span><span class="tool-card__caret" aria-hidden="true">▾</span></summary>
           <div class="tool-card__body">
@@ -1848,7 +1810,6 @@
           </div>
         </details>
         <div id="nmResult" class="nm-result"><div class="empty-state">填写姓名后点「分析姓名」；出生信息选填，用于五行补益参考。</div></div>
-        <p class="nm-boundary" id="nmBoundary"></p>
       </div>
     </section>
 
@@ -1861,7 +1822,6 @@
         </div>
       </header>
       <div class="scroll-body">
-        <p class="pt-banner">梦境解读为民俗文化／心理象征层参考，非预言、非确定性判断，不构成现实决策或心理／医疗依据。</p>
         <details class="card" open>
           <summary class="tool-card__head"><span class="card__title" style="margin:0">梦境记录</span><span class="tool-card__caret" aria-hidden="true">▾</span></summary>
           <div class="tool-card__body">
@@ -1878,7 +1838,6 @@
           </div>
         </details>
         <div id="drResult" class="dr-result"><div class="empty-state">写下梦境文本后点「解读梦境」；所有解读均为象征层参考。</div></div>
-        <p class="dr-boundary" id="drBoundary"></p>
       </div>
     </section>
 
@@ -1891,7 +1850,6 @@
         </div>
       </header>
       <div class="scroll-body">
-        <p class="pt-banner">梅花易数为术数文化层，非确定性预测；应期仅给数日/数周/数月的宽泛范围，不构成现实决策依据。</p>
         <div class="seg seg--wide mh-methods" id="mhMethods" role="tablist" aria-label="起卦方式">
           <button type="button" class="seg__btn is-active" data-method="number">报数</button>
           <button type="button" class="seg__btn" data-method="time">时间</button>
@@ -1935,7 +1893,6 @@
           </div>
         </details>
         <div id="mhResult" class="mh-result"><div class="empty-state">选择起卦方式并填写所问之事后点「起卦」。</div></div>
-        <p class="mh-boundary" id="mhBoundary"></p>
       </div>
     </section>
 
@@ -1948,7 +1905,6 @@
         </div>
       </header>
       <div class="scroll-body">
-        <p class="pt-banner">黄历条目为民俗文化层，各版本宜忌有异；彭祖百忌、七十二候与值神按通行版本整理，原文待考，不作现实决策依据。</p>
         <div class="hl2-datebar">
           <button type="button" id="hl2PrevDay" class="icon-btn" aria-label="前一天">‹</button>
           <label class="field hl2-datebar__field">日期<input type="date" id="hl2Date"></label>
@@ -1956,7 +1912,6 @@
         </div>
         <p class="hint" id="hl2Notice" hidden>黄历数据表或引擎加载中或缺失，以下为占位；其余页面不受影响。</p>
         <div id="hl2Content"></div>
-        <p class="hl2-boundary" id="hl2Boundary"></p>
       </div>
     </section>
 
@@ -1969,7 +1924,6 @@
         </div>
       </header>
       <div class="scroll-body">
-        <p class="pt-banner">方位吉凶、玄空飞星、八宅命卦、修造吉神方与罗盘均为民俗文化层演示，各派口诀有异、原文待考，不作施工或现实决策依据。</p>
         <details class="card" open>
           <summary class="tool-card__head"><span class="card__title" style="margin:0">方位查询</span><span class="tool-card__caret" aria-hidden="true">▾</span></summary>
           <div class="tool-card__body">
@@ -1987,7 +1941,6 @@
           </div>
         </details>
         <div id="fsResult" class="fs-result"><div class="empty-state">填写年份与坐向后点「查询方位」；出生信息与罗盘角为选填。</div></div>
-        <p class="fs-boundary" id="fsBoundary"></p>
       </div>
     </section>
   </main>
@@ -2024,23 +1977,25 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script type="module" src="./app.js"></script>
-  <!-- 保险诊断：若 15 秒后仍未渲染，显示真实状态（而非笼统「未能加载」），便于手机端定位。
-       慢设备加载可能超过数秒；只有确实没渲染才提示，且提示会说明卡在哪一步。 -->
+  <!-- 启动诊断：读 app.js 写入的 body[data-boot-stage] 判断真实卡点。
+       只要引擎已就绪（首页干支已显示）就不再提示，避免慢网络误报。 -->
   <script>
     setTimeout(function () {
       var g = document.getElementById('todayGanzhi');
-      if (g && g.textContent.indexOf('加载中') >= 0) {
-        var d = document.getElementById('dateFrom');
-        var started = d && d.value; // bootInner 会给 #dateFrom 填日期
-        var msg = started
-          ? '页面仍在处理数据（可能较慢），请稍候；若长时间不动可刷新重试。'
-          : '主程序未启动：请用本地服务器或 HTTPS 地址打开（勿双击文件），并确认浏览器允许模块脚本。';
-        g.textContent = msg;
+      if (!g || g.textContent.indexOf('加载中') < 0) return; // 已渲染：无需提示
+      var stage = document.body.getAttribute('data-boot-stage') || '';
+      var msg;
+      if (stage.indexOf('error:') === 0) msg = '初始化出错：' + stage.slice(6) + '（请刷新重试）';
+      else if (stage === 'data' || stage === 'data-done') msg = '引擎已就绪，数据加载中，请稍候；长时间不动可刷新。';
+      else if (stage === 'engine') msg = '引擎加载较慢，请稍候；若长时间不动请检查网络后刷新。';
+      else msg = '模块脚本未执行：请用 HTTPS 地址打开（勿双击文件），并确认浏览器允许模块脚本。';
+      g.textContent = msg;
+      if (stage.indexOf('error:') === 0 || !stage) {
         var b = document.getElementById('engineBanner');
         var t = document.getElementById('engineBannerText');
         if (b && t) { t.textContent = msg; b.hidden = false; }
       }
-    }, 15000);
+    }, 20000);
   </script>
 </body>
 </html>

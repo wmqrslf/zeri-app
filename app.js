@@ -2974,7 +2974,7 @@ function viewDecisionDateInHeatmap(dateStr) {
 
 /** 决策候选的边界说明（所有导出/对比区统一标注文化层） */
 function decisionLandingBoundary() {
-  return '以上存档、日历提醒与对比结果均为民俗文化层的非确定性参考，仅供回溯、复盘与文化研究，不构成现实决策依据；不替代师承口传与专业意见。';
+  return '民俗文化层参考（详见「关于与免责声明」）。';
 }
 
 /**
@@ -3205,7 +3205,6 @@ function decisionRenderCompare() {
   if (bestDate) html += `<div class="compare-summary">综合最高：<strong>${esc(shortDate(bestDate))}</strong>（${esc(bestDate)}）。多维度加权辅助比较，不替师承裁决。</div>`;
   const note = engNote || '按日期列出已选候选的事项、评分、结论与来源；综合最高仅按界面评分高亮。';
   html += `<p class="compare-view__note">${esc(note)}</p>`;
-  html += `<p class="compare-view__note">${esc(decisionLandingBoundary())}</p>`;
   box.innerHTML = html;
   if (wrap.scrollIntoView) wrap.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
@@ -13369,9 +13368,12 @@ function registerSW() {
 
 async function boot() {
   try {
+    document.body.dataset.bootStage = 'starting';
     await bootInner();
+    document.body.dataset.bootStage = 'ready';
   } catch (e) {
     console.error('[启动失败]', e);
+    document.body.dataset.bootStage = 'error:' + (e && e.message ? e.message : String(e)).slice(0, 80);
     // 启动时任何未捕获异常都直接显示出来，避免页面永远停在「加载中…」
     const gz = $('#todayGanzhi');
     if (gz) gz.textContent = '初始化失败：' + (e && e.message ? e.message : String(e));
@@ -13383,16 +13385,21 @@ async function bootInner() {
   loadPersisted();
   applyTheme(state.settings.theme);
   renderA11yForm();
+  document.body.dataset.bootStage = 'engine';
   await loadEngine();
+  document.body.dataset.bootStage = 'engine-done:' + (ENGINE.ready ? 'ok' : 'fail');
   // 首页干支只依赖历法引擎，先渲染：即使后续 2.5MB 数据加载慢/失败，首页也不停在「加载中」
   try { renderToday(); } catch (e) { console.warn('首页干支提前渲染失败', e); }
+  // 表单初值不依赖数据，提到 loadData 之前，避免慢网络时 #dateFrom 空值被误判为「未启动」
+  const today = new Date();
+  const d0 = $('#dateFrom'); if (d0 && !d0.value) d0.value = fmtDate(today);
+  const d1 = $('#dateTo'); if (d1 && !d1.value) d1.value = fmtDate(addDays(today, 30));
+  document.body.dataset.bootStage = 'data';
   await loadData();
+  document.body.dataset.bootStage = 'data-done';
   refreshBanner();
 
   // 表单初值
-  const today = new Date();
-  $('#dateFrom').value = fmtDate(today);
-  $('#dateTo').value = fmtDate(addDays(today, 30));
   // 择日决策：热力图默认当前月，筛选/合择起止默认当月
   const monthFirst = new Date(today.getFullYear(), today.getMonth(), 1);
   const monthLast = new Date(today.getFullYear(), today.getMonth() + 1, 0);
