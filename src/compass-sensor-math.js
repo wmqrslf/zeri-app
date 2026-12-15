@@ -80,6 +80,16 @@ export function deadzone(base, sample, threshold = 0.6) {
   return Math.abs(angleDelta(sample, base)) < t ? normDegree(base) : normDegree(sample);
 }
 
+/**
+ * 事件快照：raf 排队期间，用最新事件覆盖旧快照，避免读数滞后一帧。
+ * 返回应传给下一次读数的事件——有新事件取新事件，否则保留旧快照。
+ * （app.js 的 handler 每次事件都调用：s.latestEv = snapshotEvent(s.latestEv, ev)，
+ *   raf 回调里读 s.latestEv 而非闭包捕获的 ev。）
+ */
+export function snapshotEvent(prev, ev) {
+  return ev != null ? ev : (prev != null ? prev : null);
+}
+
 /** 传感器模式 → 诚实描述（供 UI 状态栏复用，避免各处文案漂移） */
 export function modeLabel(mode, declinationApplied) {
   if (mode === 'relative') return '相对方向（非真北）：盘面仅相对设备初始朝向，请以手动方式校准。';
@@ -99,6 +109,6 @@ export function boundaryNote() {
 }
 
 export const CompassSensorMath = {
-  normDegree, angleDelta, magneticToTrue, circularMean, smoothAngle, deadzone, modeLabel, boundaryNote
+  normDegree, angleDelta, magneticToTrue, circularMean, smoothAngle, deadzone, snapshotEvent, modeLabel, boundaryNote
 };
 export default CompassSensorMath;

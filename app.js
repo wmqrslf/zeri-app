@@ -6912,16 +6912,21 @@ function startCompassSensor(mode) {
   s.lastAt = 0;
   s.history = [];       // 圆周平滑窗口（circular mean，不能用线性平均）
   s.smoothed = null;    // 当前平滑值
+  s.latestEv = null;    // 最新事件快照（raf 排队期间用最新值，避免滞后一帧）
   const M = ENGINE && ENGINE.CompassSensorMath;
   s.handler = (ev) => {
     const now = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
     if (now - s.lastAt < 50) return;
     s.lastAt = now;
+    // 无论是否已有 raf 排队，都先更新快照：raf 执行时读最新读数而非排队瞬间的旧事件
+    s.latestEv = (M && typeof M.snapshotEvent === 'function')
+      ? M.snapshotEvent(s.latestEv, ev) : ev;
     if (s.raf) return;
     s.raf = requestAnimationFrame(() => {
       s.raf = null;
       if (!s.active) return;
-      const { degree, mode: m } = compassHeadingFromEvent(ev);
+      const useEv = s.latestEv || ev;
+      const { degree, mode: m } = compassHeadingFromEvent(useEv);
       const decl = compassDeclination();
       // 磁北 + 磁偏角 = 真北近似；relative 无绝对参考，不做补偿
       let value = (m === 'magnetic' && M && typeof M.magneticToTrue === 'function')
