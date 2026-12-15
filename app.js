@@ -12057,11 +12057,16 @@ function initQuickEntry() {
     navigate(chip.dataset.go);
     // 小六壬等在折叠卡内的模块：跳转后自动展开对应卡片并滚动到它
     if (chip.dataset.focus === 'xiaoliuren') {
-      const card = $('#xlrsCard');
-      if (card) {
+      // navigate() 会把 .scroll-body 复位到顶部，故用 rAF 延后一帧再滚，
+      // 且直接滚真正的滚动容器（不是 window），否则点击后仍停在页面顶部要手动下滑。
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        const card = $('#xlrsCard');
+        const body = $('#view-profile .scroll-body');
+        if (!card || !body) return;
         card.open = true;
-        try { card.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { /* 老浏览器不支持平滑滚动 */ }
-      }
+        const top = card.getBoundingClientRect().top - body.getBoundingClientRect().top + body.scrollTop - 8;
+        body.scrollTo ? body.scrollTo({ top, behavior: 'smooth' }) : (body.scrollTop = top);
+      }));
     }
   });
 }
