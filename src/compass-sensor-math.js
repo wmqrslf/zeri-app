@@ -31,6 +31,18 @@ export function angleDelta(a, b) {
 }
 
 /**
+ * W3C DeviceOrientationEvent.alpha → 罗盘顺时针方位角。
+ * 【依据】MDN：alpha 以设备顶部指北为 0°，逆时针增加（90°=西、180°=南、270°=东）；
+ * 而罗盘方位角顺时针（0°=北、90°=东、180°=南、270°=西）。
+ * 故 bearing = (360 - alpha) mod 360。
+ * 注：iOS 的 webkitCompassHeading 已是顺时针方位角，不经过本函数。
+ */
+export function alphaToBearing(alpha) {
+  const a = Number(alpha);
+  return Number.isFinite(a) ? normDegree(360 - a) : null;
+}
+
+/**
  * 磁北读数 + 磁偏角 → 真北近似值。
  * @param magnetic 磁北方位角（0=磁北，顺时针）
  * @param declination 磁偏角，东偏为正、西偏为负（度）
@@ -109,6 +121,6 @@ export function boundaryNote() {
 }
 
 export const CompassSensorMath = {
-  normDegree, angleDelta, magneticToTrue, circularMean, smoothAngle, deadzone, snapshotEvent, modeLabel, boundaryNote
+  normDegree, angleDelta, alphaToBearing, magneticToTrue, circularMean, smoothAngle, deadzone, snapshotEvent, modeLabel, boundaryNote
 };
 export default CompassSensorMath;

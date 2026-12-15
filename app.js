@@ -6877,8 +6877,15 @@ function compassHeadingFromEvent(e) {
   const webkit = Number(e && e.webkitCompassHeading);
   if (Number.isFinite(webkit)) return { degree: compassNormDegree(webkit), mode: 'magnetic' };
   const alpha = Number(e && e.alpha);
+  // W3C alpha：0°=设备顶部指北、逆时针增加（90°=西、270°=东）；
+  // 罗盘方位角顺时针，故绝对方向须取 360-alpha（相对模式原样返回，见下）。
+  if (e && e.absolute === true) {
+    const M = ENGINE && ENGINE.CompassSensorMath;
+    const bearing = (M && typeof M.alphaToBearing === 'function')
+      ? M.alphaToBearing(alpha) : ((360 - compassNormDegree(alpha)) % 360 + 360) % 360;
+    return { degree: compassNormDegree(bearing), mode: 'magnetic' };
+  }
   const deg = compassNormDegree(alpha);
-  if (e && e.absolute === true) return { degree: deg, mode: 'magnetic' };
   return { degree: deg, mode: 'relative' };
 }
 
