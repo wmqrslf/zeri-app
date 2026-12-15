@@ -28,6 +28,7 @@
  */
 
 import { dayGanzhiIndex, ganzhiMonthIndex, GAN, ZHI } from './calendar.js';
+import { annotateYaos as enhanceAnnotateYaos } from './liuyao-enhance.js';
 
 /** 模块默认数据表（loadTables 注入）；为 null 时用内嵌 FALLBACK */
 let DEFAULT_TABLES = null;
@@ -169,7 +170,7 @@ export function boundaryNote() {
   return [
     '【边界说明】六爻纳甲属术数文化层研究，非确定性预测，不构成现实决策依据。',
     '本实现为有典籍依据的实用简化版：依据《卜筮正宗》《增删卜易》《黄金策》《卜筮全书》的纳甲、六亲、世应、六神与用神取法；世应用八宫简化表，旺衰只取月建/日辰/动爻对用神的简化生克加权。',
-    '未纳入旬空、月破、暗动、飞伏、卦身、三合、进退神、应期等细则；同一卦象不同流派可有不同结论。',
+    '旬空、月破、暗动已按京房/火珠林通例标注（见 liuyao-enhance.js，各派对其应期等细则有异）；飞伏、卦身、三合、进退神、应期等细则仍未纳入；同一卦象不同流派可有不同结论。',
     '所有吉凶倾向与建议仅供文化理解与结构化思考参考，不作实战依据；不可用于医疗、投资、婚姻、法律、工程安全等现实决策。原文待考，不编页码，不宣称权威。',
   ].join('');
 }
@@ -450,6 +451,17 @@ export function cast(ctx = {}) {
     };
   });
 
+  // 2026-12 补强：主流六爻软件标配的旬空/月破/暗动（规则无门派争议，见 liuyao-enhance.js）
+  const enhance = enhanceAnnotateYaos(naJia, dayGan, dayZhi, monthZhi);
+  enhance.yaos.forEach((y, i) => { naJia[i].kong = y.kong; naJia[i].po = y.po; naJia[i].anDong = y.anDong; naJia[i].status = y.status; });
+  const yaoStateSummary = (() => {
+    const kong = enhance.yaos.filter((y) => y.kong).map((y) => y.yao);
+    const po = enhance.yaos.filter((y) => y.po).map((y) => y.yao);
+    const ad = enhance.yaos.filter((y) => y.anDong).map((y) => y.yao);
+    return { kong, po, anDong: ad,
+      text: `旬空（${enhance.xun || '未详'}旬空${enhance.xunKong.join('、') || '—'}）：${kong.length ? '第' + kong.join('、') + '爻空亡' : '无'}；月破（${enhance.monthPo || '—'}）：${po.length ? '第' + po.join('、') + '爻月破' : '无'}；暗动：${ad.length ? '第' + ad.join('、') + '爻暗动' : '无'}。` };
+  })();
+
   const pan = {
     gu: { name: guInfo.name, upper: guInfo.upper, lower: guInfo.lower, changing },
     bianGua: { name: bianInfo.name },
@@ -459,6 +471,7 @@ export function cast(ctx = {}) {
     gong: guInfo.gong,
     gongElement: guInfo.element,
     guaType: guInfo.type,
+    yaoState: { xun: enhance.xun, xunKong: enhance.xunKong, monthPo: enhance.monthPo, kong: yaoStateSummary.kong, po: yaoStateSummary.po, anDong: yaoStateSummary.anDong },
     question: String(c.question || ''),
     name: String(c.name || ''),
     date: dateStr,
@@ -481,6 +494,7 @@ export function cast(ctx = {}) {
       `旺衰依据：${yongScore.reasons.join('；')}`,
       `世应依据：${sy.text}`,
       `动爻依据：${dongSummary(pan)}`,
+      `爻状态（旬空/月破/暗动）：${yaoStateSummary.text}`,
       `典籍口径：纳甲（${SRC.naJia}）；六亲（${SRC.liuQin}）；世应（${SRC.shiYing}）；六神（${SRC.liuShen}）；用神（${SRC.yongShen}）；吉凶权衡（${SRC.judge}）。`,
     ].join('\n'),
     source: [SRC.naJia, SRC.liuQin, SRC.shiYing, SRC.liuShen, SRC.yongShen, SRC.judge].join('；'),
@@ -501,6 +515,7 @@ export function cast(ctx = {}) {
     verdict,
     dayGan, dayZhi, monthZhi,
     gong: guInfo.gong, gongElement: guInfo.element, guaType: guInfo.type,
+    yaoState: pan.yaoState,
     detail,
     timeline,
     note: notes.join(' '),
