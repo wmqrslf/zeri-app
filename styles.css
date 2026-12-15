@@ -4232,6 +4232,13 @@ div.hy-timing-card .hy-timing-card__head::after { content: none; }
 .mh-gu__cell { border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--card-2); padding: 9px 11px; }
 .mh-gu__cell span { display: block; font-size: 11px; color: var(--ink-3); }
 .mh-gu__cell b { display: block; font-family: var(--font-kai); font-size: 16px; color: var(--accent); margin-top: 2px; }
+.mh-yao-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.mh-yao { border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--card-2); padding: 6px 8px; display: flex; flex-direction: column; gap: 2px; align-items: flex-start; }
+.mh-yao.is-moving { border-color: var(--cinnabar); }
+.mh-yao__name { font-size: 11px; color: var(--ink-3); }
+.mh-yao b { font-family: var(--font-kai); font-size: 15px; color: var(--accent); }
+.mh-yao .tag { font-size: 10px; }
+.mh-yao__note { display: block; margin-top: 6px; font-size: 10px; line-height: 1.6; color: var(--ink-3); }
 .mh-timeline { list-style: none; margin: 0; padding: 0; }
 .mh-timeline li { border-left: 2px solid var(--line); padding: 0 0 10px 12px; font-size: 12px; line-height: 1.75; color: var(--ink-2); position: relative; }
 .mh-timeline li::before { content: ""; position: absolute; left: -5px; top: 6px; width: 8px; height: 8px; border-radius: 50%; background: var(--cinnabar); }

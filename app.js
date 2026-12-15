@@ -209,7 +209,7 @@ const state = {
 };
 
 const DATA = { affairs: [], shenshaDefs: [], packs: [], missing: [], yiji: { jianshu: [], xiu: [], huangdao: [], shichen: [] }, hourTable: null, jiuxingTables: null };
-const ENGINE = { ZR: null, Shensha: null, ShenshaDetail: null, RuleEngine: null, Hunyin: null, HunyinSchools: null, CalendarModes: null, QimenMethods: null, Compass: null, Shichen: null, Yiji: null, Fangwei: null, Yuejiang: null, Qizheng: null, QizhengApp: null, ScoreEnhance: null, Fenjin: null, Zaozang: null, Bulong: null, Master: null, Taiyang: null, Kege: null, Zaoming: null, Ephemeris: null, Report: null, Recommend: null, Qimen: null, Xuankong: null, Wuhuang: null, Applicability: null, Duanyu: null, Huangli: null, Longshui: null, Liuren: null, LiurenJingduan: null, Taiyi: null, Cases: null, Auditor: null, Dashboard: null, Plugins: null, Exporter: null, ICS: null, Backup: null, Explanation: null, Document: null, MultiChart: null, Yingqi: null, Tiaohou: null, KesiDiagnosis: null, RiskAudit: null, ExecutionGuide: null, PlainTerms: null, Canonical: null, AnnualCustoms: null, Sunrise: null, GeneralTaboo: null, Youshen: null, HourTable: null, Suishen: null, Chunniu: null, ShichenJiuxing: null, RishenTable: null, QiliAtlas: null, Classics: null, KeArchive: null, Knowledge: null, Dahui: null, Yanjian: null, Guiren: null, Xiuzao: null, RiBiao: null, Tianke: null, Zhisha: null, Wangxiang: null, Hongfan: null, Minggua: null, YouNian: null, NajiaSanhe: null, CompassSensorMath: null, YingqiPrecision: null, HunyinTiming: null, AnnualOverview: null, ZaofuGods: null, Xiaoliuren: null, ScenarioForecast: null, DateScreener: null, CalendarHeatmap: null, MultiAffair: null, LunarConvert: null, WeddingSchedule: null, DecisionAdvisor: null, Ziwei: null, ZiweiPatterns: null, Liuyao: null, Naming: null, Dream: null, Meihua: null, ThreeNeedles: null, Yancuo: null, LiuyaoEnhance: null, LiuyaoFushen: null, LiuyaoFushenDetail: null, GuaShen: null, DaYunLiunian: null, ready: false, error: null };
+const ENGINE = { ZR: null, Shensha: null, ShenshaDetail: null, RuleEngine: null, Hunyin: null, HunyinSchools: null, CalendarModes: null, QimenMethods: null, Compass: null, Shichen: null, Yiji: null, Fangwei: null, Yuejiang: null, Qizheng: null, QizhengApp: null, ScoreEnhance: null, Fenjin: null, Zaozang: null, Bulong: null, Master: null, Taiyang: null, Kege: null, Zaoming: null, Ephemeris: null, Report: null, Recommend: null, Qimen: null, Xuankong: null, Wuhuang: null, Applicability: null, Duanyu: null, Huangli: null, Longshui: null, Liuren: null, LiurenJingduan: null, Taiyi: null, Cases: null, Auditor: null, Dashboard: null, Plugins: null, Exporter: null, ICS: null, Backup: null, Explanation: null, Document: null, MultiChart: null, Yingqi: null, Tiaohou: null, KesiDiagnosis: null, RiskAudit: null, ExecutionGuide: null, PlainTerms: null, Canonical: null, AnnualCustoms: null, Sunrise: null, GeneralTaboo: null, Youshen: null, HourTable: null, Suishen: null, Chunniu: null, ShichenJiuxing: null, RishenTable: null, QiliAtlas: null, Classics: null, KeArchive: null, Knowledge: null, Dahui: null, Yanjian: null, Guiren: null, Xiuzao: null, RiBiao: null, Tianke: null, Zhisha: null, Wangxiang: null, Hongfan: null, Minggua: null, YouNian: null, NajiaSanhe: null, CompassSensorMath: null, YingqiPrecision: null, HunyinTiming: null, AnnualOverview: null, ZaofuGods: null, Xiaoliuren: null, ScenarioForecast: null, DateScreener: null, CalendarHeatmap: null, MultiAffair: null, LunarConvert: null, WeddingSchedule: null, DecisionAdvisor: null, Ziwei: null, ZiweiPatterns: null, Liuyao: null, Naming: null, Dream: null, Meihua: null, MeihuaYao: null, ThreeNeedles: null, Yancuo: null, LiuyaoEnhance: null, LiuyaoFushen: null, LiuyaoFushenDetail: null, GuaShen: null, DaYunLiunian: null, ready: false, error: null };
 
 const PACK_SOURCES = [
   { id: 'xieji', name: '协纪辩方书', file: 'data/rule-packs/xieji.json' },
@@ -476,6 +476,7 @@ async function loadEngine() {
         ENGINE.Ziwei = mod.Ziwei || null;
         ENGINE.ZiweiPatterns = mod.ZiweiPatterns || null;
         ENGINE.DaYunLiunian = mod.DaYunLiunian || null;
+        ENGINE.MeihuaYao = mod.MeihuaYao || null;
         ENGINE.Liuyao = mod.Liuyao || null;
         ENGINE.DecisionAdvisor = mod.DecisionAdvisor || null;
         // 阶段二：起名/梦境/梅花；黄历、方位、玄空、命卦、年度总览、修造吉神已在上文挂载
@@ -3390,6 +3391,16 @@ function renderHourTablePrecision(box, info, affairId) {
       `<summary class="ht-card__head"><span class="ht-card__title">时辰宜忌精表 <small class="card__sub">十二时辰评分 · Top3 最佳 · 避忌3 · 依据链可展开</small></span><span class="tag">${esc(affair || '通用')}</span></summary>` +
       `<div class="ht-card__body">` +
         `<p class="ht-boundary">文化层推演，非古籍逐时原文。据日干支、时干支与神煞（贵人/禄/文昌/六合三合/冲害刑/旬空）关系推演，非古籍逐时原文照录。</p>` +
+        (() => {
+          // 命主流年/大运背景：有命盘与喜用时显示该日所在流年对命主的损益参考
+          const c = (state.cache.birthCharts || [])[0] || state.cache.birthChart || null;
+          if (!c || !ENGINE.Zaoming || typeof ENGINE.Zaoming.takeYongshen !== 'function') return '';
+          try {
+            const ys = ENGINE.Zaoming.takeYongshen(c);
+            const y = info && info.solar && Number(info.solar.y);
+            return renderLiunianHTML(c, ys, Number.isInteger(y) ? y : undefined);
+          } catch (e) { return ''; }
+        })() +
         `<div class="ht-tl"><div class="ht-tl__label">一日十二时辰吉凶（点柱看依据）</div><div class="ht-tl__row">${timelineHtml}</div>` +
           `<div class="ht-tl__legend"><span class="ht-tl__lg ht-tl__lg--good">吉</span><span class="ht-tl__lg ht-tl__lg--flat">平</span><span class="ht-tl__lg ht-tl__lg--bad">凶</span></div></div>` +
         `<div class="ht-picks-grid">` +
@@ -4027,12 +4038,12 @@ function updateWizSummary() {
 
 /** 从向导步骤④读取命主出生信息，生成完整八字命盘（造命用）。prefix='wiz2' 读取第二命主字段 */
 /** 命主大运流年参考（文化层）：复用 paipan 的大运 + zaoming 喜用，按当前年流年干支提示损益 */
-function renderLiunianHTML(chart, ys) {
+function renderLiunianHTML(chart, ys, targetYearArg) {
   const E = ENGINE && ENGINE.DaYunLiunian;
   if (!E || typeof E.liunianOf !== 'function' || !chart) return '';
   try {
     const birthYear = (chart.lunar && Number(chart.lunar.year)) || (chart.ganzhi && chart.ganzhi.year && Number(chart.ganzhi.year.year)) || null;
-    const targetYear = new Date().getFullYear();
+    const targetYear = Number.isInteger(targetYearArg) ? targetYearArg : new Date().getFullYear();
     // 流年干支按立春换年：取该年3月1日交 ZR.ganzhiYearIndex
     const gzOf = (y) => {
       try {
@@ -4051,7 +4062,7 @@ function renderLiunianHTML(chart, ys) {
     });
     if (!r.known) return '';
     const tag = (v) => v === '有助' ? 'tag--good' : v === '耗损' ? 'tag--bad' : '';
-    return `<div class="ly-liunian"><h4>${targetYear}年流年参考 <small>民俗文化层</small></h4>` +
+    return `<div class="ly-liunian"><h4>${targetYear}年流年参考 · 命主背景 <small>民俗文化层</small></h4>` +
       `<p>${esc(r.ganzhi)}年：天干${esc(r.ganElement)}<span class="tag ${tag(r.ganVerdict)}">${esc(r.ganVerdict)}</span>` +
       `　地支${esc(r.zhiElement)}<span class="tag ${tag(r.zhiVerdict)}">${esc(r.zhiVerdict)}</span>` +
       (r.daYun ? `　当前大运${esc(r.daYun.ganzhi)}<span class="tag ${tag(r.daYun.verdict)}">${esc(r.daYun.verdict)}</span>` : '') +
@@ -11860,10 +11871,26 @@ function renderMeihuaResult() {
     const labels = { start: '起', develop: '承', turn: '转', result: '合' };
     return tl[k] ? `<li><b>${labels[k]}：</b>${esc(tl[k])}</li>` : '';
   }).filter(Boolean).join('');
+  // 六爻逐爻动变取象（梅花卷二否卦例归纳，异说并列）
+  let yaoHtml = '';
+  if (ENGINE.MeihuaYao && typeof ENGINE.MeihuaYao.yaoImages === 'function' && gu.upper && gu.lower) {
+    try {
+      const tiSide = ti.ti === gu.upper ? '上' : '下';
+      const rows = ENGINE.MeihuaYao.yaoImages(gu.upper, gu.lower, tiSide);
+      const tagOf = (rel) => rel === '生体' ? 'tag--good' : rel === '克体' ? 'tag--bad' : '';
+      yaoHtml = rows.length ? `<div class="mh-section"><h4>六爻逐爻动变取象 <small>卷二否卦例归纳</small></h4>` +
+        `<div class="mh-yao-grid">${rows.map((y) =>
+          `<div class="mh-yao${y.yao === r.changingYao ? ' is-moving' : ''}">` +
+          `<span class="mh-yao__name">${esc(y.yaoName)}</span><b>${esc(y.changedTrigram)}</b>` +
+          `<span class="tag ${tagOf(y.relation)}">${esc(y.relation)}</span></div>`
+        ).join('')}</div><small class="mh-yao__note">原文仅否卦逐爻示例，余卦按体用生克通例仿此；各派取象有异，只作取象参考、不替完整断卦。</small></div>` : '';
+    } catch (e) { /* 逐爻取象失败不影响主结果 */ }
+  }
   box.innerHTML =
     `<div class="mh-head"><h3>梅花易数 · ${esc(methodName)}起卦</h3><span class="nm-seal">易</span><span class="nm-tag">${esc(r.verdict || '')}</span></div>` +
     `<div class="mh-score"><strong>${esc(r.verdict || '')}</strong><span>体用：${esc(ti.ti || '—')}（${esc(ti.tiElement || '—')}）· ${esc(ti.yong || '—')}（${esc(ti.yongElement || '—')}） — ${esc(ti.verdict || '')}（${esc(ti.relation || '')}）｜应期参考：${esc(r.yingqi || '')}</span></div>` +
     `<div class="mh-gu">${cells}</div>` +
+    yaoHtml +
     `<div class="mh-section"><h4>白话解读</h4><p>${esc(r.text || '')}</p></div>` +
     (timeline ? `<div class="mh-section"><h4>起承转合</h4><ol class="mh-timeline">${timeline}</ol></div>` : '') +
     (r.note ? `<div class="mh-section"><h4>口径说明</h4><p>${esc(r.note)}</p></div>` : '') +
