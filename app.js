@@ -11475,6 +11475,7 @@ function renderLiuyaoResult() {
       `<td>${n.yao}${shi === '1' ? ' 世' : (ying === '1' ? ' 应' : '')}</td>` +
       `<td>${esc(n.liuQin || '')}</td><td>${esc(n.zhi || '')}</td>` +
       `<td>${esc(n.liuShen || '')}</td><td>${dong === '1' ? '动' : '静'}</td>` +
+      `<td>${(() => { const b = (p.bianGua && p.bianGua.naJia || [])[Number(n.yao) - 1]; return b ? esc((b.liuQin || '') + '·' + (b.zhi || '')) : '—'; })()}</td>` +
       `<td>${stateTags(n)}</td></tr>`;
   }).join('');
   const timeline = p.timeline || {};
@@ -11497,7 +11498,7 @@ function renderLiuyaoResult() {
       `<span class="ly-tag">${esc(p.verdict || '')}</span></div>` +
     (p.gu && p.gu.changing && p.gu.changing.length ? `<p class="hint" style="margin-top:0">动爻：第 ${esc(p.gu.changing.join('、'))} 爻</p>` : '') +
     `<div class="ly-section"><h4>用神</h4><p>${esc(p.yongShen ? p.yongShen.name + '（' + p.yongShen.verdict + '）' : '—')}</p></div>` +
-    `<div class="ly-section"><h4>六亲表 <small>含旬空/月破/暗动/进退/卦身/伏神</small></h4><table class="ly-table"><thead><tr><th>爻</th><th>六亲</th><th>地支</th><th>六神</th><th>动静</th><th>状态</th></tr></thead><tbody>${rows}</tbody></table></div>` +
+    `<div class="ly-section"><h4>六亲表 <small>变卦并列 · 含旬空/月破/暗动/进退/卦身/伏神</small></h4><table class="ly-table"><thead><tr><th>爻</th><th>六亲</th><th>地支</th><th>六神</th><th>动静</th><th>变卦</th><th>状态</th></tr></thead><tbody>${rows}</tbody></table></div>` +
     (p.detail && p.detail.text ? `<div class="ly-section"><h4>排盘详解</h4><p>${esc(p.detail.text)}</p></div>` : '') +
     (reason.length ? `<div class="ly-section"><h4>判断依据</h4><ul>${reason.map((r) => `<li>${esc(r)}</li>`).join('')}</ul></div>` : '') +
     (tl ? `<div class="ly-section"><h4>事态时间线</h4><ol>${tl}</ol></div>` : '') +

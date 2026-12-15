@@ -484,7 +484,20 @@ export function cast(ctx = {}) {
 
   const pan = {
     gu: { name: guInfo.name, upper: guInfo.upper, lower: guInfo.lower, changing },
-    bianGua: { name: bianInfo.name },
+    bianGua: {
+      name: bianInfo.name,
+      upper: bianInfo.upper, lower: bianInfo.lower,
+      // 变卦逐爻纳甲：按变卦上下卦装地支，六亲仍以本卦宫五行为「我」（京房通例）
+      naJia: Array.from({ length: 6 }, (_, i) => {
+        const isInner = i < 3;
+        const trigram = isInner ? bianInfo.lower : bianInfo.upper;
+        const row = (tables && tables.naJia && tables.naJia[trigram]) || {};
+        const side = isInner ? (row.inner || {}) : (row.outer || {});
+        const zhiList = (Array.isArray(side) ? side : (side.zhi || NA_JIA[trigram][isInner ? 'inner' : 'outer']));
+        const zhi = zhiList[i % 3] || NA_JIA[trigram][isInner ? 'inner' : 'outer'][i % 3];
+        return { yao: i + 1, zhi, liuQin: liuQinOf(guInfo.element, zhi, tables), dong: false };
+      })
+    },
     naJia,
     shiYing: { shi, ying },
     dayGan, dayZhi, dayEl, monthZhi,
