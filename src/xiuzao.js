@@ -9,8 +9,9 @@
  *   - 修造择方各书起例有异，卷八对通书多处订正（阴府太岁丁壬/戊癸、大月建等），
  *     本模块一律采用卷八订正口径，并在每条 note/source 中标注。
  *   - 独火起例原文待考，仅列明确可推部分（数据表 partial:true），不臆造。
- *   - 月游火采「太岁前一辰逐月顺行地支」通俗简化；卷八原文为卦位起、顺飞九宫，
- *     二者二月起分歧，已如实标注、不臆改（见 huoOf）。
+ *   - 月游火 2026-12 按卷八原文落实：「太岁前一辰所属卦起、逐月顺飞九宫」
+ *     （子丑年正月艮八、二月离九、三月坎一；寅年正月震三……）；旧「地支顺行」
+ *     通俗简化作为异说并列保留（methods.yueyouSimple），不抹杀师承旧说（见 huoOf）。
  *   - 三元以康熙二十三年甲子（1684）为上元甲子，180 年一周；逐年逆行。
  *   - 全部为民俗文化层，不构成施工依据；详见 boundaryNote()。
  *
@@ -85,6 +86,29 @@ function descend(base, steps) {
 /** 九星顺行：正月定数 base，第 steps 步顺加（steps=0 即 base） */
 function ascend(base, steps) {
   return (((Number(base) + steps - 1) % 9 + 9) % 9) + 1;
+}
+
+/** 洛书九宫数 → 卦名（月游火顺飞九宫用） */
+const PALACE_GUA = { 1: '坎', 2: '坤', 3: '震', 4: '巽', 5: '中', 6: '乾', 7: '兑', 8: '艮', 9: '离' };
+
+/**
+ * 太岁前一辰（即来年太岁地支）→ 所属卦宫数（卷八：丑寅属艮八、卯属震三……）。
+ * 归卦按二十四山通例：子坎、丑寅艮、卯震、辰巳巽、午离、未申坤、酉兑、戌亥乾。
+ * 原文验证：子年前一辰丑→艮八、丑年前一辰寅→艮八、寅年前一辰卯→震三。
+ */
+const PREV_ZHI_PALACE = {
+  子: 8, 丑: 8, 寅: 3, 卯: 4, 辰: 4, 巳: 9,
+  午: 2, 未: 2, 申: 7, 酉: 6, 戌: 6, 亥: 1
+};
+
+/** 卷八原文：太岁前一辰所属卦起、逐月顺飞九宫（九宫数 + 卦名） */
+export function yueyouPalace(zhiOfYear, month) {
+  const zi = typeof zhiOfYear === 'string' ? ZHI.indexOf(zhiOfYear) : Number(zhiOfYear);
+  const m = Number(month);
+  if (zi < 0 || zi > 11 || !Number.isInteger(m) || m < 1 || m > 12) return null;
+  const base = PREV_ZHI_PALACE[ZHI[zi]];
+  const palace = ascend(base, m - 1);
+  return { palace, gua: PALACE_GUA[palace], zhi: ZHI[zi], month: m, base };
 }
 
 /* ------------------------------------------------------------------ *
@@ -275,12 +299,11 @@ export function yuejianOf(y, m, data) {
  * 独火按年支查表（起例待考，仅列明确部分）；月游火太岁前一辰逐月顺飞。
  * month 可省略（默认正月），此时月游火取太岁前一辰。
  *
- * 【2026-12 校核·月游火口径差异】卷八原文月游火是「太岁前一辰所在之卦」起、
- *   按月顺飞九宫（如子年正月艮八、二月离九、三月坎一；寅年正月震三、二月巽四、
- *   三月中五），须配合九宫飞泊与「并打头火/年独火、得丙丁同到方」方为忌。
- *   本模块实现的是「太岁前一辰起、逐月顺行十二地支」的通俗简化口径，
- *   与卷八九宫顺飞并非同一算法（正月起点相同，二月起分歧）。按「不确定不臆改」
- *   原则保留简化算法，并在 note/source 中如实标注此差异，供按师承核对。
+ * 【2026-12 校核·月游火口径】卷八原文月游火是「太岁前一辰所在之卦」起、
+ *   逐月顺飞九宫（子年正月艮八、二月离九、三月坎一；寅年正月震三、二月巽四、
+ *   三月中五）。2026-12 起改按原文口径（yueyouPalace），旧「地支顺行」通俗简化
+ *   作为异说并列于 yueyouSimple，两说并列不裁决；须并打头火/年独火、得丙丁同到
+ *   方方为忌，本模块只推月游火方位，不判「为忌」。
  */
 export function huoOf(y, m, data) {
   const t = useData(data);
@@ -299,12 +322,18 @@ export function huoOf(y, m, data) {
     source: duCfg.source || '《协纪辨方书》卷八·义例六：独火（起例待考）'
   } : null;
   const yueyouCfg = cfg.yueyou || {};
-  const yueyouFang = ZHI[((idx.zi + month) % 12 + 12) % 12]; // 太岁前一辰为正月，逐月顺飞
+  // 原文口径：太岁前一辰所属卦起、逐月顺飞九宫（默认）
+  const py = yueyouPalace(idx.zhi, month);
+  const yueyouFang = py ? py.gua : null;
+  // 旧通俗简化（异说并列）：太岁前一辰起、逐月顺行十二地支
+  const simpleFang = ZHI[((idx.zi + month) % 12 + 12) % 12];
   const yueyou = {
     fang: yueyouFang,
+    palace: py ? py.palace : null,
     modern: modernOf(yueyouFang),
-    note: `${idx.ganzhi}年农历${month}月月游火在${yueyouFang}方（太岁前一辰起、逐月顺行十二地支的通俗简化口径）。注意：《协纪》卷八原文为「太岁前一辰所属卦位起、逐月顺飞九宫」（子年正月艮八、二月离九、三月坎一），与本地支顺行简化口径二月起即分歧；精确九宫飞泊与各本异文待考，本模块不臆改、仅作民俗层提示。${yueyouCfg.note || ''}`,
-    source: yueyouCfg.source || '月游火·通俗简化口径（太岁前一辰逐月顺行地支）；《协纪辨方书》卷八·义例六原文为九宫顺飞，口径有异、待考'
+    note: `${idx.ganzhi}年农历${month}月月游火在${py ? PALACE_GUA[py.palace] + py.palace : '—'}宫（${py ? py.gua : '—'}方）：据《协纪》卷八「太岁前一辰所属卦起、逐月顺飞九宫」，本年太岁前一辰属${py ? PALACE_GUA[py.base] + py.base : '—'}，正月起此宫顺飞至${month}月。须并打头火/年独火、得丙丁同到方方为忌，此处只推方位、不判为忌。另有旧通俗简化口径作${simpleFang}方（太岁前一辰逐月顺行地支，与原文二月起分歧），两说并列供师承核对。${yueyouCfg.note || ''}`,
+    source: yueyouCfg.source || '《协纪辨方书》卷八·义例六：月游火（太岁前一辰所属卦起、逐月顺飞九宫，原文例证：子丑年正月艮八、寅年正月震三）',
+    yueyouSimple: { fang: simpleFang, modern: modernOf(simpleFang), source: '月游火·旧通俗简化口径（太岁前一辰逐月顺行地支，与卷八原文二月起分歧，异说并列）' }
   };
   return {
     du,
@@ -412,7 +441,7 @@ export function boundaryNote() {
   const t = DATA;
   const text = t && t._note ? t._note : '';
   return (text ? text + ' ' : '') +
-    '修造择方为《协纪辨方书》卷八义例六所载民俗文化层体系，各书起例有异，卷八对通书多处订正（阴府太岁丁壬/戊癸、大月建等），本模块据订正口径；独火起例原文待考，仅列明确部分。月游火本模块采「太岁前一辰逐月顺行地支」的通俗简化，卷八原文为「卦位起、顺飞九宫」，二者二月起分歧，按师承核对、不臆改。三元以康熙二十三年甲子（1684）为上元、180年一周，各派换年有别。坐山「犯煞」比对为宽口径（含卦位↔四正地支等价），不等于分金/兼向的精确判断。以上不构成施工依据，实际营建请咨询专业人士。';
+    '修造择方为《协纪辨方书》卷八义例六所载民俗文化层体系，各书起例有异，卷八对通书多处订正（阴府太岁丁壬/戊癸、大月建等），本模块据订正口径；独火起例原文待考，仅列明确部分。月游火按卷八原文「太岁前一辰所属卦起、逐月顺飞九宫」实现（子丑年正月艮八、寅年正月震三），旧「地支顺行」通俗简化作为异说并列保留，两说二月起分歧、不裁决；须并打头火/年独火、得丙丁同到方方为忌，本模块只推方位不判为忌。三元以康熙二十三年甲子（1684）为上元、180年一周，各派换年有别。坐山「犯煞」比对为宽口径（含卦位↔四正地支等价），不等于分金/兼向的精确判断。以上不构成施工依据，实际营建请咨询专业人士。';
 }
 
 /** 具名导出对象 */
@@ -427,6 +456,7 @@ export const Xiuzao = {
   guanfuOf,
   yuejianOf,
   huoOf,
+  yueyouPalace,
   evaluateFang,
   boundaryNote
 };
