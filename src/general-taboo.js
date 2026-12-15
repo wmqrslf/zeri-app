@@ -135,7 +135,7 @@ export function qiWangWang(y, m, d, tz = 8) {
 /** 四库提要刊误校订提示 */
 export const CORRECTIONS = [
   { item: '天德', error: '子月、巳月天德，旧通书误', ourStance: '本 APP 天德按逐月干支表，子月/巳月依《协纪》改驳口径', source: '四库提要·协纪辨方书谨案' },
-  { item: '月恩', error: '五月、十二月月恩，旧通书误', ourStance: '本 APP 月恩按「正丙二丁三戊…十乙十一丙十二丁」，五月庚、十二月丁，与提要相合', source: '四库提要·协纪辨方书谨案' },
+  { item: '月恩', error: '五月、十二月月恩，旧通书误（旧通书五月丙戌日、十二月甲子日误载）', ourStance: '本 APP 月恩按《协纪》卷五历例定本：正丙二丁三庚四己五戊六辛七壬八癸九庚十乙十一甲十二辛——五月戊、十二月辛，与提要改驳相合（shensha.js YUEEN_GAN 同此）', source: '四库提要·协纪辨方书谨案 + 卷五·义例三·月恩历例' },
   { item: '喜神', error: '甲日丑时为喜神，旧通书误', ourStance: '本 APP 不采用该误说（未设喜神时功能）', source: '四库提要·协纪辨方书谨案' },
   { item: '复日', error: '正月庚日、七月甲日为复日，旧通书误', ourStance: '本 APP 复日作泛化提示，不采用此二误日', source: '四库提要·协纪辨方书谨案' },
   { item: '九空大败', error: '九空、大败等日起例误', ourStance: '按《协纪》改驳口径，旧通书起例有异，已标注待考', source: '四库提要·协纪辨方书谨案' }
