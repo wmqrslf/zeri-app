@@ -16,6 +16,8 @@
  * 民俗文化层，不构成现实决策依据。
  */
 
+import { relationOfZhi as relationDetailOfZhi } from './liuyao-fushen-detail.js';
+
 const SHENG = { 木: '火', 火: '土', 土: '金', 金: '水', 水: '木' };
 const KE = { 木: '土', 土: '水', 水: '火', 火: '金', 金: '木' };
 const ZHI_EL = { 子: '水', 丑: '土', 寅: '木', 卯: '木', 辰: '土', '巳': '火', 午: '火', 未: '土', 申: '金', 酉: '金', 戌: '土', 亥: '水' };
@@ -93,11 +95,14 @@ export function fushenOf(gong, yongLiuQin, naJia, tables) {
     else if (KE[fuEl] === feiEl) relation = '伏克飞';
     else relation = '比和';
   }
+  // 典籍定名（卜筮正宗第二篇）：飞来生伏/泄气/出暴/入墓绝，优先于简化五行关系名
+  const detail = fei && fei.zhi ? relationDetailOfZhi(fu.zhi, fei.zhi) : null;
   return {
     fuYao: fu.yao, fuZhi: fu.zhi, fuLiuQin: fu.liuQin,
     feiYao: fei ? fei.yao : fu.yao, feiZhi: fei ? fei.zhi : '', feiLiuQin: fei ? fei.liuQin : '',
     relation,
-    note: `用神「${yongLiuQin}」不上本卦，取本宫「${gong}」纯卦第${fu.yao}爻「${fu.liuQin}·${fu.zhi}」为伏神，伏于本卦第${fu.yao}爻「${fei ? fei.liuQin + '·' + fei.zhi : '—'}」（飞神）之下；飞伏关系：${relation}。`
+    relationDetail: detail ? detail.full : relation,
+    note: `用神「${yongLiuQin}」不上本卦，取本宫「${gong}」纯卦第${fu.yao}爻「${fu.liuQin}·${fu.zhi}」为伏神，伏于本卦第${fu.yao}爻「${fei ? fei.liuQin + '·' + fei.zhi : '—'}」（飞神）之下；飞伏关系：${detail ? detail.full : relation}。`
   };
 }
 

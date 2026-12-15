@@ -495,7 +495,7 @@ export function cast(ctx = {}) {
     fushen: fushen || null,
   };
   if (fushen) {
-    yongShen.verdict = `用神不上卦，伏神第${fushen.fuYao}爻「${fushen.fuLiuQin}·${fushen.fuZhi}」（飞神「${fushen.feiLiuQin || '—'}·${fushen.feiZhi || '—'}」，${fushen.relation}）`;
+    yongShen.verdict = `用神不上卦，伏神第${fushen.fuYao}爻「${fushen.fuLiuQin}·${fushen.fuZhi}」（飞神「${fushen.feiLiuQin || '—'}·${fushen.feiZhi || '—'}」，${fushen.relationDetail || fushen.relation}）`;
   }
   const detail = {
     text: buildDetail(pan, yongRule, yongScore, sy, verdict),
