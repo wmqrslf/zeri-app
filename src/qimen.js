@@ -29,6 +29,7 @@ import {
   GAN as CAL_GAN, ZHI as CAL_ZHI
 } from './calendar.js';
 import { jdn as astroJdn, dateFromJdn as astroDateFromJdn } from './astro.js';
+import { wuBuYu as wuBuYuEngine, sanQiRuMu as sanQiRuMuEngine } from './qimen-wubuyu.js';
 
 /** 模块默认持有的数据表（由 loadTables 注入） */
 let DEFAULT_TABLES = null;
@@ -364,6 +365,11 @@ export function paiPan(opts, tables) {
     shiGanzhi: { gan: hg.gan, zhi: hg.zhi, name: `${hg.gan}${hg.zhi}`, ganIdx: hg.ganIdx, zhiIdx: hg.zhiIdx },
     _hourGanzhi: `${hg.gan}${hg.zhi}`, _zhiFuGong: zhiFuGong, _zhiShiGong: zhiShiGong,
   };
+  // 五不遇时（时干克日干）与三奇入墓（乙临坤二、丁临乾六），据协纪点校本
+  try {
+    pan.wuBuYu = wuBuYuEngine(hg.gan, CAL_GAN[hg.dayGan] || '');
+    pan.sanQiRuMu = sanQiRuMuEngine(天盘);
+  } catch (e) { /* 附加判定失败不影响主盘 */ }
   // 新功能：格局精断（文化层）——在盘上挂 patterns，保持对外契约兼容（note 字段不变）
   try {
     pan.patterns = recognizePatterns(pan, t);

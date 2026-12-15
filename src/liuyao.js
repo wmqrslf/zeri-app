@@ -342,6 +342,9 @@ function shiYingRelation(pan) {
   const notes = [`世爻「${shi.liuQin}·${shi.zhi}」、应爻「${ying.liuQin}·${ying.zhi}」${rel}`];
   if (ying.dong) { score -= 1; notes.push('应爻发动，主他人或外部情势易变（《卜筮正宗》世应诀）'); }
   if (shi.dong) { notes.push('世爻发动，主问卦者心意或自身处境有变'); }
+  // 世应空破：《黄金策》「应空他意难同、世空世动我心慵」
+  if (shi.kong || shi.po) { score -= 1; notes.push(`世爻${shi.kong ? '旬空' : '月破'}，主问卦者心意难定`); }
+  if (ying.kong || ying.po) { score -= 1; notes.push(`应爻${ying.kong ? '旬空' : '月破'}，主他人或对方情势不实`); }
   return { rel, score, text: notes.join('；') };
 }
 
@@ -374,13 +377,32 @@ function dongSummary(pan) {
 }
 
 /** 分阶段解读（开始/发展/转折/结果）——文化层象意，非时间点预测 */
+/** 回头克：动爻动化之爻克原爻（《黄金策》「最忌主事爻动而化回头克」），据变卦逐爻纳甲严格判定 */
+function huiTouKeOf(pan) {
+  const bn = pan && pan.bianGua && pan.bianGua.naJia;
+  if (!Array.isArray(bn)) return [];
+  const out = [];
+  (pan.gu && pan.gu.changing || []).forEach((yao) => {
+    const y = pan.naJia[yao - 1], to = bn[yao - 1];
+    if (!y || !to) return;
+    const fromEl = ZHI_EL[y.zhi], toEl = ZHI_EL[to.zhi];
+    if (fromEl && toEl && KE[toEl] === fromEl) {
+      out.push({ yao, liuQin: y.liuQin, from: y.zhi, to: to.zhi, fromElement: fromEl, toElement: toEl,
+        note: `第${yao}爻「${y.liuQin}·${y.zhi}」动化${to.zhi}，变爻${toEl}克原爻${fromEl}，为回头克` });
+    }
+  });
+  return out;
+}
+
 function buildTimeline(pan, yongRule, verdict) {
   const first = pan.gu.changing[0] || pan.shiYing.shi;
   const bian = pan.bianGua.name;
+  const huiTouKe = huiTouKeOf(pan);
   return {
     start: `起卦当下：本卦「${pan.gu.name}」，用神「${yongRule.primary}」${yongRule.primary === '世爻' ? `落第${pan.shiYing.shi}爻` : '状态见上'}；先看清所问之事的核心诉求与可掌控的条件。`,
     develop: `推进阶段：${pan.gu.changing.length ? `第${first}爻发动显示事态有变数` : '卦象安静，事态多沿现有格局推移'}；${yongRule.avoid.length ? `留意「${yongRule.avoid.join('、')}」所代表的不利取象` : '留意用神与世应的力量对比'}。`,
-    turn: `转折参照：变卦「${bian}」提示可能的发展方向；《黄金策》以「动为始、变为终」，最忌主事爻动而化回头克——本简化版未展开变爻生克细则，仅作提示。`,
+    turn: `转折参照：变卦「${bian}」提示可能的发展方向；《黄金策》以「动为始、变为终」，最忌主事爻动而化回头克。` +
+      (huiTouKe.length ? `本案第${huiTouKe.map((x) => x.yao).join('、')}爻动化回头克，须留意。` : '本案动爻未见明显回头克。'),
     result: `结果倾向「${verdict}」：仅代表文化层符号推演的倾向性，非确定结局；现实结果取决于具体条件与人的作为，请以务实判断与专业意见为准。`,
   };
 }
@@ -510,6 +532,7 @@ export function cast(ctx = {}) {
     name: String(c.name || ''),
     date: dateStr,
   };
+  pan.huiTouKe = huiTouKeOf(pan); // 变卦逐爻纳甲已就绪，严格判定回头克
 
   // 卦身（卜筮正宗第二篇逐卦定例）：前端可传 guaShenTable 注入；无表则不显示、不臆补
   let guaShen = null;
@@ -580,6 +603,7 @@ export function cast(ctx = {}) {
     yaoState: pan.yaoState,
     guaShen,
     jinTui,
+    huiTouKe: pan.huiTouKe,
     detail,
     timeline,
     note: notes.join(' '),

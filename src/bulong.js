@@ -6,6 +6,7 @@
 
 import { GAN, ZHI } from './calendar.js';
 import { WUXING, ZHI_WUXING, SHENG, KE } from './hunyin.js';
+import { sanheBulong as sanheBulongEngine } from './bulong-sanhe.js';
 
 const ZHI_ORDER = ['子', '丑', '寅', '卯', '辰', '巳', '午', '未', '申', '酉', '戌', '亥'];
 const LIUHE = { '子': '丑', '丑': '子', '寅': '亥', '亥': '寅', '卯': '戌', '戌': '卯', '辰': '酉', '酉': '辰', '巳': '申', '申': '巳', '午': '未', '未': '午' };
@@ -74,9 +75,23 @@ export function bulong(shan, pillars) {
   if (bi) points.push({ rule: '课干支比和山', verdict: '吉', note: `${bi} 个字与坐山${s.element}比和，山气得助。`, source: '传统补龙扶山通例（原文待考）' });
   if (xie) points.push({ rule: '山生课（泄气）', verdict: '凶', note: `${xie} 个字为坐山${s.element}所生，泄山之气。`, source: '传统补龙扶山通例（原文待考）' });
   if (ke) points.push({ rule: '课克山（损龙）', verdict: '凶', note: `${ke} 个字克坐山${s.element}，损来龙之气，造葬大忌。`, source: '传统补龙扶山通例（原文待考，流派有异）' });
+  // 卷33三合局主判（据点校本「论补龙」）：地支力重于天干，三合局成局优先于字级生克
+  let sanhe = null;
+  try { sanhe = sanheBulongEngine(s.element, pillars); } catch (e) { /* 数据不足时以字级生克为准 */ }
+  let finalScore = score, finalVerdict = verdict;
+  if (sanhe && sanhe.known && sanhe.best) {
+    finalScore = sanhe.score * 6 + Math.round(score * 0.3); // 三合局为主、字级为辅
+    finalVerdict = sanhe.verdict === '凶' && verdict === '凶' ? '凶'
+      : sanhe.verdict === '吉' ? (verdict === '凶' ? '平' : '吉') : verdict;
+    points.unshift({
+      rule: '三合局补龙（卷33主判）', verdict: sanhe.verdict === '吉' ? '吉' : sanhe.verdict === '凶' ? '凶' : '中性',
+      note: sanhe.note, source: sanhe.source
+    });
+  }
   return {
-    score, verdict, points,
-    note: `坐山${s.zhi}属${s.element}：生山${sheng}、比和${bi}、泄山${xie}、耗山${hao}、克山${ke}。补龙以生扶坐山为本。`,
+    score: finalScore, verdict: finalVerdict, points, sanhe,
+    note: `坐山${s.zhi}属${s.element}：生山${sheng}、比和${bi}、泄山${xie}、耗山${hao}、克山${ke}。` +
+      (sanhe && sanhe.known ? `卷33三合局：${sanhe.note}` : '补龙以生扶坐山为本。'),
     counts: { sheng, bi, xie, hao, ke }
   };
 }

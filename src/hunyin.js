@@ -10,6 +10,9 @@ import {
   trueSolarOffsetMinutes
 } from './calendar.js';
 import { solarTermsUT, jdUT, jdUTFromJDE, jdn, dateFromJdn, CHINA_TZ } from './astro.js';
+// 喜用精推复用 zaoming（通根/透干/合化/调候）。二者存在循环 import，但函数调用发生在运行时、
+// 此时本模块常量已初始化，ESM 循环安全；若精推不可用则保留下方 inferYongshen 兜底。
+import { takeYongshen as zaomingTakeYongshen } from './zaoming.js';
 
 // 五行
 export const WUXING = { '甲': '木', '乙': '木', '丙': '火', '丁': '火', '戊': '土', '己': '土', '庚': '金', '辛': '金', '壬': '水', '癸': '水' };
@@ -238,8 +241,16 @@ export function paipan(p = {}) {
   const monthEl = ZHI_SEASON_EL[pillars.month.zhi] || WUXING[pillars.month.gan];
   const wangsui = wangShuai(dayMasterElement, monthEl);
   const deLing = isDeLing(wangsui);
-  // 【新增字段】按日主旺衰粗推喜用五行（子平简化，未计通根透干合化；民俗参考、流派有异）
-  const yongshen = inferYongshen(dayMasterElement, deLing);
+  // 喜用：先复用 zaoming 精推（通根/透干/合化/调候），不可用才回落日主旺衰粗推
+  let yongshen = inferYongshen(dayMasterElement, deLing);
+  let yongshenDetail = null;
+  try {
+    const zy = zaomingTakeYongshen({ ...pillars, dayMaster });
+    if (zy && zy.strong != null && Array.isArray(zy.yongshen) && zy.yongshen.length) {
+      yongshen = zy.yongshen;
+      yongshenDetail = zy;
+    }
+  } catch (e) { /* 精推不可用（循环依赖/数据不全）时用粗推 */ }
 
   // 【新增字段】四柱天干十神 + 日支藏干十神（简化，藏干表流派有异）
   const shiShenFull = {
@@ -296,6 +307,7 @@ export function paipan(p = {}) {
     deLing,
     monthEl,
     yongshen,
+    yongshenDetail,
     shiShenFull,
     daYun,
     dayunQuality,

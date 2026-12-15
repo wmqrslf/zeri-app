@@ -26,7 +26,8 @@
  * 【边界】梅花易数为术数文化层，非确定性预测，不构成现实决策依据。
  */
 
-import { ganzhiYearIndex, ZHI } from './calendar.js';
+import { ganzhiYearIndex, lunarFromDate, ZHI } from './calendar.js';
+import { qiYingqi as qiYingqiEngine, postureYingqi as postureYingqiEngine } from './meihua-yingqi.js';
 
 const FALLBACK_TABLES = {
   baGua: {
@@ -262,7 +263,17 @@ function castCore(c, tables, yearNum) {
     notes.push(`报数起卦：上数 ${n1} 取八余 ${upperNum}，下数 ${n2} 取八余 ${lowerNum}，两数和 ${n1 + n2} 取六余 ${changingYao}。`);
     if (!Number.isFinite(a) || !Number.isFinite(b)) notes.push('未给有效双数，已用缺省 1/8 起卦；请检查输入。');
   } else if (method === 'time') {
-    const { m, d } = parseDate(c.date);
+    const { y, m: gm, d: gd } = parseDate(c.date);
+    // 原典年月日时起例用农历月日（《梅花易数》卷一）；工程历法引擎可严格换算
+    let m = gm, d = gd, lunarInfo = null;
+    try {
+      if (typeof lunarFromDate === 'function') {
+        lunarInfo = lunarFromDate(y, gm, gd);
+        if (lunarInfo && Number.isInteger(lunarInfo.month) && Number.isInteger(lunarInfo.day)) {
+          m = lunarInfo.month; d = lunarInfo.day; // 闰月按该月序取数，原文未另立闰月法
+        }
+      }
+    } catch (e) { /* 历法异常时回落公历并标注 */ }
     let hourNum = 1;
     if (c.time !== undefined && c.time !== null && c.time !== '') {
       const t = Number(c.time);
@@ -276,7 +287,9 @@ function castCore(c, tables, yearNum) {
     lowerNum = modBy(total, 8);
     changingYao = modBy(total, 6);
     notes.push(`时间起卦：年支数 ${yearNum}、月 ${m}、日 ${d} 之和 ${upperSum} 取八余 ${upperNum} 为上卦；加时数 ${hourNum} 总 ${total} 取八余 ${lowerNum} 为下卦、取六余 ${changingYao} 为动爻。`);
-    notes.push('简化口径：年支数取节气年地支（立春换年，月日取公历，未换算农历），非严格复原原典历法。');
+    notes.push(lunarInfo
+      ? `年支数取节气年地支（立春换年），月日按农历：农历${m}月${d}日${lunarInfo.isLeap ? '（闰月，按该月序取数）' : ''}，合原典「年月日时起例」。`
+      : '历法换算不可用，月日暂按公历；非严格复原原典历法。');
   } else if (method === 'text') {
     const text = String(c.text || '').trim();
     const chars = Array.from(text);
@@ -412,6 +425,13 @@ export function cast(ctx = {}) {
   const bianRelation = relationText(bianEl);
   const verdict = overallVerdict(tiYongRaw, { ...hu, element: huEl }, { ...bian, element: bianEl }, tiEl, tables);
   const yingqi = yingqiOf(core.upperNum, core.lowerNum, core.changingYao, tables);
+  // 卦气应期 + 行坐动静应期（《梅花易数》卷二/卷三原文）
+  let yingqiDetail = null;
+  try {
+    const qi = qiYingqiEngine(tiEl, { yong: yongName, hu: hu.upper, bian: bian.upper });
+    const post = postureYingqiEngine(core.upperNum + core.lowerNum + core.changingYao, c.posture);
+    yingqiDetail = { qi, posture: post };
+  } catch (e) { /* 应期细化失败不影响主结果 */ }
 
   const tiYong = {
     ti: tiName,
@@ -443,6 +463,7 @@ export function cast(ctx = {}) {
     bian: { name: bian.name },
     verdict,
     yingqi: yingqi.range,
+    yingqiDetail,
     text,
     timeline,
     source: SOURCE,
