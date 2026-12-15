@@ -11571,7 +11571,7 @@ function runDecisionTiming() {
       `<div class="dm-window dm-window--best"><b>相对相宜：</b>${esc(best.from || '—')} 至 ${esc(best.to || '—')}<br>${esc(best.note || '')}</div>` +
       `<div class="dm-window dm-window--avoid"><b>宜留意：</b>${esc(avoid.from || '—')} 至 ${esc(avoid.to || '—')}<br>${esc(avoid.note || '')}</div>` +
       (cands ? `<p class="dm-section-title">候选日（${(r.candidates || []).length}）</p><ol class="dm-list">${cands}</ol>` : '<div class="empty-state">本区间未返回候选日。</div>') +
-      (r.boundary ? `<p class="dm-boundary">${esc(r.boundary)}</p>` : '');
+      ''; // 边界由页尾 #dmBoundary 统一展示，避免同一句重复
   } catch (e) {
     console.warn('投资时机测算失败', e);
     box.innerHTML = '<div class="empty-state">测算失败：' + esc(e && e.message ? e.message : String(e)) + '</div>';
@@ -11604,7 +11604,7 @@ function runDecisionProject() {
       `<p class="dm-section-title">机会</p><ul class="dm-list">${(r.opportunities || []).map((x) => `<li>${esc(x && typeof x === 'object' ? (x.name ? x.name + '：' : '') + (x.reason || x.text || '') : x)}</li>`).join('')}</ul>` +
       (tl ? `<p class="dm-section-title">时间线</p><ol class="dm-list">${tl}</ol>` : '') +
       `<p class="dm-section-title">务实建议</p><ul class="dm-list">${(r.advice || []).map((a) => `<li>${esc(a && typeof a === 'object' ? a.text || '' : a)}</li>`).join('')}</ul>` +
-      (r.boundary ? `<p class="dm-boundary">${esc(r.boundary)}</p>` : '');
+      ''; // 边界由页尾 #dmBoundary 统一展示
   } catch (e) {
     console.warn('项目评估失败', e);
     box.innerHTML = '<div class="empty-state">评估失败：' + esc(e && e.message ? e.message : String(e)) + '</div>';
@@ -11638,7 +11638,7 @@ function runDecisionOutlook() {
       (traj ? `<ol class="dm-list">${traj}</ol>` : '') +
       (hz ? `<p class="dm-section-title">应期参照</p><ul class="dm-list">${hz}</ul>` : '') +
       `<p class="dm-section-title">趋吉避凶（务实为主）</p><ul class="dm-list">${(r.remedies || []).map((x) => `<li>${esc(x && typeof x === 'object' ? (x.text || '') : x)}${x && x.type ? '（' + esc(x.type) + '）' : ''}</li>`).join('')}</ul>` +
-      (r.boundary ? `<p class="dm-boundary">${esc(r.boundary)}</p>` : '');
+      ''; // 边界由页尾 #dmBoundary 统一展示
   } catch (e) {
     console.warn('事态展望失败', e);
     box.innerHTML = '<div class="empty-state">展望失败：' + esc(e && e.message ? e.message : String(e)) + '</div>';
