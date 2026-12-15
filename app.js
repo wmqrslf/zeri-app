@@ -11179,7 +11179,8 @@ async function runXiaoliuren() {
   if (!parts.length) {
     parts.push('<div class="empty-state">引擎返回结果为空，无内容可展示。</div>');
   }
-  parts.push('<p class="xlrs-disclaimer">' + esc(XLRS_DISCLAIMER) + '</p>');
+  // 免责声明已在卡片顶部静态展示一条（#xlrsCard .xlrs-disclaimer），此处不再重复追加，
+  // 结果各条目自身也带「边界：…」，避免算完后出现两/三条相同声明。
   xlrsShow(parts.join(''));
 }
 
@@ -12054,6 +12055,14 @@ function initQuickEntry() {
     r = [key].concat(r.filter((x) => x !== key)).slice(0, 3);
     try { localStorage.setItem(QUICK_FREQUENT_KEY, JSON.stringify(r)); } catch (err) { /* 存储不可用，忽略 */ }
     navigate(chip.dataset.go);
+    // 小六壬等在折叠卡内的模块：跳转后自动展开对应卡片并滚动到它
+    if (chip.dataset.focus === 'xiaoliuren') {
+      const card = $('#xlrsCard');
+      if (card) {
+        card.open = true;
+        try { card.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { /* 老浏览器不支持平滑滚动 */ }
+      }
+    }
   });
 }
 
