@@ -538,7 +538,7 @@ const SECTION_DEFS = [
   { id: 'recWeights', title: '推荐权重设置', field: 'recWeights', source: '用户自定义的智能推荐维度权重（算法辅助比较）' },
   { id: 'canonical', title: '典籍立场校订', field: 'canonical', source: '《钦定协纪辨方书》卷十宜忌/卷三十六辨讹（文献考据层，与民俗口径并列）' },
   { id: 'youshen', title: '游神方位避忌', field: 'youshen', source: '《协纪辩方书》卷三义例一·日游神/鹤神（简化推演，民俗文化层）' },
-  { id: 'hourTable', title: '时辰宜忌精表', field: 'hourTable', source: '《协纪辩方书》卷三十二日表精神的文化层推演（非古籍逐时原文）' },
+  { id: 'hourTable', title: '时辰宜忌精表', field: 'hourTable', source: '《协纪辨方书》卷三十二日表：甲子等9日有原文逐时定局（引擎优先采用、逐条标注），其余51日网页原文OCR错位不可靠还原，按文化层推演并如实标注；各书有异，不构成现实决策依据' },
   { id: 'generalTaboo', title: '通用禁忌与刊误', field: 'generalTaboo', source: '反支/上朔/人神所在日 + 四库提要刊误（民俗文化层）' },
   { id: 'annualCustoms', title: '岁时纪事', field: 'annualCustoms', source: '《协纪辩方书》卷十二·公规（民俗文化层）' },
   { id: 'sunrise', title: '日出日落方位', field: 'sunrise', source: '现代天文算法 + 《协纪》卷十二方位对照' },
