@@ -3933,6 +3933,7 @@ function runCompare() {
   });
   html += `</tbody></table></div>`;
   if (result.note) html += `<p class="compare-view__note">${esc(result.note)}</p>`;
+  html += `<p class="compare-view__note">口径说明：本表依次为「智能推荐加权分」（62 基准 + 各维度分×您的权重）与「规则包综合分」（候选卡片显示），二者算法与量纲不同，故同一天的数值与排名可能不一致；本表仅按本表加权分排序择优，不替您裁决。</p>`;
   if (best) html += `<div class="compare-summary">综合最优：<strong>${esc(shortDate(best))}</strong>（${esc(best)}）。多维度加权辅助比较，不替师承裁决。</div>`;
 
   view.hidden = false;
@@ -4250,7 +4251,7 @@ function renderResults() {
             (Array.isArray(r.multi.conflicts) && r.multi.conflicts.length ? ` · ${esc(r.multi.conflicts.length)} 处冲突` : '') + `</div>`
           : '') +
       `</button>` +
-      `<div class="result-card__foot"><span>综合评分 ${esc(r.score)} · 点击查看详情</span>` +
+      `<div class="result-card__foot"><span>规则包综合分 ${esc(r.score)} · 点击查看详情</span>` +
         `<button type="button" class="star-btn" data-fav-date="${r.date}" aria-label="收藏">${fav ? '★' : '☆'}</button></div>` +
       `<label class="compare-check"><input type="checkbox" data-compare-date="${esc(r.date)}" ${state.ui.comparePick.includes(r.date) ? 'checked' : ''}> 加入对比</label>` +
     `</div>`;
