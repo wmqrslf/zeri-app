@@ -945,8 +945,22 @@
             <p class="compass-sensor-status" id="compassSensorStatus" role="status" aria-live="polite">手机转向未开启，可手动输入、拖动或点山名定位。</p>
             <div class="compass-declination">
               <label class="field compass-declination__field">磁偏角补偿（东偏为正，西偏为负）<input type="number" id="compassDeclination" step="0.1" min="-30" max="30" value="0" aria-label="磁偏角补偿度数">°</label>
-              <p class="hint">传感器给出的是磁北，不是地理真北。真北≈磁北＋磁偏角；磁偏角随地点年份变化，本 APP 不内置地磁模型，默认 0（未校正），请自行填入当地值，否则读数仅为磁北近似。</p>
+              <p class="hint">传感器给出的是磁北，不是地理真北。真北≈磁北＋磁偏角；磁偏角随地点与年份变化（逐年漂移），本 APP 不内置地磁模型，默认 0（未校正）。可查手机指南针 App 的磁偏角显示、专业罗盘或当地地磁台的**当年**数值后填入；不填则读数仅为磁北近似。</p>
             </div>
+            <details class="compass-calibration">
+              <summary>方向不准？点这里看「8 字校准」与排查步骤</summary>
+              <div class="compass-calibration__body">
+                <p>磁力计受手机壳磁铁、音箱、电器、车内金属影响，方向偏差几十度是常见现象。按下面顺序排查：</p>
+                <ol>
+                  <li><strong>离开干扰源</strong>：远离磁铁、手机壳磁扣、音箱、电源与车内金属，站在开阔处。</li>
+                  <li><strong>画 8 字校准</strong>：手持手机平举，在空中缓慢画「∞」字 2–3 圈（正反方向各一次），让系统磁力计重新校准；这是各手机厂商通用的校准手势。</li>
+                  <li><strong>平放归零</strong>：把手机水平放置片刻，再点「正北归零」或重新开启「随手机转动」。</li>
+                  <li><strong>核对磁偏角</strong>：真北与磁北差一个磁偏角（各地每年不同）；读数为磁北时，按当地当年磁偏角填入上方补偿框。</li>
+                  <li><strong>确认传感器口径</strong>：若状态栏显示「相对方向（非真北）」，说明浏览器只给了相对朝向，盘面仅相对设备初始方向转动，不是真北；此时须以手动方式校准。</li>
+                </ol>
+                <p class="hint">以上为通用排查与民俗文化层展示；罗盘读数受设备与环境限制，正式坐向请以专业罗盘与实地测定为准，不构成现实决策依据。</p>
+              </div>
+            </details>
             <p class="compass-sensor-note">手机转向依赖设备方向传感器与浏览器权限；iOS 需点「随手机转动」授权，须 HTTPS 或 localhost；磁力计受环境影响有误差，正式定向请用专业罗盘。相对方向模式下盘面仅随设备初始朝向转动，不是真北。无传感器时手动输入仍可用。</p>
             <!-- 当前针的叠加信息层：山 / 用途 / 双山三合五行局（随针切换，不改盘面朝向） -->
             <div class="compass-needle-info" id="compassNeedleInfo" aria-live="polite">正针（地盘）· 子山 · 定向。</div>

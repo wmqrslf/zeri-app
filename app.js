@@ -500,12 +500,49 @@ async function loadEngine() {
 async function fetchJson(path) {
   // 静态数据用浏览器默认 HTTP 缓存（本地服务器返回 Last-Modified，刷新走 304），
   // 避免每次启动强制重下 ~1.5MB 数据；Service Worker 已禁用，不存在陈旧缓存风险。
-  const res = await fetch(path);
-  if (!res.ok) throw new Error(`${path} HTTP ${res.status}`);
-  return res.json();
+  // 2026-12 首屏优化：同路径只发一次请求，结果以 Promise 缓存；
+  // 配合 prefetchDataFiles() 在 loadData 开头并行点火全部数据请求，
+  // 后续逐行 await 命中缓存，请求并行而处理顺序/依赖完全不变。
+  if (!FETCH_CACHE.has(path)) {
+    FETCH_CACHE.set(path, (async () => {
+      const res = await fetch(path);
+      if (!res.ok) throw new Error(`${path} HTTP ${res.status}`);
+      return res.json();
+    })());
+  }
+  return FETCH_CACHE.get(path);
+}
+
+/** 同路径 fetch 的 Promise 缓存（首屏并行预取用） */
+const FETCH_CACHE = new Map();
+
+/** loadData 开头点火：并行发起全部静态数据请求，不等待结果（失败由各自 await 处 catch 兜底） */
+function prefetchDataFiles() {
+  const files = [
+    'data/affairs.json','data/shensha-defs.json','data/shensha-dimensions.json',
+    'data/jianshu-yiji.json','data/xiu-yiji.json','data/huangdao-yiji.json','data/shichen-yiji.json',
+    'data/fangwei-tables.json','data/yuejiang.json','data/qizheng-siyu.json','data/jianshu-gujue.json',
+    'data/canonical-stance.json','data/document-templates.json','data/execution-guide.json',
+    'data/fenjin-tables.json','data/three-needles-tables.json','data/taiyang-tables.json',
+    'data/kege-tables.json','data/qimen-tables.json','data/xuankong-tables.json','data/duanyu-tables.json',
+    'data/huangli-tables.json','data/longshui-tables.json','data/liuren-tables.json',
+    'data/ziwei-tables.json','data/liuyao-tables.json','data/naming-tables.json','data/dream-tables.json',
+    'data/meihua-tables.json','data/liuren-jingduan-tables.json','data/bifa-100.json',
+    'data/taiyi-tables.json','data/cases.json','data/hour-table.json','data/ri-biao.json',
+    'data/jiuxing-tables.json','data/rishen-tables.json','data/qili-atlas.json',
+    'data/guiren-tables.json','data/xiuzao-tables.json','data/tianke-tables.json',
+    'data/zhisha-tables.json','data/minggua-tables.json','data/kb-index.json',
+    'data/classics-corpus.json','data/classics-full.json','data/zaofu-gods-raw.json',
+    'data/yanjian-tables.json','data/dahui-tables.json'
+  ];
+  for (const f of files) {
+    try { void fetchJson(f).catch(() => {}); } catch (e) { /* 点火失败由正式 await 处兜底 */ }
+  }
 }
 
 async function loadData() {
+  // 首屏优化：先并行点火全部静态数据请求，下方逐行 await 时命中缓存，请求不再串行等待
+  prefetchDataFiles();
   DATA.affairs = [];
   DATA.shenshaDefs = [];
   DATA.packs = [];
