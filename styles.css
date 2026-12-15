@@ -203,6 +203,17 @@ button { cursor: pointer; }
   border-color: var(--accent);
 }
 
+/* 首页常用功能快捷区（可折叠 + 横向滚动） */
+.quick-entry { margin: 0 0 12px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--card); }
+.quick-entry__head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 9px 12px; cursor: pointer; list-style: none; }
+.quick-entry__head::-webkit-details-marker { display: none; }
+.quick-entry__title { font-size: 13px; font-weight: 700; color: var(--ink); }
+.quick-entry__title::before { content: '⚡ '; color: var(--cinnabar); }
+.quick-entry__hint { font-size: 11px; color: var(--ink-3); }
+.quick-entry__chips { display: flex; gap: 8px; overflow-x: auto; padding: 0 12px 11px; scrollbar-width: thin; -webkit-overflow-scrolling: touch; }
+.quick-entry__chips .quick-chip { flex: 0 0 auto; white-space: nowrap; }
+.quick-entry__chips .quick-chip.is-frequent { border-color: var(--accent); color: var(--accent); font-weight: 700; }
+
 .search-box {
   display: flex; align-items: center; gap: 8px;
   background: var(--card);

@@ -94,6 +94,24 @@
       </header>
 
       <div class="scroll-body">
+        <!-- 首页功能快捷区：高频模块一键直达，可折叠；最近使用排最前（A+B 轻量方案） -->
+        <details class="quick-entry" id="quickEntry" open>
+          <summary class="quick-entry__head"><span class="quick-entry__title">常用功能</span><span class="quick-entry__hint">点一下直达 · 可收起</span></summary>
+          <div class="quick-entry__chips" id="quickEntryChips" role="group" aria-label="常用功能快捷入口">
+            <button type="button" class="chip quick-chip" data-go="huangli" data-key="huangli">黄历</button>
+            <button type="button" class="chip quick-chip" data-go="wizard" data-key="wizard">择日</button>
+            <button type="button" class="chip quick-chip" data-go="liuyao" data-key="liuyao">六爻</button>
+            <button type="button" class="chip quick-chip" data-go="hunyin" data-key="hunyin">合婚</button>
+            <button type="button" class="chip quick-chip" data-go="fengshui" data-key="fengshui">风水</button>
+            <button type="button" class="chip quick-chip" data-go="direction" data-key="direction">方位</button>
+            <button type="button" class="chip quick-chip" data-go="naming" data-key="naming">起名</button>
+            <button type="button" class="chip quick-chip" data-go="decision" data-key="decision">决策</button>
+            <button type="button" class="chip quick-chip" data-go="ziwei" data-key="ziwei">紫微</button>
+            <button type="button" class="chip quick-chip" data-go="meihua" data-key="meihua">梅花</button>
+            <button type="button" class="chip quick-chip" data-go="dream" data-key="dream">解梦</button>
+          </div>
+        </details>
+
         <!-- 日历页顶部切换：月历 / 每日黄历（不新增底部 Tab，保持六 Tab 不变） -->
         <div class="seg seg--wide cal-mode" id="calendarModeTabs" role="tablist" aria-label="日历视图切换">
           <button type="button" class="seg__btn is-active" data-mode="month">月历</button>

@@ -12024,9 +12024,43 @@ function renderFengshuiResult() {
   box.innerHTML = sections || '<div class="empty-state">相关方位引擎或数据未就绪；请检查引擎/数据后重试，其余功能不受影响。</div>';
 }
 
+/**
+ * 首页常用功能快捷区：芯片点击复用 navigate；最近使用的 3 个模块记住并排最前（localStorage）。
+ * 存储失败时静默降级：芯片仍可点，只是不记忆顺序。
+ */
+const QUICK_FREQUENT_KEY = 'zr_quick_frequent';
+function initQuickEntry() {
+  const wrap = $('#quickEntryChips');
+  if (!wrap) return;
+  const chips = $$('.quick-chip', wrap);
+  if (!chips.length) return;
+  let recent = [];
+  try { recent = JSON.parse(localStorage.getItem(QUICK_FREQUENT_KEY) || '[]'); } catch (e) { recent = []; }
+  if (!Array.isArray(recent)) recent = [];
+  recent = recent.filter((k) => chips.some((c) => c.dataset.key === k)).slice(0, 3);
+  // 常用芯片置顶并高亮
+  for (const k of recent.slice().reverse()) {
+    const c = chips.find((x) => x.dataset.key === k && x.parentNode === wrap);
+    if (c) { c.classList.add('is-frequent'); wrap.insertBefore(c, wrap.firstChild); }
+  }
+  wrap.addEventListener('click', (e) => {
+    const chip = e.target.closest && e.target.closest('.quick-chip');
+    if (!chip || !chip.dataset.go) return;
+    // 记住使用：去重后置顶，保留最近 3 个
+    const key = chip.dataset.key || chip.dataset.go;
+    let r = [];
+    try { r = JSON.parse(localStorage.getItem(QUICK_FREQUENT_KEY) || '[]'); } catch (err) { r = []; }
+    if (!Array.isArray(r)) r = [];
+    r = [key].concat(r.filter((x) => x !== key)).slice(0, 3);
+    try { localStorage.setItem(QUICK_FREQUENT_KEY, JSON.stringify(r)); } catch (err) { /* 存储不可用，忽略 */ }
+    navigate(chip.dataset.go);
+  });
+}
+
 function bindEvents() {
   // 导航
   $$('.tab').forEach((t) => t.addEventListener('click', () => navigate(t.dataset.go)));
+  initQuickEntry();
   // 分组抽屉：每个视图 topbar 注入「目录」按钮，点击展开
   $$('.view .topbar').forEach((bar) => {
     if (bar.querySelector('.nav-trigger')) return;
