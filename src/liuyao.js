@@ -29,6 +29,7 @@
 
 import { dayGanzhiIndex, ganzhiMonthIndex, GAN, ZHI } from './calendar.js';
 import { annotateYaos as enhanceAnnotateYaos } from './liuyao-enhance.js';
+import { fushenOf as fushenOfEngine } from './liuyao-fushen.js';
 
 /** 模块默认数据表（loadTables 注入）；为 null 时用内嵌 FALLBACK */
 let DEFAULT_TABLES = null;
@@ -170,7 +171,7 @@ export function boundaryNote() {
   return [
     '【边界说明】六爻纳甲属术数文化层研究，非确定性预测，不构成现实决策依据。',
     '本实现为有典籍依据的实用简化版：依据《卜筮正宗》《增删卜易》《黄金策》《卜筮全书》的纳甲、六亲、世应、六神与用神取法；世应用八宫简化表，旺衰只取月建/日辰/动爻对用神的简化生克加权。',
-    '旬空、月破、暗动已按京房/火珠林通例标注（见 liuyao-enhance.js，各派对其应期等细则有异）；飞伏、卦身、三合、进退神、应期等细则仍未纳入；同一卦象不同流派可有不同结论。',
+    '旬空、月破、暗动已按京房/火珠林通例标注（见 liuyao-enhance.js）；伏神/飞神在用神不上卦时按京房八宫通例取本宫纯卦对应爻（见 liuyao-fushen.js），各派对其应期细则有异；卦身、三合、进退神、应期等细则仍未纳入；同一卦象不同流派可有不同结论。',
     '所有吉凶倾向与建议仅供文化理解与结构化思考参考，不作实战依据；不可用于医疗、投资、婚姻、法律、工程安全等现实决策。原文待考，不编页码，不宣称权威。',
   ].join('');
 }
@@ -278,8 +279,8 @@ function scoreYongShen(pan, yongRule, tables) {
   const primary = yongRule.primary;
   const yaoIdx = primary === '世爻' ? pan.shiYing.shi - 1 : pan.naJia.findIndex((x) => x.liuQin === primary);
   if (yaoIdx < 0) {
-    return { found: false, yao: 0, score: -1, level: '用神不上卦（简化表未含伏神，按力弱处理）',
-      month: '', day: '', moving: [], reasons: ['卦中未见该六亲用神；完整六爻有伏神之法，本简化版未纳入。'] };
+    return { found: false, yao: 0, score: -1, level: '用神不上卦（取本宫伏神另见）',
+      month: '', day: '', moving: [], reasons: ['卦中未见该六亲用神；已按京房八宫通例尝试取本宫伏神（见 yongShen.fushen），伏神力度须参飞神生克与日月。'] };
   }
   const yao = pan.naJia[yaoIdx];
   const el = ZHI_EL[yao.zhi];
@@ -480,17 +481,27 @@ export function cast(ctx = {}) {
   // 用神与判断
   const yongRule = pickYongShen(c.question, tables);
   const yongScore = scoreYongShen(pan, yongRule, tables);
+  // 用神不上卦 → 取本宫伏神（主流软件标配；位置由八宫纯卦严格推出）
+  let fushen = null;
+  if (!yongScore.found) {
+    try { fushen = fushenOfEngine(pan.gong, yongRule.primary, naJia, tables); } catch (e) { /* 数据表不全时跳过 */ }
+  }
   const sy = shiYingRelation(pan);
   const verdict = overallVerdict(yongScore, sy, pan);
   const yongShen = {
     name: yongRule.primary,
     yao: yongScore.yao,
     verdict: `${yongScore.level}（简化评分 ${yongScore.score > 0 ? '+' : ''}${yongScore.score}）`,
+    fushen: fushen || null,
   };
+  if (fushen) {
+    yongShen.verdict = `用神不上卦，伏神第${fushen.fuYao}爻「${fushen.fuLiuQin}·${fushen.fuZhi}」（飞神「${fushen.feiLiuQin || '—'}·${fushen.feiZhi || '—'}」，${fushen.relation}）`;
+  }
   const detail = {
     text: buildDetail(pan, yongRule, yongScore, sy, verdict),
     reason: [
       `用神取法：${yongRule.note}`,
+      ...(fushen ? [`伏神：${fushen.note}`] : []),
       `旺衰依据：${yongScore.reasons.join('；')}`,
       `世应依据：${sy.text}`,
       `动爻依据：${dongSummary(pan)}`,
