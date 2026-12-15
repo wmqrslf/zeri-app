@@ -12064,6 +12064,19 @@ function bindEvents() {
   // 分组抽屉：每个视图 topbar 注入「目录」按钮，点击展开
   $$('.view .topbar').forEach((bar) => {
     if (bar.querySelector('.nav-trigger')) return;
+    // 非首页视图：在目录按钮前注入「返回主页面」（⌂），一键回日历首页
+    const view = bar.closest('.view');
+    if (view && view.dataset.view !== 'calendar') {
+      const home = document.createElement('button');
+      home.type = 'button';
+      home.className = 'icon-btn home-trigger';
+      home.setAttribute('aria-label', '返回主页面');
+      home.title = '返回主页面';
+      home.textContent = '⌂';
+      home.addEventListener('click', () => navigate('calendar'));
+      const first0 = bar.firstElementChild;
+      if (first0) bar.insertBefore(home, first0); else bar.appendChild(home);
+    }
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'icon-btn nav-trigger';

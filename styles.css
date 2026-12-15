@@ -171,6 +171,7 @@ button { cursor: pointer; }
   place-items: center;
 }
 .icon-btn:active { transform: scale(.94); }
+.icon-btn.home-trigger { color: var(--accent); border-color: var(--accent); margin-right: 4px; }
 .link-btn {
   border: 0; background: none; padding: 2px 4px;
   color: var(--accent); font-size: 13px;
