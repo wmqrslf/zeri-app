@@ -3,7 +3,7 @@
  * 反支、上朔、人神所在日等通用禁忌提示。民俗文化层，起例各书有异。
  */
 
-import { GAN, ZHI } from './calendar.js';
+import { GAN, ZHI, lunarFromDate } from './calendar.js';
 import { jdn, dateFromJdn, solarTermsByMode } from './astro.js';
 
 function dayGz(y, m, d) {
@@ -23,7 +23,7 @@ export function fanZhi(y, m, d) {
     name: '反支', isHit: isFan, group, days: `${group}日一反支`,
     verdict: isFan ? '凶' : '中性',
     note: isFan ? `本月${ZHI[zi]}朔，${group}日一反支，今日值反支，传统忌上表章、陈词讼。` : `本月${ZHI[zi]}朔，${group}日一反支，今日不值。`,
-    source: '反支起例（传统通例，各书有异，原文待考）'
+    source: '《协纪辨方书》卷十·所忌·反支（流芳阁点校本：子丑朔六日、寅卯朔五日、辰巳朔四日、午未朔三日、申酉朔二日、戌亥朔一日；忌陈词讼、上表章）'
   };
 }
 
@@ -53,16 +53,24 @@ const RENSHEN_GAN = { '甲': '头', '乙': '项', '丙': '肩背', '丁': '胸�
 const RENSHEN_ZHI = { '子': '目', '丑': '耳', '寅': '胸', '卯': '鼻', '辰': '腰', '巳': '手', '午': '心腹', '未': '足', '申': '头', '酉': '背', '戌': '头', '亥': '项' };
 const RENSHEN_HOUR = { '子': '踝', '丑': '头', '寅': '耳', '卯': '面', '辰': '项', '巳': '乳', '午': '胸', '未': '腹', '申': '心', '酉': '膝', '戌': '腰', '亥': '股' };
 export function renShen(y, m, d) {
-  const lunarApprox = d; // 简化：以公历日代农历日（正式应按农历，标注）
-  const idx = (lunarApprox - 1) % RENSHEN_DAYS.length;
+  // 人神逐日表按「农历初一至三十」（卷三十五附录），故用历法引擎取农历日；
+  // 取不到时回落公历日并如实标注，不臆断。
+  let lunarDay = null, lunarCN = '';
+  try {
+    const lm = lunarFromDate(Number(y), Number(m), Number(d));
+    if (lm && Number.isInteger(lm.day)) { lunarDay = lm.day; lunarCN = lm.dayCN || ''; }
+  } catch (e) { /* 历法异常时回落公历日 */ }
+  const isLunar = lunarDay != null;
+  const dayNo = isLunar ? lunarDay : Number(d);
+  const idx = (dayNo - 1) % RENSHEN_DAYS.length;
   const gz = dayGz(y, m, d);
   const gan = GAN[gz.gi], zhi = ZHI[gz.zi];
   /* 需要时辰时另调 renShenHour */
   return {
-    name: '人神所在', position: RENSHEN_DAYS[idx], day: lunarApprox,
+    name: '人神所在', position: RENSHEN_DAYS[idx], day: dayNo, lunarDay: isLunar ? dayNo : null, lunarCN,
     ganPosition: RENSHEN_GAN[gan], zhiPosition: RENSHEN_ZHI[zhi], gan, zhi,
     verdict: '中性',
-    note: `俗谓此日人神在「${RENSHEN_DAYS[idx]}」，日干${gan}人神在${RENSHEN_GAN[gan]}、日支${zhi}在${RENSHEN_ZHI[zhi]}，传统忌针灸、手术伤及其处。（逐日简化以公历日代农历日）`,
+    note: `俗谓${isLunar ? '农历' + (lunarCN || dayNo) : '公历' + dayNo + '日（农历换算失败，以此日代）'}人神在「${RENSHEN_DAYS[idx]}」，日干${gan}人神在${RENSHEN_GAN[gan]}、日支${zhi}在${RENSHEN_ZHI[zhi]}，传统忌针灸、手术伤及其处。`,
     source: '《协纪辨方书》卷三十五·附录·逐日/十干十二支人神所在（四库全书本）'
   };
 }
