@@ -30,6 +30,7 @@
 import { dayGanzhiIndex, ganzhiMonthIndex, GAN, ZHI } from './calendar.js';
 import { annotateYaos as enhanceAnnotateYaos } from './liuyao-enhance.js';
 import { fushenOf as fushenOfEngine } from './liuyao-fushen.js';
+import { guaShenOf as guaShenOfEngine } from './gua-shen.js';
 
 /** 模块默认数据表（loadTables 注入）；为 null 时用内嵌 FALLBACK */
 let DEFAULT_TABLES = null;
@@ -478,6 +479,12 @@ export function cast(ctx = {}) {
     date: dateStr,
   };
 
+  // 卦身（卜筮正宗第二篇逐卦定例）：前端可传 guaShenTable 注入；无表则不显示、不臆补
+  let guaShen = null;
+  if (c.guaShenTable) {
+    try { guaShen = guaShenOfEngine(guInfo.name, c.guaShenTable); } catch (e) { /* 表缺失时跳过 */ }
+  }
+
   // 用神与判断
   const yongRule = pickYongShen(c.question, tables);
   const yongScore = scoreYongShen(pan, yongRule, tables);
@@ -527,6 +534,7 @@ export function cast(ctx = {}) {
     dayGan, dayZhi, monthZhi,
     gong: guInfo.gong, gongElement: guInfo.element, guaType: guInfo.type,
     yaoState: pan.yaoState,
+    guaShen,
     detail,
     timeline,
     note: notes.join(' '),

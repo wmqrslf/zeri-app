@@ -209,7 +209,7 @@ const state = {
 };
 
 const DATA = { affairs: [], shenshaDefs: [], packs: [], missing: [], yiji: { jianshu: [], xiu: [], huangdao: [], shichen: [] }, hourTable: null, jiuxingTables: null };
-const ENGINE = { ZR: null, Shensha: null, ShenshaDetail: null, RuleEngine: null, Hunyin: null, HunyinSchools: null, CalendarModes: null, QimenMethods: null, Compass: null, Shichen: null, Yiji: null, Fangwei: null, Yuejiang: null, Qizheng: null, QizhengApp: null, ScoreEnhance: null, Fenjin: null, Zaozang: null, Bulong: null, Master: null, Taiyang: null, Kege: null, Zaoming: null, Ephemeris: null, Report: null, Recommend: null, Qimen: null, Xuankong: null, Wuhuang: null, Applicability: null, Duanyu: null, Huangli: null, Longshui: null, Liuren: null, LiurenJingduan: null, Taiyi: null, Cases: null, Auditor: null, Dashboard: null, Plugins: null, Exporter: null, ICS: null, Backup: null, Explanation: null, Document: null, MultiChart: null, Yingqi: null, Tiaohou: null, KesiDiagnosis: null, RiskAudit: null, ExecutionGuide: null, PlainTerms: null, Canonical: null, AnnualCustoms: null, Sunrise: null, GeneralTaboo: null, Youshen: null, HourTable: null, Suishen: null, Chunniu: null, ShichenJiuxing: null, RishenTable: null, QiliAtlas: null, Classics: null, KeArchive: null, Knowledge: null, Dahui: null, Yanjian: null, Guiren: null, Xiuzao: null, RiBiao: null, Tianke: null, Zhisha: null, Wangxiang: null, Hongfan: null, Minggua: null, YouNian: null, NajiaSanhe: null, CompassSensorMath: null, YingqiPrecision: null, HunyinTiming: null, AnnualOverview: null, ZaofuGods: null, Xiaoliuren: null, ScenarioForecast: null, DateScreener: null, CalendarHeatmap: null, MultiAffair: null, LunarConvert: null, WeddingSchedule: null, DecisionAdvisor: null, Ziwei: null, Liuyao: null, Naming: null, Dream: null, Meihua: null, ThreeNeedles: null, ready: false, error: null };
+const ENGINE = { ZR: null, Shensha: null, ShenshaDetail: null, RuleEngine: null, Hunyin: null, HunyinSchools: null, CalendarModes: null, QimenMethods: null, Compass: null, Shichen: null, Yiji: null, Fangwei: null, Yuejiang: null, Qizheng: null, QizhengApp: null, ScoreEnhance: null, Fenjin: null, Zaozang: null, Bulong: null, Master: null, Taiyang: null, Kege: null, Zaoming: null, Ephemeris: null, Report: null, Recommend: null, Qimen: null, Xuankong: null, Wuhuang: null, Applicability: null, Duanyu: null, Huangli: null, Longshui: null, Liuren: null, LiurenJingduan: null, Taiyi: null, Cases: null, Auditor: null, Dashboard: null, Plugins: null, Exporter: null, ICS: null, Backup: null, Explanation: null, Document: null, MultiChart: null, Yingqi: null, Tiaohou: null, KesiDiagnosis: null, RiskAudit: null, ExecutionGuide: null, PlainTerms: null, Canonical: null, AnnualCustoms: null, Sunrise: null, GeneralTaboo: null, Youshen: null, HourTable: null, Suishen: null, Chunniu: null, ShichenJiuxing: null, RishenTable: null, QiliAtlas: null, Classics: null, KeArchive: null, Knowledge: null, Dahui: null, Yanjian: null, Guiren: null, Xiuzao: null, RiBiao: null, Tianke: null, Zhisha: null, Wangxiang: null, Hongfan: null, Minggua: null, YouNian: null, NajiaSanhe: null, CompassSensorMath: null, YingqiPrecision: null, HunyinTiming: null, AnnualOverview: null, ZaofuGods: null, Xiaoliuren: null, ScenarioForecast: null, DateScreener: null, CalendarHeatmap: null, MultiAffair: null, LunarConvert: null, WeddingSchedule: null, DecisionAdvisor: null, Ziwei: null, Liuyao: null, Naming: null, Dream: null, Meihua: null, ThreeNeedles: null, Yancuo: null, LiuyaoEnhance: null, LiuyaoFushen: null, LiuyaoFushenDetail: null, GuaShen: null, ready: false, error: null };
 
 const PACK_SOURCES = [
   { id: 'xieji', name: '协纪辩方书', file: 'data/rule-packs/xieji.json' },
@@ -482,6 +482,12 @@ async function loadEngine() {
         ENGINE.Meihua = mod.Meihua || null;
         // 罗盘三针（正针定向/中针格龙/缝针消砂纳水）引擎；缺失时 UI 走优雅降级
         ENGINE.ThreeNeedles = mod.ThreeNeedles || null;
+        // 2026-12 新增纯函数引擎（厌建阴错阳错、六爻主流标配补强、卦身）
+        ENGINE.Yancuo = mod.Yancuo || null;
+        ENGINE.LiuyaoEnhance = mod.LiuyaoEnhance || null;
+        ENGINE.LiuyaoFushen = mod.LiuyaoFushen || null;
+        ENGINE.LiuyaoFushenDetail = mod.LiuyaoFushenDetail || null;
+        ENGINE.GuaShen = mod.GuaShen || null;
         if (ENGINE.Document && typeof ENGINE.Document.loadTables === 'function' && DATA.documentTables) {
           try { ENGINE.Document.loadTables(DATA.documentTables); } catch (e) { console.warn('文书模板注入失败', e); }
         }
@@ -533,7 +539,7 @@ function prefetchDataFiles() {
     'data/guiren-tables.json','data/xiuzao-tables.json','data/tianke-tables.json',
     'data/zhisha-tables.json','data/minggua-tables.json','data/kb-index.json',
     'data/classics-corpus.json','data/classics-full.json','data/zaofu-gods-raw.json',
-    'data/yanjian-tables.json','data/dahui-tables.json'
+    'data/yanjian-tables.json','data/dahui-tables.json','data/gua-shen-table.json'
   ];
   for (const f of files) {
     try { void fetchJson(f).catch(() => {}); } catch (e) { /* 点火失败由正式 await 处兜底 */ }
@@ -563,6 +569,7 @@ async function loadData() {
   DATA.mingguaTables = null;
   DATA.ziweiTables = null;
   DATA.liuyaoTables = null;
+  DATA.guaShenTable = null;
 
   try {
     const a = await fetchJson('data/affairs.json');
@@ -713,6 +720,11 @@ async function loadData() {
       catch (e) { console.warn('六爻数据表注入失败', e); }
     }
   } catch (e) { DATA.liuyaoTables = null; }
+  // 卦身逐卦表（卜筮正宗第二篇）→ 注入 GuaShen 引擎
+  try {
+    DATA.guaShenTable = await fetchJson('data/gua-shen-table.json');
+    if (ENGINE.GuaShen && typeof ENGINE.GuaShen.loadData === 'function') ENGINE.GuaShen.loadData(DATA.guaShenTable);
+  } catch (e) { DATA.guaShenTable = null; }
   // 阶段二三模块数据表：起名五格/字表、梦境意象表、梅花卦表 → 注入各自引擎；
   // 缺失时相关视图显示占位或由引擎内嵌回退表兜底，不影响其余功能。
   try {
@@ -11312,7 +11324,7 @@ function runLiuyao() {
   const selected = $$('.ly-yao').map((s) => s.value);
   const lines = selected.every((v) => !v) ? undefined : selected;
   try {
-    const pan = ENGINE.Liuyao.cast({ question, date, ...(lines ? { lines } : {}) });
+    const pan = ENGINE.Liuyao.cast({ question, date, ...(lines ? { lines } : {}), ...(DATA.guaShenTable ? { guaShenTable: DATA.guaShenTable } : {}) });
     state.ui.liuyaoLast = pan;
     state.ui.liuyaoInterpret = null;
     renderLiuyaoResult();
