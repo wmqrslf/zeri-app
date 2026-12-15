@@ -4103,6 +4103,8 @@ div.hy-timing-card .hy-timing-card__head::after { content: none; }
 .ly-table th { background: var(--bg-soft); color: var(--ink-2); font-weight: 600; font-family: var(--font-serif); }
 .ly-table tr[data-dong="1"] { background: var(--cinnabar-soft); }
 .ly-table tr[data-shi="1"] td:first-child { color: var(--cinnabar); font-weight: 700; }
+.ly-ystat { display: inline-block; margin: 1px 2px; padding: 1px 5px; border-radius: 999px; font-size: 10px; border: 1px solid var(--line); background: var(--card-2); color: var(--ink-2); }
+.ly-ystat--none { color: var(--ink-3); }
 .ly-section { margin-top: 12px; }
 .ly-section h4 { margin: 0 0 6px; font-family: var(--font-serif); color: var(--accent); font-size: 14px; }
 .ly-section p { margin: 0 0 6px; font-size: 13px; line-height: 1.75; color: var(--ink-2); }

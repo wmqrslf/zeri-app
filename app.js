@@ -11429,6 +11429,21 @@ function renderLiuyaoResult() {
   const $b = $('#liuyaoBoundary');
   if ($b) $b.textContent = p.boundary || '';
   const gu = p.gu || {}, bian = p.bianGua || {}, sy = p.shiYing || {};
+  // 爻级状态标签：旬空/月破/暗动（enhance）+ 进退神 + 卦身 + 伏神，主流六爻软件标配
+  const jinMap = new Map((p.jinTui || []).map((x) => [Number(x.yao), x]));
+  const gsEntries = (p.guaShen && p.guaShen.entries) || [];
+  const fu = p.yongShen && p.yongShen.fushen;
+  const stateTags = (n) => {
+    const tags = [];
+    if (n.kong) tags.push('旬空');
+    if (n.po) tags.push('月破');
+    if (n.anDong) tags.push('暗动');
+    const jt = jinMap.get(Number(n.yao));
+    if (jt) tags.push(jt.type);
+    if (gsEntries.some((g) => Number(g.yao) === Number(n.yao))) tags.push(g.fu ? '伏卦身' : '卦身');
+    if (fu && Number(fu.fuYao) === Number(n.yao)) tags.push('伏神');
+    return tags.length ? tags.map((t) => `<span class="ly-ystat">${esc(t)}</span>`).join('') : '<span class="ly-ystat--none">—</span>';
+  };
   const rows = (p.naJia || []).map((n) => {
     const dong = n.dong ? '1' : '0';
     const shi = Number(sy.shi) === Number(n.yao) ? '1' : '0';
@@ -11436,7 +11451,8 @@ function renderLiuyaoResult() {
     return `<tr data-dong="${dong}" data-shi="${shi}">` +
       `<td>${n.yao}${shi === '1' ? ' 世' : (ying === '1' ? ' 应' : '')}</td>` +
       `<td>${esc(n.liuQin || '')}</td><td>${esc(n.zhi || '')}</td>` +
-      `<td>${esc(n.liuShen || '')}</td><td>${dong === '1' ? '动' : '静'}</td></tr>`;
+      `<td>${esc(n.liuShen || '')}</td><td>${dong === '1' ? '动' : '静'}</td>` +
+      `<td>${stateTags(n)}</td></tr>`;
   }).join('');
   const timeline = p.timeline || {};
   const tl = ['start', 'develop', 'turn', 'result'].map((k) => {
@@ -11458,7 +11474,7 @@ function renderLiuyaoResult() {
       `<span class="ly-tag">${esc(p.verdict || '')}</span></div>` +
     (p.gu && p.gu.changing && p.gu.changing.length ? `<p class="hint" style="margin-top:0">动爻：第 ${esc(p.gu.changing.join('、'))} 爻</p>` : '') +
     `<div class="ly-section"><h4>用神</h4><p>${esc(p.yongShen ? p.yongShen.name + '（' + p.yongShen.verdict + '）' : '—')}</p></div>` +
-    `<div class="ly-section"><h4>六亲表</h4><table class="ly-table"><thead><tr><th>爻</th><th>六亲</th><th>地支</th><th>六神</th><th>动静</th></tr></thead><tbody>${rows}</tbody></table></div>` +
+    `<div class="ly-section"><h4>六亲表 <small>含旬空/月破/暗动/进退/卦身/伏神</small></h4><table class="ly-table"><thead><tr><th>爻</th><th>六亲</th><th>地支</th><th>六神</th><th>动静</th><th>状态</th></tr></thead><tbody>${rows}</tbody></table></div>` +
     (p.detail && p.detail.text ? `<div class="ly-section"><h4>排盘详解</h4><p>${esc(p.detail.text)}</p></div>` : '') +
     (reason.length ? `<div class="ly-section"><h4>判断依据</h4><ul>${reason.map((r) => `<li>${esc(r)}</li>`).join('')}</ul></div>` : '') +
     (tl ? `<div class="ly-section"><h4>事态时间线</h4><ol>${tl}</ol></div>` : '') +
