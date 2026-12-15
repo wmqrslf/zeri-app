@@ -121,15 +121,17 @@ export function mapKeShi(liurenKeShiName, pan) {
       const onlyKe = ke && !zei;
       let course = '元首';
       let confidence = '中';
-      let note = '元首/重审细分须看四课上下关系，本模块以 liuren 课式名为索引（贼克→元首），精确细分待考。';
+      let note = '四课克贼关系不唯一，元首/重审细分须并看涉害，按通例暂归元首。';
+      // 《六壬大全》卷七：一上克下（余课无克）为元首、一下贼上（余课无克）为重审——
+      // pan._keRelations 已逐课标注贼/克，此即典籍原规则，可直接判、升为高置信。
       if (onlyZe) {
         course = '重审';
-        confidence = '低';
-        note = 'pan._keRelations 仅见「下贼上」，据《六壬大全》「一下贼上为重审」暂判重审；但 liuren 课式名为「贼克」未细分，元首/重审精确细分须看四课上下关系，本模块以 liuren 课式名为索引，精确细分待考。';
+        confidence = '高';
+        note = 'pan._keRelations 仅见「下贼上」，据《六壬大全》卷七「一下贼上、余课无克为重审」判重审。';
       } else if (onlyKe) {
         course = '元首';
-        confidence = '低';
-        note = 'pan._keRelations 仅见「上克下」，据《六壬大全》「一上克下为元首」暂判元首；但 liuren 课式名为「贼克」未细分，元首/重审精确细分须看四课上下关系，本模块以 liuren 课式名为索引，精确细分待考。';
+        confidence = '高';
+        note = 'pan._keRelations 仅见「上克下」，据《六壬大全》卷七「一上克下、余课无克为元首」判元首。';
       }
       return { course, confidence, note };
     }

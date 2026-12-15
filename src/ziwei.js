@@ -1,3 +1,5 @@
+import { patternsOf as ziweiPatternsOf } from './ziwei-patterns.js';
+
 /**
  * ziwei.js — 紫微斗数核心排盘引擎（务实简化版，十四主星 + 十二宫，纯函数无 DOM 依赖）
  *
@@ -260,11 +262,14 @@ export async function paipan(ctx = {}) {
   }
   const lm = Math.max(1, Math.min(12, Math.round(lunar.month)));
   const mingIdx = mingGongIndex(lm, hour);
-  // 命宫干支纳音定五行局（简化：以命宫地支配当年天干取纳音，流派有异）
+  // 命宫天干按五虎遁起（据 calendar.js 同例）：甲己丙寅、乙庚戊寅、丙辛庚寅、丁壬壬寅、戊癸甲寅，
+  // 自寅宫顺数至命宫地支得命宫干。命宫干支纳音定五行局（取代旧「年干直接配命宫支」的简化口径）。
   const yearGanIdx = mod(lunar.year - 4, 10);
+  const yinGanIdx = mod((yearGanIdx % 5) * 2 + 2, 10); // 寅宫天干（五虎遁）
+  const mingGanIdx = mod(yinGanIdx + mod(mingIdx - 2, 12), 10);
   let gzIdx = 0;
   for (let i = 0; i < 60; i++) {
-    if (i % 10 === yearGanIdx && i % 12 === mingIdx) { gzIdx = i; break; }
+    if (i % 10 === mingGanIdx && i % 12 === mingIdx) { gzIdx = i; break; }
   }
   const juName = wuxingJuFromGanzhi(gzIdx);
   const juNum = TABLES.wuxingJu[juName].number;
@@ -302,8 +307,15 @@ export async function paipan(ctx = {}) {
     const zhi = ZHI[mod(mingIdx + i, 12)];
     const mainStars = starList.filter((s) => s.zhi === zhi).map((s) => s.name);
     const v = palaceVerdict(mainStars);
+    // 三方四正会照：本宫 + 对宫（+6）+ 三合二宫（+4/+8），据《斗数骨髓赋》「三方四正」通例
+    const huiIdx = [0, 4, 6, 8].map((d) => mod(i + d, 12));
+    const huiStars = [...new Set(huiIdx.flatMap((j) => {
+      const hz = ZHI[mod(mingIdx + j, 12)];
+      return starList.filter((s) => s.zhi === hz).map((s) => s.name);
+    }))];
     return {
       name, zhi, mainStars, verdict: v.verdict,
+      huiStars,
       note: `${TABLES.palaces[name].meaning}。${v.note}`
     };
   });
@@ -315,6 +327,15 @@ export async function paipan(ctx = {}) {
     '《玄微论》云「要看得垣失垣，专论入庙失庙」，吉凶须合三方四正与运限参看，' +
     '「凶不皆凶，吉无纯吉」（《增补太微赋》），不可执一星定论。' + BOUNDARY;
 
+  // 主星格局（《斗数骨髓赋》原文）：格局对象是本盘，年干取生年天干
+  let patterns = [];
+  try {
+    patterns = ziweiPatternsOf(
+      { mingGong: { zhi: mingZhi }, palaces, stars: starList },
+      GAN[yearGanIdx]
+    ) || [];
+  } catch (e) { /* 格局判定失败不影响排盘 */ }
+
   return {
     lunar: { year: lunar.year, month: lm, day: lunar.day, hour, isLeap: Boolean(lunar.isLeap) },
     name: ctx.name || '',
@@ -324,6 +345,7 @@ export async function paipan(ctx = {}) {
       name, system, gong, zhi, ...(brightness ? { brightness } : {}), nature
     })),
     palaces,
+    patterns,
     summary,
     source: SOURCE,
     boundary: BOUNDARY

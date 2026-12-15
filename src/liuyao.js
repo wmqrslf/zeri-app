@@ -32,6 +32,7 @@ import { annotateYaos as enhanceAnnotateYaos } from './liuyao-enhance.js';
 import { fushenOf as fushenOfEngine } from './liuyao-fushen.js';
 import { guaShenOf as guaShenOfEngine } from './gua-shen.js';
 import { annotateJinTui as annotateJinTuiEngine } from './liuyao-jin-tui.js';
+import { relationsOf as relationsOfEngine, annotateRelations as annotateRelationsEngine } from './liuyao-yongshen-relations.js';
 
 /** 模块默认数据表（loadTables 注入）；为 null 时用内嵌 FALLBACK */
 let DEFAULT_TABLES = null;
@@ -535,12 +536,23 @@ export function cast(ctx = {}) {
   if (fushen) {
     yongShen.verdict = `用神不上卦，伏神第${fushen.fuYao}爻「${fushen.fuLiuQin}·${fushen.fuZhi}」（飞神「${fushen.feiLiuQin || '—'}·${fushen.feiZhi || '—'}」，${fushen.relationDetail || fushen.relation}）`;
   }
+  // 元神/忌神/仇神 + 四时旺相（《卜筮正宗》章第九/四时旺相章），主流软件标配
+  let relations = null, relYaos = [];
+  try {
+    const yYao = yongScore.found ? naJia[yongScore.yao - 1] : (fushen ? { zhi: fushen.fuZhi } : null);
+    const yEl = yYao && ZHI_EL[String(yYao.zhi || '').charAt(0)];
+    relations = relationsOfEngine(yEl, monthZhi);
+    relYaos = annotateRelationsEngine(naJia, relations);
+  } catch (e) { /* 关系标注失败不影响主结果 */ }
+  yongShen.relations = relations;
+  yongShen.relationYaos = relYaos;
   const detail = {
     text: buildDetail(pan, yongRule, yongScore, sy, verdict),
     reason: [
       `用神取法：${yongRule.note}`,
       ...(fushen ? [`伏神：${fushen.note}`] : []),
       `旺衰依据：${yongScore.reasons.join('；')}`,
+      ...(relations && relations.known ? [`元忌仇与旺相：${relations.note}。`] : []),
       `世应依据：${sy.text}`,
       `动爻依据：${dongSummary(pan)}`,
       ...(jinTui.length ? [`动化进退：${jinTui.map((x) => `第${x.yao}爻${x.from}化${x.to}为${x.type}`).join('；')}（只标进退之象，不替吉凶，各派应期细则有异）。`] : []),

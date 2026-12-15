@@ -86,6 +86,10 @@ function yinyangOfGan(gan, t) {
   const row = t && Array.isArray(t.tiangan) && t.tiangan.find((x) => x && x.gan === gan);
   return (row && row.yinyang) || '';
 }
+/** 地支阴阳：《协纪》点校本「子寅辰午申戌六阳辰」，余为阴；用于比用（上神阴阳与日干比和） */
+function yinyangOfZhi(zhi) {
+  return ['子','寅','辰','午','申','戌'].includes(String(zhi || '').charAt(0)) ? '阳' : '阴';
+}
 /** 地支上下神关系：上克下为「克」，下克上为「贼」，无克返回 null */
 function keRelation(up, down, t) {
   const u = wuxingOfZhi(up, t);
@@ -211,7 +215,7 @@ export function paipan(opts, tables) {
   const pick = (arr) => {
     if (!arr.length) return null;
     if (arr.length === 1) return arr[0];
-    const bi = arr.find((x) => yinyangOfGan(x.ke[0], t) === dayYY && dayYY);
+    const bi = arr.find((x) => yinyangOfZhi(x.ke[0]) === dayYY && dayYY);
     if (bi) return bi; // 比用（简化）
     return arr[0];     // 涉害（简化：取第一处）
   };
@@ -228,9 +232,9 @@ export function paipan(opts, tables) {
   } else if (chosen) {
     chu1 = chosen.ke[0];
     if (chosen.rel === '贼') {
-      keShiName = zei.length > 1 ? (zei.some((x) => yinyangOfGan(x.ke[0], t) === dayYY && dayYY) ? '比用' : '涉害') : '贼克';
+      keShiName = zei.length > 1 ? (zei.some((x) => yinyangOfZhi(x.ke[0]) === dayYY && dayYY) ? '比用' : '涉害') : '贼克';
     } else {
-      keShiName = ke.length > 1 ? (ke.some((x) => yinyangOfGan(x.ke[0], t) === dayYY && dayYY) ? '比用' : '涉害') : '贼克';
+      keShiName = ke.length > 1 ? (ke.some((x) => yinyangOfZhi(x.ke[0]) === dayYY && dayYY) ? '比用' : '涉害') : '贼克';
     }
     quYongBasis = `取第${chosen.i}课${chosen.rel === '贼' ? '（下克上为贼，先贼后克）' : '（上克下为克）'}上神「${chu1}」为初传`;
   } else {
