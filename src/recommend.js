@@ -166,16 +166,30 @@ export function recommendDates(deps, ctx) {
  * @param ctx {dates:string[], affairName, zuoshan, mingZhi, tables, options}
  */
 export function compareDates(deps, ctx = {}) {
-  const { dates = [], affairName = '', zuoshan, mingZhi, tables = {}, options = {} } = ctx;
+  const { dates = [], affairName = '', zuoshan, mingZhi, tables = {}, options = {}, baseScores } = ctx;
   const list = Array.isArray(dates) ? dates.slice(0, 5) : [];
   if (list.length < 2) return { rows: [], best: null, note: '请至少选择两个日期进行对比。' };
+  // 一致性口径：若前端传入候选卡片的 date-screener 评分（baseScores），
+  // 则 day 级 score/verdict/best 一律以它为准，避免同一天两处结论冲突；
+  // Recommend 的维度分解仅作「调权参考」，不改变最终结论（用户标准：结果一致、判词可异）。
+  const base = baseScores && typeof baseScores === 'object' ? baseScores : null;
   const rows = [];
   for (const ds of list) {
     try {
       const dayInfo = deps.zr.fromSolar(+ds.slice(0, 4), +ds.slice(5, 7), +ds.slice(8, 10));
       const ss = deps.zr.shensha(dayInfo);
       const r = scoreDay(deps, { ...ctx, dayInfo, shenshaList: ss, options });
-      rows.push({ date: ds, score: r.score, verdict: r.verdict, fatal: r.fatal, ganzhi: r.ganzhi, lunar: r.lunar, dimensions: r.parts.map((p) => ({ key: p.key, label: p.label, score: p.score, weighted: Math.round(p.score * p.weight * 10) / 10, weight: p.weight, verdict: p.verdict, note: p.note })) });
+      const b = base && base[ds];
+      const useBase = b && Number.isFinite(Number(b.score));
+      rows.push({
+        date: ds,
+        score: useBase ? Number(b.score) : r.score,
+        verdict: useBase ? (b.grade || b.verdict || r.verdict) : r.verdict,
+        fatal: useBase ? !!b.veto : r.fatal,
+        ganzhi: r.ganzhi, lunar: r.lunar,
+        dimsScore: r.score, dimsVerdict: r.verdict,
+        dimensions: r.parts.map((p) => ({ key: p.key, label: p.label, score: p.score, weighted: Math.round(p.score * p.weight * 10) / 10, weight: p.weight, verdict: p.verdict, note: p.note }))
+      });
     } catch (e) { /* 跳过无效日期 */ }
   }
   const candidates = rows.filter((r) => !r.fatal).sort((a, b) => b.score - a.score);
@@ -183,7 +197,9 @@ export function compareDates(deps, ctx = {}) {
   return {
     dates: list, affairName, zuoshan,
     rows, best,
-    note: '逐维对比展示各候选日的维度得分（含用户权重）；最优项为加权总分最高者。算法辅助比较，不替师承裁决，民俗文化层不构成现实决策依据。'
+    note: base
+      ? '本表结论（评分/等级/最优）与候选卡片一致，取自 date-screener 规则包综合分；下方维度分解含您的权重，仅作调权参考（流派/权重差异只影响判词，不改变结论）。民俗文化层，不构成现实决策依据。'
+      : '逐维对比展示各候选日的维度得分（含用户权重）；最优项为加权总分最高者。算法辅助比较，不替师承裁决，民俗文化层不构成现实决策依据。'
   };
 }
 

@@ -3893,6 +3893,9 @@ function runCompare() {
     result = R.compareDates(deps, {
       dates, affairName: affairTxt, tables,
       options: { recWeights: engineRecWeights() },
+      // 结论一致性：day 级评分/等级/最优一律沿用候选卡片的 date-screener 结果，
+      // 只把 Recommend 的维度分解当调权参考，避免同一天两处结论冲突。
+      baseScores: Object.fromEntries((state.cache.results || []).map((x) => [x.date, { score: x.score, grade: x.grade, verdict: x.grade, veto: /忌|凶/.test(String(x.grade || '')) }]))
     });
   } catch (e) {
     console.warn('多方案对比失败', e);
@@ -3927,13 +3930,13 @@ function runCompare() {
       html += `<td class="${isBest ? 'is-best' : ''}">` +
         `<span class="compare-cell__verdict tag ${verdictCls(cell.verdict)}">${esc(cell.verdict || '—')}</span>` +
         `<span class="compare-cell__score">${esc(cell.score ?? '')} 分` +
-        (cell.weighted != null ? ` · 加权 ${esc(cell.weighted)}` : '') + `</span></td>`;
+        (cell.weighted != null ? ` · 调权 ${esc(cell.weighted)}` : '') + `</span></td>`;
     });
     html += `</tr>`;
   });
   html += `</tbody></table></div>`;
   if (result.note) html += `<p class="compare-view__note">${esc(result.note)}</p>`;
-  html += `<p class="compare-view__note">口径说明：本表依次为「智能推荐加权分」（62 基准 + 各维度分×您的权重）与「规则包综合分」（候选卡片显示），二者算法与量纲不同，故同一天的数值与排名可能不一致；本表仅按本表加权分排序择优，不替您裁决。</p>`;
+  html += `<p class="compare-view__note">口径已统一：表头的评分/等级/★最优与候选卡片一致（规则包综合分）；下方维度分解含您的权重，标为「调权分」，仅作微调参考，不改变结论。同一对象结论一致，流派/权重差异只体现为近似判词。</p>`;
   if (best) html += `<div class="compare-summary">综合最优：<strong>${esc(shortDate(best))}</strong>（${esc(best)}）。多维度加权辅助比较，不替师承裁决。</div>`;
 
   view.hidden = false;
