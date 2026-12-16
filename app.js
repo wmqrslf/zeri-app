@@ -3840,7 +3840,20 @@ function runTaiyi() {
     if (badge) badge.textContent = '排盘失败';
     return;
   }
+  let taiyiPlainHtml = '';
+  try {
+    const PR = ENGINE.PlainReading;
+    if (PR && typeof PR.taiyiReading === 'function') {
+      const rd = PR.taiyiReading(pan);
+      if (rd && rd.known) {
+        taiyiPlainHtml = `<div class="plain-reading"><div class="plain-reading__headline">${esc(rd.headline)}</div>` +
+          `<p class="plain-reading__plain">${esc(rd.plain)}</p>` +
+          (rd.actions && rd.actions.length ? `<ul class="plain-reading__actions">${rd.actions.map(a=>`<li>${esc(a)}</li>`).join('')}</ul>` : '') + `</div>`;
+      }
+    }
+  } catch (e) { /* 白话解读失败不影响主盘 */ }
   const panSummary =
+    taiyiPlainHtml +
     `<div class="sanshi-pan">` +
       `<div class="sanshi-pan__line"><strong>${esc(pan.yuan || '—')}</strong>第${esc(pan.ju ?? '—')}局　<strong>太乙临</strong>第${esc(pan.taiyiGong ?? '—')}宫　<strong>天目</strong>第${esc(pan.tianmuGong ?? '—')}宫　<strong>地目</strong>第${esc(pan.dimuGong ?? '—')}宫</div>` +
       `<div class="sanshi-pan__line"><strong>主算</strong>${esc((pan.zhuSuan && pan.zhuSuan.value) ?? '—')}(${esc((pan.zhuSuan && pan.zhuSuan.verdict) || '—')})　<strong>客算</strong>${esc((pan.keSuan && pan.keSuan.value) ?? '—')}(${esc((pan.keSuan && pan.keSuan.verdict) || '—')})</div>` +
@@ -6572,7 +6585,22 @@ function showQimenPan() {
       console.warn('奇门格局识别失败（已跳过）', e);
     }
 
+    // 白话解读：普通人直接看结论与做法，不用懂术语
+    let plainHtml = '';
+    try {
+      const PR = ENGINE.PlainReading;
+      if (PR && typeof PR.qimenReading === 'function') {
+        const rd = PR.qimenReading(pan);
+        if (rd && rd.known) {
+          plainHtml = `<div class="plain-reading"><div class="plain-reading__headline">${esc(rd.headline)}</div>` +
+            `<p class="plain-reading__plain">${esc(rd.plain)}</p>` +
+            (rd.actions && rd.actions.length ? `<ul class="plain-reading__actions">${rd.actions.map(a=>`<li>${esc(a)}</li>`).join('')}</ul>` : '') + `</div>`;
+        }
+      }
+    } catch (e) { /* 白话解读失败不影响主盘 */ }
+
     box.innerHTML =
+      plainHtml +
       `<div class="advanced-head"><strong>${esc(pan.dun || '')} ${esc(pan.ju || '')}局</strong> · 节气「${esc(term)}」（拆补法符头起局）</div>` +
       `<p class="zuoshan-summary">吉方（文化层）：</p>` +
       `<ul class="zuoshan-points">` + (good.length ? good.slice(0, 5).map((x) =>

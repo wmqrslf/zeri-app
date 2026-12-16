@@ -1,0 +1,140 @@
+/**
+ * plain-reading.js — 白话解读层：把术数结果翻译成普通人看得懂、用得上的话
+ *
+ * 设计原则（用户要求）：
+ * - 通俗易懂：不用术语堆术语，每句都是人话
+ * - 判词合理：结论必须来自实际引擎结果，不臆造、不加免责套话
+ * - 可操作：给出"该怎么做"（方向、时间、行动倾向）
+ * - 不重复免责：边界只在 boundaryNote 一处，判词里不反复说
+ *
+ * 纯函数，无 DOM。输入各引擎输出，输出 { headline, plain, actions, details, tone }。
+ */
+
+// 地支→现代时间（与 plain-terms 同口径，内联避免循环依赖）
+const ZHI_TIME = { '子':'晚上11点–凌晨1点','丑':'凌晨1–3点','寅':'凌晨3–5点','卯':'早上5–7点','辰':'上午7–9点','巳':'上午9–11点','午':'中午11点–下午1点','未':'下午1–3点','申':'下午3–5点','酉':'下午5–7点','戌':'晚上7–9点','亥':'晚上9–11点' };
+// 地支→方位
+const ZHI_FANG = { '子':'正北','丑':'东北偏北','寅':'东北','卯':'正东','辰':'东南','巳':'东南偏南','午':'正南','未':'西南','申':'西南偏西','酉':'正西','戌':'西北','亥':'西北偏北' };
+// 八卦→方位
+const GUA_FANG = { '乾':'西北','坎':'正北','艮':'东北','震':'正东','巽':'东南','离':'正南','坤':'西南','兑':'正西' };
+// 五行→白话
+const WX_PLAIN = { '金':'果断、收敛的事','木':'生长、计划的事','水':'流动、沟通的事','火':'行动、宣传的事','土':'稳定、落地的事' };
+
+/** 奇门盘 → 白话解读 */
+export function qimenReading(pan = {}) {
+  if (!pan || !pan.dun) return { known:false, note:'还没有起出奇门盘。' };
+  const parts = [];
+  const actions = [];
+  let tone = '中性';
+
+  // 五不遇时：明确的不利信号
+  if (pan.wuBuYu && pan.wuBuYu.hit) {
+    parts.push('这个时辰叫「五不遇时」，传统上认为容易事与愿违，重要大事建议换个时辰。');
+    tone = '偏谨慎';
+    actions.push('重要决定避开此时辰，改选其他时间');
+  }
+  // 三奇入墓：不利
+  if (pan.sanQiRuMu && pan.sanQiRuMu.hit) {
+    parts.push('有「三奇入墓」的情形，意思是好力量被压住了，事情推进会费点劲。');
+    tone = '偏谨慎';
+  }
+  // 典籍置闰判定
+  const zr = pan.classic && pan.classic.zhirun;
+  if (zr && zr.known) {
+    parts.push(`按《奇门遁甲统宗》起局，当前是「${zr.state}」：符头${zr.superDays >= 0 ? '超前' : '落后'}节气${Math.abs(zr.superDays)}天，局数取的是${zr.state.includes('置闰') ? '闰局' : '正局'}。`);
+  }
+  // 吉方：从九宫/八门里提可用方位（取八门中的开休生）
+  const fang = [];
+  const men = pan.八门;
+  if (Array.isArray(men)) {
+    for (const m of men) {
+      const n = (m && (m.name || m.门)) || '';
+      if (['开门','休门','生门'].includes(n) && m.gong != null) {
+        fang.push(`${GUA_FANG[['乾','坎','艮','震','中','兑','坤','离','巽'][m.gong-1]] || ''}方（${n}）`);
+      }
+    }
+  }
+  if (fang.length) actions.push('有利方位：' + fang.slice(0,3).join('、'));
+  if (!parts.length) parts.push(`起出${pan.dun}${pan.ju}局，盘面没有明显的冲克信号，按常规推进即可。`);
+  if (tone === '中性' && pan.patterns && pan.patterns.length) {
+    parts.push(`盘中有${pan.patterns.length}个格局，细节可展开看「格局精断」。`);
+  }
+  return {
+    known:true, tone,
+    headline: tone === '偏谨慎' ? '这个时辰不太顺，建议避开或谨慎' : '这个时辰可以用，按计划推进',
+    plain: parts.join(''),
+    actions,
+    source:'奇门盘实时结果（五不遇/三奇入墓/典籍置闰/八门）'
+  };
+}
+
+/** 八字喜用 → 白话解读（这个命局适合补什么） */
+export function yongshenReading(info = {}) {
+  const ys = Array.isArray(info.yongshen) ? info.yongshen : [];
+  if (!ys.length) return { known:false, note:'还没有排八字喜用。' };
+  const plain = `这个命局适合补：${ys.map(w => WX_PLAIN[w] || w).join('、')}。` +
+    (Array.isArray(info.jishen) && info.jishen.length ? `要少碰的是：${info.jishen.join('、')}相关的事。` : '');
+  return {
+    known:true, tone:'参考',
+    headline:'你的命局喜用',
+    plain,
+    actions: ys.map(w => `日常多选「${WX_PLAIN[w] || w}」相关的事，比如择日、取名、选方向时往这方面靠`),
+    source:'八字喜用（zaoming 精推 + 穷通宝鉴调候）'
+  };
+}
+
+/** 太乙典籍起局 → 白话解读 */
+export function taiyiReading(pan = {}) {
+  const c = pan && pan.classic;
+  if (!c || !c.row) return { known:false, note:'还没有起出太乙盘。' };
+  const parts = [`按《太乙金镜式经》起局，这是${c.dun}遁第${c.ju}局，太乙落在第${c.row.taibiGong}宫。`];
+  const actions = [];
+  let tone = '中性';
+  if (c.he && c.he.known) {
+    parts.push(`主客算的配合是「${c.he.he === '和' ? '阴阳和，事情顺' : '阴阳不和，容易有阻力'}」。`);
+    if (c.he.benefit && c.he.benefit !== '未分') {
+      parts.push(`这一局对${c.he.benefit === '客' ? '主动的一方（客）' : '被动的一方（主）'}更有利。`);
+    }
+  }
+  if (c.suan && c.suan.duoShao && c.suan.duoShao.win !== '未分') {
+    parts.push(`从算数看，${c.suan.duoShao.win === '主胜' ? '守的一方占优，宜稳守' : '主动的一方占优，宜进取'}。`);
+    tone = c.suan.duoShao.win === '主胜' ? '偏守' : '偏进';
+  }
+  if (c.geju && c.geju.patterns && c.geju.patterns.length) {
+    parts.push(`盘上有${c.geju.patterns.map(p=>p.name).join('、')}的格局，属于需要留意的信号。`);
+  }
+  if (tone === '偏进') actions.push('适合主动推进、先出手');
+  if (tone === '偏守') actions.push('适合稳守、后发制人，不宜冒进');
+  return {
+    known:true, tone,
+    headline: tone === '偏进' ? '主动的一方占优，可以进取' : tone === '偏守' ? '守的一方占优，宜稳守' : '盘面平稳，按常规推进',
+    plain: parts.join(''),
+    actions,
+    source:'太乙典籍起局（阴阳和否 + 算数多少 + 格局）'
+  };
+}
+
+/** 统一入口：把多个引擎结果合成一段"今天这事怎么看"的白话 */
+export function overview(inputs = {}) {
+  const readings = [];
+  if (inputs.qimen) readings.push({ name:'奇门', ...qimenReading(inputs.qimen) });
+  if (inputs.bazi) readings.push({ name:'八字', ...yongshenReading(inputs.bazi) });
+  if (inputs.taiyi) readings.push({ name:'太乙', ...taiyiReading(inputs.taiyi) });
+  const good = readings.filter(r => r.known);
+  if (!good.length) return { known:false, note:'请先起盘再生成白话解读。' };
+  return {
+    known:true,
+    headline: good.map(r => r.headline).join('；'),
+    plain: good.map(r => `【${r.name}】${r.plain}`).join('\n'),
+    actions: [...new Set(good.flatMap(r => r.actions || []))],
+    readings: good,
+    hint:'上面的结论来自你刚起出的盘，换日期时辰会重新计算。'
+  };
+}
+
+export function boundaryNote() {
+  return '白话解读只把已起出的盘面结果翻译成通俗说法，不新增任何测算结论；' +
+    '每条白话都能对应到具体引擎字段，术语出处见各引擎。此为民俗文化层，不构成现实决策依据。';
+}
+
+export const PlainReading = { qimenReading, yongshenReading, taiyiReading, overview, boundaryNote, ZHI_TIME, ZHI_FANG, WX_PLAIN };
+export default PlainReading;
