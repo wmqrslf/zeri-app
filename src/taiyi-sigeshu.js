@@ -74,13 +74,21 @@ export function panOf(d = {}) {
   const add = (name, detail) => pyramids.push({ name, detail });
   const shou = norm(d.shiJi || d['始击将'] || '');
 
-  // 掩：始击将与太乙同宫（始击落宫由数据给出，或始击神所在宫）
+  // 掩：始击将与太乙同宫。断语据卷三推掩法+淘金歌：绝阳君凶、绝阴臣诛；算和吉、不和凶
   const shouGong = d.shiJiGong || (RING.find(r=>r.s===shou)||{}).g || null;
-  if (shou && shouGong === d.taiyiGong) add('掩', `始击${shou}临太乙${d.taiyiGong}宫（掩袭击杀，君凶臣诛）`);
+  if (shou && shouGong === d.taiyiGong) {
+    const di = d.taiyiGong === 1 ? '绝阳之乡，人君凶' : d.taiyiGong === 9 ? '绝阴之宫，大臣诛' : '王纲失序、臣张君弱';
+    const he = d.he && d.he.he ? `主人算${d.he.he === '和' ? '和则吉' : '不和则凶'}` : '宜修德禳之';
+    add('掩', `始击${shou}临太乙${d.taiyiGong}宫（掩袭击杀；${di}；${he}）`);
+  }
 
-  // 击：始击在太乙前后一宫/辰
+  // 击：始击在太乙前后一宫/辰。断语据淘金歌：外击诸侯逆命/外夷侵凌，内击同姓内宦后妃；间神急、正宫缓
   const jiRel = relation(shouGong, shou, pt);
-  if (jiRel) add('击', `始击${shou}在太乙${pt[jiRel.type.startsWith('宫') ? (jiRel.side==='外'?'prevGong':'nextGong') : 'gong']}（${jiRel.side}${jiRel.type}）`);
+  if (jiRel) {
+    const nei = jiRel.side === '内' ? '内击：同姓、内宦、后妃专权' : '外击：诸侯逆命、外夷侵凌';
+    const ji = jiRel.type === '辰击' ? '间神，灾急' : '正宫，灾缓';
+    add('击', `始击${shou}在太乙${jiRel.type}${jiRel.side}（${nei}；${ji}；不利先举）`);
+  }
 
   // 迫：天目与四将
   for (const [label, gong, shen] of [
@@ -89,7 +97,9 @@ export function panOf(d = {}) {
     ['客大将', d.keDaJiang, null], ['客参将', d.keCanJiang, null]
   ]) {
     const rel = relation(gong, shen, pt);
-    if (rel) add('迫', `${label}在太乙${rel.side}${rel.type}（${rel.type==='辰迫'?'灾急':'灾缓'}）`);
+    if (!rel) continue;
+    const he = d.he && d.he.he ? `，算${d.he.he === '和' ? '和者谋成' : '不和者谋败'}` : '';
+    add('迫', `${label}在太乙${rel.side}${rel.type}（${rel.type==='辰迫'?'间神灾急':'正宫灾缓'}；${rel.side==='外'?'外迫大臣逆命':'内迫后妃同姓有谋'}${he}）`);
   }
 
   // 格/对：客将/客目 vs 主将/主目 对冲太乙

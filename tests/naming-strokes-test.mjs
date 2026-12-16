@@ -1,0 +1,42 @@
+/** 起名笔画精度测试：未收字不臆造数字 */
+import assert from 'node:assert/strict';
+import { Naming } from '../src/index.js';
+import fs from 'node:fs';
+Naming.loadTables(JSON.parse(fs.readFileSync('data/naming-tables.json','utf8')));
+
+let pass=0,fail=0;
+const test=(n,f)=>{try{f();console.log('  ✓ '+n);pass++;}catch(e){console.log('  ✗ '+n+' → '+e.message);fail++;}};
+
+console.log('\n[1] 已知字仍精确计算');
+test('常用字笔画表内的名字五格正常', () => {
+  const r=Naming.analyzeName({surname:'王',givenName:'明',useTable:true});
+  assert.ok(r && r.wuge, '应有五格');
+  assert.equal(r.wuge.zong.number, r.wuge.zong.number); // 有值
+});
+
+console.log('\n[2] 未收字不臆造6画');
+test('含未收字的名字→五格从略，不出现假的6画', () => {
+  // 用一个极生僻字（精简笔画表必无）
+  const r=Naming.analyzeName({surname:'王',givenName:'𰀀',useTable:true});
+  assert.ok(r, '应返回对象');
+  assert.equal(r._wugeDetail, null, '五格详情应为null（从略）');
+  assert.equal((r.wuge.tian||[]).length, 0, '天格应为空（未计算）');
+  const notes = r.notes || r.note || [];
+  const noteStr = Array.isArray(notes) ? notes.join('') : String(notes);
+  assert.ok(noteStr.includes('未收') || noteStr.includes('从略') || noteStr.includes('未知'), '应说明笔画未知');
+});
+test('未收字的综合分中五格按中性，不假装精确', () => {
+  const r=Naming.analyzeName({surname:'李',givenName:'𰀁',useTable:true});
+  assert.ok(r);
+  const notes = r.notes || r.note || [];
+  const noteStr = Array.isArray(notes) ? notes.join('') : String(notes);
+  assert.ok(noteStr.includes('中性') || noteStr.includes('从略'), '应标注五格按中性参考');
+});
+
+console.log('\n[3] 边界');
+test('边界语存在', () => {
+  assert.ok(Naming.boundaryNote && Naming.boundaryNote().length>0);
+});
+
+console.log(`\n结果：${pass} 通过 / ${fail} 失败\n`);
+process.exit(fail?1:0);

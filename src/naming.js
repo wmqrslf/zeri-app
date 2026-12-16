@@ -50,12 +50,12 @@ export function boundaryNote() {
   return BOUNDARY;
 }
 
-/** 取笔画：表内直取；未收字按每字 6 画兜底并回传 note */
+/** 取笔画：表内直取；未收字返回 null（不臆造数字，由调用方标记五格无法精确计算） */
 function strokesOf(char, table, notes) {
   const s = table && table[char];
   if (Number.isInteger(s) && s > 0) return s;
-  notes.push(`「${char}」未收于简化笔画表，暂按 6 画估算（繁简笔画流派有异，原文待考）`);
-  return 6;
+  notes.push(`「${char}」未收于笔画表，笔画未知，五格无法精确计算（不按估算数字充数）`);
+  return null;
 }
 
 /**
@@ -71,6 +71,11 @@ function computeWuge(surname, givenName, table, notes) {
 
   const sStrokes = sChars.map((c) => strokesOf(c, table, notes));
   const gStrokes = gChars.map((c) => strokesOf(c, table, notes));
+  // 精度原则：任一字笔画未知则五格不成立，返回 null（调用方按"五格从略"处理），不用估算数字凑数
+  if ([...sStrokes, ...gStrokes].some((x) => x == null)) {
+    notes.push('姓或名含未收录笔画的字，五格剖象从略；综合分中五格按中性参考，不作为精确结论');
+    return null;
+  }
   const surnameSum = sStrokes.reduce((a, b) => a + b, 0);
   const givenSum = gStrokes.reduce((a, b) => a + b, 0);
   const total = surnameSum + givenSum;
@@ -106,7 +111,7 @@ function computeWuge(surname, givenName, table, notes) {
     strokes: {
       surnameChars: sChars.map((c, i) => ({ char: c, strokes: sStrokes[i] })),
       givenChars: gChars.map((c, i) => ({ char: c, strokes: gStrokes[i] })),
-      note: '笔画取简化表；未收字按 6 画估算，繁体/简体笔画流派有异'
+      note: '笔画取简化表（表内字为准确值）；未收字不估算，五格从略。繁体/简体笔画流派有异'
     }
   };
 }
