@@ -107,7 +107,7 @@ export function panOf(d = {}) {
   }
 
   return {
-    known:true, taiyiGong:d.taiyiGong, points:pt, shouJi:shou || null,
+    known:true, taiyiGong:d.taiyiGong, points:pt, shiJi:shou || null,
     patterns:pyramids,
     note:pyramids.length ? pyramids.map(p=>p.name+'（'+p.detail+'）').join('；') : '四格不成立。',
     source:'《太乙淘金歌》（古今图书集成·艺术典卷687）+《武经总要》后集立成',

@@ -51,7 +51,7 @@ export function gejuOf(dun, ju) {
   try {
     siGe = siGePanOf({
       taiyiGong: g, tianMu: d.tianMu,
-      shiJi: d.shiJi || '', // 始击将名：数据未单列，掩/击两项待始击临宫，其余照判
+      shiJi: d.shiJi || '', // 始击将名（已从秘书原文提取，144局中132局有）
       zhuDaJiang: zd, zhuCanJiang: zc, keDaJiang: kd, keCanJiang: kc
     });
   } catch (e) { /* 四格判定失败不影响将宫格局 */ }
@@ -59,7 +59,7 @@ export function gejuOf(dun, ju) {
     known: true, dun, ju, taiyiGong: g,
     tianMu: d.tianMu, zhuDaJiang: zd, zhuCanJiang: zc, keDaJiang: kd, keCanJiang: kc,
     patterns,
-    siGe: siGe && siGe.known ? { patterns: siGe.patterns, points: siGe.points } : null,
+    siGe: siGe && siGe.known ? { patterns: siGe.patterns, points: siGe.points, shiJi: siGe.shiJi } : null,
     note: patterns.length
       ? `第${ju}局太乙${g}宫：${patterns.map(p => p.name + '（' + p.basis + '）').join('；')}。`
       : `第${ju}局太乙${g}宫，将宫无囚/格/关可判。`,
@@ -79,7 +79,7 @@ export function rawPatternOf(dun, ju) {
 
 export function boundaryNote() {
   return '《太乙秘书》逐局完整数据据用户提供的整理本录入（阳阴各72局，第60局据《武经总要》后集卷十九/二十补齐），' +
-    '含主客大小将宫，可严格判囚/格/关，并按《太乙淘金歌》十六位环判迫/格/对/提挟（掩/击需始击临宫，数据未单列故不自动判）；' +
+    '含主客大小将宫与始击将名（144局中132局可从原文提取），可严格判囚/格/关，并按《太乙淘金歌》十六位环判掩/击/迫/格/对/提挟（12局始击异文缺，如实标注）；' +
     '《太乙秘书》与《金镜式经》算数有异文，自成体系不混用。此为术数文化层，非确定性预测，不构成现实决策依据。';
 }
 
