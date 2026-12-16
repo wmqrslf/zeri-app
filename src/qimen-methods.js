@@ -22,6 +22,7 @@
 
 import { Qimen } from './qimen.js';
 import { dayGanzhiIndex, GAN, ZHI } from './calendar.js';
+import { jieOfDate as jieOfDateEngine } from './qimen-jieqi.js';
 
 /** 本模块持有的数据表（loadTables 注入），显式 tables 参数优先 */
 let DEFAULT_TABLES = null;
@@ -144,6 +145,9 @@ function methodZhiriun(c, tables) {
   const dayNum = dayNumber(c.year, c.month, c.day);
   const fuNum = jiaXunShou(dayNum);
   const fu = futouGanzhiAndDate(fuNum);
+  // 精确节气交接（天文推算）：给出该「节」的精确 JD 与北京时，供超接判定核对
+  let jieInfo = null;
+  try { jieInfo = jieOfDateEngine(c.year, c.month, c.day); } catch (e) { /* 天文推算失败不影响起局 */ }
   // 简化口径：以 ctx 给定日期近似为节气交接日；diff=当日-符头日（天）
   // 正数=符头在节气前（超神），负数=符头在节气后（接气/置闰）
   const diff = dayNum - fuNum;
@@ -169,6 +173,11 @@ function methodZhiriun(c, tables) {
       note: `甲旬首符头 ${fu.ganzhi}，距节气约 ${diff} 天（${phase}）；置闰/闰奇细则各家有异，原文待考。`,
     },
     pan,
+    jieQi: jieInfo && jieInfo.known ? {
+      term: jieInfo.term, jdUT: jieInfo.jdUT, localDate: jieInfo.localDate,
+      daysSince: jieInfo.daysSince, daysToNext: jieInfo.daysToNext, nextTerm: jieInfo.nextTerm,
+      note: jieInfo.note
+    } : null,
     note: `置闰法（简化）：${phase}，取${yuan}元；节气「${c.termName}」${rule.dun}${rule.ju}局。以显式 ju/yuan 调 Qimen.paiPan 得盘，避免符头逻辑覆盖。流派有异，不作实战依据。`,
     source: '置闰法「超神/接气/置闰」判定据《奇门遁甲统宗》卷一（超神=符头先到节气、接气=节气先到符头、芒种大雪后超九日至十一日置闰、三候接气，详见 qimen-zhirun.js）；本模块超接天数因缺节气交接精确时刻仍为近似（以 ctx 日期代交接日），典籍规则已入 qimen-zhirun，不作实战依据',
   };
@@ -181,7 +190,16 @@ function methodZhiriun(c, tables) {
  */
 function methodMaoshan(c, tables) {
   const dayNum = dayNumber(c.year, c.month, c.day);
-  const idx = ((dayNum % 3) + 3) % 3;
+  // 三元通例：一节十五日分上中下三元，每元五日（节后 0-4 上、5-9 中、10-14 下）
+  // 用天文引擎算出的「节」交接精确时刻定元；失败则回落旧 %3 近似。
+  let idx = ((dayNum % 3) + 3) % 3;
+  let jieInfo = null;
+  try {
+    jieInfo = jieOfDateEngine(c.year, c.month, c.day);
+    if (jieInfo && jieInfo.known && Number.isFinite(jieInfo.daysSince)) {
+      idx = Math.min(2, Math.max(0, Math.floor(jieInfo.daysSince / 5)));
+    }
+  } catch (e) { /* 天文推算失败时保留 %3 近似 */ }
   const yuan = YUANS[idx];
   const rule = ruleFor(c.termName, yuan, tables);
   const pan = Qimen.paiPan({
@@ -200,8 +218,12 @@ function methodMaoshan(c, tables) {
       note: `日干支序 ${dayNum}（${GAN[dayNum % 10]}${ZHI[dayNum % 12]}），%3=${idx} → ${yuan}元；节气交接时刻定三元细则各家有异，原文待考。`,
     },
     pan,
-    note: `茅山法（简化）：以日干支序号%3定${yuan}元；节气「${c.termName}」${rule.dun}${rule.ju}局。以显式 ju/yuan 调 Qimen.paiPan 得盘。流派有异，不作实战依据。`,
-    source: '茅山奇门「节气交接定三元」简化近似（本模块）；各家细则有异，原文待考',
+    jieQi: jieInfo && jieInfo.known ? {
+      term: jieInfo.term, jdUT: jieInfo.jdUT, localDate: jieInfo.localDate,
+      daysSince: jieInfo.daysSince, nextTerm: jieInfo.nextTerm, note: jieInfo.note
+    } : null,
+    note: `茅山法：本节「${jieInfo && jieInfo.known ? jieInfo.term : c.termName}」精确交接后 ${jieInfo && jieInfo.known ? jieInfo.daysSince.toFixed(2) : '—'} 日（每元5日）→ ${yuan}元；节气「${c.termName}」${rule.dun}${rule.ju}局。流派有异，不作实战依据。`,
+    source: '茅山奇门「节气交接定三元」：一节十五日分上中下三元每元五日，节交接时刻由 astro.solarTermsUT 天文推算；各家细则有异，原文待考',
   };
 }
 
