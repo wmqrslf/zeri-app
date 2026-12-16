@@ -23,6 +23,8 @@
 import { Qimen } from './qimen.js';
 import { dayGanzhiIndex, GAN, ZHI } from './calendar.js';
 import { jieOfDate as jieOfDateEngine } from './qimen-jieqi.js';
+import { dateFromJDWithTZ } from './astro.js';
+import { zhiRunOf as zhiRunOfEngine } from './qimen-zhirun.js';
 
 /** 本模块持有的数据表（loadTables 注入），显式 tables 参数优先 */
 let DEFAULT_TABLES = null;
@@ -153,9 +155,29 @@ function methodZhiriun(c, tables) {
   const diff = dayNum - fuNum;
   let yuan;
   let phase;
-  if (diff > 9) { yuan = '上'; phase = '超神（符头在节气前9天以上）'; }
-  else if (diff < 0) { yuan = '下'; phase = '接气/置闰（符头在节气后）'; }
-  else { yuan = '中'; phase = '符头近节气（9天内）'; }
+  let zhirun = null;
+  if (jieInfo && jieInfo.known) {
+    // 精确化：由节气交接精确 JD 取交接日干支，据《奇门遁甲统宗》zhiRunOf 判正授/超神/接气/置闰
+    try {
+      const loc = dateFromJDWithTZ(jieInfo.jdUT, 8);
+      const jg = dayGanzhiIndex(loc.y, loc.m, loc.d);
+      zhirun = zhiRunOfEngine({
+        jieQi: jieInfo.term,
+        jieDay: { gan: GAN[jg.gi], zhi: ZHI[jg.zi] },
+        fuDay: { gan: fu.ganzhi.charAt(0), zhi: fu.ganzhi.charAt(1) }
+      });
+    } catch (e) { /* 典籍推算失败则回落近似 */ }
+  }
+  if (zhirun && zhirun.known) {
+    const s = zhirun.state;
+    if (s === '正授' || s.startsWith('超神')) { yuan = '上'; phase = `${s}（符头先到节气，用未来节气上局）`; }
+    else if (s === '置闰') { yuan = '上'; phase = `置闰（超${zhirun.superDays}日，闰奇接气）`; }
+    else { yuan = '下'; phase = `${s}（符头在节气后，用本节气下局）`; }
+  } else {
+    if (diff > 9) { yuan = '上'; phase = '超神（符头在节气前9天以上，近似）'; }
+    else if (diff < 0) { yuan = '下'; phase = '接气/置闰（符头在节气后，近似）'; }
+    else { yuan = '中'; phase = '符头近节气（9天内，近似）'; }
+  }
   const rule = ruleFor(c.termName, yuan, tables);
   const pan = Qimen.paiPan({
     year: c.year, month: c.month, day: c.day, hour: c.hour,
@@ -170,16 +192,20 @@ function methodZhiriun(c, tables) {
       ganzhi: fu.ganzhi,
       dayNumber: fu.dayNumber,
       yuan,
-      note: `甲旬首符头 ${fu.ganzhi}，距节气约 ${diff} 天（${phase}）；置闰/闰奇细则各家有异，原文待考。`,
+      note: `甲旬首符头 ${fu.ganzhi}；${zhirun && zhirun.known ? zhirun.note : '距节气约 ' + diff + ' 天（近似）'}`,
     },
     pan,
+    zhirun: zhirun && zhirun.known ? {
+      state: zhirun.state, superDays: zhirun.superDays, jieQi: zhirun.jieQi,
+      note: zhirun.note, source: zhirun.source
+    } : null,
     jieQi: jieInfo && jieInfo.known ? {
       term: jieInfo.term, jdUT: jieInfo.jdUT, localDate: jieInfo.localDate,
       daysSince: jieInfo.daysSince, daysToNext: jieInfo.daysToNext, nextTerm: jieInfo.nextTerm,
       note: jieInfo.note
     } : null,
-    note: `置闰法（简化）：${phase}，取${yuan}元；节气「${c.termName}」${rule.dun}${rule.ju}局。以显式 ju/yuan 调 Qimen.paiPan 得盘，避免符头逻辑覆盖。流派有异，不作实战依据。`,
-    source: '置闰法「超神/接气/置闰」判定据《奇门遁甲统宗》卷一（超神=符头先到节气、接气=节气先到符头、芒种大雪后超九日至十一日置闰、三候接气，详见 qimen-zhirun.js）；本模块超接天数因缺节气交接精确时刻仍为近似（以 ctx 日期代交接日），典籍规则已入 qimen-zhirun，不作实战依据',
+    note: `置闰法：${phase}，取${yuan}元；节气「${c.termName}」${rule.dun}${rule.ju}局（${zhirun && zhirun.known ? '节气交接JD天文精确+统宗超接规则' : '天文/典籍不可用，近似fallback'}）。流派有异，不作实战依据。`,
+    source: '置闰法据《奇门遁甲统宗》卷一超接置闰规则（符头先到为超、节气先到为接、九日以上芒种大雪后置闰、三候接气，详见 qimen-zhirun.js）；节气交接时刻由 astro.solarTermsUT 天文精确推算；不可用时有近似fallback，不作实战依据',
   };
 }
 
