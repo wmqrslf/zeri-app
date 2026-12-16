@@ -8,6 +8,7 @@
 
 import { GAN, ZHI } from './calendar.js';
 import { WUXING, ZHI_WUXING, SHENG, KE, BEISHENG, BEIKE, GAN_YINYANG } from './hunyin.js';
+import { tiaohouOf as tiaohouOfEngine } from './tiaohou-classic.js';
 
 const WUXING_LIST = ['木', '火', '土', '金', '水'];
 const SEASON_OF_ZHI = { '寅': '春', '卯': '春', '辰': '春', '巳': '夏', '午': '夏', '未': '夏', '申': '秋', '酉': '秋', '戌': '秋', '亥': '冬', '子': '冬', '丑': '冬' };
@@ -203,8 +204,16 @@ export function takeYongshen(chart) {
     ji = [KE[dmEl], SHENG[dmEl], BEIKE[dmEl]].filter(Boolean);
   }
   const reasons = [];
-  // 调候：按原日主五行加入喜用；若日主合化则调候从略（化气从化，不再按原身调候）
-  const th = st.dmHua ? [] : (TIAOHOU[st.season] || []);
+  // 调候：优先《穷通宝鉴》十干逐月调候（日干×节气月），不可用则回落简化季节表；
+  // 若日主合化则调候从略（化气从化，不再按原身调候）
+  let th = [];
+  if (!st.dmHua) {
+    const dayGan = (pillarsOf(chart).find((p) => p.key === 'day') || {}).gan;
+    const monthZhi = (pillarsOf(chart).find((p) => p.key === 'month') || {}).zhi;
+    let classic = null;
+    try { classic = tiaohouOfEngine(dayGan, monthZhi); } catch (e) { /* 回落简化表 */ }
+    th = classic && classic.known ? classic.yongshen : (TIAOHOU[st.season] || []);
+  }
   yong = [...new Set([...yong, ...th])];
   ji = [...new Set(ji.filter((x) => !yong.includes(x)))];
 
