@@ -31,6 +31,7 @@ const ZHI_INDEX = { 子: 0, 丑: 1, 寅: 2, 卯: 3, 辰: 4, 巳: 5, 午: 6, 未:
 const BASE_YEAR = 1984; // 甲子年，积算基年（简化）
 import { juOfYear as taijiJuOfYear, gongYinYang as taijiGongYY, boundaryNote as taijiBoundary } from './taiyi-classic.js';
 import { yinYangHe as taijiHeOf } from './taiyi-he.js';
+import { panOf as taijiGejuOf } from './taiyi-geju.js';
 
 let DEFAULT_TABLES = null;
 
@@ -227,7 +228,10 @@ export function paipan(opts, tables) {
         // 阴阳和否：卷二推阴遁和不和（下目以天目近似，主客算取立成表）
         let he = null;
         try { he = taijiHeOf({ taiyiGong: r.row.taibiGong, tianMu: r.row.tianMu, xiaMu: r.row.tianMu, zhuSuan: r.row.zhuSuan, keSuan: r.row.keSuan }); } catch (e) { /* 待考 */ }
-        return { ...r, gongYinYang: taijiGongYY(r.row.taibiGong), he, boundary: taijiBoundary() };
+        // 格局：掩（始击将=天目临太乙宫），据卷三推掩法
+        let geju = null;
+        try { geju = taijiGejuOf({ taiyiGong: r.row.taibiGong, tianMu: r.row.tianMu }); } catch (e) { /* 待考 */ }
+        return { ...r, gongYinYang: taijiGongYY(r.row.taibiGong), he, geju, boundary: taijiBoundary() };
       } catch (e) { return null; }
     })(),
     note,
