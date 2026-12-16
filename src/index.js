@@ -125,6 +125,7 @@ import { TaiyiGeju as TaiyiGejuEngine } from './taiyi-geju.js';
 import { TaiyiZhuke as TaiyiZhukeEngine } from './taiyi-zhuke.js';
 import { TaiyiSuan as TaiyiSuanEngine } from './taiyi-suan.js';
 import { TaiyiMishu as TaiyiMishuEngine } from './taiyi-mishu.js';
+import { TaiyiSigeshu as TaiyiSigeshuEngine } from './taiyi-sigeshu.js';
 import { TiaohouClassic as TiaohouClassicEngine } from './tiaohou-classic.js';
 import { TaiyiClassic as TaiyiClassicEngine } from './taiyi-classic.js';
 import { TaiyiHe as TaiyiHeEngine } from './taiyi-he.js';
@@ -533,6 +534,8 @@ export const TaiyiZhuke = TaiyiZhukeEngine;
 export const TaiyiSuan = TaiyiSuanEngine;
 /** 太乙秘书逐局完整格局（用户提供整理本） */
 export const TaiyiMishu = TaiyiMishuEngine;
+/** 太乙四格判定（淘金歌十六位环） */
+export const TaiyiSigeshu = TaiyiSigeshuEngine;
 
 /** 十干逐月调候用神（《穷通宝鉴》） */
 export const TiaohouClassic = TiaohouClassicEngine;
@@ -543,4 +546,4 @@ export const TaiyiClassic = TaiyiClassicEngine;
 /** 太乙阴阳和否与主客胜负倾向（《太乙金镜式经》卷二） */
 export const TaiyiHe = TaiyiHeEngine;
 
-export default { ZR, Shensha, RuleEngine, Hunyin, Shichen, Yiji, Fangwei, Yuejiang, Qizheng, ScoreEnhance, Fenjin, Zaozang, Bulong, Master, Taiyang, Kege, Zaoming, Ephemeris, Report, Recommend, Qimen, QimenJieqi, Xuankong, Wuhuang, Applicability, Duanyu, Huangli, PackIO, QizhengApp, HunyinSchools, CalendarModes, QimenMethods, Compass, Cases, Longshui, Liuren, Taiyi, TaiyiClassic, TaiyiHe, TaiyiGeju, TaiyiZhuke, TaiyiSuan, TaiyiMishu, Auditor, Dashboard, Plugins, Exporter, Backup, ICS, Explanation, Document, MultiChart, Yingqi, Tiaohou, TiaohouClassic, ShenshaDetail, KesiDiagnosis, RiskAudit, ExecutionGuide, PlainTerms, Canonical, AnnualCustoms, Sunrise, GeneralTaboo, Youshen, HourTable, Suishen, Chunniu, ShichenJiuxing, RishenTable, Classics, QiliAtlas, Knowledge, KeArchive, Dahui, Yanjian, Guiren, Xiuzao, RiBiao, Tianke, Zhisha, Wangxiang, Hongfan, Minggua, YingqiPrecision, HunyinTiming, AnnualOverview, ZaofuGods, Xiaoliuren, LiurenJingduan, ScenarioForecast, DateScreener, CalendarHeatmap, MultiAffair, MarryDateMatch, DoneRemedy, LunarConvert, WeddingSchedule, DecisionAdvisor, Ziwei, Liuyao, Naming, Dream, Meihua, ThreeNeedles, YouNian, NajiaSanhe, CompassSensorMath, Yancuo, LiuyaoEnhance, LiuyaoFushen, LiuyaoFushenDetail, GuaShen, ZiweiPatterns, LiuyaoJinTui, DaYunLiunian, MeihuaYao, LiuyaoRelations, BulongSanhe, MeihuaYingqi, QimenWubuyu, ZiweiAstrology, LiuyaoYingqi, LiurenQuyong, QimenZhiRun };
+export default { ZR, Shensha, RuleEngine, Hunyin, Shichen, Yiji, Fangwei, Yuejiang, Qizheng, ScoreEnhance, Fenjin, Zaozang, Bulong, Master, Taiyang, Kege, Zaoming, Ephemeris, Report, Recommend, Qimen, QimenJieqi, Xuankong, Wuhuang, Applicability, Duanyu, Huangli, PackIO, QizhengApp, HunyinSchools, CalendarModes, QimenMethods, Compass, Cases, Longshui, Liuren, Taiyi, TaiyiClassic, TaiyiHe, TaiyiGeju, TaiyiZhuke, TaiyiSuan, TaiyiMishu, TaiyiSigeshu, Auditor, Dashboard, Plugins, Exporter, Backup, ICS, Explanation, Document, MultiChart, Yingqi, Tiaohou, TiaohouClassic, ShenshaDetail, KesiDiagnosis, RiskAudit, ExecutionGuide, PlainTerms, Canonical, AnnualCustoms, Sunrise, GeneralTaboo, Youshen, HourTable, Suishen, Chunniu, ShichenJiuxing, RishenTable, Classics, QiliAtlas, Knowledge, KeArchive, Dahui, Yanjian, Guiren, Xiuzao, RiBiao, Tianke, Zhisha, Wangxiang, Hongfan, Minggua, YingqiPrecision, HunyinTiming, AnnualOverview, ZaofuGods, Xiaoliuren, LiurenJingduan, ScenarioForecast, DateScreener, CalendarHeatmap, MultiAffair, MarryDateMatch, DoneRemedy, LunarConvert, WeddingSchedule, DecisionAdvisor, Ziwei, Liuyao, Naming, Dream, Meihua, ThreeNeedles, YouNian, NajiaSanhe, CompassSensorMath, Yancuo, LiuyaoEnhance, LiuyaoFushen, LiuyaoFushenDetail, GuaShen, ZiweiPatterns, LiuyaoJinTui, DaYunLiunian, MeihuaYao, LiuyaoRelations, BulongSanhe, MeihuaYingqi, QimenWubuyu, ZiweiAstrology, LiuyaoYingqi, LiurenQuyong, QimenZhiRun };

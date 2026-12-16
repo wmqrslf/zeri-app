@@ -11,6 +11,7 @@
  */
 
 import { YANG, YIN } from './taiyi-mishu-data.js';
+import { panOf as siGePanOf } from './taiyi-sigeshu.js';
 
 const DUI = { 1:9, 9:1, 2:8, 8:2, 3:7, 7:3, 4:6, 6:4 }; // 洛书对宫
 
@@ -45,15 +46,25 @@ export function gejuOf(dun, ju) {
   if (zd && kc && zd === kc) add('主大将客参将关', '主大将与客参将同宫');
   if (zc && kd && zc === kd) add('主参将客大将关', '主参将与客大将同宫');
 
+  // 四格（掩/击/迫/提挟 + 格/对）：据淘金歌十六位环，用本局将宫数据严格判定
+  let siGe = null;
+  try {
+    siGe = siGePanOf({
+      taiyiGong: g, tianMu: d.tianMu,
+      shiJi: d.shiJi || '', // 始击将名：数据未单列，掩/击两项待始击临宫，其余照判
+      zhuDaJiang: zd, zhuCanJiang: zc, keDaJiang: kd, keCanJiang: kc
+    });
+  } catch (e) { /* 四格判定失败不影响将宫格局 */ }
   return {
     known: true, dun, ju, taiyiGong: g,
     tianMu: d.tianMu, zhuDaJiang: zd, zhuCanJiang: zc, keDaJiang: kd, keCanJiang: kc,
     patterns,
+    siGe: siGe && siGe.known ? { patterns: siGe.patterns, points: siGe.points } : null,
     note: patterns.length
       ? `第${ju}局太乙${g}宫：${patterns.map(p => p.name + '（' + p.basis + '）').join('；')}。`
-      : `第${ju}局太乙${g}宫，将宫无囚/格/关可判（掩/击/迫/提挟见原文判语）。`,
+      : `第${ju}局太乙${g}宫，将宫无囚/格/关可判。`,
     source: '《太乙秘书》定主客胜负阳局/阴局七十二局（用户提供整理本）',
-    boundary: '掩/击/迫/提挟原文逐局有判语但需天目/始击临宫，本模块以将宫几何关系判囚/格/关；' +
+    boundary: '囚/格/关据将宫几何直判；掩/击/提挟需始击将临宫（秘书数据未单列始击临宫，故此三项不自动判，以原文判语为准）；' +
       '《太乙秘书》与《金镜式经》算数有异文，自成体系不混用。民俗文化层，非确定性预测，不构成现实决策依据。'
   };
 }
@@ -67,8 +78,9 @@ export function rawPatternOf(dun, ju) {
 }
 
 export function boundaryNote() {
-  return '《太乙秘书》逐局完整数据据用户提供的整理本录入，含主客大小将宫，可严格判囚/格/关；' +
-    '阳阴第60局原文缺，标注缺失。全文格局判语见存档原文。此为术数文化层，非确定性预测，不构成现实决策依据。';
+  return '《太乙秘书》逐局完整数据据用户提供的整理本录入（阳阴各72局，第60局据《武经总要》后集卷十九/二十补齐），' +
+    '含主客大小将宫，可严格判囚/格/关，并按《太乙淘金歌》十六位环判迫/格/对/提挟（掩/击需始击临宫，数据未单列故不自动判）；' +
+    '《太乙秘书》与《金镜式经》算数有异文，自成体系不混用。此为术数文化层，非确定性预测，不构成现实决策依据。';
 }
 
 export const TaiyiMishu = { juOf, gejuOf, rawPatternOf, boundaryNote, YANG, YIN };
