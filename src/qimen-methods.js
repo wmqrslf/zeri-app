@@ -196,11 +196,11 @@ function methodZhiriun(c, tables) {
     },
     pan,
     zhirun: zhirun && zhirun.known ? {
-      state: zhirun.state, superDays: zhirun.superDays, jieQi: zhirun.jieQi,
+      known: true, state: zhirun.state, superDays: zhirun.superDays, jieQi: zhirun.jieQi,
       note: zhirun.note, source: zhirun.source
     } : null,
     jieQi: jieInfo && jieInfo.known ? {
-      term: jieInfo.term, jdUT: jieInfo.jdUT, localDate: jieInfo.localDate,
+      known: true, term: jieInfo.term, jdUT: jieInfo.jdUT, localDate: jieInfo.localDate,
       daysSince: jieInfo.daysSince, daysToNext: jieInfo.daysToNext, nextTerm: jieInfo.nextTerm,
       note: jieInfo.note
     } : null,
@@ -245,7 +245,7 @@ function methodMaoshan(c, tables) {
     },
     pan,
     jieQi: jieInfo && jieInfo.known ? {
-      term: jieInfo.term, jdUT: jieInfo.jdUT, localDate: jieInfo.localDate,
+      known: true, term: jieInfo.term, jdUT: jieInfo.jdUT, localDate: jieInfo.localDate,
       daysSince: jieInfo.daysSince, nextTerm: jieInfo.nextTerm, note: jieInfo.note
     } : null,
     note: `茅山法：本节「${jieInfo && jieInfo.known ? jieInfo.term : c.termName}」精确交接后 ${jieInfo && jieInfo.known ? jieInfo.daysSince.toFixed(2) : '—'} 日（每元5日）→ ${yuan}元；节气「${c.termName}」${rule.dun}${rule.ju}局。流派有异，不作实战依据。`,
