@@ -472,14 +472,14 @@ export function match(male, female) {
     if (goodPairs.includes(shenA) && goodPairs.includes(shenB)) {
       score = 8; verdict = '吉';
       detail = `男方视女方为「${shenA}」、女方视男方为「${shenB}」，皆属传统所谓和顺之象（正官/正财/正印/食神）。`;
-      evidence = [ev('十神相配', '传统子平合婚通例（民俗参考，流派有异）', `${shenA}/${shenB}`)];
+      evidence = [ev('十神相配', '《渊海子平》·十神（正官「阴阳配合成其道」、正财「吾妻之财」、印绶「生我者」、食神「生我财神」；合婚为民俗推演）', `${shenA}/${shenB}`)];
     } else if (shenA === '七杀' || shenA === '伤官' || shenB === '七杀' || shenB === '伤官') {
       score = 2; verdict = '凶';
       detail = `男方视女方为「${shenA}」、女方视男方为「${shenB}」，传统认为偏激之象（七杀/伤官）需调和。`;
-      evidence = [ev('十神偏激', '传统子平合婚通例（民俗参考，流派有异）', `${shenA}/${shenB}`)];
+      evidence = [ev('十神偏激', '《渊海子平》·十神（「伤官见官，为祸百端」、七杀「身弱无制为七杀」；合婚取象为民俗推演）', `${shenA}/${shenB}`)];
     } else {
       detail = `男方视女方为「${shenA}」、女方视男方为「${shenB}」，中性。`;
-      evidence = [ev('十神关系', '传统子平合婚通例（民俗参考，流派有异）', `${shenA}/${shenB}`)];
+      evidence = [ev('十神关系', '《渊海子平》·十神（十神取象定义；合婚为民俗推演，流派有异）', `${shenA}/${shenB}`)];
     }
     add('shiShen', '十神互补', score, 8, verdict, detail, evidence);
   }
