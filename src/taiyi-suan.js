@@ -82,6 +82,42 @@ export function suoZhu(zhu, ke) {
     source:'《太乙金镜式经》卷六·推所主' };
 }
 
+/**
+ * 阴阳厄会（卷六推阴阳以占厄会）：太乙阳宫算奇为重阳厄在会、阴宫算偶厄在水；
+ * 主人得（主算触发）主厄、客得客厄。
+ */
+export function eHui(ctx = {}) {
+  const g = Number(ctx.taiyiGong), zhu = Number(ctx.zhuSuan), ke = Number(ctx.keSuan);
+  if (![g, zhu, ke].every(Number.isFinite)) return { known:false, note:'太乙宫或主客算缺失，厄会从略。' };
+  const YANG = [8,3,4,9], YIN = [2,7,6,1];
+  const isYang = YANG.includes(g), isYin = YIN.includes(g);
+  const odd = (n) => Math.abs(n) % 2 === 1;
+  const hit = (isYang && odd(zhu)) || (isYin && !odd(zhu));
+  const hitKe = (isYang && odd(ke)) || (isYin && !odd(ke));
+  const eDi = isYang ? '会' : '水';
+  return {
+    known:true, taiyiGong:g, gongType:isYang ? '阳宫' : isYin ? '阴宫' : '中宫', zhu, ke,
+    zhuE: hit, keE: hitKe, eDi,
+    note:`太乙在${isYang ? '阳' : isYin ? '阴' : '中'}宫，${eDi === '会' ? '算奇' : '算偶'}为重阳厄在${eDi}；` +
+      `主算${zhu}${hit ? '（主厄）' : '未触发'}、客算${ke}${hitKe ? '（客厄）' : '未触发'}（卷六推阴阳以占厄会）。`,
+    source:'《太乙金镜式经》卷六·推阴阳以占厄会'
+  };
+}
+
+/** 内外攻击（卷六推内外）：阴德至太阳八神为内、大炅至阴主八神为外；天目内可攻外、外可攻内 */
+const NEI_SHEN = ['阴德','大义','地主','阳德','和德','吕申','高丛','太阳'];
+const WAI_SHEN = ['大炅','太炅','太神','大神','大威','天道','大武','武德','太蔟','太簇','阴主'];
+export function neiGong(ctx = {}) {
+  const tm = String(ctx.tianMu || '');
+  const where = NEI_SHEN.includes(tm) ? '内' : WAI_SHEN.includes(tm) ? '外' : null;
+  if (!where) return { known:false, note:'天目神名无效或不在内外神之列，攻击从略。' };
+  return {
+    known:true, tianMu:tm, where,
+    note:`天目${tm}属${where}神（阴德至太阳为内、大炅至阴主为外），${where === '内' ? '可以攻外' : '可以攻内'}（卷六推内外）。`,
+    source:'《太乙金镜式经》卷六·推内外以占攻击'
+  };
+}
+
 /** 五音占灾（按算数） */
 export function wuYin(n) {
   const k = n % 10 === 0 ? 10 : n % 10;
@@ -92,9 +128,9 @@ export function wuYin(n) {
 }
 
 export function boundaryNote() {
-  return '太乙算数判定据《太乙金镜式经》卷六推孤单/多少/长短/三才/所主/五音原文，只依赖72局立成表已给的主客算数，可严格计算；' +
+  return '太乙算数判定据《太乙金镜式经》卷六推孤单/多少/长短/三才/所主/五音/阴阳厄会/内外攻击原文，只依赖72局立成表已给的主客算数与天目/宫位，可严格计算；' +
     '此为术数文化层结构化参考，各派取用有异，非确定性预测，不构成现实决策依据。';
 }
 
-export const TaiyiSuan = { guDan, duoShao, changDuan, sanCai, suoZhu, wuYin, boundaryNote };
+export const TaiyiSuan = { guDan, duoShao, changDuan, sanCai, suoZhu, eHui, neiGong, wuYin, boundaryNote };
 export default TaiyiSuan;

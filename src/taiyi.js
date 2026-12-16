@@ -32,7 +32,7 @@ const BASE_YEAR = 1984; // 甲子年，积算基年（简化）
 import { juOfYear as taijiJuOfYear, gongYinYang as taijiGongYY, boundaryNote as taijiBoundary } from './taiyi-classic.js';
 import { yinYangHe as taijiHeOf } from './taiyi-he.js';
 import { panOf as taijiGejuOf } from './taiyi-geju.js';
-import { guDan as taijiGuDanOf, duoShao as taijiDuoShaoOf, changDuan as taijiChangDuanOf, sanCai as taijiSanCaiOf } from './taiyi-suan.js';
+import { guDan as taijiGuDanOf, duoShao as taijiDuoShaoOf, changDuan as taijiChangDuanOf, sanCai as taijiSanCaiOf, eHui as taijiEHuiOf, neiGong as taijiNeiGongOf } from './taiyi-suan.js';
 
 let DEFAULT_TABLES = null;
 
@@ -238,7 +238,9 @@ export function paipan(opts, tables) {
           const zhu = r.row.zhuSuan, ke = r.row.keSuan;
           suan = {
             guDan: taijiGuDanOf(zhu, ke), duoShao: taijiDuoShaoOf(zhu, ke),
-            changDuan: taijiChangDuanOf(zhu, ke), sanCai: taijiSanCaiOf(zhu, ke)
+            changDuan: taijiChangDuanOf(zhu, ke), sanCai: taijiSanCaiOf(zhu, ke),
+            eHui: taijiEHuiOf({ taiyiGong: r.row.taibiGong, zhuSuan: zhu, keSuan: ke }),
+            neiGong: taijiNeiGongOf({ tianMu: r.row.tianMu })
           };
         } catch (e) { /* 不影响主盘 */ }
         return { ...r, gongYinYang: taijiGongYY(r.row.taibiGong), he, geju, suan, boundary: taijiBoundary() };
