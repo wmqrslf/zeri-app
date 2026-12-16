@@ -448,6 +448,7 @@ button { cursor: pointer; }
 .result-card__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
 .result-card__date { font-size: 18px; font-weight: 650; }
 .result-card__sub { font-size: 12px; color: var(--ink-2); }
+.result-card__plain { font-size: 13px; color: var(--accent); font-weight: 600; line-height: 1.6; margin: 6px 0; }
 .result-card__grade {
   flex: none; border-radius: 999px; padding: 4px 10px;
   font-size: 12px; font-weight: 650;

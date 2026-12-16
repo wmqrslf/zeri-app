@@ -113,6 +113,30 @@ export function taiyiReading(pan = {}) {
   };
 }
 
+/** 候择日卡片 → 一句话白话（普通人一眼看懂"这日子好不好、为什么"） */
+export function resultCardReading(r = {}) {
+  const grade = String(r.grade || '');
+  const score = Number(r.score);
+  const packs = Array.isArray(r.packResults) ? r.packResults : [];
+  const good = packs.filter(p => /吉|宜/.test(String(p.verdict || ''))).length;
+  const bad = packs.filter(p => /凶|忌/.test(String(p.verdict || ''))).length;
+  const parts = [];
+  let tone = '中性';
+  if (grade === '吉' || score >= 72) { parts.push('这是个好日子'); tone = '吉'; }
+  else if (grade === '慎用' || grade === '凶') { parts.push('这天要谨慎'); tone = '谨慎'; }
+  else parts.push('这天中性，不算好也不算坏');
+  if (good > bad && good > 0) parts.push(`${good}个流派都看好`);
+  else if (bad > good && bad > 0) parts.push(`${bad}个流派有保留意见`);
+  if (r.zaoming && r.zaoming.verdict === '吉') parts.push('而且补益命主');
+  if (r.multi && r.multi.conflicts && r.multi.conflicts.length) parts.push('但两位命主有冲突');
+  return {
+    known: true, tone,
+    headline: parts.join('，') + '。',
+    plain: score >= 0 && Number.isFinite(score) ? `综合分 ${score} 分（分数越高越好，仅供这批候选之间互相比较）。` : '',
+    hint: '点开看各流派的依据；拿不准时优先选分数高、多个流派都看好的日子。'
+  };
+}
+
 /** 统一入口：把多个引擎结果合成一段"今天这事怎么看"的白话 */
 export function overview(inputs = {}) {
   const readings = [];
@@ -136,5 +160,5 @@ export function boundaryNote() {
     '每条白话都能对应到具体引擎字段，术语出处见各引擎。此为民俗文化层，不构成现实决策依据。';
 }
 
-export const PlainReading = { qimenReading, yongshenReading, taiyiReading, overview, boundaryNote, ZHI_TIME, ZHI_FANG, WX_PLAIN };
+export const PlainReading = { qimenReading, yongshenReading, taiyiReading, resultCardReading, overview, boundaryNote, ZHI_TIME, ZHI_FANG, WX_PLAIN };
 export default PlainReading;

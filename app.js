@@ -4264,6 +4264,9 @@ function renderResults() {
           `<div class="result-card__date">${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日</div>` +
           `<div class="result-card__sub">${esc(lunarText(r.info))}　${esc(ganzhiText(r.info))}</div>` +
         `</div><span class="result-card__grade grade--${esc(r.grade)}">${esc(r.grade)}</span></div>` +
+        (ENGINE.PlainReading && typeof ENGINE.PlainReading.resultCardReading === 'function'
+          ? (() => { try { const rd = ENGINE.PlainReading.resultCardReading(r); return `<div class="result-card__plain">${esc(rd.headline)}</div>`; } catch (e) { return ''; } })()
+          : '') +
         `<div class="badges">${r.packResults.map((p) => packBadge(p, p.verdict)).join('')}</div>` +
         `<div class="result-card__key">关键神煞：${esc(r.keyShensha.join('、') || '—')}</div>` +
         (r.zaoming ? `<div class="result-card__zaoming">造命：${esc(r.zaoming.verdict)} · ${esc((r.zaoming.summary || '').slice(0, 40))}</div>` : '') +
