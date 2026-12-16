@@ -69,13 +69,16 @@ const YIN_JU = [
   [1,'阳德',22,'高丛',28,'亥'],[1,'和德',31,'大神',16,'戌'],[1,'和德',31,'大威',15,'酉']
 ];
 
-const SHANGFU_YEAR = -841; // 周厉王三十七年甲子（上元）
+const SHANGFU_YEAR = -841;  // 卷二：周厉王三十七年甲子为上元（纪年起点，待考）
+const SIKU_BASE = 724;      // 四库本卷三：上元甲子至开元十二年甲子岁积三万一筭
+const SIKU_JINIAN = 31001;  // 三万一筭，四库本积年基准
 
-/** 积年→入元局数（卷三：mod360 周纪法，再按72约） */
+/** 积年→入元局数（四库本卷三：岁积三万一筭，先以周纪法360去之，余以72约之） */
 export function juOfYear(year, dun = '阳') {
   const y = Number(year);
   if (!Number.isFinite(y)) return null;
-  const jinian = y - SHANGFU_YEAR; // 积年（上元起）
+  // 据四库本：开元十二年(724)积31001筭，逐年累加；旧公元纪年差算法与原文不符，已废
+  const jinian = SIKU_JINIAN + (y - SIKU_BASE);
   let r = ((jinian % 360) + 360) % 360;
   if (r === 0) r = 360;
   // 72 约：余数 1-72（72 整除归 72）
@@ -84,8 +87,8 @@ export function juOfYear(year, dun = '阳') {
   const row = table[ju - 1] || null;
   return { year: y, dun, ju, shangfu: SHANGFU_YEAR, jinian, zhouYu: r,
     row: row ? { taibiGong: row[0], tianMu: row[1], zhuSuan: row[2], keMu: row[3], keSuan: row[4], jiShen: row[5] } : null,
-    note: '积年自上元甲子（公元前841年）起，先以周纪法360去之，余以72约，不尽为入元局数；原文载开元十二年积1561年，按公元纪年算为1565年，相差4年（纪年口径待考），阳九百六等大纪亦待考。',
-    source: '《太乙金镜式经》卷二·推帝王年纪法、卷三·推五子元积年立成法' };
+    note: '据四库本卷三「上元甲子至开元十二年甲子岁积三万一筭」：积年=31001+(year-724)，先以周纪法360去之，余以72约，不尽为入元局数。卷二「周厉王三十七年上元」与「三万一筭」关系原文未明，待考；阳九百六等大纪亦待考。',
+    source: '《太乙金镜式经》四库本卷三·五子元积年立成法（识典古籍 SK1615）' };
 }
 
 /** 宫阴阳（卷二） */
@@ -96,9 +99,10 @@ export function gongYinYang(gong) {
 }
 
 export function boundaryNote() {
-  return '太乙起局据《太乙金镜式经》卷二/三：积年上元、周纪法360与72局立成、十六神与阴阳宫。' +
-    '阳九百六、六纪大数及主客算细则原文分散，部分待考，不臆造；太乙为术数文化层，非确定性预测，不构成现实决策依据。';
+  return '太乙起局据《太乙金镜式经》四库本卷二/三：积年以三万一筭（开元十二年基准）加逐年、周纪法360与72局立成、十六神与阴阳宫。' +
+    '卷二「周厉王三十七年上元」与三万一筭关系、阳九百六六纪大数、主客算细则原文分散，部分待考，不臆造；' +
+    '太乙为术数文化层，非确定性预测，不构成现实决策依据。';
 }
 
-export const TaiyiClassic = { juOfYear, gongYinYang, SHEN16, YANG_GONG, YIN_GONG, boundaryNote };
+export const TaiyiClassic = { juOfYear, gongYinYang, SHEN16, YANG_GONG, YIN_GONG, SHANGFU_YEAR, SIKU_BASE, SIKU_JINIAN, boundaryNote };
 export default TaiyiClassic;
