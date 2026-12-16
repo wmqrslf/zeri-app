@@ -170,7 +170,7 @@ function methodZhiriun(c, tables) {
     },
     pan,
     note: `置闰法（简化）：${phase}，取${yuan}元；节气「${c.termName}」${rule.dun}${rule.ju}局。以显式 ju/yuan 调 Qimen.paiPan 得盘，避免符头逻辑覆盖。流派有异，不作实战依据。`,
-    source: '置闰法「超神/接气/置闰」简化近似（本模块）；各家闰奇细则有异，原文待考',
+    source: '置闰法「超神/接气/置闰」判定据《奇门遁甲统宗》卷一（超神=符头先到节气、接气=节气先到符头、芒种大雪后超九日至十一日置闰、三候接气，详见 qimen-zhirun.js）；本模块超接天数因缺节气交接精确时刻仍为近似（以 ctx 日期代交接日），典籍规则已入 qimen-zhirun，不作实战依据',
   };
 }
 
