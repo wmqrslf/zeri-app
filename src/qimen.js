@@ -30,6 +30,7 @@ import {
 } from './calendar.js';
 import { jdn as astroJdn, dateFromJdn as astroDateFromJdn } from './astro.js';
 import { wuBuYu as wuBuYuEngine, sanQiRuMu as sanQiRuMuEngine } from './qimen-wubuyu.js';
+import { zhiRunOf as zhiRunOfEngine, juGeOf as juGeOfEngine, boundaryNote as zhiRunBoundary } from './qimen-zhirun.js';
 
 /** 模块默认持有的数据表（由 loadTables 注入） */
 let DEFAULT_TABLES = null;
@@ -370,6 +371,19 @@ export function paiPan(opts, tables) {
     pan.wuBuYu = wuBuYuEngine(hg.gan, CAL_GAN[hg.dayGan] || '');
     pan.sanQiRuMu = sanQiRuMuEngine(天盘);
   } catch (e) { /* 附加判定失败不影响主盘 */ }
+  // 典籍置闰/起例（《奇门遁甲统宗》卷二/三）：据节气干支与符头判超接置闰，并以起例歌校核三元局数
+  try {
+    const jie = String(opts.termName || '');
+    const realDay = dayGanzhi(opts.year, opts.month, opts.day); // 真实日干支（非时干支）
+    const dayGZ = { gan: CAL_GAN[realDay.gi], zhi: ZHI[realDay.zi] };
+    const fu = futou && futou.ganzhi ? { gan: futou.ganzhi.charAt(0), zhi: futou.ganzhi.charAt(1) } : null;
+    const zr = fu ? zhiRunOfEngine({ jieQi: jie, jieDay: dayGZ, fuDay: fu }) : null;
+    pan.classic = zr && zr.known ? {
+      ...zr,
+      juGe: juGeOfEngine(jie, '上'),
+      boundary: zhiRunBoundary()
+    } : null;
+  } catch (e) { /* 典籍附加判定失败不影响主盘 */ }
   // 新功能：格局精断（文化层）——在盘上挂 patterns，保持对外契约兼容（note 字段不变）
   try {
     pan.patterns = recognizePatterns(pan, t);
