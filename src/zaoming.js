@@ -303,9 +303,16 @@ export function evaluateZaoming(chart, dayPillars, options = {}) {
     verdict, score, points, summary,
     yongshen: ys.yongshen, jishen: ys.jishen,
     counts: { hitYong: hitYong.length, hitJi: hitJi.length },
-    note: '造命择日为民俗文化层；喜用神按通根/透干/合化简化推断，流派有异、原文待考，不替代命理师判断，不构成现实决策依据。'
+    note: '造命择日为民俗文化层；喜用按《子平真诠》扶抑、调候按《穷通宝鉴》逐月取用、强弱参《滴天髓》「衰旺」「中和」之理作结构化简化，各派权重有异，不替代命理师判断，不构成现实决策依据。'
   };
 }
 
-export const Zaoming = { wuxingDistribution, dayMasterStrength, takeYongshen, evaluateZaoming };
+/** 模块考据边界：喜用/调候/强弱的典籍依据与異说 */
+export function boundaryNote() {
+  return '喜用扶抑之理据《子平真诠》·论用神/论用神配气候得失；调候取用据《穷通宝鉴》十干逐月取用表；' +
+    '日主强弱参《滴天髓》·衰旺/中和「扶之抑之得其宜、损之益之得其中」之原则作结构化简化。' +
+    '各书权重与格局取用有异，本模块为文化层参考，非确定性预测，不构成现实决策依据。';
+}
+
+export const Zaoming = { wuxingDistribution, dayMasterStrength, takeYongshen, evaluateZaoming, boundaryNote };
 export default Zaoming;
