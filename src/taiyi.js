@@ -29,6 +29,7 @@ const ZHI = ['子', '丑', '寅', '卯', '辰', '巳', '午', '未', '申', '酉
 const GAN_INDEX = { 甲: 0, 乙: 1, 丙: 2, 丁: 3, 戊: 4, 己: 5, 庚: 6, 辛: 7, 壬: 8, 癸: 9 };
 const ZHI_INDEX = { 子: 0, 丑: 1, 寅: 2, 卯: 3, 辰: 4, 巳: 5, 午: 6, 未: 7, 申: 8, 酉: 9, 戌: 10, 亥: 11 };
 const BASE_YEAR = 1984; // 甲子年，积算基年（简化）
+import { juOfYear as taijiJuOfYear, gongYinYang as taijiGongYY, boundaryNote as taijiBoundary } from './taiyi-classic.js';
 
 let DEFAULT_TABLES = null;
 
@@ -216,6 +217,14 @@ export function paipan(opts, tables) {
     dimu: dimuInfo,
     shiShen: shen,
     ganzhi: { yearGan: GAN[yg.gi], yearZhi: ZHI[yg.zi], dayGan: GAN[dayGanApprox], hourZhi: ZHI[zhiIdx], hourGan: GAN[hourGanIndex(y, h)] },
+    // 典籍起局（《太乙金镜式经》卷二/三）：积年上元+72局立成；阳遁/阴遁按月份粗判（冬至后阳、夏至后阴，节气精确交接待考）
+    classic: (() => {
+      try {
+        const dun = (mo >= 11 || mo <= 4) ? '阳' : '阴';
+        const r = taijiJuOfYear(y, dun);
+        return r && r.row ? { ...r, gongYinYang: taijiGongYY(r.row.taibiGong), boundary: taijiBoundary() } : null;
+      } catch (e) { return null; }
+    })(),
     note,
   };
 }
