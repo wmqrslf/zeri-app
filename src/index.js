@@ -116,6 +116,8 @@ import { LiuyaoRelations as LiuyaoRelationsEngine } from './liuyao-yongshen-rela
 import { BulongSanhe as BulongSanheEngine } from './bulong-sanhe.js';
 import { MeihuaYingqi as MeihuaYingqiEngine } from './meihua-yingqi.js';
 import { QimenWubuyu as QimenWubuyuEngine } from './qimen-wubuyu.js';
+import { ZiweiAstrology as ZiweiAstrologyEngine } from './ziwei-astrology.js';
+import { LiuyaoYingqi as LiuyaoYingqiEngine } from './liuyao-yingqi.js';
 
 /** 将结构化 dayInfo 适配为前端期望的扁平字符串接口，同时保留结构化字段 */
 function adapt(d) {
@@ -500,4 +502,10 @@ export const MeihuaYingqi = MeihuaYingqiEngine;
 /** 奇门五不遇时与三奇入墓（协纪点校本） */
 export const QimenWubuyu = QimenWubuyuEngine;
 
-export default { ZR, Shensha, RuleEngine, Hunyin, Shichen, Yiji, Fangwei, Yuejiang, Qizheng, ScoreEnhance, Fenjin, Zaozang, Bulong, Master, Taiyang, Kege, Zaoming, Ephemeris, Report, Recommend, Qimen, Xuankong, Wuhuang, Applicability, Duanyu, Huangli, PackIO, QizhengApp, HunyinSchools, CalendarModes, QimenMethods, Compass, Cases, Longshui, Liuren, Taiyi, Auditor, Dashboard, Plugins, Exporter, Backup, ICS, Explanation, Document, MultiChart, Yingqi, Tiaohou, ShenshaDetail, KesiDiagnosis, RiskAudit, ExecutionGuide, PlainTerms, Canonical, AnnualCustoms, Sunrise, GeneralTaboo, Youshen, HourTable, Suishen, Chunniu, ShichenJiuxing, RishenTable, Classics, QiliAtlas, Knowledge, KeArchive, Dahui, Yanjian, Guiren, Xiuzao, RiBiao, Tianke, Zhisha, Wangxiang, Hongfan, Minggua, YingqiPrecision, HunyinTiming, AnnualOverview, ZaofuGods, Xiaoliuren, LiurenJingduan, ScenarioForecast, DateScreener, CalendarHeatmap, MultiAffair, MarryDateMatch, DoneRemedy, LunarConvert, WeddingSchedule, DecisionAdvisor, Ziwei, Liuyao, Naming, Dream, Meihua, ThreeNeedles, YouNian, NajiaSanhe, CompassSensorMath, Yancuo, LiuyaoEnhance, LiuyaoFushen, LiuyaoFushenDetail, GuaShen, ZiweiPatterns, LiuyaoJinTui, DaYunLiunian, MeihuaYao, LiuyaoRelations, BulongSanhe, MeihuaYingqi, QimenWubuyu };
+/** 紫微辅佐煞化安星（《紫微斗数全书》卷二安星诀） */
+export const ZiweiAstrology = ZiweiAstrologyEngine;
+
+/** 六爻应期（《增删卜易·各門類應期總注章》） */
+export const LiuyaoYingqi = LiuyaoYingqiEngine;
+
+export default { ZR, Shensha, RuleEngine, Hunyin, Shichen, Yiji, Fangwei, Yuejiang, Qizheng, ScoreEnhance, Fenjin, Zaozang, Bulong, Master, Taiyang, Kege, Zaoming, Ephemeris, Report, Recommend, Qimen, Xuankong, Wuhuang, Applicability, Duanyu, Huangli, PackIO, QizhengApp, HunyinSchools, CalendarModes, QimenMethods, Compass, Cases, Longshui, Liuren, Taiyi, Auditor, Dashboard, Plugins, Exporter, Backup, ICS, Explanation, Document, MultiChart, Yingqi, Tiaohou, ShenshaDetail, KesiDiagnosis, RiskAudit, ExecutionGuide, PlainTerms, Canonical, AnnualCustoms, Sunrise, GeneralTaboo, Youshen, HourTable, Suishen, Chunniu, ShichenJiuxing, RishenTable, Classics, QiliAtlas, Knowledge, KeArchive, Dahui, Yanjian, Guiren, Xiuzao, RiBiao, Tianke, Zhisha, Wangxiang, Hongfan, Minggua, YingqiPrecision, HunyinTiming, AnnualOverview, ZaofuGods, Xiaoliuren, LiurenJingduan, ScenarioForecast, DateScreener, CalendarHeatmap, MultiAffair, MarryDateMatch, DoneRemedy, LunarConvert, WeddingSchedule, DecisionAdvisor, Ziwei, Liuyao, Naming, Dream, Meihua, ThreeNeedles, YouNian, NajiaSanhe, CompassSensorMath, Yancuo, LiuyaoEnhance, LiuyaoFushen, LiuyaoFushenDetail, GuaShen, ZiweiPatterns, LiuyaoJinTui, DaYunLiunian, MeihuaYao, LiuyaoRelations, BulongSanhe, MeihuaYingqi, QimenWubuyu, ZiweiAstrology, LiuyaoYingqi };

@@ -33,6 +33,7 @@ import { fushenOf as fushenOfEngine } from './liuyao-fushen.js';
 import { guaShenOf as guaShenOfEngine } from './gua-shen.js';
 import { annotateJinTui as annotateJinTuiEngine } from './liuyao-jin-tui.js';
 import { relationsOf as relationsOfEngine, annotateRelations as annotateRelationsEngine } from './liuyao-yongshen-relations.js';
+import { yingqiOf as liuyaoYingqiEngine } from './liuyao-yingqi.js';
 
 /** 模块默认数据表（loadTables 注入）；为 null 时用内嵌 FALLBACK */
 let DEFAULT_TABLES = null;
@@ -569,6 +570,22 @@ export function cast(ctx = {}) {
   } catch (e) { /* 关系标注失败不影响主结果 */ }
   yongShen.relations = relations;
   yongShen.relationYaos = relYaos;
+  // 应期（《增删卜易·各門類應期總注章》）：用神静逢值冲、动逢合值、旺墓衰生、空破填冲、进退值合
+  let yingqi = null;
+  try {
+    const yYao = yongScore.found ? naJia[yongScore.yao - 1] : (fushen ? { zhi: fushen.fuZhi, dong: false, kong: false, po: false } : null);
+    if (yYao) {
+      const jt = jinTui.find((x) => Number(x.yao) === Number(yongScore.yao));
+      yingqi = liuyaoYingqiEngine({
+        yaoZhi: yYao.zhi, dong: !!yYao.dong, kong: !!yYao.kong, po: !!yYao.po,
+        he: false, ruMu: false,
+        strong: yongScore.score >= 2 ? '旺' : yongScore.score <= -2 ? '衰' : '平',
+        huaJin: jt ? (jt.type === '进神' ? '进' : '退') : null,
+        scope: '近'
+      });
+    }
+  } catch (e) { /* 应期推断失败不影响主结果 */ }
+  yongShen.yingqi = yingqi;
   const detail = {
     text: buildDetail(pan, yongRule, yongScore, sy, verdict),
     reason: [
@@ -576,6 +593,7 @@ export function cast(ctx = {}) {
       ...(fushen ? [`伏神：${fushen.note}`] : []),
       `旺衰依据：${yongScore.reasons.join('；')}`,
       ...(relations && relations.known ? [`元忌仇与旺相：${relations.note}。`] : []),
+      ...(yingqi && yingqi.known ? [`应期参照（增删卜易）：${yingqi.note}`] : []),
       `世应依据：${sy.text}`,
       `动爻依据：${dongSummary(pan)}`,
       ...(jinTui.length ? [`动化进退：${jinTui.map((x) => `第${x.yao}爻${x.from}化${x.to}为${x.type}`).join('；')}（只标进退之象，不替吉凶，各派应期细则有异）。`] : []),

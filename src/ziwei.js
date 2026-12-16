@@ -1,4 +1,5 @@
 import { patternsOf as ziweiPatternsOf } from './ziwei-patterns.js';
+import { anXing as ziweiAnXing, mergeStars as ziweiMergeStars } from './ziwei-astrology.js';
 
 /**
  * ziwei.js — 紫微斗数核心排盘引擎（务实简化版，十四主星 + 十二宫，纯函数无 DOM 依赖）
@@ -322,6 +323,22 @@ export async function paipan(ctx = {}) {
 
   const mingZhi = ZHI[mingIdx];
   const mingStars = palaces[0].mainStars;
+  // 辅佐煞化星：据《紫微斗数全书》卷二安星诀（生年干支 + 农历月日 + 生时支）
+  let astrology = null;
+  try {
+    const hourZhi = ZHI[mod(hour, 12)];
+    const yearZhi = ZHI[mod(lunar.year - 4, 12)]; // 公历干支年支（立春前后一日或有异，标注）
+    astrology = ziweiAnXing({
+      yearGan: GAN[yearGanIdx], yearZhi,
+      lunarMonth: lm, lunarDay: lunar.day, hourZhi,
+      gender: ctx.gender || '', mingZhi
+    });
+  } catch (e) { /* 安星失败不影响主星盘 */ }
+  const allStars = astrology ? ziweiMergeStars(starList, astrology) : starList;
+  // 各宫主星 + 辅佐煞化（分列 mainStars / auxStars）
+  palaces.forEach((pal) => {
+    pal.auxStars = allStars.filter((s) => s.system === '辅佐煞化' && s.zhi === pal.zhi).map((s) => s.name);
+  });
   const summary = `此盘命宫在${mingZhi}${mingStars.length ? '，坐' + mingStars.join('、') : '，无十四主星坐守'}，${juName}。` +
     '据《斗数骨髓赋》「立命可知贵贱，安身便晓根基」，命宫为格局起点；' +
     '《玄微论》云「要看得垣失垣，专论入庙失庙」，吉凶须合三方四正与运限参看，' +
@@ -344,6 +361,9 @@ export async function paipan(ctx = {}) {
     stars: starList.map(({ name, system, gong, zhi, brightness, nature }) => ({
       name, system, gong, zhi, ...(brightness ? { brightness } : {}), nature
     })),
+    auxStars: astrology ? astrology.stars : null,
+    hua: astrology ? astrology.hua : null,
+    astrologySource: astrology ? astrology.source : '',
     palaces,
     patterns,
     summary,
