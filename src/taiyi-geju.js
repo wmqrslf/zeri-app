@@ -1,61 +1,69 @@
 /**
- * taiyi-geju.js — 太乙格局判定（《太乙金镜式经》卷三，四库本）
+ * taiyi-geju.js — 太乙格局判定（《太乙金镜式经》卷二/三，四库本+中华典藏网本交叉核对）
  *
  * 依据链：
- * - 卷二·推五将所主法：「上目者……号始击将，属客」→ 天目（上目）即始击将。
- * - 卷二·推十六神所主法：子地主、丑阳德、艮和德、寅吕申、卯高丛、辰太阳、巽太炅、巳太神、
- *   午大威、未天道、坤大武、申武德、酉太蔟、戌阴主、乾阴德、亥大义。
- * - 卷二·推九宫所主法：九宫差一位：一宫乾、二宫离、三宫艮、四宫震、六宫兑、七宫坤、八宫坎、九宫巽；
- *   「戌亥在一宫之地……辰巳在九宫之地」「二午八子」→ 地支配宫：
- *   子→8、丑/寅→3、卯→4、辰/巳→9、午→2、未/申→7、酉→6、戌/亥→1。
- * - 卷三·推掩法：「始击将临太乙宫，谓之掩」——天目（始击）所临宫 == 太乙宫即掩。
+ * - 卷二·运式之仪「第七详置算之数，以定主客大将之宫」→ 大将宫由算数定。
+ *   卷六/卷九 9 个示范局逐字验证：算7→大将7、算13→3、算18→8、算19→9、算16→6、
+ *   算30→3、算14→4、算9→9、算40→4 —— 即「算数末位非零数字」为宫（算30/40归十位）。
+ * - 卷三·推囚法：「文昌将并主、客、大、小四将俱与太乙同宫，总名曰囚」
+ *   → 大将与太乙同宫可判「大将囚」（文昌/参将逐宫无规则，不据此判全囚）。
+ * - 卷三·推格法：「客目大、小将与太乙对宫为格」→ 客大将与太乙对宫可判「客大将格」。
+ * - 卷三·推关法：「客、主、大、小将目相宫齐为关」→ 主客大将同宫可判「大将关」。
+ * - 洛书对宫（卷二九宫差一位仍守洛书）：1↔9、2↔8、3↔7、4↔6。
  *
- * 其余格局（击/迫/囚/关/格/对）需八将逐将临宫的完整式盘推演，立成表未给各将临宫，
- * 原文网页两版表格错位残缺，不臆造，标注待考。
+ * 【撤回】此前「掩」用十六神静态地支宫映射判（天目神→宫==太乙宫）——卷六局一示范
+ * 「太乙在乾一宫、武德为天目」反证此映射错误（武德申按静态应在坤七宫，实临乾一宫），
+ * 神临宫是式盘旋转结果、非静态映射，故撤回该掩判定，标注待考，不臆造。
+ *
  * 民俗文化层，非确定性预测，不构成现实决策依据。
  */
 
-// 十六神 → 宫（据卷二十神配地支 + 九宫差一位，见文件头依据链）
-const SHEN_GONG = {
-  '地主':8, '阳德':3, '和德':3, '吕申':3, '高丛':4, '太阳':9, '太炅':9, '太神':9,
-  '大威':2, '天道':7, '大武':7, '武德':7, '太蔟':6, '阴主':1, '阴德':1, '大义':1
-};
-// 兼容异体：太簇=太蔟、太灵/太灵=太炅、大神→?（原文立成表含「大神」，卷二作「太神」，视为同神）
-const ALIAS = { '太簇':'太蔟', '太灵':'太炅', '大灵':'太炅', '大神':'太神' };
-export function shenGong(shen) {
-  const raw = String(shen || '');
-  const s = ALIAS[raw] || raw;
-  return SHEN_GONG[s] || null;
+// 十六神序列（卷二推十六神所主法，保留作数据参考；不用于静态配宫）
+const SHEN16 = ['地主','阳德','和德','吕申','高丛','太阳','太灵','太神','大威','天道','大武','武德','太簇','阴主','阴德','大义'];
+const DUI_GONG = { 1:9, 9:1, 2:8, 8:2, 3:7, 7:3, 4:6, 6:4 };
+
+/** 大将宫 = 算数末位非零数字（卷二置算定宫 + 卷六/九 9 例验证） */
+export function daJiangGong(suan) {
+  const n = Math.abs(Number(suan));
+  if (!Number.isInteger(n) || n <= 0) return null;
+  const s = String(n);
+  for (let i = s.length - 1; i >= 0; i--) {
+    const d = Number(s[i]);
+    if (d >= 1 && d <= 9) return d; // 跳过末位 0（算30→3、40→4）
+  }
+  return null;
 }
 
 /**
- * 判「掩」：天目（始击将）临太乙宫。
- * @param ctx { taiyiGong 太乙宫数, tianMu 天目神名 }
+ * 主客格局判定（只依赖太乙宫与主客算）。
+ * @param ctx { taiyiGong, zhuSuan, keSuan }
  */
 export function panOf(ctx = {}) {
   const g = Number(ctx.taiyiGong);
-  const tm = shenGong(ctx.tianMu);
-  if (!Number.isFinite(g) || !tm) {
-    return { known:false, note:'太乙宫或天目神无效，掩从略。' };
-  }
-  const isYan = tm === g;
+  const zhuG = daJiangGong(ctx.zhuSuan), keG = daJiangGong(ctx.keSuan);
+  if (!Number.isFinite(g) || !zhuG || !keG) return { known:false, note:'太乙宫或主客算无效，格局从略。' };
+  const patterns = [];
+  if (zhuG === g) patterns.push({ name:'主大将囚', rule:'主大将与太乙同宫（卷三推囚法）' });
+  if (keG === g) patterns.push({ name:'客大将囚', rule:'客大将与太乙同宫（卷三推囚法）' });
+  if (DUI_GONG[keG] === g) patterns.push({ name:'客大将格', rule:'客大将与太乙对宫（卷三推格法）' });
+  if (zhuG === keG) patterns.push({ name:'大将关', rule:'主客大将同宫（卷三推关法）' });
   return {
-    known: true, taiyiGong: g, tianMu: ctx.tianMu, tianMuGong: tm,
-    yan: isYan,
-    name: isYan ? '掩' : '无掩',
-    note: isYan
-      ? `始击将（天目${ctx.tianMu}）临太乙${g}宫，为「掩」：王纲失序、臣张君弱，宜修德禳之。太乙在阳绝之地君凶、阴绝之地臣诛（卷三·推掩法）。`
-      : `天目${ctx.tianMu}临${tm}宫，太乙在${g}宫，不同宫，不成掩。`,
-    source: '《太乙金镜式经》四库本卷二·推五将/十六神/九宫、卷三·推掩法',
-    pending: '击/迫/囚/关/格/对等格局需八将逐将临宫，立成表未给各将临宫且网页表格错位残缺，待考，不臆造。'
+    known:true, taiyiGong:g, zhuSuan:ctx.zhuSuan, keSuan:ctx.keSuan,
+    zhuDaJiangGong:zhuG, keDaJiangGong:keG,
+    patterns,
+    note:patterns.length
+      ? `主大将${zhuG}宫、客大将${keG}宫、太乙${g}宫：${patterns.map(p=>p.name+'（'+p.rule+'）').join('；')}。`
+      : `主大将${zhuG}宫、客大将${keG}宫、太乙${g}宫，无囚/格/关可判之格局。`,
+    source:'《太乙金镜式经》卷二运式之仪（置算定大将宫）、卷三推囚/格/关法',
+    pending:'掩/击/迫/四郭固/执提/提挟需天目/文昌/参将逐将临宫；神临宫是式盘旋转结果，卷二~九未给逐局临宫规则，旧静态映射已撤回，待考不臆造。'
   };
 }
 
 export function boundaryNote() {
-  return '掩的判定据四库本卷二五将/十六神/九宫配宫与卷三推掩法：始击将（天目）临太乙宫为掩；' +
-    '神→宫映射依「戌亥一宫、辰巳九宫、二午八子」及九宫差一位推得，原书未给完整静态对照表，异说待考。' +
-    '其余格局需完整式盘八将临宫，立成表缺此数据，不臆造。民俗文化层，非确定性预测，不构成现实决策依据。';
+  return '太乙格局据卷二「置算定主客大将宫」（末位非零数为宫，卷六/九9例验证）与卷三推囚/格/关法：' +
+    '大将同太乙宫为囚、客大将对宫为格、主客大将同宫为关。旧「掩」静态神→宫映射已被卷六局一示范反证撤回，' +
+    '掩/击/迫等需逐将临宫，待考不臆造。民俗文化层，非确定性预测，不构成现实决策依据。';
 }
 
-export const TaiyiGeju = { panOf, shenGong, SHEN_GONG, boundaryNote };
+export const TaiyiGeju = { panOf, daJiangGong, DUI_GONG, SHEN16, boundaryNote };
 export default TaiyiGeju;

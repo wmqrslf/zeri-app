@@ -3847,7 +3847,7 @@ function runTaiyi() {
       (pan.classic && pan.classic.row
         ? `<div class="sanshi-pan__line sanshi-pan__classic"><strong>典籍起局</strong>（金镜式经）${esc(pan.classic.dun)}${esc(pan.classic.ju)}局　太乙${esc(pan.classic.row.taibiGong)}宫　天目${esc(pan.classic.row.tianMu)}　主算${esc(pan.classic.row.zhuSuan)}　客算${esc(pan.classic.row.keSuan)}` +
           (pan.classic.he ? `　${esc(pan.classic.he.he === '和' ? '阴阳和' : '阴阳不和')}·利${esc(pan.classic.he.benefit === '未分' ? '未分' : pan.classic.he.benefit)}` : '') +
-          (pan.classic.geju && pan.classic.geju.known ? `　${esc(pan.classic.geju.name)}` : '') +
+          (pan.classic.geju && pan.classic.geju.known && pan.classic.geju.patterns.length ? `　${esc(pan.classic.geju.patterns.map(p=>p.name).join('·'))}` : '') +
           (pan.classic.suan ? `　${esc(pan.classic.suan.duoShao.win)}·${esc(pan.classic.suan.changDuan.win === '未分' ? '长短相当' : pan.classic.suan.changDuan.win + '利')}` : '') + `</div>`
         : '') +
       (pan.note ? `<details class="sanshi-pan__more"><summary>积算与九宫说明</summary><p class="sanshi-pan__note">${esc(pan.note)}</p></details>` : '') +
