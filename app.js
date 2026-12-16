@@ -3844,6 +3844,10 @@ function runTaiyi() {
     `<div class="sanshi-pan">` +
       `<div class="sanshi-pan__line"><strong>${esc(pan.yuan || '—')}</strong>第${esc(pan.ju ?? '—')}局　<strong>太乙临</strong>第${esc(pan.taiyiGong ?? '—')}宫　<strong>天目</strong>第${esc(pan.tianmuGong ?? '—')}宫　<strong>地目</strong>第${esc(pan.dimuGong ?? '—')}宫</div>` +
       `<div class="sanshi-pan__line"><strong>主算</strong>${esc((pan.zhuSuan && pan.zhuSuan.value) ?? '—')}(${esc((pan.zhuSuan && pan.zhuSuan.verdict) || '—')})　<strong>客算</strong>${esc((pan.keSuan && pan.keSuan.value) ?? '—')}(${esc((pan.keSuan && pan.keSuan.verdict) || '—')})</div>` +
+      (pan.classic && pan.classic.row
+        ? `<div class="sanshi-pan__line sanshi-pan__classic"><strong>典籍起局</strong>（金镜式经）${esc(pan.classic.dun)}${esc(pan.classic.ju)}局　太乙${esc(pan.classic.row.taibiGong)}宫　天目${esc(pan.classic.row.tianMu)}　主算${esc(pan.classic.row.zhuSuan)}　客算${esc(pan.classic.row.keSuan)}` +
+          (pan.classic.he ? `　${esc(pan.classic.he.he === '和' ? '阴阳和' : '阴阳不和')}·利${esc(pan.classic.he.benefit === '未分' ? '未分' : pan.classic.he.benefit)}` : '') + `</div>`
+        : '') +
       (pan.note ? `<details class="sanshi-pan__more"><summary>积算与九宫说明</summary><p class="sanshi-pan__note">${esc(pan.note)}</p></details>` : '') +
     `</div>`;
   renderSanshiEval(box, result, panSummary);

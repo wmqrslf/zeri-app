@@ -1816,6 +1816,7 @@ div.hy-timing-card .hy-timing-card__head::after { content: none; }
 .sanshi-result { margin-top: 12px; }
 .sanshi-pan { background: var(--card-2); border: 1px dashed var(--line); border-radius: var(--r-sm); padding: 10px 12px; margin-bottom: 10px; }
 .sanshi-pan__line { font-size: 13px; color: var(--ink-2); line-height: 1.7; }
+.sanshi-pan__classic { margin-top: 4px; padding-top: 4px; border-top: 1px solid var(--line); color: var(--accent); }
 .sanshi-pan__note { font-size: 11px; color: var(--ink-3); line-height: 1.6; margin: 4px 0 0; }
 .sanshi-pan__more { margin-top: 6px; }
 .sanshi-pan__more summary { font-size: 12px; color: var(--accent); cursor: pointer; }
