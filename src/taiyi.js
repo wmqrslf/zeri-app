@@ -30,6 +30,7 @@ const GAN_INDEX = { 甲: 0, 乙: 1, 丙: 2, 丁: 3, 戊: 4, 己: 5, 庚: 6, 辛:
 const ZHI_INDEX = { 子: 0, 丑: 1, 寅: 2, 卯: 3, 辰: 4, 巳: 5, 午: 6, 未: 7, 申: 8, 酉: 9, 戌: 10, 亥: 11 };
 const BASE_YEAR = 1984; // 甲子年，积算基年（简化）
 import { juOfYear as taijiJuOfYear, gongYinYang as taijiGongYY, boundaryNote as taijiBoundary } from './taiyi-classic.js';
+import { yinYangHe as taijiHeOf } from './taiyi-he.js';
 
 let DEFAULT_TABLES = null;
 
@@ -222,7 +223,11 @@ export function paipan(opts, tables) {
       try {
         const dun = (mo >= 11 || mo <= 4) ? '阳' : '阴';
         const r = taijiJuOfYear(y, dun);
-        return r && r.row ? { ...r, gongYinYang: taijiGongYY(r.row.taibiGong), boundary: taijiBoundary() } : null;
+        if (!r || !r.row) return null;
+        // 阴阳和否：卷二推阴遁和不和（下目以天目近似，主客算取立成表）
+        let he = null;
+        try { he = taijiHeOf({ taiyiGong: r.row.taibiGong, tianMu: r.row.tianMu, xiaMu: r.row.tianMu, zhuSuan: r.row.zhuSuan, keSuan: r.row.keSuan }); } catch (e) { /* 待考 */ }
+        return { ...r, gongYinYang: taijiGongYY(r.row.taibiGong), he, boundary: taijiBoundary() };
       } catch (e) { return null; }
     })(),
     note,
