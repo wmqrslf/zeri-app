@@ -31,6 +31,7 @@
  */
 
 import { dayGanzhiIndex, ganzhiMonthIndex, GAN, ZHI } from './calendar.js';
+import { quYong as quYongEngine } from './liuren-quyong.js';
 
 /** 模块默认持有的数据表（由 loadTables 注入） */
 let DEFAULT_TABLES = null;
@@ -288,6 +289,11 @@ export function paipan(opts, tables) {
     _dayZhi: dayZhi,
     _tianPan: tianPan,
     _keRelations: keList.map((x) => ({ 课: x.i, 关系: x.rel })),
+    _quYongRef: (() => {
+      try {
+        return quYongEngine({ siKe, dayGan, dayZhi, tianPan, isFuYin, isFanYin });
+      } catch (e) { return null; }
+    })(),
   };
 }
 
