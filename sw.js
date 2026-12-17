@@ -4,7 +4,7 @@
  * 引擎全部 src 模块与数据文件逐个 add，失败也不阻塞安装。
  * ========================================================================== */
 
-const CACHE = 'zerri-v4';
+const CACHE = 'zerri-v5';
 
 const CORE = [
   './',
@@ -28,6 +28,16 @@ const OPTIONAL = [
   './data/rule-packs/xieji.json',
   './data/rule-packs/通行黄历.json',
   './data/rule-packs/陈子性藏书.json',
+  // 典籍补强批次的引擎与数据（2026-12）：加入预缓存，手机端升级后离线也可用新功能
+  './src/ziwei-astrology.js', './src/liuyao-yingqi.js', './src/liuren-quyong.js',
+  './src/qimen-zhirun.js', './src/qimen-jieqi.js', './src/tiaohou-classic.js',
+  './src/taiyi-classic.js', './src/taiyi-he.js', './src/taiyi-zhuke.js',
+  './src/taiyi-suan.js', './src/taiyi-geju.js', './src/taiyi-mishu.js',
+  './src/taiyi-mishu-data.js', './src/taiyi-sigeshu.js',
+  './src/plain-reading.js', './src/term-explainer.js',
+  './data/kangxi-strokes.json', './data/liuyao-tables.json',
+  './data/ziwei-tables.json', './data/taiyi-tables.json',
+  './data/qimen-tables.json', './data/naming-tables.json',
 ];
 
 self.addEventListener('install', (event) => {
