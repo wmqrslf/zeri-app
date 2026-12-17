@@ -9613,6 +9613,37 @@ function buildDayNarrativeCtx() {
   };
 }
 
+/** 跨术数术语一键解释：按门类折叠的术语表（奇门/六壬/太乙/八字/紫微/六爻/梅花/起名） */
+function buildCrossSchoolGlossary() {
+  const X = ENGINE.TermExplainer;
+  if (!X || typeof X.listBySchool !== 'function') return '';
+  try {
+    const list = X.listBySchool();
+    const schools = Object.keys(list);
+    if (!schools.length) return '';
+    const body = schools.map((s) =>
+      `<div class="term-school"><h4>${esc(s)}</h4><ul>` +
+      list[s].map((v) =>
+        `<li class="term-item" data-term="${esc(v.name)}"><strong>${esc(v.name)}</strong><span class="term-plain">${esc(v.plain)}</span>` +
+        `<span class="term-effect">${esc(v.effect)}</span><small class="term-source">出处：${esc(v.source)}</small></li>`).join('') +
+      `</ul></div>`).join('');
+    return `<details class="explain-glossary cross-term-glossary"><summary>跨术数术语一键解释（${schools.length} 门类 · ${schools.reduce((n,s)=>n+list[s].length,0)} 条）</summary>` +
+      `<div class="cross-term-body">${body}</div></details>`;
+  } catch (e) { return ''; }
+}
+
+/** 单个术语的解释 HTML（供任意页面点术语时复用） */
+function explainTermHtml(name) {
+  const X = ENGINE.TermExplainer;
+  if (!X || typeof X.explainTerm !== 'function') return '';
+  try {
+    const r = X.explainTerm(name);
+    return r.known
+      ? `<span class="term-inline"><b>${esc(r.name)}</b>：${esc(r.plain)}（${esc(r.effect)}）<small>${esc(r.source)}</small></span>`
+      : `<span class="term-inline term-inline--miss">${esc(r.note)}</span>`;
+  } catch (e) { return ''; }
+}
+
 /**
  * 术语小词典补充：方位白话对照表 / 时辰时间表（可折叠）。
  * 由 PlainTerms.directionTable()/hourTable() 提供；引擎缺失时整节隐藏，不影响基础词典。
@@ -9688,7 +9719,7 @@ function renderExplanation() {
         `<ul class="explain-glossary__list">${glossary.map((g) =>
           `<li><strong>${esc(plainText(g.term))}</strong>：${esc(plainText(g.meaning))}</li>`).join('')}</ul></details>`
       : '';
-    const glossaryHtml = baseGlossaryHtml + buildPlainTermsGlossary();
+    const glossaryHtml = baseGlossaryHtml + buildCrossSchoolGlossary() + buildPlainTermsGlossary();
     // 典籍校订：白话详解全文扫描被辨伪/民俗项，命中则在下方显示醒目提示小框
     const explainText = [
       result.overall && result.overall.text,

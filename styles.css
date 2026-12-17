@@ -2082,6 +2082,17 @@ div.hy-timing-card .hy-timing-card__head::after { content: none; }
 .explain-overall__text { margin: 0; font-size: 13px; line-height: 1.75; color: var(--ink); }
 
 .explain-glossary { margin-top: 12px; border-top: 1px dashed var(--line); padding-top: 10px; }
+.cross-term-body { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin-top: 10px; }
+.term-school h4 { font-size: 13px; color: var(--accent); margin: 0 0 6px; }
+.term-school ul { margin: 0; padding: 0; list-style: none; }
+.term-item { padding: 6px 8px; border: 1px solid var(--line); border-radius: var(--r-sm); margin-bottom: 6px; font-size: 12px; line-height: 1.6; }
+.term-item strong { color: var(--ink-1); margin-right: 6px; }
+.term-plain { display: block; color: var(--ink-2); }
+.term-effect { display: block; color: var(--accent); }
+.term-source { display: block; color: var(--ink-3); font-size: 11px; margin-top: 2px; }
+.term-inline { color: var(--ink-1); }
+.term-inline small { display: block; color: var(--ink-3); font-size: 11px; }
+.term-inline--miss { color: var(--ink-3); }
 .explain-glossary > summary { cursor: pointer; font-size: 13px; font-weight: 650; color: var(--accent); list-style: none; }
 .explain-glossary > summary::-webkit-details-marker { display: none; }
 .explain-glossary > summary::before { content: '▸ '; }
