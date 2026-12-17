@@ -113,6 +113,46 @@ export function taiyiReading(pan = {}) {
   };
 }
 
+/** 起名结果 → 白话（这名字好不好、为什么、该怎么选） */
+export function namingReading(r = {}) {
+  if (!r || !r.name) return { known:false, note:'还没有分析名字。' };
+  const sc = r.scores || {};
+  const total = Number(sc.total);
+  const parts = [];
+  let tone = '中性';
+  if (r.verdict === '吉' || total >= 78) { parts.push('这个名字整体不错'); tone = '吉'; }
+  else if (r.verdict === '凶' || total <= 48) { parts.push('这个名字有几处需要留意'); tone = '谨慎'; }
+  else parts.push('这个名字中规中矩');
+
+  // 五行补益：最普通人关心的"补不补命"
+  if (r.wuxing) {
+    if (r.wuxing.match === '吉') parts.push('用字五行正好补上命局喜用');
+    else if (r.wuxing.match === '需调和') parts.push('用字五行和喜用有些偏离');
+    const src = Array.isArray(r.wuxing.nameElements) && r.wuxing.nameElements.every(e => e.source === '康熙字典');
+    if (src) parts.push('（五行按康熙字典取）');
+  }
+  // 三才：顺不顺
+  if (r.sane && r.sane.verdict === '需调和') parts.push('三才配合略有相克');
+  else if (r.sane && r.sane.verdict === '吉') parts.push('三才顺遂');
+  // 五格是否算得出
+  if (!r._wugeDetail) parts.push('笔画未收录，五格没能精确算，分数仅供参考');
+  // 音义
+  if (r.yinyi && r.yinyi.tone && r.yinyi.tone.verdict === '需调和') parts.push('读起来声调略拗口');
+
+  const actions = [];
+  if (tone === '谨慎') actions.push('可以换几个字再算，优先选康熙笔画齐全、五行补喜用的字');
+  if (r.wuxing && r.wuxing.match !== '吉') actions.push('取名时优先挑五行补命局喜用的字');
+  if (!r._wugeDetail) actions.push('换用康熙笔画表内的常用字，五格才能精确计算');
+
+  return {
+    known: true, tone,
+    headline: parts.join('，').replace('，（','（') + '。',
+    plain: Number.isFinite(total) ? `综合 ${total} 分（五格 ${sc.wuge ?? '—'}、三才 ${sc.sanHe ?? '—'}、五行 ${sc.wuxing ?? '—'}、音义 ${sc.yinyi ?? '—'}），分数只在这批名字之间比较。` : '',
+    actions,
+    source:'起名引擎结果（康熙笔画/五行 + 五格 + 三才 + 音义）'
+  };
+}
+
 /** 候择日卡片 → 一句话白话（普通人一眼看懂"这日子好不好、为什么"） */
 export function resultCardReading(r = {}) {
   const grade = String(r.grade || '');
@@ -143,6 +183,7 @@ export function overview(inputs = {}) {
   if (inputs.qimen) readings.push({ name:'奇门', ...qimenReading(inputs.qimen) });
   if (inputs.bazi) readings.push({ name:'八字', ...yongshenReading(inputs.bazi) });
   if (inputs.taiyi) readings.push({ name:'太乙', ...taiyiReading(inputs.taiyi) });
+  if (inputs.naming) readings.push({ name:'起名', ...namingReading(inputs.naming) });
   const good = readings.filter(r => r.known);
   if (!good.length) return { known:false, note:'请先起盘再生成白话解读。' };
   return {
@@ -160,5 +201,5 @@ export function boundaryNote() {
     '每条白话都能对应到具体引擎字段，术语出处见各引擎。此为民俗文化层，不构成现实决策依据。';
 }
 
-export const PlainReading = { qimenReading, yongshenReading, taiyiReading, resultCardReading, overview, boundaryNote, ZHI_TIME, ZHI_FANG, WX_PLAIN };
+export const PlainReading = { qimenReading, yongshenReading, taiyiReading, namingReading, resultCardReading, overview, boundaryNote, ZHI_TIME, ZHI_FANG, WX_PLAIN };
 export default PlainReading;

@@ -11813,6 +11813,9 @@ function renderNamingResult() {
     const sc = r.scores || {};
     html +=
       `<div class="nm-head"><h3>${esc(r.name || '—')}</h3><span class="nm-seal">名</span><span class="nm-tag">${esc(r.verdict || '')}</span></div>` +
+      (ENGINE.PlainReading && typeof ENGINE.PlainReading.namingReading === 'function'
+        ? (() => { try { const rd = ENGINE.PlainReading.namingReading(r); return rd.known ? `<div class="plain-reading"><div class="plain-reading__headline">${esc(rd.headline)}</div><p class="plain-reading__plain">${esc(rd.plain)}</p>${rd.actions && rd.actions.length ? `<ul class="plain-reading__actions">${rd.actions.map(a => `<li>${esc(a)}</li>`).join('')}</ul>` : ''}</div>` : ''; } catch (e) { return ''; } })()
+        : '') +
       `<div class="nm-score"><strong>${esc(sc.total != null ? sc.total : '—')}</strong><span>综合评分（文化层加权，非确定性） · 五格 ${esc(sc.wuge)} / 三才 ${esc(sc.sanHe)} / 五行 ${esc(sc.wuxing)} / 音义 ${esc(sc.yinyi)}</span></div>` +
       `<div class="nm-wuge">${wuge}</div>` +
       `<div class="nm-section"><h4>三才配置</h4><p><b>${esc(r.sane && r.sane.verdict)}</b> ${esc(r.sane && r.sane.config || '')}${r.sane && r.sane.note ? ' — ' + esc(r.sane.note) : ''}</p></div>` +
