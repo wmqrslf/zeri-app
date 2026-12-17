@@ -165,8 +165,10 @@ function judgeSancai(wuge, table) {
   return { config, verdict, note, relations: { tianToRen: rel1, renToDi: rel2 }, source: SRC_SANCAI };
 }
 
-/** 字五行推断：先查 elementChars 表，再按偏旁简化推断 */
+/** 字五行：优先康熙字典五行（有据），再查 elementChars 表，最后按偏旁简化推断 */
 function inferElement(char, table) {
+  const kx = table.kangxiInfo && table.kangxiInfo[char];
+  if (kx && kx.element && ['金','木','水','火','土'].includes(kx.element)) return kx.element;
   const groups = table.elementChars || {};
   for (const [el, list] of Object.entries(groups)) {
     if (Array.isArray(list) && list.some((x) => (typeof x === 'string' ? x : x.char) === char)) return el;
@@ -274,7 +276,10 @@ function judgeWuxing(givenName, yongshen, table) {
   const elements = [];
   for (const c of chars) {
     const el = inferElement(c, table);
-    if (el) elements.push({ char: c, element: el });
+    if (el) {
+      const kx = table.kangxiInfo && table.kangxiInfo[c];
+      elements.push({ char: c, element: el, source: kx && kx.element ? '康熙字典' : '偏旁简化' });
+    }
   }
   const uniq = [...new Set(elements.map((x) => x.element))];
   const hits = uniq.filter((e) => yongshen.includes(e));
@@ -285,7 +290,7 @@ function judgeWuxing(givenName, yongshen, table) {
         : '平';
   const note = !yongshen.length
     ? '喜用未定，五行补益从略（民俗参考）'
-    : `名字用字五行 [${uniq.join('、') || '未定'}]；喜用 [${yongshen.join('、')}]，补益命中 [${hits.join('、') || '无'}]${misses.length ? `，偏离 [${misses.join('、')}]` : ''}。字五行按字义/偏旁简化推断，民俗参考、流派有异。`;
+    : `名字用字五行 [${uniq.join('、') || '未定'}]；喜用 [${yongshen.join('、')}]，补益命中 [${hits.join('、') || '无'}]${misses.length ? `，偏离 [${misses.join('、')}]` : ''}。${elements.every(e=>e.source==='康熙字典') ? '字五行取自《康熙字典》（取名专用站点校）' : '部分字五行按偏旁简化推断'}，民俗参考、流派有异。`;
   return {
     yongshen: yongshen.slice(),
     nameElements: elements,
@@ -412,16 +417,21 @@ export function suggestNames(ctx = {}, tables, options = {}) {
   const fallback = Object.values(t.elementChars || {}).flat().map((x) => (typeof x === 'string' ? x : x.char));
   const chars = [...new Set([...pool, ...fallback])].filter((c) => typeof c === 'string' && c.length === 1);
 
-  // 按喜用优先、其次按笔画能凑吉数的字排序（不深究确定性，仅给候选）
+  // 按喜用优先、康熙吉凶标记、其次笔画可算排序（仅给候选，非确定性）
   const scored = chars.map((c) => {
     const el = inferElement(c, t);
     const bonus = ys.includes(el) ? 2 : 0;
     const st = t.strokeTable && t.strokeTable[c];
-    return { c, el, score: bonus + (st ? 1 : 0) };
+    const kx = t.kangxiInfo && t.kangxiInfo[c];
+    const jiXiong = kx && kx.jixiong === '吉' ? 1 : 0; // 康熙字典标"吉"的字优先
+    return { c, el, score: bonus + jiXiong + (st ? 1 : 0) };
   }).sort((a, b) => b.score - a.score);
 
   const notes = [];
   const sStroke = strokesOf(Array.from(surname)[0] || '', t.strokeTable || {}, notes);
+  if (sStroke == null) {
+    return { surname, suggestions: [], note: `姓氏「${surname}」笔画未收录，无法精确推荐五格吉数（不臆造）`, source: SRC_WUGE };
+  }
   const candidates = [];
   for (let i = 0; i < scored.length && candidates.length < 60; i += 1) {
     for (let j = i + 1; j < scored.length && candidates.length < 60; j += 1) {
@@ -429,6 +439,7 @@ export function suggestNames(ctx = {}, tables, options = {}) {
       if (a.c === b.c) continue;
       const g1 = strokesOf(a.c, t.strokeTable || {}, notes);
       const g2 = strokesOf(b.c, t.strokeTable || {}, notes);
+      if (g1 == null || g2 == null) continue; // 笔画未知的字不参与五格推荐
       const ren = sStroke + g1;
       const di = g1 + g2;
       const zong = sStroke + g1 + g2;

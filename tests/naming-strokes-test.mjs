@@ -51,7 +51,30 @@ test('康熙表内五行吉凶可查', () => {
   assert.equal(t['哲'].jixiong,'吉');
 });
 
-console.log('\n[4] 边界');
+console.log('\n[4] 康熙五行/吉凶真正接线');
+test('analyzeName 用康熙五行补益（哲=火），note 标明来源', () => {
+  const r=Naming.analyzeName({surname:'王',givenName:'哲',chart:{yongshen:['火']}});
+  const wx=r.wuxing;
+  assert.equal(wx.nameElements[0].element,'火');
+  assert.equal(wx.nameElements[0].source,'康熙字典');
+  assert.ok(wx.note.includes('康熙字典'));
+  assert.equal(wx.match,'吉');
+});
+test('偏旁推断兜底仍在（康熙表外字）', () => {
+  const r=Naming.analyzeName({surname:'王',givenName:'𰀀',chart:{yongshen:['火']}});
+  assert.ok(r.wuxing); // 五行从略但结构在
+});
+test('suggestNames 姓氏笔画未知时不臆造', () => {
+  const r=Naming.suggestNames({surname:'𰀀',gender:'男'});
+  assert.ok(Array.isArray(r.suggestions) && r.suggestions.length===0);
+  assert.ok(r.note.includes('未收录'));
+});
+test('suggestNames 用康熙吉凶加权给出候选', () => {
+  const r=Naming.suggestNames({surname:'王',gender:'男',chart:{yongshen:['火']}});
+  assert.ok(Array.isArray(r.suggestions));
+});
+
+console.log('\n[5] 边界');
 test('边界语存在', () => {
   assert.ok(Naming.boundaryNote && Naming.boundaryNote().length>0);
 });
