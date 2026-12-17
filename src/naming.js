@@ -31,6 +31,27 @@ export function loadTables(tables) {
   return DEFAULT_TABLES;
 }
 
+/**
+ * 合并康熙字典笔画表（《康熙字典》，汉语国学取名专用站点校）进笔画表。
+ * 康熙笔画优先于原简化表；五行/吉凶另存 kangxiInfo 供取名参考。
+ * @param kx { table:{ 字:{strokes,element,jixiong} } }
+ */
+export function mergeKangxiStrokes(kx) {
+  if (!kx || typeof kx !== 'object' || !kx.table) return { merged: 0 };
+  const t = DEFAULT_TABLES;
+  if (!t) throw new Error('尚未注入起名数据表，请先调用 loadTables');
+  if (!t.strokeTable) t.strokeTable = {};
+  if (!t.kangxiInfo) t.kangxiInfo = {};
+  let merged = 0;
+  for (const [ch, info] of Object.entries(kx.table)) {
+    if (!info || !Number.isInteger(info.strokes) || info.strokes <= 0) continue;
+    t.strokeTable[ch] = info.strokes; // 康熙笔画优先
+    t.kangxiInfo[ch] = { element: info.element || null, jixiong: info.jixiong || null };
+    merged++;
+  }
+  return { merged, source: kx._meta && kx._meta.source };
+}
+
 /** 取得本次调用使用的数据表：显式 tables > 已注入表 > 抛错提示 */
 function useTables(tables) {
   const t = tables || DEFAULT_TABLES;
@@ -64,13 +85,13 @@ function strokesOf(char, table, notes) {
  * 人格 = 姓末字 + 名首字；地格 = 名字笔画和；
  * 外格 = 总格 − 人格 + 1；总格 = 全部笔画和。
  */
-function computeWuge(surname, givenName, table, notes) {
+function computeWuge(surname, givenName, strokeTable, fullTable, notes) {
   const sChars = Array.from(surname || '');
   const gChars = Array.from(givenName || '');
   if (!sChars.length || !gChars.length) return null;
 
-  const sStrokes = sChars.map((c) => strokesOf(c, table, notes));
-  const gStrokes = gChars.map((c) => strokesOf(c, table, notes));
+  const sStrokes = sChars.map((c) => strokesOf(c, strokeTable, notes));
+  const gStrokes = gChars.map((c) => strokesOf(c, strokeTable, notes));
   // 精度原则：任一字笔画未知则五格不成立，返回 null（调用方按"五格从略"处理），不用估算数字凑数
   if ([...sStrokes, ...gStrokes].some((x) => x == null)) {
     notes.push('姓或名含未收录笔画的字，五格剖象从略；综合分中五格按中性参考，不作为精确结论');
@@ -88,7 +109,7 @@ function computeWuge(surname, givenName, table, notes) {
 
   const build = (label, n) => {
     const num = clamp81(n);
-    const entry = (table.wugeNumerology && table.wugeNumerology[String(num)]) || {
+    const entry = (fullTable.wugeNumerology && fullTable.wugeNumerology[String(num)]) || {
       verdict: '平', note: '该数理未收录于简化表，按平论（原文待考）'
     };
     return {
@@ -302,7 +323,7 @@ export function analyzeName(ctx = {}, tables) {
   }
   const name = full || surname + givenName;
   const notes = [];
-  const wuge = computeWuge(surname, givenName, t, notes);
+  const wuge = computeWuge(surname, givenName, t.strokeTable || {}, t, notes);
 
   const ys = yongshenOf(ctx);
   const wuxing = judgeWuxing(givenName, ys.yongshen, t);
@@ -444,5 +465,5 @@ export function suggestNames(ctx = {}, tables, options = {}) {
   return { suggestions, boundary: BOUNDARY, note: '候选仅供参考，按喜用五行与通行吉数组合生成，非确定性推荐' };
 }
 
-export const Naming = { analyzeName, suggestNames, boundaryNote, loadTables };
+export const Naming = { analyzeName, suggestNames, boundaryNote, loadTables, mergeKangxiStrokes };
 export default Naming;

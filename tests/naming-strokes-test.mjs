@@ -33,7 +33,25 @@ test('未收字的综合分中五格按中性，不假装精确', () => {
   assert.ok(noteStr.includes('中性') || noteStr.includes('从略'), '应标注五格按中性参考');
 });
 
-console.log('\n[3] 边界');
+console.log('\n[3] 康熙笔画表合并');
+test('合并2488字康熙笔画后，哲/瑾/睿等常用字有精确笔画', () => {
+  const kx=JSON.parse(fs.readFileSync('data/kangxi-strokes.json','utf8'));
+  const r=Naming.mergeKangxiStrokes(kx);
+  assert.ok(r.merged>=2000, '实际='+r.merged);
+});
+test('合并后起名字不再五格从略（哲10画、瑾15画）', () => {
+  const r=Naming.analyzeName({surname:'王',givenName:'哲瑾'});
+  assert.ok(r._wugeDetail, '五格应可计算');
+  const given=r._wugeDetail.strokes.givenChars.map(x=>x.strokes);
+  assert.deepEqual(given,[10,15]); // 哲10画、瑾15画（康熙）
+});
+test('康熙表内五行吉凶可查', () => {
+  const t=JSON.parse(fs.readFileSync('data/kangxi-strokes.json','utf8')).table;
+  assert.equal(t['哲'].element,'火');
+  assert.equal(t['哲'].jixiong,'吉');
+});
+
+console.log('\n[4] 边界');
 test('边界语存在', () => {
   assert.ok(Naming.boundaryNote && Naming.boundaryNote().length>0);
 });

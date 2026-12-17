@@ -536,7 +536,7 @@ function prefetchDataFiles() {
     'data/fenjin-tables.json','data/three-needles-tables.json','data/taiyang-tables.json',
     'data/kege-tables.json','data/qimen-tables.json','data/xuankong-tables.json','data/duanyu-tables.json',
     'data/huangli-tables.json','data/longshui-tables.json','data/liuren-tables.json',
-    'data/ziwei-tables.json','data/liuyao-tables.json','data/naming-tables.json','data/dream-tables.json',
+    'data/ziwei-tables.json','data/liuyao-tables.json','data/naming-tables.json','data/kangxi-strokes.json','data/dream-tables.json',
     'data/meihua-tables.json','data/liuren-jingduan-tables.json','data/bifa-100.json',
     'data/taiyi-tables.json','data/cases.json','data/hour-table.json','data/ri-biao.json',
     'data/jiuxing-tables.json','data/rishen-tables.json','data/qili-atlas.json',
@@ -737,6 +737,13 @@ async function loadData() {
       try { ENGINE.Naming.loadTables(DATA.namingTables); }
       catch (e) { console.warn('起名数据表注入失败', e); }
     }
+    // 康熙字典笔画（取名专用站点校）：合并进笔画表，康熙笔画优先于简化表
+    try {
+      const kx = await fetchJson('data/kangxi-strokes.json');
+      if (kx && ENGINE.Naming && typeof ENGINE.Naming.mergeKangxiStrokes === 'function') {
+        DATA.kangxiStrokes = ENGINE.Naming.mergeKangxiStrokes(kx);
+      }
+    } catch (e) { console.warn('康熙笔画表加载失败，沿用简化笔画表', e); }
   } catch (e) { DATA.namingTables = null; }
   try {
     DATA.dreamTables = await fetchJson('data/dream-tables.json');
