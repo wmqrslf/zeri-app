@@ -9597,6 +9597,15 @@ function buildDayNarrativeCtx() {
       packs: DATA.packs,
       shichen: Array.isArray(shichen) ? shichen : [],
     },
+    // 典籍依据链：从报告上下文现取，供文书「典籍依据」节逐条带出处
+    evidenceChain: (() => {
+      try {
+        const R = ENGINE.Report;
+        if (!R || typeof R.buildReport !== 'function') return [];
+        const report = R.buildReport(rep);
+        return Array.isArray(report.evidenceChain) ? report.evidenceChain : [];
+      } catch (e) { return []; }
+    })(),
     options: {
       ...engineOptions(),
       shichen: shichen && shichen.length
@@ -10316,7 +10325,7 @@ function renderLiurenScenario(pan, result, info, affairTxt) {
 
 /** 出具择日文书卡片状态：当前格式与已生成文书 */
 const DOC_STATE = { format: 'formal', doc: null, text: '' };
-const DOC_FORMAT_NAMES = { formal: '正式择日书', brief: '简明课单', memorial: '告白文书' };
+const DOC_FORMAT_NAMES = { formal: '正式择日书', brief: '简明课单', memorial: '告白文书', plain: '白话择日单' };
 
 /** Document.buildDocument → 预览（iframe 打印 HTML / toText 文本回退） */
 function buildDocumentPreview() {

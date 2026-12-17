@@ -7,10 +7,13 @@
  *
  * 数据由 data/document-templates.json 提供，前端 fetch 后通过 loadTables(tables) 注入，
  * 亦可在 buildDocument(ctx, format, tables) 显式传入。
+ * 第四种格式 plain：白话择日单，复用 plain-reading.js 的人话输出（通俗版）。
  *
- * 【边界】文书为传统择日文化层的格式化呈现，措辞为仿古文体，不宣称权威；
- * 原文待考，不构成现实决策依据。仅新建本文件，不修改工程内任何现有文件。
+ * 【边界】文书为传统择日文化层的格式化呈现，仿古文体不宣称权威；
+ * 白话版同样只翻译已算出的结论，不新增测算。不构成现实决策依据。
  */
+
+import { qimenReading, taiyiReading, namingReading, hunyinReading, yongshenReading } from './plain-reading.js';
 
 /** 引擎版本标识（与 report.js 保持一致的文化层版本口径） */
 export const ENGINE_VERSION = '1.0.0';
@@ -385,9 +388,48 @@ function normalizeCtx(c) {
  * @param {object} tables 可选；不传则使用 loadTables 注入的数据
  * @returns {{format:string,title:string,sections:Array,closing:string,disclaimer:string,meta:object}}
  */
+/** 白话择日单：把已算出的各引擎结论翻成人话，不使用仿古模板 */
+function buildPlainDocument(c, rawCtx) {
+  const sections = [];
+  const push = (label, rd) => {
+    if (!rd || !rd.known) return;
+    const lines = [rd.headline];
+    if (rd.plain) lines.push(rd.plain);
+    for (const a of (rd.actions || [])) lines.push('· ' + a);
+    sections.push({ label, lines });
+  };
+  // 各术数结果：调用方传入哪个就写哪个
+  if (rawCtx.qimen) push('奇门', qimenReading(rawCtx.qimen));
+  if (rawCtx.taiyi) push('太乙', taiyiReading(rawCtx.taiyi));
+  if (rawCtx.naming) push('起名', namingReading(rawCtx.naming));
+  if (rawCtx.hunyin) push('合婚', hunyinReading(rawCtx.hunyin));
+  if (rawCtx.bazi) push('命局喜用', yongshenReading(rawCtx.bazi));
+  // 日课本身：若传了 graded 候选，写一句结论
+  if (rawCtx.result) {
+    const r = rawCtx.result;
+    const g = text(r.grade);
+    const sc = Number(r.score);
+    sections.push({ label:'本日结论', lines:[
+      `${g ? '等级「' + g + '」' : ''}${Number.isFinite(sc) ? '，综合 ' + sc + ' 分' : ''}。`,
+      '分数只用于同一批候选之间比较，不承诺应验。'
+    ].filter(Boolean) });
+  }
+  if (!sections.length) sections.push({ label:'提示', lines:['尚未传入任何已算出的结论，白话文书从略。请先起盘或择日。'] });
+  return {
+    format:'plain',
+    title:`白话择日单 · ${c.affairName ? text(c.affairName) : '未命名事项'}${c.date && c.date !== '未提供日期' ? ' · ' + text(c.date) : ''}`,
+    sections,
+    closing:'以上皆为文化层参考，请结合现实条件自行判断。',
+    disclaimer:boundaryNote(),
+    meta:{ generatedAt:new Date().toISOString(), engineVersion:ENGINE_VERSION }
+  };
+}
+
 export function buildDocument(ctx = {}, format = 'formal', tables) {
   const t = useTables(tables);
   const c = normalizeCtx(asObject(ctx));
+  // 白话文书：不套仿古模板，直接用 PlainReading 的人话输出成节
+  if (format === 'plain') return buildPlainDocument(c, asObject(ctx));
   const tt = findTemplateTables(t) || t;
   const { key, cfg } = formatConfig(t, format);
   const phrases = asObject(tt.phrases);
@@ -402,6 +444,25 @@ export function buildDocument(ctx = {}, format = 'formal', tables) {
     const lines = buildLines(id, c, cfg, phrases, disclaimer, generatedAt, engineVersion);
     return { label: text(s.label) || id || '未命名节', lines };
   }).filter((s) => s.lines.length > 0);
+
+  // 典籍依据链：把报告 evidenceChain 的逐条 source 写进文书，使判词可追到篇章。
+  // formal 全列（含 reason），brief 只列 rule+source 短出处，memorial 不加（保持告白体）。
+  const chain = asArray(c.evidenceChain).filter((e) => {
+    const x = asObject(e);
+    return text(x.source) && text(x.source) !== 'report.js';
+  });
+  if (chain.length && (key === 'formal' || key === 'brief')) {
+    const lines = chain.map((raw) => {
+      const e = asObject(raw);
+      const rule = text(pick(e, ['rule', 'label'])) || '判据';
+      const source = text(e.source);
+      const reason = text(pick(e, ['reason', 'note']));
+      const verdict = text(pick(e, ['verdict']));
+      if (key === 'brief') return `${rule}（${source}）`;
+      return `${rule}${verdict ? ' · ' + verdict : ''}：${reason || '—'}【出处：${source}】`;
+    });
+    sections.push({ label: '典籍依据', lines });
+  }
 
   return {
     format: key,
