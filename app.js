@@ -8605,6 +8605,18 @@ function hyRenderResult(result, maleChart, femaleChart) {
 
   const caveats = r.caveats.length
     ? `<div class="hy-score-card__caveats">${r.caveats.map((c) => `<div>· ${esc(c)}</div>`).join('')}</div>` : '';
+  let hyPlainHtml = '';
+  try {
+    const PR = ENGINE.PlainReading;
+    if (PR && typeof PR.hunyinReading === 'function') {
+      const rd = PR.hunyinReading(r);
+      if (rd && rd.known) {
+        hyPlainHtml = `<div class="plain-reading"><div class="plain-reading__headline">${esc(rd.headline)}</div>` +
+          `<p class="plain-reading__plain">${esc(rd.plain)}</p>` +
+          (rd.actions && rd.actions.length ? `<ul class="plain-reading__actions">${rd.actions.map(a=>`<li>${esc(a)}</li>`).join('')}</ul>` : '') + `</div>`;
+      }
+    }
+  } catch (e) { /* 白话解读失败不影响合婚结果 */ }
   $('#hunyinSummaryCard').innerHTML =
     `<div class="card hy-score-card">` +
       `<div class="hy-score-card__score">${esc(r.totalScore)}<small> / 100</small></div>` +
@@ -8612,6 +8624,7 @@ function hyRenderResult(result, maleChart, femaleChart) {
       `<p class="hy-score-card__summary">${esc(r.summary)}</p>` +
       caveats +
     `</div>` +
+    hyPlainHtml +
     (r.fallback ? '<p class="hint">当前为内置简化评分（合婚引擎未提供匹配接口或排盘失败），仅供粗略参考。</p>' : '');
 
   $('#hunyinItems').innerHTML =
@@ -12723,6 +12736,9 @@ function bindEvents() {
     box.innerHTML = `<strong>命盘：</strong>${g.year.name} 年　${g.month.name} 月　${g.day.name} 日　${g.hour ? g.hour.name + ' 时' : '时辰未定'}` +
       `<br><strong>日主：</strong>${chart.dayMaster || (g.day.gan || '')}　<strong>生肖：</strong>${chart.zodiac || ''}` +
       (ys ? `<br><strong>喜用五行：</strong>${ys.yongshen.join('、')}　<strong>忌：</strong>${ys.jishen.join('、') || '无'}` : '') +
+      (ys && ENGINE.PlainReading && typeof ENGINE.PlainReading.yongshenReading === 'function'
+        ? (() => { try { const rd = ENGINE.PlainReading.yongshenReading(ys); return rd.known ? `<div class="plain-reading"><p class="plain-reading__plain">${esc(rd.plain)}</p><ul class="plain-reading__actions">${(rd.actions || []).map(a => `<li>${esc(a)}</li>`).join('')}</ul></div>` : ''; } catch (e) { return ''; } })()
+        : '') +
       `<br><small>此命盘用于「造命以命择日」：日课补益喜用则加分。未填时辰者时柱留空。神煞主事领域与化解方式均属民俗文化层，各书有异。</small>` +
       renderLiunianHTML(chart, ys) +
       renderTiaohouHTML(chart, ys, true);

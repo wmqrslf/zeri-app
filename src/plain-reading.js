@@ -113,6 +113,38 @@ export function taiyiReading(pan = {}) {
   };
 }
 
+/** 合婚结果 → 白话（两人合不合、好在哪、注意什么） */
+export function hunyinReading(r = {}) {
+  const total = Number(r.totalScore);
+  const grade = String(r.grade || '');
+  const parts = [];
+  let tone = '中性';
+  if (grade === '吉' || total >= 78) { parts.push('两人整体很合'); tone = '吉'; }
+  else if (grade === '凶' || total <= 48) { parts.push('两人有些地方要磨合'); tone = '谨慎'; }
+  else parts.push('两人属于中等偏稳的组合');
+
+  const items = Array.isArray(r.items) ? r.items : [];
+  const good = items.filter(x => /吉|宜|好/.test(String(x.verdict || '')));
+  const bad = items.filter(x => /凶|忌|冲|克/.test(String(x.verdict || '')));
+  if (good.length) parts.push(`${good.length}项配合得好`);
+  if (bad.length) parts.push(`${bad.length}项需要留意`);
+  if (r.yongshen && Array.isArray(r.yongshen.yongshen) && r.yongshen.yongshen.length) {
+    parts.push(`命局喜用是${r.yongshen.yongshen.join('、')}，日常往这方面靠更有助`);
+  }
+  if (r.fallback) parts.push('（当前是简化评分，只作粗略参考）');
+
+  const actions = [];
+  if (bad.length) actions.push('重点看那几项需要留意的维度，明白分歧在哪，比看总分更有用');
+  if (tone === '吉') actions.push('合婚只是民俗参考，相处之道仍要看现实沟通');
+  return {
+    known: true, tone,
+    headline: parts.join('，') + '。',
+    plain: Number.isFinite(total) ? `综合 ${total} 分，分越高代表传统口径越合；分数只作文化层参考。` : '',
+    actions,
+    source:'合婚引擎结果（总分/等级/分项/喜用）'
+  };
+}
+
 /** 起名结果 → 白话（这名字好不好、为什么、该怎么选） */
 export function namingReading(r = {}) {
   if (!r || !r.name) return { known:false, note:'还没有分析名字。' };
@@ -201,5 +233,5 @@ export function boundaryNote() {
     '每条白话都能对应到具体引擎字段，术语出处见各引擎。此为民俗文化层，不构成现实决策依据。';
 }
 
-export const PlainReading = { qimenReading, yongshenReading, taiyiReading, namingReading, resultCardReading, overview, boundaryNote, ZHI_TIME, ZHI_FANG, WX_PLAIN };
+export const PlainReading = { qimenReading, yongshenReading, taiyiReading, hunyinReading, namingReading, resultCardReading, overview, boundaryNote, ZHI_TIME, ZHI_FANG, WX_PLAIN };
 export default PlainReading;
