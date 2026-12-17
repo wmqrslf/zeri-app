@@ -144,6 +144,26 @@ function extractItems(result, kind, defaultSource) {
     return items;
   }
 
+  // ①a 合婚分项：name/verdict/score/detail/evidence 完整带出
+  if (kind === 'hunyinSections') {
+    asArray(result).forEach((raw, i) => {
+      const a = asObject(raw);
+      const name = text(pick(a, ['name', 'title', 'key'])) || `分项${i + 1}`;
+      const ev = asArray(a.evidence).map((e) => {
+        const x = asObject(e);
+        return `${text(pick(x, ['rule', 'label'])) || '依据'}：${text(pick(x, ['text', 'detail', 'reason']))}（${text(pick(x, ['source'])) || src}）`;
+      }).filter(Boolean);
+      items.push(makeItem(
+        name,
+        [text(pick(a, ['detail', 'text', 'note'])), ...ev].filter(Boolean).join('；') || (scoreOf(a) != null ? `得分 ${scoreOf(a)}` : ''),
+        a.verdict,
+        scoreOf(a) != null ? `得分 ${scoreOf(a)}${a.maxScore != null ? '/' + text(a.maxScore) : ''}` : '',
+        pick(a, ['source']) || src
+      ));
+    });
+    return items;
+  }
+
   // ①b 维度适用性：逐维列出适用/不适用与原因
   if (kind === 'applicability') {
     asArray(result).forEach((raw) => {
@@ -543,7 +563,23 @@ const SECTION_DEFS = [
   { id: 'annualCustoms', title: '岁时纪事', field: 'annualCustoms', source: '《协纪辩方书》卷十二·公规（民俗文化层）' },
   { id: 'sunrise', title: '日出日落方位', field: 'sunrise', source: '现代天文算法 + 《协纪》卷十二方位对照' },
   { id: 'juan4', title: '厌建吉凶（卷四义例）', field: 'juan4', source: '《协纪辨方书》卷四·阴阳大小会/二十种厌建硬凶日（各书有异）' },
-  { id: 'tiyong', title: '体用制煞（卷三十三~三十四）', field: 'tiyong', source: '《协纪辨方书》·用日旺相/制煞四法/天克地冲（各书有异）' }
+  { id: 'tiyong', title: '体用制煞（卷三十三~三十四）', field: 'tiyong', source: '《协纪辨方书》·用日旺相/制煞四法/天克地冲（各书有异）' },
+  // —— 典籍补强批次（2026-12）：以下字段由对应引擎输出，传入即进报告并带典籍出处 ——
+  { id: 'hunyinSections', title: '合婚分项', field: 'sections', source: '八字合婚分项评分与依据链（民俗文化层）' },
+  { id: 'ziweiAstrology', title: '紫微安星（卷二）', field: 'ziweiAstrology', source: '《紫微斗数全书》卷二·安星诀/四化诀' },
+  { id: 'ziweiPatterns', title: '紫微格局', field: 'ziweiPatterns', source: '《紫微斗数全书》·骨髓赋格局（文化层）' },
+  { id: 'liuyaoYingqi', title: '六爻应期', field: 'liuyaoYingqi', source: '《增删卜易》·应期总注章（静值冲/动合值/墓冲/空填）' },
+  { id: 'liuyaoRelations', title: '六爻元忌仇', field: 'liuyaoRelations', source: '《增删卜易》·用神元忌仇（文化层）' },
+  { id: 'liurenQuyong', title: '六壬取用', field: 'liurenQuyong', source: '《大六壬指南》·心印赋四课取用' },
+  { id: 'qimenZhiriun', title: '奇门超接置闰', field: 'qimenZhiriun', source: '《奇门遁甲统宗》卷一·超接置闰法' },
+  { id: 'qimenMethods', title: '奇门三法对照', field: 'qimenMethods', source: '奇门拆补/置闰/茅山三法（置闰茅山据天文精确节气）' },
+  { id: 'tiaohou', title: '八字调候', field: 'tiaohou', source: '《穷通宝鉴》·十干逐月调候取用表' },
+  { id: 'taiyiClassic', title: '太乙典籍起局', field: 'taiyiClassic', source: '《太乙金镜式经》四库本·积年/72局/和否/算数' },
+  { id: 'taiyiGeju', title: '太乙四格', field: 'taiyiGeju', source: '《太乙金镜式经》卷三/《太乙淘金歌》·掩击迫囚关格对提挟' },
+  { id: 'taiyiMishu', title: '太乙秘书逐局', field: 'taiyiMishu', source: '《太乙秘书》阳阴72局立成（用户提供整理本）' },
+  { id: 'namingKangxi', title: '起名康熙笔画五行', field: 'namingKangxi', source: '《康熙字典》笔画+五行（取名专用站点校，2488常用字）' },
+  { id: 'meihuaYingqi', title: '梅花应期', field: 'meihuaYingqi', source: '《梅花易数》·卦气/行坐动静应期' },
+  { id: 'bulongSanhe', title: '补龙三合局', field: 'bulongSanhe', source: '《协纪辨方书》卷三十三·论补龙三合局' }
 ];
 
 /**
