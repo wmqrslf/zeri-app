@@ -151,6 +151,46 @@ export function paiPan(opts, tables) {
   };
 }
 
+/**
+ * 数字起卦（民间另一路起课法，与月日时法并列，不混用）
+ * 规则（据用户资料）：取三个数，从大安起顺时针数，每数从上一落宫继续（起点算一）；
+ * 第三数所落之宫即判断宫。一卦只测一事，数字由占者随意取（第一感觉为准）。
+ * @param {number[]} nums 三个正整数
+ * @param {object} tables 可选数据表
+ */
+export function paiPanByNumbers(nums, tables) {
+  const data = useData(tables);
+  if (!Array.isArray(nums) || nums.length !== 3) throw new TypeError('paiPanByNumbers: 需传入三个数字组成的数组');
+  const ns = nums.map((v) => {
+    const n = Number(v);
+    if (!Number.isInteger(n) || n < 1) throw new TypeError(`数字须为正整数，收到：${v}`);
+    return n;
+  });
+  const pos = [];
+  let cur = 1; // 大安为起点
+  for (const n of ns) { cur = ((cur - 1 + (n - 1)) % 6) + 1; pos.push(cur); }
+  const chain = pos.map((p) => GOD_ORDER[p - 1]);
+  const gods = chain.map((name) => godOf(data, name));
+  const finalGod = gods[2];
+  const shenInfo = data.sixShen && data.sixShen[finalGod.shen];
+  return {
+    method: '数字起卦',
+    numbers: ns,
+    chain,
+    finalGod,
+    verdict: finalGod.verdict === '吉' ? '吉' : finalGod.verdict === '凶' ? '凶' : '平',
+    shenDetail: shenInfo ? { name: finalGod.shen, element: shenInfo.element, meaning: shenInfo.meaning } : null,
+    summary: `取数 ${ns.join('、')}：自大安起顺数，三宫依次为 ${chain.join(' → ')}；末宫「${finalGod.name}」为判断宫（${finalGod.verdict}）。一卦只测一事，此为民俗掐指简化起法，不作择日判断。`,
+    boundary: BOUNDARY,
+    note: [
+      '【起法】取三个数（随意取或第一感觉），从大安顺时针数，每数从上一落宫起算（起点算一），第三数所落即判断宫。',
+      '数字起卦与月日时起卦为民间两路起课法，彼此独立、不混用；起例各家有异，此为通行简化版。',
+      '一卦只测一事，求测者未问之事不套断辞；此为民俗文化层，不参与任何择日判断。',
+    ].join(''),
+    _detail: { pos, nums: ns },
+  };
+}
+
 /** 吉凶字（兼容「吉」「凶」「平」三态） */
 function toneOf(verdict) {
   const v = String(verdict || '').trim();
@@ -214,6 +254,7 @@ export function boundaryNote() {
 export const Xiaoliuren = {
   loadData,
   paiPan,
+  paiPanByNumbers,
   interpret,
   boundaryNote,
 };

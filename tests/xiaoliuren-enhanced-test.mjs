@@ -68,5 +68,30 @@ test('协纪不载、与大六壬不同', () => {
   assert.ok(r.origin.classicStatus.includes('不载') && r.origin.classicStatus.includes('大六壬'));
 });
 
+console.log('\n[6] 日加时断语补全（30条）');
+test('comboPairs 含30条', () => {
+  const d=J('xiaoliuren-tables.json');
+  assert.equal(Object.keys(d.comboPairs).length,30);
+  assert.ok(d.comboPairs['空亡加小吉'].includes('婚姻有喜事'));
+});
+
+console.log('\n[7] 数字起卦（另一路起课法）');
+test('5,6,7 → 小吉/赤口/赤口（与资料一致）', () => {
+  const r=X.paiPanByNumbers([5,6,7]);
+  assert.deepEqual(r.chain,['小吉','赤口','赤口']);
+  assert.equal(r.method,'数字起卦');
+  assert.equal(r.finalGod.name,'赤口');
+  assert.equal(r.verdict,'凶');
+});
+test('数字起卦带六神取象与边界', () => {
+  const r=X.paiPanByNumbers([3,3,3]);
+  assert.ok(r.shenDetail && r.shenDetail.name);
+  assert.ok(r.boundary.includes('诸葛亮行军课'));
+});
+test('非法数字抛错', () => {
+  assert.throws(()=>X.paiPanByNumbers([5,0,7]));
+  assert.throws(()=>X.paiPanByNumbers([5,6]));
+});
+
 console.log(`\n结果：${pass} 通过 / ${fail} 失败\n`);
 process.exit(fail?1:0);

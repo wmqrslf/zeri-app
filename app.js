@@ -11441,6 +11441,43 @@ async function runXiaoliuren() {
   try { prependVerdictLine($('#xlrsResult'), result && result.verdict, null, result && result.combo); } catch (e) { /* 不影响结果 */ }
 }
 
+/** 数字起卦：取三数从大安顺数，末宫为判断宫（与月日时法并列、不混用） */
+async function runXiaoliurenNumbers() {
+  const X = getXiaoliuren();
+  if (!X || typeof X.paiPanByNumbers !== 'function') {
+    xlrsShow('<div class="empty-state">数字起卦引擎未就绪（当前引擎版本不含此法），请稍后重试。</div>');
+    return;
+  }
+  if (!(await ensureXiaoliurenLoaded())) {
+    xlrsShow('<div class="empty-state">小六壬数据表缺失或引擎未就绪，本占法暂不可用。</div>');
+    return;
+  }
+  const ns = ['xlrsN1', 'xlrsN2', 'xlrsN3'].map((id) => Number((document.getElementById(id) || {}).value));
+  if (ns.some((n) => !Number.isInteger(n) || n < 1)) {
+    xlrsShow('<div class="empty-state">请填写三个正整数（如 5、6、7）后再起卦。</div>');
+    return;
+  }
+  try {
+    const r = X.paiPanByNumbers(ns);
+    const g = r.finalGod;
+    const parts = [
+      '<section class="xlrs-section"><h4 class="xlrs-section__title">数字起卦·三宫</h4>' + xlrsChainHtml(r.chain) +
+      '<p class="xlrs-summary">' + esc(r.summary) + '</p><span class="xlrs-boundary">边界：' + esc(xlrsBoundary(X, r.boundary)) + '</span></section>',
+      '<section class="xlrs-section"><h4 class="xlrs-section__title">判断宫</h4>' + xlrsGodHtml(g, X) + '</section>',
+    ];
+    if (r.shenDetail) {
+      parts.push('<section class="xlrs-section"><h4 class="xlrs-section__title">六神取象</h4><p class="xlrs-god__meaning">' +
+        esc(r.shenDetail.name) + '（' + esc(r.shenDetail.element) + '）：' + esc(r.shenDetail.meaning) + '</p></section>');
+    }
+    parts.push('<section class="xlrs-section"><h4 class="xlrs-section__title">起法说明</h4><p class="xlrs-god__meaning">' + esc(r.note) + '</p></section>');
+    xlrsShow(parts.join(''));
+    try { prependVerdictLine($('#xlrsResult'), r.verdict, null, g.shen ? '六神：' + g.shen : ''); } catch (e) { /* 不影响 */ }
+  } catch (e) {
+    console.warn('数字起卦失败', e);
+    xlrsShow('<div class="empty-state">起卦失败：' + esc(e && e.message ? e.message : String(e)) + '</div>');
+  }
+}
+
 /* ==========================================================================
  * 分组抽屉式导航
  * ========================================================================== */
@@ -12899,6 +12936,8 @@ function bindEvents() {
   // 小六壬（民间占法·非择日）：仅本卡按钮与折叠展开触发，结果只写本卡
   const xlrsBtn = $('#xlrsCalcBtn');
   if (xlrsBtn) xlrsBtn.addEventListener('click', runXiaoliuren);
+  const xlrsNumBtn = $('#xlrsNumBtn');
+  if (xlrsNumBtn) xlrsNumBtn.addEventListener('click', runXiaoliurenNumbers);
   const xlrsCard = $('#xlrsCard');
   if (xlrsCard) xlrsCard.addEventListener('toggle', () => {
     if (xlrsCard.open && state.ui.xlrsLast) {

@@ -3739,6 +3739,9 @@ div.hy-timing-card .hy-timing-card__head::after { content: none; }
   color: var(--ink-2);
 }
 .xlrs-god__meaning { margin: 6px 0 0; font-size: 13px; line-height: 1.7; color: var(--ink-2); }
+.xlrs-num-mode { margin: 10px 0; border-top: 1px dashed var(--line); padding-top: 8px; }
+.xlrs-num-mode > summary { cursor: pointer; font-size: 12px; color: var(--accent); }
+.xlrs-num-mode > .field-row { margin-top: 8px; }
 .xlrs-god__verse { margin: 6px 0 0; padding: 6px 8px; border-left: 3px solid var(--accent); background: var(--card-2); font-size: 12px; line-height: 1.7; color: var(--ink-1); }
 .xlrs-god__nums { margin: 6px 0 0; font-size: 12px; color: var(--accent); }
 .xlrs-chain {
