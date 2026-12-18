@@ -356,7 +356,7 @@ function overallVerdict(yong, shiYing, pan) {
   if (!yong.found) total -= 1.2;
   if (total >= 1.4) return '吉';
   if (total <= -1.4) return '凶';
-  // 不再用「需细断」这种无结论的档位：按倾向给出分级断语，直接可判。
+  // 不用无结论的模糊档：按倾向给出分级断语，直接可判。
   if (total > 0.15) return '小吉';
   if (total < -0.15) return '小凶';
   return '平';
@@ -641,7 +641,7 @@ export function interpretGu(pan, question) {
   const q = String(question || p.question || '').trim();
   const tables = useTables(p.tables);
   const rule = pickYongShen(q || p.question, tables);
-  const verdict = p.verdict || '需细断';
+  const verdict = p.verdict || '平';
   const yong = p.yongShen || { name: rule.primary, verdict: '未详' };
   const name = p.gu && p.gu.name ? p.gu.name : '本卦';
   const bian = p.bianGua && p.bianGua.name ? p.bianGua.name : '变卦';
