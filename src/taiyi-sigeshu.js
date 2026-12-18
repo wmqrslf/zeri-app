@@ -67,7 +67,8 @@ function relation(gong, shen, pt) {
  * 逐局四格判定。
  * @param d taiyi-mishu 的一局数据 { taiyiGong, tianMu, zhuDaJiang, zhuCanJiang, keDaJiang, keCanJiang, jiShen } 及始击将名
  */
-export function panOf(d = {}) {
+export function panOf(input = {}) {
+  const d = input && typeof input === 'object' ? input : {};
   const pt = pointOf(d.taiyiGong);
   if (!pt) return { known:false, note:'太乙宫无效，四格从略。' };
   const pyramids = [];

@@ -43,6 +43,7 @@ export function neiWaiGong(gong) {
  * @param ctx { tianMu 天目神名（客方）, diMu 地目神名（主方，即文昌/下目） }
  */
 export function xiangGuan(ctx = {}) {
+  if (!ctx || typeof ctx !== 'object') ctx = {};
   const tianEl = shenElement(ctx.tianMu), diEl = shenElement(ctx.diMu);
   if (!tianEl || !diEl) return { known:false, note:'天目/地目神名无效，主客相关从略。' };
   let win = '未分', relation = '比和';

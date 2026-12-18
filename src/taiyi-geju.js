@@ -39,6 +39,7 @@ export function daJiangGong(suan) {
  * @param ctx { taiyiGong, zhuSuan, keSuan }
  */
 export function panOf(ctx = {}) {
+  if (!ctx || typeof ctx !== 'object') ctx = {};
   const g = Number(ctx.taiyiGong);
   const zhuG = daJiangGong(ctx.zhuSuan), keG = daJiangGong(ctx.keSuan);
   if (!Number.isFinite(g) || !zhuG || !keG) return { known:false, note:'太乙宫或主客算无效，格局从略。' };

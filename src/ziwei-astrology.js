@@ -15,6 +15,7 @@ const zhiAt = (startZhi, steps) => ZHI[mod(ZHI.indexOf(startZhi) + steps, 12)]; 
 
 /** 由生年干支与生月、生日、生时（地支）安全部辅佐煞化星 */
 export function anXing(opts = {}) {
+  if (!opts || typeof opts !== 'object') opts = {};
   const yearGan = String(opts.yearGan || opts.gan || '').charAt(0);
   const yearZhi = String(opts.yearZhi || opts.zhi || '').charAt(0);
   const lunarMonth = Number(opts.lunarMonth);

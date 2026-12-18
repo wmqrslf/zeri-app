@@ -23,6 +23,7 @@ const JIAN_SHEN = ['艮','巽','坤','乾']; // 间神（四维）
  * @param ctx { taiyiGong 太乙宫数, tianMu 天目神名, xiaMu 下目(文昌)神名, zhuSuan 主算, keSuan 客算 }
  */
 export function yinYangHe(ctx = {}) {
+  if (!ctx || typeof ctx !== 'object') ctx = {};
   const g = Number(ctx.taiyiGong);
   const zhu = Number(ctx.zhuSuan), ke = Number(ctx.keSuan);
   if (!Number.isFinite(g) || !Number.isFinite(zhu) || !Number.isFinite(ke)) {

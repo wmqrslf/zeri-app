@@ -38,6 +38,7 @@ function daysToFutou(ganIdx, zhiIdx) {
  * @returns { state:'正授'|'超神'|'接气'|'置闰', superDays, note, source }
  */
 export function zhiRunOf(ctx = {}) {
+  if (!ctx || typeof ctx !== 'object') ctx = {};
   const jq = String(ctx.jieQi || '');
   const jd = ctx.jieDay, fd = ctx.fuDay;
   if (!jd || !fd) return { known: false, note: '节气日/符头日干支缺失，超接从略。' };

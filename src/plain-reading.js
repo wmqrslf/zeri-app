@@ -69,6 +69,7 @@ export function qimenReading(pan = {}) {
 
 /** 八字喜用 → 白话解读（这个命局适合补什么） */
 export function yongshenReading(info = {}) {
+  if (!info || typeof info !== 'object') info = {};
   const ys = Array.isArray(info.yongshen) ? info.yongshen : [];
   if (!ys.length) return { known:false, note:'还没有排八字喜用。' };
   const plain = `这个命局适合补：${ys.map(w => WX_PLAIN[w] || w).join('、')}。` +
@@ -114,7 +115,8 @@ export function taiyiReading(pan = {}) {
 }
 
 /** 合婚结果 → 白话（两人合不合、好在哪、注意什么） */
-export function hunyinReading(r = {}) {
+export function hunyinReading(input = {}) {
+  const r = input && typeof input === 'object' ? input : {};
   const total = Number(r.totalScore);
   const grade = String(r.grade || '');
   const parts = [];
@@ -188,6 +190,7 @@ export function namingReading(r = {}) {
 
 /** 候择日卡片 → 一句话白话（普通人一眼看懂"这日子好不好、为什么"） */
 export function resultCardReading(r = {}) {
+  if (!r || typeof r !== 'object') r = {};
   const grade = String(r.grade || '');
   const score = Number(r.score);
   const packs = Array.isArray(r.packResults) ? r.packResults : [];
@@ -213,6 +216,7 @@ export function resultCardReading(r = {}) {
 
 /** 统一入口：把多个引擎结果合成一段"今天这事怎么看"的白话 */
 export function overview(inputs = {}) {
+  if (!inputs || typeof inputs !== 'object') inputs = {};
   const readings = [];
   if (inputs.qimen) readings.push({ name:'奇门', ...qimenReading(inputs.qimen) });
   if (inputs.bazi) readings.push({ name:'八字', ...yongshenReading(inputs.bazi) });

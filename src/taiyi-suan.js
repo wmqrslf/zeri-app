@@ -87,6 +87,7 @@ export function suoZhu(zhu, ke) {
  * 主人得（主算触发）主厄、客得客厄。
  */
 export function eHui(ctx = {}) {
+  if (!ctx || typeof ctx !== 'object') ctx = {};
   const g = Number(ctx.taiyiGong), zhu = Number(ctx.zhuSuan), ke = Number(ctx.keSuan);
   if (![g, zhu, ke].every(Number.isFinite)) return { known:false, note:'太乙宫或主客算缺失，厄会从略。' };
   const YANG = [8,3,4,9], YIN = [2,7,6,1];
@@ -108,6 +109,7 @@ export function eHui(ctx = {}) {
 const NEI_SHEN = ['阴德','大义','地主','阳德','和德','吕申','高丛','太阳'];
 const WAI_SHEN = ['大炅','太炅','太神','大神','大威','天道','大武','武德','太蔟','太簇','阴主'];
 export function neiGong(ctx = {}) {
+  if (!ctx || typeof ctx !== 'object') ctx = {};
   const tm = String(ctx.tianMu || '');
   const where = NEI_SHEN.includes(tm) ? '内' : WAI_SHEN.includes(tm) ? '外' : null;
   if (!where) return { known:false, note:'天目神名无效或不在内外神之列，攻击从略。' };

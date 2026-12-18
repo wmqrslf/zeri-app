@@ -21,7 +21,8 @@ const ke = (from, to) => ({ '木':'土','土':'水','水':'火','火':'金','金
 /**
  * @param ctx { siKe: {一课:[上,下],二课,三课,四课}, dayGan, dayZhi, tianPan:{地支:上神}, isFuYin, isFanYin }
  */
-export function quYong(ctx = {}) {
+export function quYong(input = {}) {
+  const ctx = input && typeof input === 'object' ? input : {};
   const { siKe, dayGan, dayZhi, tianPan } = ctx;
   if (!siKe || !dayGan || !dayZhi) return { known: false, note: '四课或日干支缺失，取用从略。' };
   const kes = [siKe['一课'], siKe['二课'], siKe['三课'], siKe['四课']].filter(Array.isArray);

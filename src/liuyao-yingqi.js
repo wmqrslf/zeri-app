@@ -24,6 +24,7 @@ const mod = (n,m)=>((n%m)+m)%m;
  * @returns { rules:[{name,zhi,note,source}], summary, note }
  */
 export function yingqiOf(ctx = {}) {
+  if (!ctx || typeof ctx !== 'object') ctx = {};
   const z = String(ctx.yaoZhi || '').charAt(0);
   if (!ZHI.includes(z)) return { known: false, rules: [], note: '主事爻地支缺失，应期从略。' };
   const el = EL[z], rules = [];
