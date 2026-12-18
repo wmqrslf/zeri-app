@@ -11419,6 +11419,7 @@ async function runXiaoliuren() {
     const aliasTxt = Array.isArray(result.aliases) && result.aliases.length ? esc(result.aliases.join('、')) : '';
     const o = result.origin || {};
     parts.push('<section class="xlrs-section"><h4 class="xlrs-section__title">源流与别名</h4>' +
+      (o.primaryName ? '<p class="xlrs-god__nums">' + esc(o.primaryName) + '</p>' : '') +
       (aliasTxt ? '<p class="xlrs-god__meaning">别名：' + aliasTxt + '</p>' : '') +
       (o.attribution ? '<p class="xlrs-god__meaning">' + esc(o.attribution) + '</p>' : '') +
       (o.liChunfengCheck ? '<p class="xlrs-god__verse">' + esc(o.liChunfengCheck) + '</p>' : '') +

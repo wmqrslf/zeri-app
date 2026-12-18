@@ -47,14 +47,16 @@ test('index.html 有 view-xiaoliuren 且从 profile 移出',()=>{
   const html=fs.readFileSync('index.html','utf8');
   assert.ok(html.includes('id="view-xiaoliuren"'));
   assert.ok(html.includes('data-go="xiaoliuren"'));
-  // 导航项存在
-  assert.ok(/data-go="xiaoliuren"><span>小六壬/.test(html));
+  // 导航项存在（以诸葛亮行军课为主名）
+  assert.ok(/data-go="xiaoliuren"><span>诸葛亮行军课/.test(html));
 });
 
 console.log('\n[5] 源流与别名（李淳风考据）');
-test('含六壬时课/马前课别名', () => {
+test('以诸葛亮行军课为主名，含六壬时课/马前课别名', () => {
   const r=X.paiPan({lunarMonth:3,lunarDay:5,hourZhi:'辰'});
+  assert.ok(r.aliases.includes('诸葛亮行军课'));
   assert.ok(r.aliases.includes('六壬时课') && r.aliases.includes('马前课'));
+  assert.ok(r.origin.primaryName.includes('诸葛亮行军课'));
 });
 test('如实标注李淳风署名无据、诸葛亮所创', () => {
   const r=X.paiPan({lunarMonth:3,lunarDay:5,hourZhi:'辰'});
