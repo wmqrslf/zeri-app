@@ -2598,10 +2598,9 @@ function renderHuangli() {
       `</div>` +
     `</div>` +
 
-    (srcGrade || hl.note || (H.boundaryNote && typeof H.boundaryNote === 'function')
+    (srcGrade || hl.note
       ? `<div class="hl-source"><b>宜忌来源等级说明</b><br>${esc(srcGrade || '')}` +
-        `${srcGrade && hl.note ? '<br>' : ''}${esc(hl.note || '')}` +
-        `${(srcGrade || hl.note) && H.boundaryNote ? '<br>' : ''}${esc(H.boundaryNote ? H.boundaryNote() : '')}` +
+        `${srcGrade && hl.note && hl.note !== srcGrade ? '<br>' : ''}${esc(hl.note && hl.note !== srcGrade ? hl.note : '')}` +
         `</div>`
       : '');
 }
@@ -12175,7 +12174,7 @@ function renderHuangliStandalone() {
         (pengzu.note ? `<p class="hl-note">${esc(pengzu.note)}</p>` : '') +
         (pengzu.source ? `<p class="hl-note">出处：${esc(pengzu.source)}</p>` : '') + `</div>` +
     `</div>` +
-    (srcGrade || hl.note ? `<div class="hl-source"><b>宜忌来源等级说明</b><br>${esc(srcGrade || '')}${srcGrade && hl.note ? '<br>' : ''}${esc(hl.note || '')}</div>` : '');
+    (srcGrade || hl.note ? `<div class="hl-source"><b>宜忌来源等级说明</b><br>${esc(srcGrade || '')}${srcGrade && hl.note && hl.note !== srcGrade ? '<br>' + esc(hl.note) : ''}</div>` : '');
 }
 
 function renderFengshuiNotice() {

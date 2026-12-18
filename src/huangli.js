@@ -114,7 +114,7 @@ export function buildHuangli(dayInfo, opts = {}) {
 }
 
 export function boundaryNote() {
-  return '黄历条目为民俗文化层，各版本宜忌有异，彭祖百忌与七十二候按通行版本整理，原文待考，不编页码，不作现实决策依据。';
+  return '黄历条目为民俗文化层，各版本宜忌有异，彭祖百忌与七十二候按通行版本整理，原文待考，不编页码。不作现实决策依据。';
 }
 
 export const Huangli = { loadTables, pengzuOf, houOf, zhishenOf, chongshaOf, yijiOf, buildHuangli, boundaryNote };
