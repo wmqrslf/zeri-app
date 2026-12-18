@@ -11614,7 +11614,8 @@ function renderLiuyaoResult() {
     if (n.anDong) tags.push('暗动');
     const jt = jinMap.get(Number(n.yao));
     if (jt) tags.push(jt.type);
-    if (gsEntries.some((g) => Number(g.yao) === Number(n.yao))) tags.push(g.fu ? '伏卦身' : '卦身');
+    const gsHit = gsEntries.find((g) => Number(g.yao) === Number(n.yao));
+    if (gsHit) tags.push(gsHit.fu ? '伏卦身' : '卦身');
     if (fu && Number(fu.fuYao) === Number(n.yao)) tags.push('伏神');
     return tags.length ? tags.map((t) => `<span class="ly-ystat">${esc(t)}</span>`).join('') : '<span class="ly-ystat--none">—</span>';
   };
