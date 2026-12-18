@@ -65,5 +65,50 @@ test('plain 转 HTML/文本不报错', () => {
   assert.ok(Document.toPrintHtml(d).includes('白话择日单'));
 });
 
+console.log('\n[3] 方向二：三文体措辞差异');
+test('告白文书 petition 用告白语，正式书用策文语', () => {
+  const m=Document.buildDocument(ctx,'memorial');
+  const f=Document.buildDocument(ctx,'formal');
+  const mp=m.sections.find(s=>s.label==='告白').lines.join('');
+  const fp=f.sections.find(s=>s.label==='策文').lines.join('');
+  assert.ok(mp.includes('敢告于神明'));
+  assert.ok(fp.includes('恭陈策文'));
+  assert.ok(!mp.includes('恭陈策文'));
+});
+test('简明课单 petition 用略陈语', () => {
+  const b=Document.buildDocument(ctx,'brief');
+  const bp=b.sections.find(s=>s.label==='课由').lines.join('');
+  assert.ok(bp.includes('课要略陈'));
+});
+
+console.log('\n[4] 方向四：原文引文块');
+test('传 verifiedQuotes 时出"典籍原文"节（原文+按语+出处）', () => {
+  const d=Document.buildDocument({...ctx, verifiedQuotes:[
+    {text:'始擊將臨太乙宫，謂之掩。',source:'《太乙金镜式经》卷三',note:'始击与太乙同宫即掩。'}
+  ]},'formal');
+  const sec=d.sections.find(s=>s.label==='典籍原文');
+  assert.ok(sec);
+  assert.ok(sec.lines[0].includes('始擊將臨太乙宫'));
+  assert.ok(sec.lines[0].includes('按语'));
+  assert.ok(sec.lines[0].includes('卷三'));
+});
+test('无原文不臆造引文节', () => {
+  const d=Document.buildDocument(ctx,'formal');
+  assert.ok(!d.sections.some(s=>s.label==='典籍原文'));
+});
+test('brief 从简不出引文块', () => {
+  const d=Document.buildDocument({...ctx, verifiedQuotes:[{text:'原文',source:'出处'}]},'brief');
+  assert.ok(!d.sections.some(s=>s.label==='典籍原文'));
+});
+
+console.log('\n[5] 方向五：打印 HTML 附录排版');
+test('依据节在打印HTML中渲染为附录（小字样式）', () => {
+  const d=Document.buildDocument(ctx,'formal');
+  const html=Document.toPrintHtml(d);
+  assert.ok(html.includes('class="appendix"'));
+  assert.ok(html.includes('附：典籍依据'));
+  assert.ok(html.includes('appendix-line'));
+});
+
 console.log(`\n结果：${pass} 通过 / ${fail} 失败\n`);
 process.exit(fail?1:0);

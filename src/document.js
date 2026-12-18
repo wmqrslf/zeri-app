@@ -195,7 +195,10 @@ function buildLines(id, c, cfg, phrases, disclaimer, generatedAt, engineVersion)
     case 'petition': {
       if (cfg.subtitle) L.push(String(cfg.subtitle));
       L.push(`维${date}，谨择是日，敬行「${affair}」之事。`);
-      L.push('恭陈策文如左，以备考览：');
+      // 三文体措辞差异：告白体陈于神明、简明体直陈要略、正式体恭陈策文
+      if (String(cfg.title || '').includes('告白')) L.push('敢告于神明之前，恭陈日课如左：');
+      else if (String(cfg.title || '').includes('简明')) L.push('课要略陈如左：');
+      else L.push('恭陈策文如左，以备考览：');
       break;
     }
     case 'pillars': {
@@ -464,6 +467,23 @@ export function buildDocument(ctx = {}, format = 'formal', tables) {
     sections.push({ label: '典籍依据', lines });
   }
 
+  // 原文引文块：仅当调用方传入已核对的原文（verifiedQuotes）才列；无原文不臆造。
+  // 每条以「原文（照录）+ 按语（白话）+ 出处」呈现，formal/memorial 适用，brief 从简跳过。
+  const quotes = asArray(c.verifiedQuotes).filter((q) => {
+    const x = asObject(q);
+    return text(pick(x, ['text', '原文'])) && text(pick(x, ['source', '出处']));
+  });
+  if (quotes.length && key !== 'brief') {
+    const lines = quotes.map((raw) => {
+      const q = asObject(raw);
+      const orig = text(pick(q, ['text', '原文']));
+      const note = text(pick(q, ['note', '按语', '白话']));
+      const src = text(pick(q, ['source', '出处']));
+      return `原文：${orig}【${src}】${note ? '\n　按语：' + note : ''}`;
+    });
+    sections.push({ label: '典籍原文', lines });
+  }
+
   return {
     format: key,
     title: `${text(cfg.title) || '择日文书'} · ${affair}`,
@@ -506,10 +526,17 @@ function esc(s) {
 export function toPrintHtml(doc) {
   const d = asObject(doc);
   const meta = asObject(d.meta);
+  // 依据/原文节渲染为附录（小字、分隔线、不缩进），与正文区分，适合打印存档
   const sectionsHtml = asArray(d.sections).map((raw) => {
     const s = asObject(raw);
-    const lines = asArray(s.lines).map((line) => `<p class="line">${esc(line)}</p>`).join('');
-    return `<section class="sec"><h2>【${esc(s.label || '节')}】</h2>${lines}</section>`;
+    const label = text(s.label || '节');
+    const isAppendix = label === '典籍依据' || label === '典籍原文';
+    const lines = asArray(s.lines).map((line) => isAppendix
+      ? `<p class="appendix-line">${esc(line).replace(/\n/g, '<br>')}</p>`
+      : `<p class="line">${esc(line)}</p>`).join('');
+    return isAppendix
+      ? `<section class="appendix"><h2>附：${esc(label)}</h2>${lines}</section>`
+      : `<section class="sec"><h2>【${esc(label)}】</h2>${lines}</section>`;
   }).join('\n');
 
   return `<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><title>${esc(d.title || '择日文书')}</title>
@@ -525,6 +552,9 @@ body{margin:0;color:#111;background:#fff;font-family:"Songti SC","STSong","SimSu
 .sec{margin:0 0 5mm;page-break-inside:avoid}
 .sec h2{font-size:12pt;margin:0 0 2mm;font-weight:700;letter-spacing:.12em}
 .line{margin:0 0 1mm;text-indent:2em;word-break:break-word}
+.appendix{border-top:1px dashed #888;margin-top:8mm;padding-top:4mm;page-break-inside:avoid}
+.appendix h2{font-size:10pt;margin:0 0 2mm;color:#444;font-weight:700}
+.appendix-line{margin:0 0 1mm;font-size:9pt;color:#333;line-height:1.6;word-break:break-word}
 .closing{margin-top:8mm;padding-top:5mm;border-top:1px solid #999;text-align:center;font-size:13pt;letter-spacing:.12em}
 .disclaimer{margin-top:6mm;padding:4mm 5mm;border:1px solid #888;background:#fff;color:#222;font-size:9pt;line-height:1.7;text-align:justify}
 .foot{margin-top:5mm;text-align:center;font-size:9pt;color:#444;letter-spacing:.1em}
