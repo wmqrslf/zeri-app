@@ -249,7 +249,41 @@ export function deepReading(module, input) {
   const out = { known:false, verdict:'', why:[], how:'', advice:[], note:'' };
   const d = input && typeof input === 'object' ? input : {};
 
-  if (module === 'qimen') {
+  if (module === 'jinkoujue') {
+    if (!d.four || !d.yongYao) return out;
+    out.known = true;
+    out.verdict = d.verdict || '课式已立';
+    out.why.push(`四位：${d.four.map(x=>x.name+x.value).join('、')}——金口诀预测式`);
+    out.why.push(`定用爻：${d.yongRule}，用爻为${d.yongYao.name}「${d.yongYao.value}」`);
+    if (Array.isArray(d.dongs)) out.why.push(`五动判：${d.dongs.map(x=>x.name+'（'+x.rule+'）').join('、')}——按四位五行生克推出`);
+    out.how = /吉/.test(out.verdict) ? '民俗口径此课倾向顺遂' : /凶/.test(out.verdict) ? '民俗口径此课倾向有阻' : '吉凶不显，需结合用爻细断';
+    out.advice = ['一课只断一事，聚焦所问，不把课象套到未问之事', '把五动生克当作过程参考，关键仍看现实条件与沟通'];
+  } else if (module === 'bazi') {
+    if (!d.ganzhi || !d.dayMaster) return out;
+    out.known = true;
+    out.verdict = '命盘已立';
+    const g = d.ganzhi;
+    out.why.push(`四柱：${[g.year, g.month, g.day, g.hour].filter(Boolean).map(x=>x.name).join('、')}——以日主「${d.dayMaster}」为中心`);
+    if (d.monthEl) out.why.push(`月令「${d.monthEl}」，得令与否看${d.deLing || '日主旺衰'}`);
+    if (Array.isArray(d.yongshen) && d.yongshen.length) out.why.push(`喜用取「${d.yongshen.join('、')}」——补益与取名择日往此方向靠`);
+    if (d.yongshenDetail && d.yongshenDetail.note) out.why.push(`喜用说明：${d.yongshenDetail.note}`);
+    if (Array.isArray(d.daYun) && d.daYun.length) out.why.push(`大运已排${d.daYun.length}步，可看不同阶段的运势走向`);
+    if (d.naYin) out.why.push(`纳音${typeof d.naYin === 'object' ? JSON.stringify(d.naYin).slice(0,40) : d.naYin}，用于合婚等五行参考`);
+    out.how = '命盘给出的是先天气质与五行偏颇的结构，不是固定命运；喜用指出补益方向';
+    out.advice = ['取名、择日、选方位时优先往喜用五行方向靠', '把八字当自我认知的参考，重大决定仍看现实条件与努力', '结合大运看阶段重点，顺境布局、逆境蓄力'];
+  } else if (module === 'liuren') {
+    if (!d.siKe || !d.sanChuan) return out;
+    out.known = true;
+    const ke = d.keShi || {};
+    const chuan = d.sanChuan || {};
+    out.verdict = ke.verdict || (d.result && d.result.verdict) || '需细断';
+    if (ke.name) out.why.push(`课式「${ke.name}」——四课三传取用的核心结论`);
+    if (ke.note) out.why.push(`取用说明：${ke.note}`);
+    if (d.yuejiang) out.why.push(`月将「${d.yuejiang.jiang || ''}」加时，定四课三传`);
+    if (chuan['初']) out.why.push(`三传初「${chuan['初']}」、中「${chuan['中'] || '—'}」、末「${chuan['末'] || '—'}」——示事情起承转合`);
+    out.how = /吉|宜/.test(out.verdict) ? '课式民俗口径倾向顺遂' : /凶|忌/.test(out.verdict) ? '课式民俗口径倾向有阻' : '吉凶不显，需结合课式精断细看三传';
+    out.advice = ['先确认所问之事，一课只断一事，不把课象套到未问的事上', '把三传的起承转合当作过程参考，关键仍看现实沟通与条件'];
+  } else if (module === 'qimen') {
     if (!d.dun) return out;
     out.known = true;
     out.verdict = d.wuBuYu && d.wuBuYu.hit ? '不宜大事' : (d.patterns && d.patterns.length ? '吉凶参半' : '可用');

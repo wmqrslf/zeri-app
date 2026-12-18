@@ -62,6 +62,11 @@
           <button type="button" class="nav-item" data-go="naming"><span>起名/改名</span><small>五格三才 · 五行补益 · 候选名</small></button>
           <button type="button" class="nav-item" data-go="dream"><span>梦境解读</span><small>意象提取 · 民俗/心理双层</small></button>
           <button type="button" class="nav-item" data-go="xiaoliuren"><span>诸葛亮行军课</span><small>小六壬 · 马前课 · 掐指六宫</small></button>
+          <button type="button" class="nav-item" data-go="liuren"><span>大六壬</span><small>四课三传 · 九课式精断</small></button>
+          <button type="button" class="nav-item" data-go="qimen"><span>奇门遁甲</span><small>九宫起局 · 吉方格局</small></button>
+          <button type="button" class="nav-item" data-go="taiyi"><span>太乙</span><small>九宫积算 · 主客算</small></button>
+          <button type="button" class="nav-item" data-go="bazi"><span>八字命盘</span><small>四柱 · 十神 · 喜用 · 大运</small></button>
+          <button type="button" class="nav-item" data-go="jinkoujue"><span>金口诀</span><small>大六壬金口诀 · 四位断法</small></button>
         </div>
       </section>
       <section class="nav-group is-open" data-group="decision">
@@ -1670,6 +1675,89 @@
             </details>
 
             <div id="xlrsResult" class="xlrs-result" aria-live="polite"><div class="empty-state">填写农历月、农历日与时辰后点「掐指一算」；引擎或数据缺失时显示占位提示。</div></div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ============ 三式独立模块（大六壬 / 奇门 / 太乙） ============ -->
+    <section id="view-liuren" class="view" data-view="liuren" aria-label="大六壬">
+      <header class="topbar"><div><p class="topbar__eyebrow">三式 · 四课三传 · 九课式</p><h1 class="topbar__title">大六壬</h1></div></header>
+      <div class="scroll-body">
+        <details class="card sanshi-card" id="liurenStandaloneCard" open>
+          <summary class="sanshi-card__head"><span class="sanshi-card__name">起六壬课 <small>月将加时 · 四课三传 · 文化层</small></span></summary>
+          <div class="sanshi-card__body">
+            <div class="field-row"><label class="field">日期<input type="date" id="liurenDate"></label><label class="field">时辰<select id="liurenHour"><option value="12">午（默认）</option><option value="0">子</option><option value="2">丑</option><option value="4">寅</option><option value="6">卯</option><option value="8">辰</option><option value="10">巳</option><option value="14">未</option><option value="16">申</option><option value="18">酉</option><option value="20">戌</option><option value="22">亥</option></select></label></div>
+            <button type="button" id="runLiurenStandalone" class="btn btn--primary btn--block">起课并解读</button>
+            <div id="liurenStandaloneResult" class="sanshi-result"><div class="empty-state">选日期时辰后点「起课并解读」。</div></div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section id="view-qimen" class="view" data-view="qimen" aria-label="奇门遁甲">
+      <header class="topbar"><div><p class="topbar__eyebrow">三式 · 九宫起局 · 吉方格局</p><h1 class="topbar__title">奇门遁甲</h1></div></header>
+      <div class="scroll-body">
+        <details class="card sanshi-card" id="qimenStandaloneCard" open>
+          <summary class="sanshi-card__head"><span class="sanshi-card__name">起奇门局 <small>拆补/置闰三法 · 文化层</small></span></summary>
+          <div class="sanshi-card__body">
+            <div class="field-row"><label class="field">日期<input type="date" id="qimenDate"></label><label class="field">时辰<select id="qimenHour"><option value="2">丑（默认）</option><option value="0">子</option><option value="4">寅</option><option value="6">卯</option><option value="8">辰</option><option value="10">巳</option><option value="12">午</option><option value="14">未</option><option value="16">申</option><option value="18">酉</option><option value="20">戌</option><option value="22">亥</option></select></label></div>
+            <button type="button" id="runQimenStandalone" class="btn btn--primary btn--block">起局并解读</button>
+            <div id="qimenStandaloneResult" class="sanshi-result"><div class="empty-state">选日期时辰后点「起局并解读」。</div></div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section id="view-taiyi" class="view" data-view="taiyi" aria-label="太乙">
+      <header class="topbar"><div><p class="topbar__eyebrow">三式 · 九宫积算 · 主客算</p><h1 class="topbar__title">太乙</h1></div></header>
+      <div class="scroll-body">
+        <details class="card sanshi-card" id="taiyiStandaloneCard" open>
+          <summary class="sanshi-card__head"><span class="sanshi-card__name">起太乙局 <small>典籍起局 · 阴阳和否 · 文化层</small></span></summary>
+          <div class="sanshi-card__body">
+            <div class="field-row"><label class="field">日期<input type="date" id="taiyiDate"></label><label class="field">时辰<select id="taiyiHour"><option value="8">辰（默认）</option><option value="0">子</option><option value="2">丑</option><option value="4">寅</option><option value="6">卯</option><option value="10">巳</option><option value="12">午</option><option value="14">未</option><option value="16">申</option><option value="18">酉</option><option value="20">戌</option><option value="22">亥</option></select></label></div>
+            <button type="button" id="runTaiyiStandalone" class="btn btn--primary btn--block">起局并解读</button>
+            <div id="taiyiStandaloneResult" class="sanshi-result"><div class="empty-state">选日期时辰后点「起局并解读」。</div></div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ============ 八字命盘（独立模块） ============ -->
+    <section id="view-bazi" class="view" data-view="bazi" aria-label="八字命盘">
+      <header class="topbar"><div><p class="topbar__eyebrow">命理 · 子平 · 四柱</p><h1 class="topbar__title">八字命盘</h1></div></header>
+      <div class="scroll-body">
+        <details class="card" id="baziStandaloneCard" open>
+          <summary class="card__title">排八字 <small>四柱 · 十神 · 喜用 · 大运</small></summary>
+          <div class="tool-card__body">
+            <div class="field-row">
+              <label class="field">生日<input type="date" id="baziDate"></label>
+              <label class="field">时辰<select id="baziHour"><option value="12">午（默认）</option><option value="0">子</option><option value="2">丑</option><option value="4">寅</option><option value="6">卯</option><option value="8">辰</option><option value="10">巳</option><option value="14">未</option><option value="16">申</option><option value="18">酉</option><option value="20">戌</option><option value="22">亥</option></select></label>
+              <label class="field">性别<select id="baziGender"><option value="男">男</option><option value="女">女</option></select></label>
+            </div>
+            <button type="button" id="runBaziStandalone" class="btn btn--primary btn--block">排盘并解读</button>
+            <div id="baziStandaloneResult" class="sanshi-result"><div class="empty-state">填生日时辰后点「排盘并解读」。</div></div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ============ 大六壬金口诀（独立模块） ============ -->
+    <section id="view-jinkoujue" class="view" data-view="jinkoujue" aria-label="金口诀">
+      <header class="topbar"><div><p class="topbar__eyebrow">三式 · 大六壬金口诀 · 四位断法</p><h1 class="topbar__title">金口诀</h1></div></header>
+      <div class="scroll-body">
+        <details class="card" id="jkjCard" open>
+          <summary class="card__title">起金口诀 <small>地分 · 月将 · 星座 · 人元</small></summary>
+          <div class="tool-card__body">
+            <div class="field-row">
+              <label class="field">日干<select id="jkjDayGan"><option value="甲">甲</option><option value="乙">乙</option><option value="丙">丙</option><option value="丁">丁</option><option value="戊">戊</option><option value="己">己</option><option value="庚">庚</option><option value="辛">辛</option><option value="壬">壬</option><option value="癸">癸</option></select></label>
+              <label class="field">当月月将<select id="jkjYueJiang"><option value="亥">亥(正月)</option><option value="戌">戌(二月)</option><option value="酉">酉(三月)</option><option value="申">申(四月)</option><option value="未">未(五月)</option><option value="午">午(六月)</option><option value="巳">巳(七月)</option><option value="辰">辰(八月)</option><option value="卯">卯(九月)</option><option value="寅">寅(十月)</option><option value="丑">丑(十一月)</option><option value="子">子(十二月)</option></select></label>
+              <label class="field">时辰<select id="jkjHour"><option value="子">子</option><option value="丑">丑</option><option value="寅">寅</option><option value="卯">卯</option><option value="辰">辰</option><option value="巳">巳</option><option value="午">午</option><option value="未">未</option><option value="申">申</option><option value="酉">酉</option><option value="戌">戌</option><option value="亥">亥</option></select></label>
+              <label class="field">地分(来人方位)<select id="jkjDiFen"><option value="子">子(北)</option><option value="丑">丑(东北)</option><option value="寅">寅(东北)</option><option value="卯">卯(东)</option><option value="辰">辰(东南)</option><option value="巳">巳(东南)</option><option value="午">午(南)</option><option value="未">未(西南)</option><option value="申">申(西南)</option><option value="酉">酉(西)</option><option value="戌">戌(西北)</option><option value="亥">亥(西北)</option></select></label>
+              <label class="field"><input type="checkbox" id="jkjNight"> 夜间起课</label>
+            </div>
+            <button type="button" id="runJkjStandalone" class="btn btn--primary btn--block">起式并解读</button>
+            <div id="jkjStandaloneResult" class="sanshi-result"><div class="empty-state">选日干/月将/时辰/地分后点「起式并解读」。</div></div>
           </div>
         </details>
       </div>

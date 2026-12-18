@@ -2391,6 +2391,9 @@ function navigate(view) {
   if (view === 'huangli') renderHuangliStandalone();
   if (view === 'fengshui') renderFengshuiNotice();
   if (view === 'xiaoliuren') { /* 独立模块：数据由掐指按钮按需惰性注入，不污染其它模块 */ }
+  if (view === 'liuren' || view === 'qimen' || view === 'taiyi' || view === 'bazi') {
+    const inp = $(`#${view}Date`); if (inp && !inp.value) inp.value = fmtDate(new Date());
+  }
 }
 
 /* ------------------------------------------------------------------ 日历页 */
@@ -11503,6 +11506,104 @@ async function runXiaoliurenNumbers() {
   }
 }
 
+/* ---------- 三式独立模块：自带日期/时辰输入，引擎直算，不依赖择日向导 ---------- */
+function sanshiDateOf(prefix) {
+  const el = $(`#${prefix}Date`);
+  return (el && el.value) || fmtDate(new Date());
+}
+function sanshiTermOf(dateStr) {
+  const info = getDayInfo(dateStr);
+  const jq = info && info.jieqi;
+  return jq ? (typeof jq === 'string' ? jq : (jq.name || '冬至')) : '冬至';
+}
+function renderSanshiStandalone(box, module, pan, extraHtml) {
+  const PR = ENGINE.PlainReading;
+  let deep = '';
+  try { if (PR && typeof PR.deepReading === 'function') deep = deepReadingHtml(module, pan); } catch (e) { /* 不影响 */ }
+  box.innerHTML = deep + (extraHtml || '') +
+    `<div class="sanshi-pan"><pre class="sanshi-pan__raw">${esc(pan.summary || JSON.stringify(pan, null, 1).slice(0, 1200))}</pre></div>` +
+    (pan.boundary ? `<p class="zw-source">${esc(pan.boundary)}</p>` : '');
+}
+function runLiurenStandalone() {
+  const box = $('#liurenStandaloneResult'); if (!box) return;
+  const L = ENGINE.Liuren;
+  if (!L || typeof L.paipan !== 'function') { box.innerHTML = '<div class="empty-state">六壬引擎未就绪。</div>'; return; }
+  const dateStr = sanshiDateOf('liuren');
+  const hour = Number(($('#liurenHour') || {}).value || 12);
+  const d = parseDate(dateStr), term = sanshiTermOf(dateStr);
+  try {
+    const pan = L.paipan({ year: d.getFullYear(), month: d.getMonth() + 1, day: d.getDate(), hour, termName: term });
+    const res = (typeof L.evaluateLiuren === 'function') ? L.evaluateLiuren(pan, '独立起课') : null;
+    renderSanshiStandalone(box, 'liuren', pan, res ? `<p class="sanshi-eval__summary">${esc(res.summary || '')}（${esc(res.verdict || '')}）</p>` : '');
+  } catch (e) { box.innerHTML = '<div class="empty-state">起课失败：' + esc(e.message || String(e)) + '</div>'; }
+}
+function runQimenStandalone() {
+  const box = $('#qimenStandaloneResult'); if (!box) return;
+  const X = ENGINE.Qimen;
+  if (!X || typeof X.paiPan !== 'function') { box.innerHTML = '<div class="empty-state">奇门引擎未就绪。</div>'; return; }
+  const dateStr = sanshiDateOf('qimen');
+  const hour = Number(($('#qimenHour') || {}).value || 2);
+  const d = parseDate(dateStr), term = sanshiTermOf(dateStr);
+  try {
+    const pan = X.paiPan({ termName: term, year: d.getFullYear(), month: d.getMonth() + 1, day: d.getDate(), hour });
+    renderSanshiStandalone(box, 'qimen', pan);
+  } catch (e) { box.innerHTML = '<div class="empty-state">起局失败：' + esc(e.message || String(e)) + '</div>'; }
+}
+function runTaiyiStandalone() {
+  const box = $('#taiyiStandaloneResult'); if (!box) return;
+  const T = ENGINE.Taiyi;
+  if (!T || typeof T.paipan !== 'function') { box.innerHTML = '<div class="empty-state">太乙引擎未就绪。</div>'; return; }
+  const dateStr = sanshiDateOf('taiyi');
+  const d = parseDate(dateStr);
+  try {
+    const pan = T.paipan({ year: d.getFullYear(), month: d.getMonth() + 1, day: d.getDate(), hour: 8 });
+    const res = (typeof T.evaluateTaiyi === 'function') ? T.evaluateTaiyi(pan, '独立起局') : null;
+    renderSanshiStandalone(box, 'taiyi', pan, res ? `<p class="sanshi-eval__summary">${esc(res.verdict || '')} ${res.score != null ? esc(res.score) + '分' : ''}</p>` : '');
+  } catch (e) { box.innerHTML = '<div class="empty-state">起局失败：' + esc(e.message || String(e)) + '</div>'; }
+}
+
+function runBaziStandalone() {
+  const box = $('#baziStandaloneResult'); if (!box) return;
+  const H = ENGINE.Hunyin;
+  if (!H || typeof H.paipan !== 'function') { box.innerHTML = '<div class="empty-state">八字引擎未就绪。</div>'; return; }
+  const dateStr = $('#baziDate').value || fmtDate(new Date());
+  const hour = Number(($('#baziHour') || {}).value || 12);
+  const gender = ($('#baziGender') || {}).value || '男';
+  try {
+    const chart = H.paipan({ year: parseDate(dateStr).getFullYear(), month: parseDate(dateStr).getMonth() + 1, day: parseDate(dateStr).getDate(), hour, gender });
+    const g = chart.ganzhi || {};
+    const pillars = [g.year, g.month, g.day, g.hour].filter(Boolean).map(x => x.name).join(' · ');
+    const yong = Array.isArray(chart.yongshen) ? chart.yongshen.join('、') : '—';
+    let deep = '';
+    try { const PR = ENGINE.PlainReading; if (PR && typeof PR.deepReading === 'function') deep = deepReadingHtml('bazi', chart); } catch (e) { /* 不影响 */ }
+    box.innerHTML = deep +
+      `<div class="sanshi-pan"><div class="sanshi-pan__line"><strong>四柱</strong>：${esc(pillars)}　<strong>日主</strong>：${esc(chart.dayMaster || '—')}</div>` +
+      `<div class="sanshi-pan__line"><strong>喜用</strong>：${esc(yong)}　<strong>生肖</strong>：${esc(chart.zodiac || '—')}</div>` +
+      `<div class="sanshi-pan__line"><strong>十神</strong>：${esc(JSON.stringify(chart.tenGods || {}).slice(0,120))}</div>` +
+      `<div class="sanshi-pan__line"><strong>大运</strong>：${esc(Array.isArray(chart.daYun) ? chart.daYun.length + ' 步' : '—')}</div></div>` +
+      (chart.boundary ? `<p class="zw-source">${esc(chart.boundary)}</p>` : '');
+  } catch (e) { box.innerHTML = '<div class="empty-state">排盘失败：' + esc(e.message || String(e)) + '</div>'; }
+}
+
+function runJkjStandalone() {
+  const box = $('#jkjStandaloneResult'); if (!box) return;
+  const J = ENGINE.Jinkoujue;
+  if (!J || typeof J.paiShi !== 'function') { box.innerHTML = '<div class="empty-state">金口诀引擎未就绪。</div>'; return; }
+  const val = id => ($(id) || {}).value || '';
+  try {
+    const shi = J.paiShi({ dayGan:val('#jkjDayGan'), yueJiangZhi:val('#jkjYueJiang'), hourZhi:val('#jkjHour'), diFen:val('#jkjDiFen'), isNight:!!($('#jkjNight') && $('#jkjNight').checked) });
+    const wd = J.wuDong(shi);
+    const merged = Object.assign({}, shi, wd);
+    let deep = '';
+    try { const PR = ENGINE.PlainReading; if (PR && typeof PR.deepReading === 'function') deep = deepReadingHtml('jinkoujue', merged); } catch (e) { /* 不影响 */ }
+    box.innerHTML = deep +
+      `<div class="sanshi-pan"><div class="sanshi-pan__line"><strong>四位</strong>：${shi.four.map(x=>x.name+x.value).join(' · ')}</div>` +
+      `<div class="sanshi-pan__line"><strong>用爻</strong>：${esc(shi.yongYao.name)}「${esc(shi.yongYao.value)}」（${esc(shi.yongRule)}）</div>` +
+      `<div class="sanshi-pan__line"><strong>五动</strong>：${esc(wd.summary)}</div></div>` +
+      `<p class="zw-source">${esc(shi.boundary)}</p>`;
+  } catch (e) { box.innerHTML = '<div class="empty-state">起式失败：' + esc(e.message || String(e)) + '</div>'; }
+}
+
 /* ==========================================================================
  * 分组抽屉式导航
  * ========================================================================== */
@@ -12968,6 +13069,12 @@ function bindEvents() {
   if (xlrsBtn) xlrsBtn.addEventListener('click', runXiaoliuren);
   const xlrsNumBtn = $('#xlrsNumBtn');
   if (xlrsNumBtn) xlrsNumBtn.addEventListener('click', runXiaoliurenNumbers);
+  const bind = (id, fn) => { const b = $(id); if (b) b.addEventListener('click', fn); };
+  bind('#runLiurenStandalone', runLiurenStandalone);
+  bind('#runQimenStandalone', runQimenStandalone);
+  bind('#runTaiyiStandalone', runTaiyiStandalone);
+  bind('#runBaziStandalone', runBaziStandalone);
+  bind('#runJkjStandalone', runJkjStandalone);
   const xlrsCard = $('#xlrsCard');
   if (xlrsCard) xlrsCard.addEventListener('toggle', () => {
     if (xlrsCard.open && state.ui.xlrsLast) {

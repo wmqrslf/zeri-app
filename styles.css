@@ -1825,6 +1825,8 @@ div.hy-timing-card .hy-timing-card__head::after { content: none; }
 }
 
 /* ===== 第七批：三式择时（六壬 / 太乙） ===== */
+.sanshi-pan__raw { margin: 8px 0; padding: 10px; background: var(--card-2); border: 1px solid var(--line); border-radius: var(--r-sm); font-size: 12px; line-height: 1.7; white-space: pre-wrap; word-break: break-word; }
+.sanshi-eval__summary { font-size: 13px; color: var(--accent); font-weight: 600; }
 .sanshi-wrap { margin-top: 18px; padding-top: 14px; border-top: 1px dashed var(--line); }
 .sanshi-title { margin: 0 2px 8px; font-size: 17px; font-weight: 650; }
 .sanshi-title small { display: block; font-size: 11px; font-weight: 400; color: var(--ink-3); margin-top: 2px; }
