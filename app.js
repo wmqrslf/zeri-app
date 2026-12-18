@@ -11608,16 +11608,19 @@ function renderLiuyaoResult() {
   const gsEntries = (p.guaShen && p.guaShen.entries) || [];
   const fu = p.yongShen && p.yongShen.fushen;
   const stateTags = (n) => {
-    const tags = [];
-    if (n.kong) tags.push('旬空');
-    if (n.po) tags.push('月破');
-    if (n.anDong) tags.push('暗动');
-    const jt = jinMap.get(Number(n.yao));
-    if (jt) tags.push(jt.type);
-    const gsHit = gsEntries.find((g) => Number(g.yao) === Number(n.yao));
-    if (gsHit) tags.push(gsHit.fu ? '伏卦身' : '卦身');
-    if (fu && Number(fu.fuYao) === Number(n.yao)) tags.push('伏神');
-    return tags.length ? tags.map((t) => `<span class="ly-ystat">${esc(t)}</span>`).join('') : '<span class="ly-ystat--none">—</span>';
+    // 装饰性状态标签：任何异常都不应毁掉整个六爻结果渲染
+    try {
+      const tags = [];
+      if (n.kong) tags.push('旬空');
+      if (n.po) tags.push('月破');
+      if (n.anDong) tags.push('暗动');
+      const jt = jinMap.get(Number(n.yao));
+      if (jt) tags.push(jt.type);
+      const gsHit = gsEntries.find((g) => Number(g.yao) === Number(n.yao));
+      if (gsHit) tags.push(gsHit.fu ? '伏卦身' : '卦身');
+      if (fu && Number(fu.fuYao) === Number(n.yao)) tags.push('伏神');
+      return tags.length ? tags.map((t) => `<span class="ly-ystat">${esc(t)}</span>`).join('') : '<span class="ly-ystat--none">—</span>';
+    } catch (e) { return '<span class="ly-ystat--none">—</span>'; }
   };
   const rows = (p.naJia || []).map((n) => {
     const dong = n.dong ? '1' : '0';
