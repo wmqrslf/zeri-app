@@ -33,6 +33,7 @@ import { juOfYear as taijiJuOfYear, gongYinYang as taijiGongYY, boundaryNote as 
 import { yinYangHe as taijiHeOf } from './taiyi-he.js';
 import { panOf as taijiGejuOf } from './taiyi-geju.js';
 import { guDan as taijiGuDanOf, duoShao as taijiDuoShaoOf, changDuan as taijiChangDuanOf, sanCai as taijiSanCaiOf, eHui as taijiEHuiOf, neiGong as taijiNeiGongOf } from './taiyi-suan.js';
+import { neiWaiGong as taijiNeiWaiOf, xiangGuan as taijiXiangGuanOf } from './taiyi-zhuke.js';
 
 let DEFAULT_TABLES = null;
 
@@ -243,7 +244,21 @@ export function paipan(opts, tables) {
             neiGong: taijiNeiGongOf({ tianMu: r.row.tianMu })
           };
         } catch (e) { /* 不影响主盘 */ }
-        return { ...r, gongYinYang: taijiGongYY(r.row.taibiGong), he, geju, suan, boundary: taijiBoundary() };
+        // 主客相关（卷四）：内外宫助主客 + 天目/地目五行相克
+        let zhuke = null;
+        try {
+          zhuke = {
+            neiWai: taijiNeiWaiOf(r.row.taibiGong),
+            xiangGuan: taijiXiangGuanOf({ tianMu: r.row.tianMu }) // 地目无逐局数据，从略
+          };
+        } catch (e) { /* 不影响主盘 */ }
+        return {
+          ...r, gongYinYang: taijiGongYY(r.row.taibiGong), he, geju, suan, zhuke,
+          // 《太乙秘书》另有按局序的144局完整将宫数据（TaiyiMishu.gejuOf），
+          // 因其局序与《金镜式经》不同，不作混用，仅提示独立查询入口。
+          mishuHint: '另有《太乙秘书》逐局完整将宫（囚/格/关/迫/对），局序不同，可通过 TaiyiMishu 独立查询。',
+          boundary: taijiBoundary()
+        };
       } catch (e) { return null; }
     })(),
     note,

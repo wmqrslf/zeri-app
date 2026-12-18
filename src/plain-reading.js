@@ -103,6 +103,9 @@ export function taiyiReading(pan = {}) {
   if (c.geju && c.geju.patterns && c.geju.patterns.length) {
     parts.push(`盘上有${c.geju.patterns.map(p=>p.name).join('、')}的格局，属于需要留意的信号。`);
   }
+  if (c.zhuke && c.zhuke.neiWai && c.zhuke.neiWai.known) {
+    parts.push(`太乙在${c.zhuke.neiWai.type}，传统上助${c.zhuke.neiWai.aid === '客' ? '主动的一方' : '守的一方'}。`);
+  }
   if (tone === '偏进') actions.push('适合主动推进、先出手');
   if (tone === '偏守') actions.push('适合稳守、后发制人，不宜冒进');
   return {
