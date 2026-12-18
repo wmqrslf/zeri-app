@@ -2390,6 +2390,7 @@ function navigate(view) {
   if (view === 'meihua') { initMeihuaDates(); renderMeihuaNotice(); }
   if (view === 'huangli') renderHuangliStandalone();
   if (view === 'fengshui') renderFengshuiNotice();
+  if (view === 'xiaoliuren') { /* 独立模块：数据由掐指按钮按需惰性注入，不污染其它模块 */ }
 }
 
 /* ------------------------------------------------------------------ 日历页 */
@@ -11319,14 +11320,20 @@ function xlrsGodHtml(god, X) {
   const element = esc(god.element || '');
   const verdict = esc(god.verdict || '');
   const meaning = esc(god.meaning || '');
+  const shen = esc(god.shen || '');
+  const verse = esc(god.verse || '');
+  const nums = Array.isArray(god.numbers) && god.numbers.length ? esc(god.numbers.join('、')) : '';
   const boundary = esc(xlrsBoundary(X, god.boundary || god.note));
   return '<div class="xlrs-god">' +
     '<div class="xlrs-god__head">' +
       '<span class="xlrs-god__name">' + name + '</span>' +
       (element ? '<span class="xlrs-god__element">五行：' + element + '</span>' : '') +
+      (shen ? '<span class="xlrs-god__element">六神：' + shen + '</span>' : '') +
       (verdict ? '<span class="xlrs-god__verdict">' + verdict + '</span>' : '') +
     '</div>' +
     (meaning ? '<p class="xlrs-god__meaning">' + meaning + '</p>' : '') +
+    (verse ? '<p class="xlrs-god__verse">断辞：' + verse + '</p>' : '') +
+    (nums ? '<p class="xlrs-god__nums">应期数理：' + nums + '</p>' : '') +
     '<span class="xlrs-boundary">边界：' + boundary + '</span>' +
   '</div>';
 }
@@ -11418,6 +11425,8 @@ async function runXiaoliuren() {
   // 免责声明已在卡片顶部静态展示一条（#xlrsCard .xlrs-disclaimer），此处不再重复追加，
   // 结果各条目自身也带「边界：…」，避免算完后出现两/三条相同声明。
   xlrsShow(parts.join(''));
+  // 首行判词：小六壬三宫落定后的民俗结论
+  try { prependVerdictLine($('#xlrsResult'), result && result.verdict, null, result && result.combo); } catch (e) { /* 不影响结果 */ }
 }
 
 /* ==========================================================================

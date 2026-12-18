@@ -61,6 +61,7 @@
           <button type="button" class="nav-item" data-go="liuyao"><span>六爻</span><small>纳甲排盘 · 白话解卦</small></button>
           <button type="button" class="nav-item" data-go="naming"><span>起名/改名</span><small>五格三才 · 五行补益 · 候选名</small></button>
           <button type="button" class="nav-item" data-go="dream"><span>梦境解读</span><small>意象提取 · 民俗/心理双层</small></button>
+          <button type="button" class="nav-item" data-go="xiaoliuren"><span>小六壬</span><small>马前课 · 掐指六宫 · 民俗占法</small></button>
         </div>
       </section>
       <section class="nav-group is-open" data-group="decision">
@@ -127,7 +128,7 @@
             <button type="button" class="chip quick-chip" data-go="ziwei" data-key="ziwei">紫微</button>
             <button type="button" class="chip quick-chip" data-go="meihua" data-key="meihua">梅花</button>
             <button type="button" class="chip quick-chip" data-go="dream" data-key="dream">解梦</button>
-            <button type="button" class="chip quick-chip" data-go="profile" data-key="xiaoliuren" data-focus="xiaoliuren">小六壬</button>
+            <button type="button" class="chip quick-chip" data-go="xiaoliuren" data-key="xiaoliuren">小六壬</button>
           </div>
         </details>
 
@@ -1612,11 +1613,22 @@
           <p class="about-card__version" id="aboutVersion">版本 1.0 · 本地离线</p>
         </div>
 
-        <!-- ===== 小六壬（民间占法·非择日）· 完全独立隔离卡 =====
-             仅在本卡内展示，不接入择日评分/大师定课/决策仪表盘/报告/文书/断语/推荐/应期/packResults 等任何模块。 -->
-        <details class="card xlrs-card" id="xlrsCard">
+      </div>
+    </section>
+
+    <!-- ============ 小六壬（民间占法·非择日）· 独立模块 ============
+         独立于择日体系，不接入评分/大师定课/决策/报告/文书/断语/推荐/应期/packResults 等任何模块。 -->
+    <section id="view-xiaoliuren" class="view" data-view="xiaoliuren" aria-label="小六壬">
+      <header class="topbar">
+        <div>
+          <p class="topbar__eyebrow">民俗占法 · 马前课 · 掐指六宫</p>
+          <h1 class="topbar__title">小六壬</h1>
+        </div>
+      </header>
+      <div class="scroll-body">
+        <details class="card xlrs-card" id="xlrsCard" open>
           <summary class="tool-card__head">
-            <span class="card__title" style="margin:0">小六壬（民间占法·非择日） <small class="card__sub">独立于择日体系 · 民俗文化展示</small></span>
+            <span class="card__title" style="margin:0">掐指一算 <small class="card__sub">月上起日 · 日上起时 · 六宫断辞</small></span>
             <span class="tool-card__caret" aria-hidden="true">▾</span>
           </summary>
           <div class="tool-card__body xlrs-card__body">
@@ -1646,8 +1658,7 @@
             <label class="field xlrs-question">所问之事（选填，用于断语参考）<input type="text" id="xlrsQuestion" placeholder="如：出行 / 求财 / 访友" autocomplete="off"></label>
             <button type="button" id="xlrsCalcBtn" class="btn btn--block xlrs-calc-btn">掐指一算</button>
 
-            <div id="xlrsResult" class="xlrs-result" aria-live="polite"><div class="empty-state">填写农历月、农历日与时辰后点「掐指一算」；引擎或数据缺失时显示占位提示，不影响其余功能。</div></div>
-
+            <div id="xlrsResult" class="xlrs-result" aria-live="polite"><div class="empty-state">填写农历月、农历日与时辰后点「掐指一算」；引擎或数据缺失时显示占位提示。</div></div>
           </div>
         </details>
       </div>

@@ -62,8 +62,13 @@ function godOf(data, name) {
   return {
     name: row.name,
     element: row.element || '',
+    shen: row.shen || '',        // 六神：青龙/朱雀/六合/白虎/勾陈/玄武
     verdict: row.verdict || '',
+    theme: row.theme || '',      // 格局主题：身不动时/卒未归时…
+    numbers: Array.isArray(row.numbers) ? row.numbers.slice() : [], // 应期数理
     meaning: row.meaning || '',
+    verse: row.verse || '',      // 六宫断辞诗
+    note: row.note || '',
   };
 }
 
@@ -105,15 +110,23 @@ export function paiPan(opts, tables) {
   const monthName = GOD_ORDER[monthPos - 1];
   const dayName = GOD_ORDER[dayPos - 1];
   const hourName = GOD_ORDER[hourPos - 1];
+  const monthGod = godOf(data, monthName);
   const dayGod = godOf(data, dayName);
   const hourGod = godOf(data, hourName);
   const chain = [monthName, dayName, hourName];
+  // 日加时组合断语（仅取通行可核者，未记录则留空，不臆造）
+  const comboKey = `${dayName}加${hourName}`;
+  const combo = (data.comboPairs && data.comboPairs[comboKey]) || '';
 
   const summary = [
     `农历${lunarMonth}月${lunarDay}日、${ZHI[hIdx]}时：月上起日，月宫落「${monthName}」，顺数至日得日宫「${dayName}」（${dayGod.verdict}）；`,
     `日上起时，自「${dayName}」顺数至${ZHI[hIdx]}时得时宫「${hourName}」（${hourGod.verdict}）。`,
     `三宫 [${chain.join(' → ')}]；日为事体、时为去向，此为民俗掐指简化排盘，不作择日判断。`,
   ].join('');
+  // 明确判词：吉宫吉时→吉，凶宫凶时→凶，其余按民俗说法给"先顺后逆/先难后易"
+  const verdict = dayGod.verdict === '吉' && hourGod.verdict === '吉' ? '吉'
+    : dayGod.verdict === '凶' && hourGod.verdict === '凶' ? '凶'
+      : dayGod.verdict === '吉' ? '先吉后凶' : dayGod.verdict === '凶' ? '先凶后吉' : '平';
 
   const note = [
     '【起例】正月起大安，按月数顺数到占月得月宫；再从月宫起初一，按农历日数顺数到占日得日宫；从日宫起子时，按时辰顺数到该时辰得时宫。',
@@ -122,14 +135,17 @@ export function paiPan(opts, tables) {
   ].join('');
 
   return {
+    monthGod,
     dayGod,
     hourGod,
     chain,
+    verdict,
+    combo,
     summary,
     boundary: BOUNDARY,
     note,
     // 附加可解释明细，不提供任何评分/择日字段
-    _detail: { lunarMonth, lunarDay, hourZhi: ZHI[hIdx], monthPos, dayPos, hourPos },
+    _detail: { lunarMonth, lunarDay, hourZhi: ZHI[hIdx], monthPos, dayPos, hourPos, comboKey },
   };
 }
 
@@ -169,12 +185,15 @@ export function interpret(result, question = '') {
 
   const text = [
     lead,
-    `日宫落「${d.name}」（${d.element}，${d.verdict}）：${d.meaning}`,
-    `时宫落「${h.name}」（${h.element}，${h.verdict}）：${h.meaning}`,
+    `日宫落「${d.name}」（${d.element}·${d.shen || '六神未详'}，${d.verdict}）：${d.meaning}`,
+    d.verse ? `其断辞曰：${d.verse}` : '',
+    `时宫落「${h.name}」（${h.element}·${h.shen || '六神未详'}，${h.verdict}）：${h.meaning}`,
     `日宫主事体、时宫主去向，合而观之——${comboOf(dTone, hTone)}。`,
+    result.combo ? `日加时「${result.combo}」` : '',
+    d.numbers && d.numbers.length ? `应期数理主 ${d.numbers.join('、')}（可参时日、数量、距离，灵活变通，不可死套）。` : '',
     '以上为民俗文化层的话术，不构成现实决策依据。',
     BOUNDARY,
-  ].join('');
+  ].filter(Boolean).join('');
 
   const note = [
     '断语由日宫与时宫的民俗释义拼合，吉凶组合仅为民间通说，不参与任何择日评分、宜忌或日期判断。',
