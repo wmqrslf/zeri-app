@@ -32,7 +32,7 @@ const BASE_YEAR = 1984; // 甲子年，积算基年（简化）
 import { juOfYear as taijiJuOfYear, gongYinYang as taijiGongYY, boundaryNote as taijiBoundary } from './taiyi-classic.js';
 import { yinYangHe as taijiHeOf } from './taiyi-he.js';
 import { panOf as taijiGejuOf } from './taiyi-geju.js';
-import { guDan as taijiGuDanOf, duoShao as taijiDuoShaoOf, changDuan as taijiChangDuanOf, sanCai as taijiSanCaiOf, eHui as taijiEHuiOf, neiGong as taijiNeiGongOf } from './taiyi-suan.js';
+import { guDan as taijiGuDanOf, duoShao as taijiDuoShaoOf, changDuan as taijiChangDuanOf, sanCai as taijiSanCaiOf, eHui as taijiEHuiOf, neiGong as taijiNeiGongOf, suoZhu as taijiSuoZhuOf, wuYin as taijiWuYinOf } from './taiyi-suan.js';
 import { neiWaiGong as taijiNeiWaiOf, xiangGuan as taijiXiangGuanOf } from './taiyi-zhuke.js';
 import { juOf as mishuJuOf, gejuOf as mishuGejuOf } from './taiyi-mishu.js';
 
@@ -242,7 +242,9 @@ export function paipan(opts, tables) {
             guDan: taijiGuDanOf(zhu, ke), duoShao: taijiDuoShaoOf(zhu, ke),
             changDuan: taijiChangDuanOf(zhu, ke), sanCai: taijiSanCaiOf(zhu, ke),
             eHui: taijiEHuiOf({ taiyiGong: r.row.taibiGong, zhuSuan: zhu, keSuan: ke }),
-            neiGong: taijiNeiGongOf({ tianMu: r.row.tianMu })
+            neiGong: taijiNeiGongOf({ tianMu: r.row.tianMu }),
+            suoZhu: taijiSuoZhuOf(zhu, ke),
+            wuYin: taijiWuYinOf(zhu)
           };
         } catch (e) { /* 不影响主盘 */ }
         // 主客相关（卷四）：内外宫助主客 + 天目/地目五行相克

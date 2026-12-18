@@ -112,6 +112,12 @@ export function taiyiReading(pan = {}) {
   if (c.mishuGeju && c.mishuGeju.patterns && c.mishuGeju.patterns.length) {
     parts.push(`《太乙秘书》逐局将宫显示：${c.mishuGeju.patterns.map(p=>p.name).join('、')}。`);
   }
+  if (c.suan && c.suan.suoZhu && c.suan.suoZhu.zhuFull && c.suan.suoZhu.keFull) {
+    parts.push('主客算皆十六以上，将吏卒俱备，传统视为诸事吉。');
+  }
+  if (c.suan && c.suan.wuYin && c.suan.wuYin.known) {
+    parts.push(`按卷六五音占，主算${c.suan.wuYin.suan}得「${c.suan.wuYin.wuyin}」，${c.suan.wuYin.zhan || '有变'}。`);
+  }
   if (tone === '偏进') actions.push('适合主动推进、先出手');
   if (tone === '偏守') actions.push('适合稳守、后发制人，不宜冒进');
   return {
