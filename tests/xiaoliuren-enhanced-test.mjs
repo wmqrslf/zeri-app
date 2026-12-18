@@ -51,5 +51,20 @@ test('index.html 有 view-xiaoliuren 且从 profile 移出',()=>{
   assert.ok(/data-go="xiaoliuren"><span>小六壬/.test(html));
 });
 
+console.log('\n[5] 源流与别名（李淳风考据）');
+test('含六壬时课/马前课别名', () => {
+  const r=X.paiPan({lunarMonth:3,lunarDay:5,hourZhi:'辰'});
+  assert.ok(r.aliases.includes('六壬时课') && r.aliases.includes('马前课'));
+});
+test('如实标注李淳风署名无据、诸葛亮所创', () => {
+  const r=X.paiPan({lunarMonth:3,lunarDay:5,hourZhi:'辰'});
+  assert.ok(r.origin && r.origin.liChunfengCheck.includes('无典籍依据'));
+  assert.ok(r.origin.attribution.includes('诸葛亮'));
+});
+test('协纪不载、与大六壬不同', () => {
+  const r=X.paiPan({lunarMonth:3,lunarDay:5,hourZhi:'辰'});
+  assert.ok(r.origin.classicStatus.includes('不载') && r.origin.classicStatus.includes('大六壬'));
+});
+
 console.log(`\n结果：${pass} 通过 / ${fail} 失败\n`);
 process.exit(fail?1:0);

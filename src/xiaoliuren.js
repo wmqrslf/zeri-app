@@ -141,6 +141,8 @@ export function paiPan(opts, tables) {
     chain,
     verdict,
     combo,
+    aliases: Array.isArray(data._aliases) ? data._aliases.slice() : [],
+    origin: data._origin ? JSON.parse(JSON.stringify(data._origin)) : null,
     summary,
     boundary: BOUNDARY,
     note,

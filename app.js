@@ -11414,6 +11414,17 @@ async function runXiaoliuren() {
     parts.push('<section class="xlrs-section"><h4 class="xlrs-section__title">小结</h4><p class="xlrs-summary">' + summary + '</p>' +
       '<span class="xlrs-boundary">边界：' + resultBoundary + '</span></section>');
   }
+  // 源流与别名：六壬时课/马前课/诸葛，并如实说明李淳风署名无据
+  if (result && (Array.isArray(result.aliases) && result.aliases.length || result.origin)) {
+    const aliasTxt = Array.isArray(result.aliases) && result.aliases.length ? esc(result.aliases.join('、')) : '';
+    const o = result.origin || {};
+    parts.push('<section class="xlrs-section"><h4 class="xlrs-section__title">源流与别名</h4>' +
+      (aliasTxt ? '<p class="xlrs-god__meaning">别名：' + aliasTxt + '</p>' : '') +
+      (o.attribution ? '<p class="xlrs-god__meaning">' + esc(o.attribution) + '</p>' : '') +
+      (o.liChunfengCheck ? '<p class="xlrs-god__verse">' + esc(o.liChunfengCheck) + '</p>' : '') +
+      (o.classicStatus ? '<p class="xlrs-god__meaning">' + esc(o.classicStatus) + '</p>' : '') +
+      '</section>');
+  }
   if (text) {
     parts.push('<section class="xlrs-section"><h4 class="xlrs-section__title">断语' + (question ? '（所问：' + esc(question) + '）' : '') + '</h4>' +
       '<p class="xlrs-interpret">' + text + '</p>' +
