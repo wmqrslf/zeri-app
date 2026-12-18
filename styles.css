@@ -4015,6 +4015,7 @@ div.hy-timing-card .hy-timing-card__head::after { content: none; }
   color: var(--accent);
 }
 .nav-drawer__groups { flex: 1; overflow-y: auto; padding: 10px 10px 20px; }
+.doc-style-toggle { margin-bottom: 8px; }
 .scene-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 0 0 12px; }
 .scene-card { display: flex; align-items: center; gap: 8px; padding: 10px 8px; border: 1px solid var(--accent); border-radius: var(--r-md); background: linear-gradient(135deg, var(--card-2), var(--card-1)); text-align: left; min-width: 0; }
 .scene-card__seal { flex: 0 0 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; background: var(--accent); color: #fff; font-size: 13px; font-weight: 700; }

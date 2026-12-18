@@ -10324,8 +10324,13 @@ function renderLiurenScenario(pan, result, info, affairTxt) {
 }
 
 /** 出具择日文书卡片状态：当前格式与已生成文书 */
-const DOC_STATE = { format: 'formal', doc: null, text: '' };
+const DOC_STATE = { format: 'formal', lastClassicFormat: 'formal', doc: null, text: '' };
 const DOC_FORMAT_NAMES = { formal: '正式择日书', brief: '简明课单', memorial: '告白文书', plain: '白话择日单' };
+/** 同步文体切换按钮高亮：plain 为白话，其余为仿古 */
+function syncDocStyleToggle() {
+  const want = DOC_STATE.format === 'plain' ? 'plain' : 'classic';
+  $$('#docStyleToggle .seg__btn').forEach((x) => x.classList.toggle('is-active', x.dataset.style === want));
+}
 
 /** Document.buildDocument → 预览（iframe 打印 HTML / toText 文本回退） */
 function buildDocumentPreview() {
@@ -12871,12 +12876,25 @@ function bindEvents() {
     const b = e.target.closest('[data-format]');
     if (!b) return;
     DOC_STATE.format = b.dataset.format;
+    if (b.dataset.format !== 'plain') DOC_STATE.lastClassicFormat = b.dataset.format; // 记住仿古格式
     $$('#docFormats .seg__btn').forEach((x) => x.classList.toggle('is-active', x === b));
+    syncDocStyleToggle();
     // 换格式后不自动覆盖预览，提示用户重新生成
     revokeDocPreviewUrl();
     DOC_STATE.doc = null; DOC_STATE.text = '';
     const preview = $('#docPreview');
     if (preview) preview.innerHTML = `<div class="empty-state">已选「${esc(DOC_FORMAT_NAMES[DOC_STATE.format] || DOC_STATE.format)}」，点「生成文书」预览。</div>`;
+  });
+  // 仿古/白话一键切换：即时重生成预览
+  const styleToggle = $('#docStyleToggle');
+  if (styleToggle) styleToggle.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-style]');
+    if (!b) return;
+    const wantPlain = b.dataset.style === 'plain';
+    DOC_STATE.format = wantPlain ? 'plain' : DOC_STATE.lastClassicFormat;
+    $$('#docStyleToggle .seg__btn').forEach((x) => x.classList.toggle('is-active', x === b));
+    $$('#docFormats .seg__btn').forEach((x) => x.classList.toggle('is-active', x.dataset.format === DOC_STATE.format));
+    buildDocumentPreview(); // 即时切换，无需再点生成
   });
   const docBuild = $('#docBuildBtn');
   if (docBuild) docBuild.addEventListener('click', buildDocumentPreview);

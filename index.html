@@ -796,7 +796,11 @@
 
         <!-- 第十批：出具择日文书（由 Document 引擎生成，民俗文化层格式） -->
         <div class="card doc-card" id="documentCard">
-          <h2 class="card__title">出具择日文书 <small class="card__sub">正式择日书 / 简明课单 / 告白文书</small></h2>
+          <h2 class="card__title">出具择日文书 <small class="card__sub">仿古 / 白话一键切换 · 每句结论可追典籍</small></h2>
+          <div class="seg doc-style-toggle" id="docStyleToggle" role="group" aria-label="文体切换">
+            <button type="button" class="seg__btn is-active" data-style="classic">仿古文体</button>
+            <button type="button" class="seg__btn" data-style="plain">白话文体</button>
+          </div>
           <div class="seg seg--wide doc-format" id="docFormats" role="group" aria-label="文书格式">
             <button type="button" class="seg__btn is-active" data-format="formal">正式择日书</button>
             <button type="button" class="seg__btn" data-format="brief">简明课单</button>
