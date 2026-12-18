@@ -124,8 +124,9 @@ export function hunyinReading(r = {}) {
   else parts.push('两人属于中等偏稳的组合');
 
   const items = Array.isArray(r.items) ? r.items : [];
-  const good = items.filter(x => /吉|宜|好/.test(String(x.verdict || '')));
-  const bad = items.filter(x => /凶|忌|冲|克/.test(String(x.verdict || '')));
+  // 与前端 hyVerdictKind 口径统一：锚定「吉」避免「不吉」误判；不用单字冲/克（「无冲无克」会误判）
+  const good = items.filter(x => /大吉|^吉$|宜|上等|中上/.test(String(x.verdict || '')));
+  const bad = items.filter(x => /凶|忌|恶|下等|中下/.test(String(x.verdict || '')));
   if (good.length) parts.push(`${good.length}项配合得好`);
   if (bad.length) parts.push(`${bad.length}项需要留意`);
   if (r.yongshen && Array.isArray(r.yongshen.yongshen) && r.yongshen.yongshen.length) {
@@ -190,8 +191,9 @@ export function resultCardReading(r = {}) {
   const grade = String(r.grade || '');
   const score = Number(r.score);
   const packs = Array.isArray(r.packResults) ? r.packResults : [];
-  const good = packs.filter(p => /吉|宜/.test(String(p.verdict || ''))).length;
-  const bad = packs.filter(p => /凶|忌/.test(String(p.verdict || ''))).length;
+  // 与前端 verdictKind 同口径：锚定「吉」避免把「不吉」误判为好
+  const good = packs.filter(p => /大吉|^吉$|宜|吉神/.test(String(p.verdict || ''))).length;
+  const bad = packs.filter(p => /忌|凶|恶/.test(String(p.verdict || ''))).length;
   const parts = [];
   let tone = '中性';
   if (grade === '吉' || score >= 72) { parts.push('这是个好日子'); tone = '吉'; }
