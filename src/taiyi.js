@@ -34,6 +34,7 @@ import { yinYangHe as taijiHeOf } from './taiyi-he.js';
 import { panOf as taijiGejuOf } from './taiyi-geju.js';
 import { guDan as taijiGuDanOf, duoShao as taijiDuoShaoOf, changDuan as taijiChangDuanOf, sanCai as taijiSanCaiOf, eHui as taijiEHuiOf, neiGong as taijiNeiGongOf } from './taiyi-suan.js';
 import { neiWaiGong as taijiNeiWaiOf, xiangGuan as taijiXiangGuanOf } from './taiyi-zhuke.js';
+import { juOf as mishuJuOf, gejuOf as mishuGejuOf } from './taiyi-mishu.js';
 
 let DEFAULT_TABLES = null;
 
@@ -254,9 +255,17 @@ export function paipan(opts, tables) {
         } catch (e) { /* 不影响主盘 */ }
         return {
           ...r, gongYinYang: taijiGongYY(r.row.taibiGong), he, geju, suan, zhuke,
-          // 《太乙秘书》另有按局序的144局完整将宫数据（TaiyiMishu.gejuOf），
-          // 因其局序与《金镜式经》不同，不作混用，仅提示独立查询入口。
-          mishuHint: '另有《太乙秘书》逐局完整将宫（囚/格/关/迫/对），局序不同，可通过 TaiyiMishu 独立查询。',
+          // 《太乙秘书》逐局完整将宫：局序与金镜经一致（实测阳62/72、阴41/72 五字段全同）。
+          // 仅在太乙宫+天目双字段都匹配时才采用其将宫判格局，异文局不混用。
+          mishuGeju: (() => {
+            try {
+              const mj = mishuJuOf(dun, r.ju);
+              if (!mj || !mj.known) return null;
+              if (mj.taiyiGong !== r.row.taibiGong || mj.tianMu !== r.row.tianMu) return null;
+              const g = mishuGejuOf(dun, r.ju);
+              return g && g.known ? { patterns: g.patterns, note: g.note, source: g.source } : null;
+            } catch (e) { return null; }
+          })(),
           boundary: taijiBoundary()
         };
       } catch (e) { return null; }

@@ -106,6 +106,9 @@ export function taiyiReading(pan = {}) {
   if (c.zhuke && c.zhuke.neiWai && c.zhuke.neiWai.known) {
     parts.push(`太乙在${c.zhuke.neiWai.type}，传统上助${c.zhuke.neiWai.aid === '客' ? '主动的一方' : '守的一方'}。`);
   }
+  if (c.mishuGeju && c.mishuGeju.patterns && c.mishuGeju.patterns.length) {
+    parts.push(`《太乙秘书》逐局将宫显示：${c.mishuGeju.patterns.map(p=>p.name).join('、')}。`);
+  }
   if (tone === '偏进') actions.push('适合主动推进、先出手');
   if (tone === '偏守') actions.push('适合稳守、后发制人，不宜冒进');
   return {
