@@ -11579,14 +11579,20 @@ function runLiuyao() {
   const date = $('#liuyaoDate')?.value || fmtDate(new Date());
   const selected = $$('.ly-yao').map((s) => s.value);
   const lines = selected.every((v) => !v) ? undefined : selected;
+  let pan;
   try {
-    const pan = ENGINE.Liuyao.cast({ question, date, ...(lines ? { lines } : {}), ...(DATA.guaShenTable ? { guaShenTable: DATA.guaShenTable } : {}) });
-    state.ui.liuyaoLast = pan;
-    state.ui.liuyaoInterpret = null;
-    renderLiuyaoResult();
+    pan = ENGINE.Liuyao.cast({ question, date, ...(lines ? { lines } : {}), ...(DATA.guaShenTable ? { guaShenTable: DATA.guaShenTable } : {}) });
   } catch (e) {
     console.warn('六爻排盘失败', e);
     box.innerHTML = '<div class="empty-state">排盘失败：' + esc(e && e.message ? e.message : String(e)) + '</div>';
+    return;
+  }
+  state.ui.liuyaoLast = pan;
+  state.ui.liuyaoInterpret = null;
+  try { renderLiuyaoResult(); }
+  catch (e) {
+    console.warn('六爻结果渲染失败', e);
+    box.innerHTML = '<div class="empty-state">结果渲染失败：' + esc(e && e.message ? e.message : String(e)) + '</div>';
   }
 }
 
