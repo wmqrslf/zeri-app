@@ -149,26 +149,55 @@ export const CORRECTIONS = [
   { item: '九空大败', error: '九空、大败等日起例误', ourStance: '按《协纪》改驳口径，旧通书起例有异，已标注待考', source: '四库提要·协纪辨方书谨案' }
 ];
 
+/**
+ * 神在日：通书以三十五日为「神在日」，其日宜祭祀。
+ * 据《协纪辨方书·辨讹·神在》条逐字照录通书三十五日表（含原文重复的乙卯，照录不擅改）。
+ * 【典籍立场】《协纪》引曹震圭/明原/选择宗镜皆不能通，并引道藏《玉匣记》许真君三十一日说，
+ * 断为「根本于玉匣记而又加之以传譌」「玉匣记出道续藏乃明嘉靖年所添…荒诞不经莫此为甚」。
+ * 故本项为「民俗通行」级，非典籍采纳；仅作文化层展示，不用于任何评分或决策。
+ */
+const SHENZAI_DAYS = [
+  '甲子', '乙丑', '丁卯', '戊辰', '辛未', '壬申', '癸酉', '甲戌', '丁丑', '己卯',
+  '庚辰', '壬午', '甲申', '乙酉', '丙戌', '丁亥', '己丑', '辛卯', '甲午', '乙未',
+  '丙申', '丁酉', '乙巳', '丙午', '丁未', '戊申', '己酉', '庚戌', '乙卯', '丙辰',
+  '丁巳', '戊午', '己未', '辛酉', '癸亥'
+];
+export function shenZai(y, m, d) {
+  const gz = dayGz(y, m, d);
+  const dayName = GAN[gz.gi] + ZHI[gz.zi];
+  const isHit = SHENZAI_DAYS.includes(dayName);
+  return {
+    name: '神在日', isHit, dayName,
+    verdict: isHit ? '宜祭祀（民俗）' : '中性',
+    level: 'folk', // 典籍辨伪级：见 source
+    note: isHit
+      ? `今日${dayName}在通书「神在日」三十五日之内，传统谓诸神在人间地府、祭祀受福，其日宜祭祀。此说本于道藏《玉匣记》，《协纪·辨讹》斥为荒诞不经，仅作民俗文化了解。`
+      : `今日${dayName}不在通书「神在日」三十五日之内。`,
+    source: '《协纪辨方书·辨讹·神在》条照录通书三十五日表；同条辨伪：本于道藏《玉匣记》（明嘉靖年所添），「荒诞不经莫此为甚」，非典籍采纳。'
+  };
+}
+
 export function evaluate(y, m, d) {
   const fz = fanZhi(y, m, d);
   const ss = shangShuo(y, m, d);
   const rs = renShen(y, m, d);
+  const sz = shenZai(y, m, d);
   const qw = qiWangWang(y, m, d);
   const cx = changxingDuanxing(m, d);
   const jc = jiuChou(y, m, d);
   return {
     date: `${y}-${m}-${d}`,
-    items: [fz, ss, qw, cx, jc, rs],
+    items: [fz, ss, qw, cx, jc, rs, sz],
     hits: [fz, ss, qw, cx, jc].filter((x) => x.isHit).map((x) => x.name),
-    summary: `反支${fz.isHit ? '值' : '不值'}、上朔${ss.isHit ? '值' : '不值'}、气往亡${qw.isHit ? '值' : '不值'}、长短星${cx.isHit ? cx.which + '值' : '不值'}、九丑${jc.isHit ? '值' : '不值'}、人神在${rs.position}。`,
+    summary: `反支${fz.isHit ? '值' : '不值'}、上朔${ss.isHit ? '值' : '不值'}、气往亡${qw.isHit ? '值' : '不值'}、长短星${cx.isHit ? cx.which + '值' : '不值'}、九丑${jc.isHit ? '值' : '不值'}、人神在${rs.position}、神在日${sz.isHit ? '值（民俗）' : '不值'}。`,
     corrections: CORRECTIONS,
     note: '通用禁忌民俗文化层，起例各书有异、原文待考，不构成现实决策依据。'
   };
 }
 
 export function boundaryNote() {
-  return '反支/上朔/人神所在日为民俗文化层通用禁忌，原文待考、起例各书有异、人神日简化以公历代农历；四库刊误据提要校订，均不构成现实决策依据。';
+  return '反支/上朔/人神所在日为民俗文化层通用禁忌，原文待考、起例各书有异、人神日简化以公历代农历；神在日据《协纪·辨讹》照录通书三十五日表，同条明辨其本于道藏《玉匣记》、荒诞不经，列为民俗通行级而非典籍采纳；四库刊误据提要校订，均不构成现实决策依据。';
 }
 
-export const GeneralTaboo = { fanZhi, shangShuo, renShen, renShenHour, qiWangWang, changxingDuanxing, jiuChou, CORRECTIONS, evaluate, boundaryNote };
+export const GeneralTaboo = { fanZhi, shangShuo, renShen, renShenHour, qiWangWang, changxingDuanxing, jiuChou, shenZai, CORRECTIONS, evaluate, boundaryNote };
 export default GeneralTaboo;
