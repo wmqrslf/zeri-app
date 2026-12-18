@@ -449,6 +449,17 @@ button { cursor: pointer; }
 .result-card__date { font-size: 18px; font-weight: 650; }
 .result-card__sub { font-size: 12px; color: var(--ink-2); }
 .result-card__plain { font-size: 13px; color: var(--accent); font-weight: 600; line-height: 1.6; margin: 6px 0; }
+.verdict-line { display: flex; align-items: baseline; flex-wrap: wrap; gap: 10px; padding: 10px 14px; margin-bottom: 10px; border-left: 4px solid var(--accent); border-radius: var(--r-sm); background: var(--card-2); line-height: 1.6; }
+.verdict-line__word { font-size: 17px; color: var(--accent); }
+.verdict-line__score { font-size: 13px; color: var(--ink-1); font-weight: 600; }
+.verdict-line__summary { font-size: 12px; color: var(--ink-2); flex: 1 1 100%; }
+.verdict-badge { display: inline-flex; align-items: baseline; gap: 5px; padding: 2px 9px; border-radius: 999px; margin-right: 6px; font-size: 13px; vertical-align: middle; }
+.verdict-badge b { font-size: 14px; }
+.verdict-badge small { font-size: 10px; opacity: .75; }
+.verdict-badge--good { background: #e6f4ea; color: #1b7a3d; }
+.verdict-badge--caution { background: #fff4e5; color: #a6600a; }
+.verdict-badge--bad { background: #fdecea; color: #b3261e; }
+.verdict-badge--neutral { background: #eef1f5; color: #4a5568; }
 .result-card__grade {
   flex: none; border-radius: 999px; padding: 4px 10px;
   font-size: 12px; font-weight: 650;

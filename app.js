@@ -3555,7 +3555,15 @@ function sanshiPointsHtml(points) {
 function renderSanshiEval(box, result, panSummaryHtml) {
   const kind = /大吉|^吉$|偏吉/.test(String(result.verdict || '')) ? 'good'
     : /凶|忌/.test(String(result.verdict || '')) ? 'bad' : '';
+  // 首行即明确判词：结论 + 吉凶 + 分数，再列盘面
+  const verdictText = String(result.verdict || '中性');
+  const verdictLine = `<div class="verdict-line">` +
+    `<b class="verdict-line__word">断：${esc(verdictText)}</b>` +
+    `<span class="verdict-line__score">${esc(result.score ?? '—')} 分</span>` +
+    (result.summary ? `<span class="verdict-line__summary">${esc(result.summary)}</span>` : '') +
+  `</div>`;
   box.innerHTML =
+    verdictLine +
     (panSummaryHtml || '') +
     `<div class="sanshi-eval__head">` +
       `<span class="tag ${kind ? 'tag--' + kind : ''}">${esc(result.verdict || '中性')}</span>` +
@@ -3853,7 +3861,7 @@ function runTaiyi() {
     if (PR && typeof PR.taiyiReading === 'function') {
       const rd = PR.taiyiReading(pan);
       if (rd && rd.known) {
-        taiyiPlainHtml = `<div class="plain-reading"><div class="plain-reading__headline">${esc(rd.headline)}</div>` +
+        taiyiPlainHtml = `<div class="plain-reading">${verdictBadgeHtml(rd)}<div class="plain-reading__headline">${esc(rd.headline)}</div>` +
           `<p class="plain-reading__plain">${esc(rd.plain)}</p>` +
           (rd.actions && rd.actions.length ? `<ul class="plain-reading__actions">${rd.actions.map(a=>`<li>${esc(a)}</li>`).join('')}</ul>` : '') + `</div>`;
       }
@@ -4272,7 +4280,7 @@ function renderResults() {
           `<div class="result-card__sub">${esc(lunarText(r.info))}　${esc(ganzhiText(r.info))}</div>` +
         `</div><span class="result-card__grade grade--${esc(r.grade)}">${esc(r.grade)}</span></div>` +
         (ENGINE.PlainReading && typeof ENGINE.PlainReading.resultCardReading === 'function'
-          ? (() => { try { const rd = ENGINE.PlainReading.resultCardReading(r); return `<div class="result-card__plain">${esc(rd.headline)}</div>`; } catch (e) { return ''; } })()
+          ? (() => { try { const rd = ENGINE.PlainReading.resultCardReading(r); return `<div class="result-card__plain">${verdictBadgeHtml(rd)} ${esc(rd.headline)}</div>`; } catch (e) { return ''; } })()
           : '') +
         `<div class="badges">${r.packResults.map((p) => packBadge(p, p.verdict)).join('')}</div>` +
         `<div class="result-card__key">关键神煞：${esc(r.keyShensha.join('、') || '—')}</div>` +
@@ -6602,7 +6610,7 @@ function showQimenPan() {
       if (PR && typeof PR.qimenReading === 'function') {
         const rd = PR.qimenReading(pan);
         if (rd && rd.known) {
-          plainHtml = `<div class="plain-reading"><div class="plain-reading__headline">${esc(rd.headline)}</div>` +
+          plainHtml = `<div class="plain-reading">${verdictBadgeHtml(rd)}<div class="plain-reading__headline">${esc(rd.headline)}</div>` +
             `<p class="plain-reading__plain">${esc(rd.plain)}</p>` +
             (rd.actions && rd.actions.length ? `<ul class="plain-reading__actions">${rd.actions.map(a=>`<li>${esc(a)}</li>`).join('')}</ul>` : '') + `</div>`;
         }
@@ -8611,13 +8619,18 @@ function hyRenderResult(result, maleChart, femaleChart) {
     if (PR && typeof PR.hunyinReading === 'function') {
       const rd = PR.hunyinReading(r);
       if (rd && rd.known) {
-        hyPlainHtml = `<div class="plain-reading"><div class="plain-reading__headline">${esc(rd.headline)}</div>` +
+        hyPlainHtml = `<div class="plain-reading">${verdictBadgeHtml(rd)}<div class="plain-reading__headline">${esc(rd.headline)}</div>` +
           `<p class="plain-reading__plain">${esc(rd.plain)}</p>` +
           (rd.actions && rd.actions.length ? `<ul class="plain-reading__actions">${rd.actions.map(a=>`<li>${esc(a)}</li>`).join('')}</ul>` : '') + `</div>`;
       }
     }
   } catch (e) { /* 白话解读失败不影响合婚结果 */ }
   $('#hunyinSummaryCard').innerHTML =
+    `<div class="verdict-line verdict-line--${/吉/.test(r.grade||'')?'good':/凶|忌/.test(r.grade||'')?'bad':'neutral'}">` +
+      `<b class="verdict-line__word">断：${esc(r.grade || '—')}</b>` +
+      `<span class="verdict-line__score">${esc(r.totalScore)} 分</span>` +
+      `<span class="verdict-line__summary">${esc(r.summary || '')}</span>` +
+    `</div>` +
     `<div class="card hy-score-card">` +
       `<div class="hy-score-card__score">${esc(r.totalScore)}<small> / 100</small></div>` +
       `<div class="hy-score-card__grade">${esc(r.grade)}</div>` +
@@ -10326,6 +10339,27 @@ function renderLiurenScenario(pan, result, info, affairTxt) {
 /** 出具择日文书卡片状态：当前格式与已生成文书 */
 const DOC_STATE = { format: 'formal', lastClassicFormat: 'formal', doc: null, text: '' };
 const DOC_FORMAT_NAMES = { formal: '正式择日书', brief: '简明课单', memorial: '告白文书', plain: '白话择日单' };
+/** 测算结果首行判词：由引擎 verdict 直接生成醒目断语，插到结果容器最前 */
+function prependVerdictLine(box, verdict, score, summary) {
+  if (!box || !verdict) return;
+  const s = String(verdict);
+  const kind = /大吉|^吉$|偏吉|吉/.test(s) ? 'good' : /凶|忌|不宜/.test(s) ? 'bad' : /需细断|需/.test(s) ? 'caution' : 'neutral';
+  const word = /需细断/.test(s) ? '需细断（看用神与应期）' : s;
+  const html = `<div class="verdict-line verdict-line--${kind}">` +
+    `<b class="verdict-line__word">断：${esc(word)}</b>` +
+    (score != null ? `<span class="verdict-line__score">${esc(score)} 分</span>` : '') +
+    (summary ? `<span class="verdict-line__summary">${esc(String(summary).slice(0,80))}</span>` : '') +
+  `</div>`;
+  box.insertAdjacentHTML('afterbegin', html);
+}
+
+/** 判词徽章：统一在各结果页白话卡片顶部显示明确结论 */
+function verdictBadgeHtml(rd) {
+  const PR = ENGINE.PlainReading;
+  if (!PR || typeof PR.verdictBadge !== 'function' || !rd || !rd.known) return '';
+  try { return PR.verdictBadge(rd); } catch (e) { return ''; }
+}
+
 /** 同步文体切换按钮高亮：plain 为白话，其余为仿古 */
 function syncDocStyleToggle() {
   const want = DOC_STATE.format === 'plain' ? 'plain' : 'classic';
@@ -11510,6 +11544,11 @@ function renderZiweiResult() {
     `<div class="zw-grid">${grid}</div>` +
     readingHtml +
     (pan.source ? `<p class="zw-source">来源：${esc(pan.source)}</p>` : '');
+  // 首行判词：命宫主星格局的结论（若可判），否则以总结为断
+  const zwVerdict = (Array.isArray(pan.patterns) && pan.patterns[0] && pan.patterns[0].verdict)
+    ? pan.patterns[0].name + '·' + pan.patterns[0].verdict
+    : (pan.summary ? '见命宫详解' : '');
+  prependVerdictLine(box, zwVerdict, null, pan.summary);
 }
 
 /* ==========================================================================
@@ -11613,6 +11652,7 @@ function renderLiuyaoResult() {
     (p.note ? `<p class="hint">${esc(p.note)}</p>` : '') +
     (p.source ? `<p class="zw-source">来源：${esc(p.source)}</p>` : '') +
     `<button type="button" id="liuyaoInterpretBtn" class="btn btn--block">白话解卦</button>`;
+  prependVerdictLine(box, p.verdict, null, p.detail && p.detail.text);
 }
 
 function runLiuyaoInterpret() {
@@ -11872,7 +11912,7 @@ function renderNamingResult() {
     html +=
       `<div class="nm-head"><h3>${esc(r.name || '—')}</h3><span class="nm-seal">名</span><span class="nm-tag">${esc(r.verdict || '')}</span></div>` +
       (ENGINE.PlainReading && typeof ENGINE.PlainReading.namingReading === 'function'
-        ? (() => { try { const rd = ENGINE.PlainReading.namingReading(r); return rd.known ? `<div class="plain-reading"><div class="plain-reading__headline">${esc(rd.headline)}</div><p class="plain-reading__plain">${esc(rd.plain)}</p>${rd.actions && rd.actions.length ? `<ul class="plain-reading__actions">${rd.actions.map(a => `<li>${esc(a)}</li>`).join('')}</ul>` : ''}</div>` : ''; } catch (e) { return ''; } })()
+        ? (() => { try { const rd = ENGINE.PlainReading.namingReading(r); return rd.known ? `<div class="plain-reading">${verdictBadgeHtml(rd)}<div class="plain-reading__headline">${esc(rd.headline)}</div><p class="plain-reading__plain">${esc(rd.plain)}</p>${rd.actions && rd.actions.length ? `<ul class="plain-reading__actions">${rd.actions.map(a => `<li>${esc(a)}</li>`).join('')}</ul>` : ''}</div>` : ''; } catch (e) { return ''; } })()
         : '') +
       `<div class="nm-score"><strong>${esc(sc.total != null ? sc.total : '—')}</strong><span>综合评分（文化层加权，非确定性） · 五格 ${esc(sc.wuge)} / 三才 ${esc(sc.sanHe)} / 五行 ${esc(sc.wuxing)} / 音义 ${esc(sc.yinyi)}</span></div>` +
       `<div class="nm-wuge">${wuge}</div>` +
@@ -11895,6 +11935,7 @@ function renderNamingResult() {
       (sug.note ? `<p class="zw-source">${esc(sug.note)}</p>` : '') + `</div>`;
   }
   box.innerHTML = html;
+  if (r) prependVerdictLine(box, r.verdict, r.scores && r.scores.total, r.summary);
 }
 
 function renderDreamNotice() {
@@ -12045,6 +12086,7 @@ function renderMeihuaResult() {
     (timeline ? `<div class="mh-section"><h4>起承转合</h4><ol class="mh-timeline">${timeline}</ol></div>` : '') +
     (r.note ? `<div class="mh-section"><h4>口径说明</h4><p>${esc(r.note)}</p></div>` : '') +
     (r.source ? `<p class="zw-source">来源：${esc(r.source)}</p>` : '');
+  prependVerdictLine(box, r.verdict, null, r.text);
 }
 
 /* ==========================================================================

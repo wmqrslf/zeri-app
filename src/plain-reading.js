@@ -60,6 +60,8 @@ export function qimenReading(pan = {}) {
   }
   return {
     known:true, tone,
+    verdict: tone === '偏谨慎' ? '不宜' : '可用',
+    verdictKind: tone === '偏谨慎' ? 'caution' : 'good',
     headline: tone === '偏谨慎' ? '这个时辰不太顺，建议避开或谨慎' : '这个时辰可以用，按计划推进',
     plain: parts.join(''),
     actions,
@@ -76,6 +78,7 @@ export function yongshenReading(info = {}) {
     (Array.isArray(info.jishen) && info.jishen.length ? `要少碰的是：${info.jishen.join('、')}相关的事。` : '');
   return {
     known:true, tone:'参考',
+    verdict:'参考', verdictKind:'neutral',
     headline:'你的命局喜用',
     plain,
     actions: ys.map(w => `日常多选「${WX_PLAIN[w] || w}」相关的事，比如择日、取名、选方向时往这方面靠`),
@@ -113,6 +116,8 @@ export function taiyiReading(pan = {}) {
   if (tone === '偏守') actions.push('适合稳守、后发制人，不宜冒进');
   return {
     known:true, tone,
+    verdict: tone === '偏进' ? '进取' : tone === '偏守' ? '稳守' : '平稳',
+    verdictKind: tone === '偏进' || tone === '偏守' ? 'good' : 'neutral',
     headline: tone === '偏进' ? '主动的一方占优，可以进取' : tone === '偏守' ? '守的一方占优，宜稳守' : '盘面平稳，按常规推进',
     plain: parts.join(''),
     actions,
@@ -147,6 +152,8 @@ export function hunyinReading(input = {}) {
   if (tone === '吉') actions.push('合婚只是民俗参考，相处之道仍要看现实沟通');
   return {
     known: true, tone,
+    verdict: tone === '吉' ? '吉' : tone === '谨慎' ? '需磨合' : '平',
+    verdictKind: tone === '吉' ? 'good' : tone === '谨慎' ? 'caution' : 'neutral',
     headline: parts.join('，') + '。',
     plain: Number.isFinite(total) ? `综合 ${total} 分，分越高代表传统口径越合；分数只作文化层参考。` : '',
     actions,
@@ -187,6 +194,8 @@ export function namingReading(r = {}) {
 
   return {
     known: true, tone,
+    verdict: r.verdict || (tone === '吉' ? '吉' : tone === '谨慎' ? '慎用' : '平'),
+    verdictKind: tone === '吉' ? 'good' : tone === '谨慎' ? 'caution' : 'neutral',
     headline: parts.join('，').replace('，（','（') + '。',
     plain: Number.isFinite(total) ? `综合 ${total} 分（五格 ${sc.wuge ?? '—'}、三才 ${sc.sanHe ?? '—'}、五行 ${sc.wuxing ?? '—'}、音义 ${sc.yinyi ?? '—'}），分数只在这批名字之间比较。` : '',
     actions,
@@ -214,10 +223,20 @@ export function resultCardReading(r = {}) {
   if (r.multi && r.multi.conflicts && r.multi.conflicts.length) parts.push('但两位命主有冲突');
   return {
     known: true, tone,
+    verdict: grade || (tone === '吉' ? '吉' : tone === '谨慎' ? '慎用' : '平'),
+    verdictKind: tone === '吉' ? 'good' : tone === '谨慎' ? 'caution' : 'neutral',
     headline: parts.join('，') + '。',
     plain: score >= 0 && Number.isFinite(score) ? `综合分 ${score} 分（分数越高越好，仅供这批候选之间互相比较）。` : '',
     hint: '点开看各流派的依据；拿不准时优先选分数高、多个流派都看好的日子。'
   };
+}
+
+/** 统一判词徽章：把任一 reading 的 verdict 渲染成醒目的 HTML 片段（供前端各结果页复用） */
+export function verdictBadge(rd) {
+  if (!rd || !rd.known || !rd.verdict) return '';
+  const kind = rd.verdictKind || 'neutral';
+  const label = { good:'倾向有利', caution:'需要留意', bad:'不宜', neutral:'参考' }[kind] || '参考';
+  return `<span class="verdict-badge verdict-badge--${kind}"><b>${String(rd.verdict)}</b><small>${label}</small></span>`;
 }
 
 /** 统一入口：把多个引擎结果合成一段"今天这事怎么看"的白话 */
@@ -245,5 +264,5 @@ export function boundaryNote() {
     '每条白话都能对应到具体引擎字段，术语出处见各引擎。此为民俗文化层，不构成现实决策依据。';
 }
 
-export const PlainReading = { qimenReading, yongshenReading, taiyiReading, hunyinReading, namingReading, resultCardReading, overview, boundaryNote, ZHI_TIME, ZHI_FANG, WX_PLAIN };
+export const PlainReading = { qimenReading, yongshenReading, taiyiReading, hunyinReading, namingReading, resultCardReading, verdictBadge, overview, boundaryNote, ZHI_TIME, ZHI_FANG, WX_PLAIN };
 export default PlainReading;
