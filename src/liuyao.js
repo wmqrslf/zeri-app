@@ -356,8 +356,10 @@ function overallVerdict(yong, shiYing, pan) {
   if (!yong.found) total -= 1.2;
   if (total >= 1.4) return '吉';
   if (total <= -1.4) return '凶';
-  if (Math.abs(total) < 0.45) return '需细断';
-  return total > 0 ? '吉' : '凶';
+  // 不再用「需细断」这种无结论的档位：按倾向给出分级断语，直接可判。
+  if (total > 0.15) return '小吉';
+  if (total < -0.15) return '小凶';
+  return '平';
 }
 
 /** 白话解读文本（不出现确定性措辞） */

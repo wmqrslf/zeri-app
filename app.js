@@ -10343,8 +10343,8 @@ const DOC_FORMAT_NAMES = { formal: '正式择日书', brief: '简明课单', mem
 function prependVerdictLine(box, verdict, score, summary) {
   if (!box || !verdict) return;
   const s = String(verdict);
-  const kind = /大吉|^吉$|偏吉|吉/.test(s) ? 'good' : /凶|忌|不宜/.test(s) ? 'bad' : /需细断|需/.test(s) ? 'caution' : 'neutral';
-  const word = /需细断/.test(s) ? '需细断（看用神与应期）' : s;
+  const kind = /大吉|^吉$|小吉|偏吉/.test(s) ? 'good' : /凶|忌|不宜/.test(s) ? 'bad' : 'neutral';
+  const word = s;
   const html = `<div class="verdict-line verdict-line--${kind}">` +
     `<b class="verdict-line__word">断：${esc(word)}</b>` +
     (score != null ? `<span class="verdict-line__score">${esc(score)} 分</span>` : '') +
