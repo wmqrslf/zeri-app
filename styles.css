@@ -4016,13 +4016,9 @@ div.hy-timing-card .hy-timing-card__head::after { content: none; }
 }
 .nav-drawer__groups { flex: 1; overflow-y: auto; padding: 10px 10px 20px; }
 .doc-style-toggle { margin-bottom: 8px; }
-.scene-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 0 0 12px; }
-.scene-card { display: flex; align-items: center; gap: 8px; padding: 10px 8px; border: 1px solid var(--accent); border-radius: var(--r-md); background: linear-gradient(135deg, var(--card-2), var(--card-1)); text-align: left; min-width: 0; }
-.scene-card__seal { flex: 0 0 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; background: var(--accent); color: #fff; font-size: 13px; font-weight: 700; }
-.scene-card__text { min-width: 0; }
-.scene-card b { display: block; font-size: 13px; color: var(--ink-1); white-space: nowrap; }
-.scene-card small { display: block; font-size: 10px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-@media (max-width: 360px) { .scene-bar { grid-template-columns: 1fr; } }
+.scene-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 0 0 10px; }
+.scene-tab { display: block; width: 100%; text-align: center; padding: 7px 4px; font-size: 13px; border: 1px solid var(--accent); border-radius: var(--r-sm); background: var(--card-2); color: var(--ink-1); white-space: nowrap; }
+.scene-tab.is-current { background: var(--accent); color: #fff; }
 .quick-start { margin-bottom: 14px; }
 .quick-start__title { font-size: 12px; color: var(--ink-3); margin: 0 0 8px; padding-left: 2px; }
 .quick-card { display: flex; align-items: flex-start; gap: 10px; width: 100%; text-align: left; margin-bottom: 8px; padding: 10px 12px; border: 1px solid var(--accent); border-radius: var(--r-md); background: linear-gradient(135deg, var(--card-2), var(--card-1)); }
