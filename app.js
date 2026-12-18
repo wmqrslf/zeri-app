@@ -3869,6 +3869,7 @@ function runTaiyi() {
   } catch (e) { /* 白话解读失败不影响主盘 */ }
   const panSummary =
     taiyiPlainHtml +
+    deepReadingHtml('taiyi', pan) +
     `<div class="sanshi-pan">` +
       `<div class="sanshi-pan__line"><strong>${esc(pan.yuan || '—')}</strong>第${esc(pan.ju ?? '—')}局　<strong>太乙临</strong>第${esc(pan.taiyiGong ?? '—')}宫　<strong>天目</strong>第${esc(pan.tianmuGong ?? '—')}宫　<strong>地目</strong>第${esc(pan.dimuGong ?? '—')}宫</div>` +
       `<div class="sanshi-pan__line"><strong>主算</strong>${esc((pan.zhuSuan && pan.zhuSuan.value) ?? '—')}(${esc((pan.zhuSuan && pan.zhuSuan.verdict) || '—')})　<strong>客算</strong>${esc((pan.keSuan && pan.keSuan.value) ?? '—')}(${esc((pan.keSuan && pan.keSuan.verdict) || '—')})</div>` +
@@ -6619,6 +6620,7 @@ function showQimenPan() {
 
     box.innerHTML =
       plainHtml +
+      deepReadingHtml('qimen', pan) +
       `<div class="advanced-head"><strong>${esc(pan.dun || '')} ${esc(pan.ju || '')}局</strong> · 节气「${esc(term)}」（拆补法符头起局）</div>` +
       `<p class="zuoshan-summary">吉方（文化层）：</p>` +
       `<ul class="zuoshan-points">` + (good.length ? good.slice(0, 5).map((x) =>
@@ -8638,6 +8640,7 @@ function hyRenderResult(result, maleChart, femaleChart) {
       caveats +
     `</div>` +
     hyPlainHtml +
+    deepReadingHtml('hunyin', r) +
     (r.fallback ? '<p class="hint">当前为内置简化评分（合婚引擎未提供匹配接口或排盘失败），仅供粗略参考。</p>' : '');
 
   $('#hunyinItems').innerHTML =
@@ -10339,6 +10342,24 @@ function renderLiurenScenario(pan, result, info, affairTxt) {
 /** 出具择日文书卡片状态：当前格式与已生成文书 */
 const DOC_STATE = { format: 'formal', lastClassicFormat: 'formal', doc: null, text: '' };
 const DOC_FORMAT_NAMES = { formal: '正式择日书', brief: '简明课单', memorial: '告白文书', plain: '白话择日单' };
+/** 完整解读卡：断语 + 前因(为什么) + 后果(意味着什么) + 建设性建议(怎么做) */
+function deepReadingHtml(module, input) {
+  const PR = ENGINE.PlainReading;
+  if (!PR || typeof PR.deepReading !== 'function') return '';
+  try {
+    const r = PR.deepReading(module, input);
+    if (!r.known) return '';
+    return `<details class="deep-reading" open><summary class="deep-reading__head">完整解读 <small>断语 · 前因 · 后果 · 建议</small></summary>` +
+      `<div class="deep-reading__body">` +
+        `<div class="deep-reading__verdict">断：${esc(r.verdict)}</div>` +
+        (r.why.length ? `<div class="deep-reading__block"><h5>为什么这么判（前因）</h5><ul>${r.why.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>` : '') +
+        (r.how ? `<div class="deep-reading__block"><h5>意味着什么（后果）</h5><p>${esc(r.how)}</p></div>` : '') +
+        (r.advice.length ? `<div class="deep-reading__block"><h5>建议你怎么做</h5><ul>${r.advice.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>` : '') +
+        (r.note ? `<p class="deep-reading__note">${esc(r.note)}</p>` : '') +
+      `</div></details>`;
+  } catch (e) { return ''; }
+}
+
 /** 测算结果首行判词：由引擎 verdict 直接生成醒目断语，插到结果容器最前 */
 function prependVerdictLine(box, verdict, score, summary) {
   if (!box || !verdict) return;
@@ -11437,8 +11458,12 @@ async function runXiaoliuren() {
   // 免责声明已在卡片顶部静态展示一条（#xlrsCard .xlrs-disclaimer），此处不再重复追加，
   // 结果各条目自身也带「边界：…」，避免算完后出现两/三条相同声明。
   xlrsShow(parts.join(''));
-  // 首行判词：小六壬三宫落定后的民俗结论
-  try { prependVerdictLine($('#xlrsResult'), result && result.verdict, null, result && result.combo); } catch (e) { /* 不影响结果 */ }
+  // 首行判词 + 完整解读：小六壬三宫落定后的民俗结论
+  try {
+    prependVerdictLine($('#xlrsResult'), result && result.verdict, null, result && result.combo);
+    const box = $('#xlrsResult');
+    if (box) box.insertAdjacentHTML('afterbegin', deepReadingHtml('xiaoliuren', result));
+  } catch (e) { /* 不影响结果 */ }
 }
 
 /** 数字起卦：取三数从大安顺数，末宫为判断宫（与月日时法并列、不混用） */
@@ -11705,6 +11730,7 @@ function renderLiuyaoResult() {
       `<small class="zw-source">来源：${esc(it.source || '')}</small></div>`;
   }
   box.innerHTML =
+    deepReadingHtml('liuyao', p) +
     `<div class="ly-gu"><h3>${esc(gu.name || '本卦')}</h3>` +
       `<small>变卦：${esc(bian.name || '—')}</small>` +
       `<span class="ly-tag">世 ${esc(sy.shi || '—')} · 应 ${esc(sy.ying || '—')}</span>` +
@@ -12002,7 +12028,10 @@ function renderNamingResult() {
       (sug.note ? `<p class="zw-source">${esc(sug.note)}</p>` : '') + `</div>`;
   }
   box.innerHTML = html;
-  if (r) prependVerdictLine(box, r.verdict, r.scores && r.scores.total, r.summary);
+  if (r) {
+    prependVerdictLine(box, r.verdict, r.scores && r.scores.total, r.summary);
+    try { box.insertAdjacentHTML('afterbegin', deepReadingHtml('naming', r)); } catch (e) { /* 不影响结果 */ }
+  }
 }
 
 function renderDreamNotice() {
@@ -12145,6 +12174,7 @@ function renderMeihuaResult() {
     } catch (e) { /* 逐爻取象失败不影响主结果 */ }
   }
   box.innerHTML =
+    deepReadingHtml('meihua', r) +
     `<div class="mh-head"><h3>梅花易数 · ${esc(methodName)}起卦</h3><span class="nm-seal">易</span><span class="nm-tag">${esc(r.verdict || '')}</span></div>` +
     `<div class="mh-score"><strong>${esc(r.verdict || '')}</strong><span>体用：${esc(ti.ti || '—')}（${esc(ti.tiElement || '—')}）· ${esc(ti.yong || '—')}（${esc(ti.yongElement || '—')}） — ${esc(ti.verdict || '')}（${esc(ti.relation || '')}）｜应期参考：${esc(r.yingqi || '')}</span></div>` +
     `<div class="mh-gu">${cells}</div>` +

@@ -100,8 +100,9 @@ export function taiyiReading(pan = {}) {
     }
   }
   if (c.suan && c.suan.duoShao && c.suan.duoShao.win !== '未分') {
-    parts.push(`从算数看，${c.suan.duoShao.win === '主胜' ? '守的一方占优，宜稳守' : '主动的一方占优，宜进取'}。`);
-    tone = c.suan.duoShao.win === '主胜' ? '偏守' : '偏进';
+    const win = c.suan.duoShao.win; // 主败=客方占优，主胜=主方占优
+    parts.push(`从算数看，${win === '主胜' ? '守的一方占优，宜稳守' : '主动的一方占优，宜进取'}。`);
+    tone = win === '主胜' ? '偏守' : '偏进';
   }
   if (c.geju && c.geju.patterns && c.geju.patterns.length) {
     parts.push(`盘上有${c.geju.patterns.map(p=>p.name).join('、')}的格局，属于需要留意的信号。`);
@@ -237,6 +238,105 @@ export function resultCardReading(r = {}) {
   };
 }
 
+/**
+ * 完整解读：断语 + 前因（从哪些已算出的信号推出）+ 后果（意味着什么）+ 建设性建议（具体可操作）。
+ * 只翻译已算出的结果，不新增测算；无数据的维度不写、不臆造。
+ * @param {string} module 模块名（qimen/taiyi/liuyao/meihua/naming/hunyin/xiaoliuren/bazi）
+ * @param {object} input 该引擎的输出对象
+ * @returns {{known:boolean, verdict:string, why:string[], how:string, advice:string[], note:string}}
+ */
+export function deepReading(module, input) {
+  const out = { known:false, verdict:'', why:[], how:'', advice:[], note:'' };
+  const d = input && typeof input === 'object' ? input : {};
+
+  if (module === 'qimen') {
+    if (!d.dun) return out;
+    out.known = true;
+    out.verdict = d.wuBuYu && d.wuBuYu.hit ? '不宜大事' : (d.patterns && d.patterns.length ? '吉凶参半' : '可用');
+    if (d.wuBuYu && d.wuBuYu.hit) out.why.push('时干克日干，构成「五不遇时」——传统认为此时办事容易事与愿违');
+    if (d.sanQiRuMu && d.sanQiRuMu.hit) out.why.push('三奇入墓，有利力量被收住，推进会费力');
+    if (d.classic && d.classic.zhirun && d.classic.zhirun.known) out.why.push(`局数按《奇门统宗》取${d.classic.zhirun.state}（符头${d.classic.zhirun.superDays >= 0 ? '超前' : '落后'}${Math.abs(d.classic.zhirun.superDays)}天）——起局有据`);
+    if (d.patterns && d.patterns.length) out.why.push(`盘中另有${d.patterns.length}个格局，吉凶需细看格局性质`);
+    out.how = out.verdict === '不宜大事' ? '重要决定此时推进容易反复，宜改期' : out.verdict === '吉凶参半' ? '整体可行，但有利有阻，要挑对方向和时机' : '盘面无重大冲克，可按常规推进';
+    out.advice = out.verdict === '不宜大事' ? ['把签约、开业、出行等大事挪到别的时辰', '若必须此时办，先做准备和沟通，不做最终决定'] : ['优先用开、休、生三门对应的方位办事', '动手前把关键条件和人先落实，别只靠时机'];
+    if (d.classic && d.classic.zhirun) out.note = '局数依典籍置闰/超接法校正，非随意取局。';
+  } else if (module === 'taiyi') {
+    const c = d.classic; if (!c || !c.row) return out;
+    out.known = true;
+    const win = c.suan && c.suan.duoShao && c.suan.duoShao.win;
+    // 卷六「多少」win 取值为 主败/主胜/未分：主败=客方占优(宜进取)，主胜=主方占优(宜稳守)
+    out.verdict = win === '主败' || win === '客胜' ? '宜主动进取' : win === '主胜' ? '宜稳守' : '平稳';
+    if (c.he && c.he.known) out.why.push(`主客算「${c.he.he === '和' ? '阴阳和' : '阴阳不和'}」——${c.he.he === '和' ? '配合顺' : '容易有阻力'}`);
+    if (win && win !== '未分') out.why.push(`卷六算数多少判为「${win}」——这是主客胜负的直接依据`);
+    if (c.suan && c.suan.suoZhu && c.suan.suoZhu.zhuFull && c.suan.suoZhu.keFull) out.why.push('主客算皆十六以上，将吏卒俱备，传统视为诸事吉');
+    if (c.geju && c.geju.patterns && c.geju.patterns.length) out.why.push(`盘中见「${c.geju.patterns.map(x=>x.name).join('、')}」格局，是需要留意的信号`);
+    out.how = out.verdict === '宜主动进取' ? '主动方（先出手、求变的一方）占优，局势利于推进' : out.verdict === '宜稳守' ? '守方（后发、守成的一方）占优，贸然冒进不利' : '主客力量接近，宜守常规、不偏激';
+    out.advice = out.verdict === '宜主动进取' ? ['先手布局、主动沟通、把握时间窗口', '把最有把握的一步放在前面，用势头带动后面的事'] : out.verdict === '宜稳守' ? ['先稳住基本面，等对方或环境先动再应对', '不急于表态或投入，保留余地'] : ['维持现状、按部就班', '把精力放在准备和观察上，不做大的方向切换'];
+  } else if (module === 'liuyao') {
+    if (!d.verdict) return out;
+    out.known = true;
+    out.verdict = d.verdict;
+    const y = d.yongShen || {};
+    if (y.name) out.why.push(`以「${y.name}」为用神——这是按所问之事取的核心符号`);
+    if (y.verdict) out.why.push(`用神状态：${y.verdict}`);
+    if (y.relations && y.relations.known) out.why.push(`元神${y.relations.yuan}（${y.relations.yuanState}）、忌神${y.relations.ji}（${y.relations.jiState}）——生扶与克害同看`);
+    if (d.shiYing && d.detail && d.detail.text) out.why.push('世应关系与动爻生克已并入综合判定');
+    out.how = /吉/.test(d.verdict) ? '用神得力，所问之事民俗口径倾向顺遂' : /凶/.test(d.verdict) ? '用神受制，所问之事民俗口径倾向多阻' : '吉凶不显，事情走向未定';
+    out.advice = /吉/.test(d.verdict) ? ['把现在最有把握的一步先落实，别等条件全齐', '顺势推进，同时保留一个备用方案'] : /凶/.test(d.verdict) ? ['先放缓，找出用神受制的具体原因（人、财、时机）再补', '重要投入暂缓，等条件转好再动'] : ['先补充信息、明确诉求，再决定是否推进', '小步试做，看反馈再调整'];
+  } else if (module === 'meihua') {
+    if (!d.verdict) return out;
+    out.known = true;
+    out.verdict = d.verdict;
+    const t = d.tiYong || {};
+    if (t.ti) out.why.push(`体卦「${t.ti}」（${t.tiElement}）代表自己/主体，用卦「${t.yong}」（${t.yongElement}）代表外界/事情`);
+    if (t.relation) out.why.push(`体用关系为「${t.relation}」——这是梅花定吉凶的核心依据`);
+    if (d.changingYao) out.why.push(`动在第${d.changingYao}爻，吉凶应期据此推移`);
+    if (d.yingqi) out.why.push(`应期参考：${d.yingqi}`);
+    out.how = /吉/.test(d.verdict) ? '体用配合得宜，事情民俗口径倾向顺' : /凶/.test(d.verdict) ? '体用相悖，事情民俗口径倾向有阻' : '体用平势，顺逆未明';
+    out.advice = /吉/.test(d.verdict) ? ['抓住动爻所示的时间窗口推进', '先做自己能掌控的部分，外界配合自然跟上'] : ['先调整自身（体），再看待外界（用）是否转机', '等到应期所示的时间再行动，避免硬冲'];
+  } else if (module === 'naming') {
+    if (!d.name) return out;
+    out.known = true;
+    out.verdict = d.verdict || (d.scores && d.scores.total >= 78 ? '吉' : '平');
+    if (d._wugeDetail) out.why.push('五格按康熙笔画计算，数理吉凶已逐格核对');
+    if (d.wuxing && d.wuxing.match === '吉') out.why.push('用字五行补上命局喜用，取名以命择日思路相合');
+    else if (d.wuxing && d.wuxing.match === '需调和') out.why.push('用字五行与喜用有偏离，补益打折');
+    if (d.sane && d.sane.verdict === '吉') out.why.push('三才顺生或比和，传统视为配置顺遂');
+    if (d.yinyi && d.yinyi.tone && d.yinyi.tone.verdict === '吉') out.why.push('声调平仄相间，读来顺口');
+    out.how = /吉/.test(out.verdict) ? '这个名字在康熙笔画、五行补益、音义上整体相合' : '名字可用，但在某些维度还有改进空间';
+    out.advice = [];
+    if (!d._wugeDetail) out.advice.push('换用康熙笔画表内的字，五格才能精确计算');
+    if (d.wuxing && d.wuxing.match !== '吉') out.advice.push('优先挑五行补命局喜用的字重取');
+    if (d.yinyi && d.yinyi.tone && d.yinyi.tone.verdict === '需调和') out.advice.push('避开三字同调，换成平仄相间的组合');
+    if (!out.advice.length) out.advice.push('这个名字可用，日常按喜用方向行事即可');
+  } else if (module === 'hunyin') {
+    if (!Number.isFinite(Number(d.totalScore))) return out;
+    out.known = true;
+    out.verdict = d.grade || (Number(d.totalScore) >= 78 ? '吉' : '平');
+    const items = Array.isArray(d.items) ? d.items : [];
+    const good = items.filter(x=>/大吉|^吉$|宜|上等|中上/.test(String(x.verdict||'')));
+    const bad = items.filter(x=>/凶|忌|恶|下等|中下/.test(String(x.verdict||'')));
+    if (good.length) out.why.push(`${good.length}项配合得好（${good.slice(0,2).map(x=>x.title||'分项').join('、')}）`);
+    if (bad.length) out.why.push(`${bad.length}项需要留意（${bad.slice(0,2).map(x=>x.title||'分项').join('、')}）——这是拉低总分的主因`);
+    out.how = Number(d.totalScore) >= 78 ? '传统口径两人相合度高' : Number(d.totalScore) <= 48 ? '传统口径两人分歧较明显' : '整体中等，有合有需磨合之处';
+    out.advice = bad.length ? [`重点沟通「${(bad[0].title||'分歧项')}」对应的现实问题——比分数字更有用`, '把民俗结论当作话题引子，真正看相处中的沟通与分工'] : ['相处之道仍要看现实沟通，合婚只是民俗参考'];
+  } else if (module === 'xiaoliuren') {
+    if (!d.chain || !d.verdict) return out;
+    out.known = true;
+    out.verdict = d.verdict;
+    out.why.push(`三宫依次为 ${d.chain.join(' → ')}（月上起日、日上起时顺数所得）`);
+    if (d.dayGod && d.hourGod) out.why.push(`日宫主事体（${d.dayGod.name}），时宫主去向（${d.hourGod.name}）——吉凶按两宫合看`);
+    if (d.combo) out.why.push(`日加时断语：${d.combo}`);
+    if (d.finalGod && d.finalGod.numbers && d.finalGod.numbers.length) out.why.push(`应期数理主 ${d.finalGod.numbers.join('、')}`);
+    out.how = /吉/.test(d.verdict) ? '民俗口径此事倾向顺遂' : /凶/.test(d.verdict) ? '民俗口径此事多阻' : '吉凶不显，随缘自处';
+    out.advice = ['一卦只测一事，聚焦所问，不把断辞往未问的事上套', '应期数理只作大致参考，真正进度看现实条件与沟通'];
+  } else {
+    return out;
+  }
+  out.note = out.note || '以上前因后果只翻译已算出的信号，不新增测算；具体决策请结合现实条件。';
+  return out;
+}
+
 /** 统一判词徽章：把任一 reading 的 verdict 渲染成醒目的 HTML 片段（供前端各结果页复用） */
 export function verdictBadge(rd) {
   if (!rd || !rd.known || !rd.verdict) return '';
@@ -270,5 +370,5 @@ export function boundaryNote() {
     '每条白话都能对应到具体引擎字段，术语出处见各引擎。此为民俗文化层，不构成现实决策依据。';
 }
 
-export const PlainReading = { qimenReading, yongshenReading, taiyiReading, hunyinReading, namingReading, resultCardReading, verdictBadge, overview, boundaryNote, ZHI_TIME, ZHI_FANG, WX_PLAIN };
+export const PlainReading = { qimenReading, yongshenReading, taiyiReading, hunyinReading, namingReading, resultCardReading, deepReading, verdictBadge, overview, boundaryNote, ZHI_TIME, ZHI_FANG, WX_PLAIN };
 export default PlainReading;
