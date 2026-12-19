@@ -89,6 +89,99 @@ export function paiShi(c = {}) {
     _detail:{ diFen:ZHI[di], yueJiangInput:yueJiang, hourZhi:ZHI[hr], dayGan, isNight:!!c.isNight, yangCount } };
 }
 
+/** 十二贵神所主（据第四章：星座所主与断式口诀） */
+const SHEN_SUO = {
+  '贵人': { element:'己丑土', main:'印信、文书、官禄、首饰、珍宝；人君大臣贤士大夫；厚重，相生为美', verse:'天乙贵人喜庆多，投知参谒事皆和，须知接引来成就，旺相相生贵客多。' },
+  '腾蛇': { element:'丁巳火', main:'惊恐、怪异、勾连、虚声', verse:'' },
+  '朱雀': { element:'丙午火', main:'口舌、文书、信息、火光、马惊', verse:'' },
+  '六合': { element:'乙卯木', main:'和合、交易、婚姻、赏赐、酒食', verse:'六合婚姻赏赐财，酒食交易合和谐。' },
+  '勾陈': { element:'戊辰土', main:'勾连、田土、狱讼、迟滞', verse:'' },
+  '青龙': { element:'甲寅木', main:'财帛、官禄、喜事、大树；旺主大树，休主小树，死主无树，囚主树死', verse:'青龙富足贵人名，旺相资财喜自生，益禄官迁进人口，适逢百事尽欢荣。' },
+  '天空': { element:'庚戌土', main:'小人、奴仆、僧道、坟墓、孤寒贫恶', verse:'' },
+  '白虎': { element:'庚申金', main:'道路、凶丧、惊恐、血光、刀剑、军人、丧服', verse:'' },
+  '太常': { element:'己未土', main:'婚姻、酒食、买卖、衣服、破财；妇人宴会', verse:'太常妇人酒食宴，婚姻口愿两相关。' },
+  '玄武': { element:'壬子水', main:'盗贼、遗失、眼斜、图书、技艺、丑恶', verse:'' },
+  '太阴': { element:'辛酉金', main:'阴私蔽匿、暧昧不明、好女恬静、碾磨石头沟河', verse:'' },
+  '天后': { element:'癸亥水', main:'阴私、喜美、妇女之事；良家妇女', verse:'天后良家妇女名，临金婚姻嫁娶成。' }
+};
+/** 十二月将所主（据第五章：月将所主与断式口诀） */
+const JIANG_SUO = {
+  '亥': { name:'登明', main:'田宅、文书、徵召、争讼、妇人婚姻、乞索之物', note:'见金木则吉，见土主争斗，见水火主妇人病患。' },
+  '戌': { name:'河魁', main:'田宅、斗讼、坟墓、孤寡、僧人、武夫、骸骨', note:'逢木主刑狱口舌，逢水主争田土，见金火稍吉。' },
+  '酉': { name:'从魁', main:'阴私、口舌、女子之事', note:'囚死主阴私祸、劳病多。' },
+  '申': { name:'传送', main:'道路、行人、传递、刀枪', note:'临巳午为军人辈，客途车碾患喉疮。' },
+  '未': { name:'小吉', main:'酒食、婚姻、交易、妇女', note:'有气婚姻珠宝吉。' },
+  '午': { name:'胜光', main:'文书、财帛、喜庆、炉灶', note:'当旺足资财，子孙富贵。' },
+  '巳': { name:'太乙', main:'文书、口舌、蛇虫、炉灶', note:'为死期之说属民俗，不作确定性判断。' },
+  '辰': { name:'天罡', main:'斗讼、田土、六畜、奴仆', note:'旺处家不和，六畜频伤官事多。' },
+  '卯': { name:'太冲', main:'交易、婚姻、和会、门窗、车船', note:'受克损门窗，怪见虚惊贼盗伤。' },
+  '寅': { name:'功曹', main:'官禄、文书、林木、猫犬', note:'有克必伤尊长。' },
+  '丑': { name:'大吉', main:'田宅、坟墓、酒食、土', note:'土旺主坟墓或近丘墓。' },
+  '子': { name:'神后', main:'财帛、妇女、盗贼、沟涧', note:'为水，主流动之事。' }
+};
+export function suoOf(shi) {
+  if (!shi || !Array.isArray(shi.four)) return { known:false };
+  const f = {}; for (const x of shi.four) f[x.name] = x;
+  const shen = f['星座'] ? (SHEN_SUO[f['星座'].value] || null) : null;
+  const jiang = f['月将'] ? (JIANG_SUO[f['月将'].value] || null) : null;
+  return { known:true,
+    shen: shen ? { name:f['星座'].value, ...shen } : null,
+    jiang: jiang ? { name:jiang.name, zhi:f['月将'].value, ...jiang } : null,
+    source:'《新编大六壬金口诀》第四章星座所主 / 第五章月将所主' };
+}
+/** 分类断事：按问事类别给出可计算的判定（据第九、十章规则） */
+export function categorize(shi, category) {
+  if (!shi || !Array.isArray(shi.four)) return { known:false };
+  const f = {}; for (const x of shi.four) f[x.name] = x;
+  const yong = shi.yongYao;
+  const r = (a,b) => rel(f[a] && f[a].value, f[b] && f[b].value);
+  const wd = shi.dongs || [];
+  const has = n => wd.some(x => x.name === n);
+  const out = { known:true, category, points:[], verdict:'平', advice:[] };
+  if (category === '求财') {
+    // 原文：月将为财爻，旺相+主客相合必得；将克星为财动利求财；干克将/方克将求财不得
+    if (r('月将','星座') === '我克') out.points.push('将克星为财动——原文：财动利求财');
+    if (r('人元','月将') === '我克') out.points.push('干克将——原文：求财不得，常人破财忧病');
+    if (r('地分','月将') === '我克') out.points.push('方克将——原文：钱财散失，失财后得');
+    if (r('人元','月将') === '生我' || r('月将','人元') === '我生') out.points.push('将生干/主客相生——原文：求财大利');
+    if (yong && ['青龙','贵人','太常','六合'].includes(f['星座'] && f['星座'].value)) out.points.push('财星（青龙/贵人/太常/六合）入式——原文：求财必利');
+    const bad = r('人元','月将') === '我克' || r('地分','月将') === '我克';
+    const good = has('财动') || out.points.some(x=>x.includes('财星')||x.includes('相生'));
+    out.verdict = bad && good ? '先阻后得' : has('财动') ? '吉' : bad ? '凶' : good ? '吉' : '平';
+    out.advice = out.verdict === '吉' ? ['财动利求财，可推进，但防暗损（原文：得财防暗损）'] : ['求财不利时先守后取，避免大额投入'];
+  } else if (category === '婚姻') {
+    // 原文：用爻为六合/太常/青龙/天后且旺相则顺；干方相生心意合，刑克两情疏；星将相克难白头
+    if (f['星座'] && ['六合','太常','青龙','天后'].includes(f['星座'].value)) out.points.push(`用神/星座为${f['星座'].value}——原文：婚姻顺利之象`);
+    if (r('人元','地分') === '生我' || r('地分','人元') === '我生') out.points.push('干方相生——原文：心意合');
+    else if (['我克','克我'].includes(r('人元','地分'))) out.points.push('干方刑克——原文：两情疏');
+    if (['我克','克我'].includes(r('星座','月将'))) out.points.push('星将相克——原文：夫妻不和，难以白头到老');
+    out.verdict = out.points.some(x=>x.includes('相克')||x.includes('刑克')) ? '凶' : out.points.length ? '吉' : '平';
+    out.advice = ['星将相克时重点沟通，别把民俗断语当定论', '相生相合也需现实经营，婚姻靠双方而非课象'];
+  } else if (category === '疾病') {
+    // 原文：星克干病在喉咽、星克将病非轻、将克星病在心胸难好、方克干病在目头痛；用爻旺相康健休囚有病
+    if (r('星座','人元') === '我克') out.points.push('星克干——原文：病在喉咽');
+    if (r('星座','月将') === '我克') out.points.push('星克将——原文：病恐亦非轻');
+    if (r('月将','星座') === '我克') out.points.push('将克星——原文：病在心胸，主难好');
+    if (r('地分','人元') === '我克') out.points.push('方克干——原文：病在目，主头痛头晕');
+    if (yong) out.points.push(`用爻${yong.name}「${yong.value}」——按原文以用爻察病位与旺衰`);
+    out.verdict = out.points.filter(x=>x.includes('原文')).length >= 2 ? '凶' : '需细断';
+    out.advice = ['疾病请以医生诊断为准，民俗取象只作文化参考', '用爻休囚之说不可代替检查与治疗'];
+  } else if (category === '出行') {
+    // 原文：下克上出行有阻、下生上出行有利、上克下不可出行；游星子午卯申主出行
+    if (r('地分','人元') === '我克') out.points.push('下克上——原文：被迫出行，出行有阻');
+    if (r('地分','人元') === '我生') out.points.push('下生上——原文：自愿出行，出行有利');
+    if (r('人元','地分') === '我克') out.points.push('上克下——原文：不可出行，被迫返回');
+    if (yong && ['子','午','卯','申'].includes(yong.value)) out.points.push('游星（子午卯申）入式——原文：主出行、找人不见');
+    out.verdict = out.points.some(x=>x.includes('有阻')||x.includes('不可')) ? '凶' : out.points.some(x=>x.includes('有利')) ? '吉' : '平';
+    out.advice = ['出行以安全与现实条件为先，课象只作参考', '逢阻之象可改期或改道，不必硬行'];
+  } else {
+    out.known = false; out.note = '暂未支持该分类，可选：求财/婚姻/疾病/出行。';
+  }
+  if (out.known) out.summary = `${category}：${out.points.join('；') || '四位未见明确信号'}。倾向「${out.verdict}」。`;
+  out.source = '《新编大六壬金口诀》第九、十章分类预测（可计算规则部分，民俗文化层）';
+  return out;
+}
+
 /** 五动断（据第三章生克关系） */
 export function wuDong(shi = {}) {
   if (!shi || !Array.isArray(shi.four) || shi.four.length !== 4) return { known:false, note:'请先起预测式。' };
@@ -111,5 +204,5 @@ export function wuDong(shi = {}) {
 }
 
 export function boundaryNote() { return BOUNDARY; }
-export const Jinkoujue = { paiShi, wuDong, boundaryNote };
+export const Jinkoujue = { paiShi, wuDong, suoOf, categorize, boundaryNote };
 export default Jinkoujue;

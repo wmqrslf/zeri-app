@@ -40,5 +40,30 @@ test('导航/视图/输入/按钮齐全',()=>{
   assert.ok(app.includes('runJkjStandalone'));
 });
 
+console.log('\n[5] 所主表与分类断事');
+test('星座/月将所主表可查',()=>{
+  const shi=J.paiShi({diFen:'午',yueJiangZhi:'戌',hourZhi:'未',dayGan:'戊',isNight:false});
+  const s=J.suoOf(shi);
+  assert.ok(s.known && s.shen.name==='青龙' && s.shen.main.includes('财帛'));
+  assert.ok(s.jiang && s.jiang.name==='从魁');
+});
+test('四类断事均可计算',()=>{
+  const shi=J.paiShi({diFen:'午',yueJiangZhi:'戌',hourZhi:'未',dayGan:'戊',isNight:false});
+  for(const c of ['求财','婚姻','疾病','出行']){
+    const r=J.categorize(shi,c);
+    assert.ok(r.known,c+' 未识别');
+    assert.ok(r.points.length>0,c+' 无判据');
+    assert.ok(r.verdict&&r.advice.length>0,c+' 无结论/建议');
+  }
+});
+test('未知分类返回 known:false',()=>{
+  const shi=J.paiShi({diFen:'午',yueJiangZhi:'戌',hourZhi:'未',dayGan:'戊'});
+  assert.equal(J.categorize(shi,'风水').known,false);
+});
+test('前端有分类选择',()=>{
+  assert.ok(html.includes('id="jkjCategory"'));
+  assert.ok(app.includes('J.categorize'));
+});
+
 console.log(`\n结果：${pass} 通过 / ${fail} 失败\n`);
 process.exit(fail?1:0);

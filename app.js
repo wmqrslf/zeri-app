@@ -11593,13 +11593,24 @@ function runJkjStandalone() {
   try {
     const shi = J.paiShi({ dayGan:val('#jkjDayGan'), yueJiangZhi:val('#jkjYueJiang'), hourZhi:val('#jkjHour'), diFen:val('#jkjDiFen'), isNight:!!($('#jkjNight') && $('#jkjNight').checked) });
     const wd = J.wuDong(shi);
-    const merged = Object.assign({}, shi, wd);
+    const category = val('#jkjCategory');
+    const cat = category && typeof J.categorize === 'function' ? J.categorize(shi, category) : null;
+    const merged = Object.assign({}, shi, wd, cat && cat.known ? { verdict:cat.verdict, dongs:(cat.points||[]).map(p=>({name:p, rule:'分类断', text:p})) } : {});
     let deep = '';
     try { const PR = ENGINE.PlainReading; if (PR && typeof PR.deepReading === 'function') deep = deepReadingHtml('jinkoujue', merged); } catch (e) { /* 不影响 */ }
+    let suoHtml = '';
+    try { const s = J.suoOf(shi); if (s.known) {
+      suoHtml = '<div class="sanshi-pan"><div class="sanshi-pan__line"><strong>星座所主</strong>：' + esc(s.shen ? s.shen.name + '·' + s.shen.main : '—') + '</div>' +
+        '<div class="sanshi-pan__line"><strong>月将所主</strong>：' + esc(s.jiang ? s.jiang.name + '·' + s.jiang.main : '—') + '</div></div>';
+    } } catch (e) { /* 不影响 */ }
+    let catHtml = '';
+    if (cat && cat.known) catHtml = `<div class="sanshi-pan"><div class="sanshi-pan__line"><strong>${esc(category)}断</strong>：${esc(cat.summary)}</div>` +
+      (cat.advice && cat.advice.length ? `<div class="sanshi-pan__line"><strong>建议</strong>：${esc(cat.advice.join('；'))}</div>` : '') + `</div>`;
     box.innerHTML = deep +
       `<div class="sanshi-pan"><div class="sanshi-pan__line"><strong>四位</strong>：${shi.four.map(x=>x.name+x.value).join(' · ')}</div>` +
       `<div class="sanshi-pan__line"><strong>用爻</strong>：${esc(shi.yongYao.name)}「${esc(shi.yongYao.value)}」（${esc(shi.yongRule)}）</div>` +
       `<div class="sanshi-pan__line"><strong>五动</strong>：${esc(wd.summary)}</div></div>` +
+      suoHtml + catHtml +
       `<p class="zw-source">${esc(shi.boundary)}</p>`;
   } catch (e) { box.innerHTML = '<div class="empty-state">起式失败：' + esc(e.message || String(e)) + '</div>'; }
 }
