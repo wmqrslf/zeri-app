@@ -297,8 +297,17 @@ export function deepReading(module, input) {
     if (d.wuBuYu && d.wuBuYu.hit) out.why.push('时干克日干，构成「五不遇时」——传统认为此时办事容易事与愿违');
     if (d.sanQiRuMu && d.sanQiRuMu.hit) out.why.push('三奇入墓，有利力量被收住，推进会费力');
     if (d.classic && d.classic.zhirun && d.classic.zhirun.known) out.why.push(`局数按《奇门统宗》取${d.classic.zhirun.state}（符头${d.classic.zhirun.superDays >= 0 ? '超前' : '落后'}${Math.abs(d.classic.zhirun.superDays)}天）——起局有据`);
-    if (d.patterns && d.patterns.length) out.why.push(`盘中另有${d.patterns.length}个格局，吉凶需细看格局性质`);
-    out.how = out.verdict === '不宜大事' ? '重要决定此时推进容易反复，宜改期' : out.verdict === '吉凶参半' ? '整体可行，但有利有阻，要挑对方向和时机' : '盘面无重大冲克，可按常规推进';
+    if (d.patterns && d.patterns.length) {
+      const good = d.patterns.filter(p=>/吉格/.test(String(p.type||'')));
+      const bad = d.patterns.filter(p=>/凶格/.test(String(p.type||'')));
+      out.why.push(`盘中${d.patterns.length}个格局：吉格${good.length}个（${good.slice(0,3).map(p=>p.name).join('、')||'无'}）${bad.length ? `、凶格${bad.length}个（${bad.slice(0,3).map(p=>p.name).join('、')}）` : ''}——吉凶性质据此细看`);
+      if (bad.length) out.why.push(`凶格提示：${bad[0].judge || bad[0].name}`);
+    }
+    if (d.八门 && Array.isArray(d.八门)) {
+      const fang = d.八门.filter(m=>['开门','休门','生门'].includes(m.name||m.门)).map(m=>m.gong);
+      if (fang.length) out.why.push(`八门中开/休/生三吉门落第${fang.join('、')}宫——可用方位`);
+    }
+    out.how = out.verdict === '不宜大事' ? '重要决定此时推进容易反复，宜改期' : out.verdict === '吉凶参半' ? `整体可行，但吉格与凶格并存（${d.patterns ? d.patterns.filter(p=>/凶格/.test(String(p.type||''))).length : 0}个凶格需留意），要挑对方向和时机` : '盘面无重大冲克，可按常规推进';
     out.advice = out.verdict === '不宜大事' ? ['把签约、开业、出行等大事挪到别的时辰', '若必须此时办，先做准备和沟通，不做最终决定'] : ['优先用开、休、生三门对应的方位办事', '动手前把关键条件和人先落实，别只靠时机'];
     if (d.classic && d.classic.zhirun) out.note = '局数依典籍置闰/超接法校正，非随意取局。';
   } else if (module === 'taiyi') {
@@ -308,7 +317,11 @@ export function deepReading(module, input) {
     // 卷六「多少」win 取值为 主败/主胜/未分：主败=客方占优(宜进取)，主胜=主方占优(宜稳守)
     out.verdict = win === '主败' || win === '客胜' ? '宜主动进取' : win === '主胜' ? '宜稳守' : '平稳';
     if (c.he && c.he.known) out.why.push(`主客算「${c.he.he === '和' ? '阴阳和' : '阴阳不和'}」——${c.he.he === '和' ? '配合顺' : '容易有阻力'}`);
+    if (d.zhuSuan && d.keSuan) out.why.push(`主算${d.zhuSuan.value}（${d.zhuSuan.verdict}）、客算${d.keSuan.value}（${d.keSuan.verdict}）——主客算值已起`);
+    if (d.taiyiGong) out.why.push(`太乙落第${d.taiyiGong}宫`);
     if (win && win !== '未分') out.why.push(`卷六算数多少判为「${win}」——这是主客胜负的直接依据`);
+    if (c.mishuGeju && c.mishuGeju.patterns && c.mishuGeju.patterns.length) out.why.push(`《太乙秘书》逐局将宫：${c.mishuGeju.patterns.map(p=>p.name).join('、')}`);
+    if (c.suan && c.suan.wuYin && c.suan.wuYin.known) out.why.push(`卷六五音：主算得「${c.suan.wuYin.wuyin}」`);
     if (c.suan && c.suan.suoZhu && c.suan.suoZhu.zhuFull && c.suan.suoZhu.keFull) out.why.push('主客算皆十六以上，将吏卒俱备，传统视为诸事吉');
     if (c.geju && c.geju.patterns && c.geju.patterns.length) out.why.push(`盘中见「${c.geju.patterns.map(x=>x.name).join('、')}」格局，是需要留意的信号`);
     out.how = out.verdict === '宜主动进取' ? '主动方（先出手、求变的一方）占优，局势利于推进' : out.verdict === '宜稳守' ? '守方（后发、守成的一方）占优，贸然冒进不利' : '主客力量接近，宜守常规、不偏激';
@@ -322,6 +335,10 @@ export function deepReading(module, input) {
     if (y.verdict) out.why.push(`用神状态：${y.verdict}`);
     if (y.relations && y.relations.known) out.why.push(`元神${y.relations.yuan}（${y.relations.yuanState}）、忌神${y.relations.ji}（${y.relations.jiState}）——生扶与克害同看`);
     if (d.shiYing && d.detail && d.detail.text) out.why.push('世应关系与动爻生克已并入综合判定');
+    if (d.timeline) {
+      const tl = ['start','develop','turn','result'].map(k=>d.timeline[k]).filter(Boolean);
+      if (tl.length) out.why.push(`事态起承转合：${tl.join(' → ')}`);
+    }
     out.how = /吉/.test(d.verdict) ? '用神得力，所问之事民俗口径倾向顺遂' : /凶/.test(d.verdict) ? '用神受制，所问之事民俗口径倾向多阻' : '吉凶不显，事情走向未定';
     out.advice = /吉/.test(d.verdict) ? ['把现在最有把握的一步先落实，别等条件全齐', '顺势推进，同时保留一个备用方案'] : /凶/.test(d.verdict) ? ['先放缓，找出用神受制的具体原因（人、财、时机）再补', '重要投入暂缓，等条件转好再动'] : ['先补充信息、明确诉求，再决定是否推进', '小步试做，看反馈再调整'];
   } else if (module === 'meihua') {
@@ -330,6 +347,7 @@ export function deepReading(module, input) {
     out.verdict = d.verdict;
     const t = d.tiYong || {};
     if (t.ti) out.why.push(`体卦「${t.ti}」（${t.tiElement}）代表自己/主体，用卦「${t.yong}」（${t.yongElement}）代表外界/事情`);
+    if (d.hu && d.hu.name) out.why.push(`互卦「${d.hu.name}」示过程，变卦「${(d.bian && d.bian.name) || '—'}」示结果`);
     if (t.relation) out.why.push(`体用关系为「${t.relation}」——这是梅花定吉凶的核心依据`);
     if (d.changingYao) out.why.push(`动在第${d.changingYao}爻，吉凶应期据此推移`);
     if (d.yingqi) out.why.push(`应期参考：${d.yingqi}`);
@@ -342,8 +360,9 @@ export function deepReading(module, input) {
     if (d._wugeDetail) out.why.push('五格按康熙笔画计算，数理吉凶已逐格核对');
     if (d.wuxing && d.wuxing.match === '吉') out.why.push('用字五行补上命局喜用，取名以命择日思路相合');
     else if (d.wuxing && d.wuxing.match === '需调和') out.why.push('用字五行与喜用有偏离，补益打折');
-    if (d.sane && d.sane.verdict === '吉') out.why.push('三才顺生或比和，传统视为配置顺遂');
-    if (d.yinyi && d.yinyi.tone && d.yinyi.tone.verdict === '吉') out.why.push('声调平仄相间，读来顺口');
+    if (d.scores) out.why.push(`五格${d.scores.wuge}、三才${d.scores.sanHe}、五行${d.scores.wuxing}、音义${d.scores.yinyi}分，综合${d.scores.total}分`);
+    if (d.sane) out.why.push(`三才「${d.sane.verdict}」：${d.sane.config || '天人地五行组合'}`);
+    if (d.yinyi && d.yinyi.tone) out.why.push(`音韵「${d.yinyi.tone.verdict}」：${d.yinyi.tone.note || ''}`);
     out.how = /吉/.test(out.verdict) ? '这个名字在康熙笔画、五行补益、音义上整体相合' : '名字可用，但在某些维度还有改进空间';
     out.advice = [];
     if (!d._wugeDetail) out.advice.push('换用康熙笔画表内的字，五格才能精确计算');
