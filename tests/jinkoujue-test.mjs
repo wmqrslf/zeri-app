@@ -65,5 +65,28 @@ test('前端有分类选择',()=>{
   assert.ok(app.includes('J.categorize'));
 });
 
+console.log('\n[6] 旺衰与旬空');
+test('旺衰：当令旺、我克者死',()=>{
+  assert.equal(J.wangShuai('木','卯').state,'旺');
+  assert.equal(J.wangShuai('金','午').state,'囚'); // 火克金 → 克我者囚
+  assert.equal(J.wangShuai('水','卯').state,'休'); // 水生木
+});
+test('旬空：甲子空戌亥、甲戌空申酉',()=>{
+  assert.deepEqual(J.xunKong('甲子','戌').kongs,['戌','亥']);
+  assert.equal(J.xunKong('甲子','戌').isKong,true);
+  assert.equal(J.xunKong('甲戌','亥').isKong,false);
+});
+test('旺衰/旬空修正分类判定',()=>{
+  const shi=J.paiShi({diFen:'午',yueJiangZhi:'戌',hourZhi:'未',dayGan:'戊',isNight:false});
+  const base=J.categorize(shi,'求财');
+  const weak=J.categorize(shi,'求财',{monthZhi:'午',dayGanZhi:'甲子'}); // 用爻酉金处午月=死，且甲子旬空戌亥(酉不空)
+  assert.ok(weak.points.some(x=>x.includes('用爻')&&x.includes('月')));
+  assert.ok(weak.verdict!==base.verdict || weak.points.length>base.points.length);
+});
+test('前端有日干支/月支输入',()=>{
+  assert.ok(html.includes('id="jkjDayGanZhi"')&&html.includes('id="jkjMonthZhi"'));
+  assert.ok(app.includes('J.wangShuai')&&app.includes('J.xunKong'));
+});
+
 console.log(`\n结果：${pass} 通过 / ${fail} 失败\n`);
 process.exit(fail?1:0);

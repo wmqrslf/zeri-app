@@ -129,11 +129,64 @@ export function suoOf(shi) {
     jiang: jiang ? { name:jiang.name, zhi:f['月将'].value, ...jiang } : null,
     source:'《新编大六壬金口诀》第四章星座所主 / 第五章月将所主' };
 }
+/**
+ * 旺衰判断（旺相休囚死，五行月令通说；原文反复以「旺相则吉、休囚死则凶」为断）
+ * 当令者旺、我生者相、生我者休、克我者囚、我克者死。
+ * @param {string} element 用爻五行（金木水火土）
+ * @param {string} monthZhi 月支（寅卯春、巳午夏、申酉秋、亥子冬、辰戌丑未土旺）
+ */
+export function wangShuai(element, monthZhi) {
+  const e = String(element || ''), z = String(monthZhi || '');
+  const monthEl = ['寅','卯'].includes(z) ? '木' : ['巳','午'].includes(z) ? '火'
+    : ['申','酉'].includes(z) ? '金' : ['亥','子'].includes(z) ? '水' : (['辰','戌','丑','未'].includes(z) ? '土' : '');
+  let state;
+  if (!['木','火','土','金','水'].includes(e) || !monthEl) state = '未定';
+  else if (e === monthEl) state = '旺';
+  else if (SHENG[monthEl] === e) state = '相';
+  else if (SHENG[e] === monthEl) state = '休';
+  else if (KE[monthEl] === e) state = '囚';
+  else if (KE[e] === monthEl) state = '死';
+  else state = '未定';
+  const good = ['旺','相'].includes(state), bad = ['囚','死'].includes(state);
+  return { known:state!=='未定', element:e, monthEl, monthZhi:z, state,
+    note: state==='未定' ? '五行或月支无效，旺衰从略' : `用爻${e}生于${monthZhi}月（${monthEl}）为「${state}」——${good?'旺相有力':bad?'休囚无力':'平势'}`,
+    source:'五行旺相休囚死通说（当令旺、我生相、生我休、克我囚、我克死）；《新编大六壬金口诀》原文以旺衰定吉凶成色' };
+}
+
+/**
+ * 旬空（六十甲子旬空）：甲子旬空戌亥、甲戌旬空申酉、甲申旬空午未、
+ * 甲午旬空辰巳、甲辰旬空寅卯、甲寅旬空子丑。原文：「遇空亡难成」「久病见空亡脱气，新病见空亡立愈」。
+ * @param {string} dayGanZhi 日干支（如 甲子）
+ * @param {string} targetZhi 要判空的支（用爻地支）
+ */
+export function xunKong(dayGanZhi, targetZhi) {
+  const s = String(dayGanZhi || '').trim();
+  const gi = s ? gIdx(s[0]) : -1, zi = s.length>1 ? zhIdx(s[1]) : -1;
+  const t = zhIdx(targetZhi);
+  if (gi<0 || zi<0 || t<0) return { known:false, note:'需日干支与目标地支。' };
+  // 该日干支在六十甲子中的序号：干支同步递增，序 = 满足 (n%10=gi, n%12=zi)
+  let n = -1;
+  for (let k=0;k<60;k++){ if(k%10===gi && k%12===zi){ n=k; break; } }
+  if (n<0) return { known:false, note:'日干支无效。' };
+  // 所属旬的起点：n - (n%10)；该旬空亡 = 起点支+10、+11
+  const start = n - (n % 10);
+  const kong1 = ZHI[(zi - (n - start) + 10) % 12]; // 起点支往后数10
+  const kong2 = ZHI[(zi - (n - start) + 11) % 12];
+  const kongs = [kong1, kong2];
+  const isKong = kongs.includes(ZHI[t]);
+  return { known:true, dayGanZhi:s, kongs, targetZhi:ZHI[t], isKong,
+    note: isKong ? `${s}属旬空${kongs.join('、')}，${ZHI[t]}落空——原文：遇空亡难成` : `${s}旬空${kongs.join('、')}，${ZHI[t]}不空`,
+    source:'六十甲子旬空（甲子旬空戌亥等）；《新编大六壬金口诀》第九、十章「遇空亡难成」' };
+}
+
 /** 分类断事：按问事类别给出可计算的判定（据第九、十章规则） */
-export function categorize(shi, category) {
+export function categorize(shi, category, ctx = {}) {
   if (!shi || !Array.isArray(shi.four)) return { known:false };
   const f = {}; for (const x of shi.four) f[x.name] = x;
   const yong = shi.yongYao;
+  // 旺衰与旬空：原文反复以「旺相则吉、休囚死则凶」「遇空亡难成」为断
+  const ws = (ctx.monthZhi && yong) ? wangShuai(yong.element, ctx.monthZhi) : null;
+  const xk = (ctx.dayGanZhi && yong) ? xunKong(ctx.dayGanZhi, yong.value) : null;
   const r = (a,b) => rel(f[a] && f[a].value, f[b] && f[b].value);
   const wd = shi.dongs || [];
   const has = n => wd.some(x => x.name === n);
@@ -177,6 +230,14 @@ export function categorize(shi, category) {
   } else {
     out.known = false; out.note = '暂未支持该分类，可选：求财/婚姻/疾病/出行。';
   }
+  if (out.known && ws && ws.known) {
+    out.points.push(`用爻${yong.element}处${ws.monthZhi}月为「${ws.state}」——旺相有力、休囚无力`);
+    if (ws.state === '囚' || ws.state === '死') out.verdict = out.verdict === '吉' ? '平' : out.verdict === '平' ? '凶' : out.verdict;
+  }
+  if (out.known && xk && xk.known && xk.isKong) {
+    out.points.push('用爻落旬空——原文：遇空亡难成');
+    out.verdict = out.verdict === '吉' ? '先成后空' : out.verdict;
+  }
   if (out.known) out.summary = `${category}：${out.points.join('；') || '四位未见明确信号'}。倾向「${out.verdict}」。`;
   out.source = '《新编大六壬金口诀》第九、十章分类预测（可计算规则部分，民俗文化层）';
   return out;
@@ -204,5 +265,5 @@ export function wuDong(shi = {}) {
 }
 
 export function boundaryNote() { return BOUNDARY; }
-export const Jinkoujue = { paiShi, wuDong, suoOf, categorize, boundaryNote };
+export const Jinkoujue = { paiShi, wuDong, suoOf, categorize, wangShuai, xunKong, boundaryNote };
 export default Jinkoujue;

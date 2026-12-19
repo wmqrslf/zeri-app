@@ -11594,7 +11594,19 @@ function runJkjStandalone() {
     const shi = J.paiShi({ dayGan:val('#jkjDayGan'), yueJiangZhi:val('#jkjYueJiang'), hourZhi:val('#jkjHour'), diFen:val('#jkjDiFen'), isNight:!!($('#jkjNight') && $('#jkjNight').checked) });
     const wd = J.wuDong(shi);
     const category = val('#jkjCategory');
-    const cat = category && typeof J.categorize === 'function' ? J.categorize(shi, category) : null;
+    const ctx = { dayGanZhi:val('#jkjDayGanZhi'), monthZhi:val('#jkjMonthZhi') };
+    const cat = category && typeof J.categorize === 'function' ? J.categorize(shi, category, ctx) : null;
+    let wxHtml = '';
+    try {
+      if (J.wangShuai && J.xunKong && shi.yongYao) {
+        const ws = ctx.monthZhi ? J.wangShuai(shi.yongYao.element, ctx.monthZhi) : null;
+        const xk = ctx.dayGanZhi ? J.xunKong(ctx.dayGanZhi, shi.yongYao.value) : null;
+        const bits = [];
+        if (ws && ws.known) bits.push(`用爻旺衰：${ws.state}（${ws.note}）`);
+        if (xk && xk.known) bits.push(`旬空：${xk.isKong ? '落空' : '不空'}（本旬空${xk.kongs.join('、')}）`);
+        if (bits.length) wxHtml = `<div class="sanshi-pan"><div class="sanshi-pan__line">${esc(bits.join('；'))}</div></div>`;
+      }
+    } catch (e) { /* 不影响 */ }
     const merged = Object.assign({}, shi, wd, cat && cat.known ? { verdict:cat.verdict, dongs:(cat.points||[]).map(p=>({name:p, rule:'分类断', text:p})) } : {});
     let deep = '';
     try { const PR = ENGINE.PlainReading; if (PR && typeof PR.deepReading === 'function') deep = deepReadingHtml('jinkoujue', merged); } catch (e) { /* 不影响 */ }
@@ -11610,7 +11622,7 @@ function runJkjStandalone() {
       `<div class="sanshi-pan"><div class="sanshi-pan__line"><strong>四位</strong>：${shi.four.map(x=>x.name+x.value).join(' · ')}</div>` +
       `<div class="sanshi-pan__line"><strong>用爻</strong>：${esc(shi.yongYao.name)}「${esc(shi.yongYao.value)}」（${esc(shi.yongRule)}）</div>` +
       `<div class="sanshi-pan__line"><strong>五动</strong>：${esc(wd.summary)}</div></div>` +
-      suoHtml + catHtml +
+      suoHtml + wxHtml + catHtml +
       `<p class="zw-source">${esc(shi.boundary)}</p>`;
   } catch (e) { box.innerHTML = '<div class="empty-state">起式失败：' + esc(e.message || String(e)) + '</div>'; }
 }
