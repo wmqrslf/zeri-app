@@ -51,12 +51,13 @@ console.log('\n[4] 统一入口');
 test('多引擎合成一段白话', () => {
   const o=P.overview({
     qimen:{dun:'阳',ju:2,wuBuYu:{hit:true}},
-    bazi:{yongshen:['水']},
+    bazi:{ganzhi:{year:{name:'庚午'},month:{name:'壬午'},day:{name:'辛卯'}},dayMaster:'辛',yongshen:['水']},
     taiyi:{classic:{row:{taibiGong:4},he:{known:true,he:'不和',benefit:'未分'}}}
   });
   assert.equal(o.known,true);
   assert.equal(o.readings.length,3);
-  assert.ok(o.plain.includes('【奇门】') && o.plain.includes('【八字】') && o.plain.includes('【太乙】'));
+  assert.ok(o.plain.includes('【奇门】') && o.plain.includes('【八字命盘】') && o.plain.includes('【太乙】'));
+  assert.ok(o.plain.includes('为什么') && o.plain.includes('意味着'));
   assert.ok(o.actions.length>0);
 });
 

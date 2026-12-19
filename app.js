@@ -11409,7 +11409,7 @@ async function runXiaoliuren() {
   }
 
   let result, interp;
-  try { result = X.paiPan({ lunarMonth, lunarDay, hourZhi }); }
+  try { result = X.paiPan({ lunarMonth, lunarDay, hourZhi }); state.ui.xlrsResultLast = result; }
   catch (e) { console.warn('小六壬排盘失败', e); xlrsShow('<div class="empty-state">排盘失败，可能输入超出引擎支持范围；请核对后重试。</div>'); return; }
   if (!result || typeof result !== 'object') {
     xlrsShow('<div class="empty-state">排盘未返回结果，请核对输入后重试。</div>');
@@ -11533,6 +11533,7 @@ function runLiurenStandalone() {
   const d = parseDate(dateStr), term = sanshiTermOf(dateStr);
   try {
     const pan = L.paipan({ year: d.getFullYear(), month: d.getMonth() + 1, day: d.getDate(), hour, termName: term });
+    state.ui.liurenStandaloneLast = pan;
     const res = (typeof L.evaluateLiuren === 'function') ? L.evaluateLiuren(pan, '独立起课') : null;
     renderSanshiStandalone(box, 'liuren', pan, res ? `<p class="sanshi-eval__summary">${esc(res.summary || '')}（${esc(res.verdict || '')}）</p>` : '');
   } catch (e) { box.innerHTML = '<div class="empty-state">起课失败：' + esc(e.message || String(e)) + '</div>'; }
@@ -11546,6 +11547,7 @@ function runQimenStandalone() {
   const d = parseDate(dateStr), term = sanshiTermOf(dateStr);
   try {
     const pan = X.paiPan({ termName: term, year: d.getFullYear(), month: d.getMonth() + 1, day: d.getDate(), hour });
+    state.ui.qimenStandaloneLast = pan;
     renderSanshiStandalone(box, 'qimen', pan);
   } catch (e) { box.innerHTML = '<div class="empty-state">起局失败：' + esc(e.message || String(e)) + '</div>'; }
 }
@@ -11557,6 +11559,7 @@ function runTaiyiStandalone() {
   const d = parseDate(dateStr);
   try {
     const pan = T.paipan({ year: d.getFullYear(), month: d.getMonth() + 1, day: d.getDate(), hour: 8 });
+    state.ui.taiyiStandaloneLast = pan;
     const res = (typeof T.evaluateTaiyi === 'function') ? T.evaluateTaiyi(pan, '独立起局') : null;
     renderSanshiStandalone(box, 'taiyi', pan, res ? `<p class="sanshi-eval__summary">${esc(res.verdict || '')} ${res.score != null ? esc(res.score) + '分' : ''}</p>` : '');
   } catch (e) { box.innerHTML = '<div class="empty-state">起局失败：' + esc(e.message || String(e)) + '</div>'; }
@@ -11571,6 +11574,7 @@ function runBaziStandalone() {
   const gender = ($('#baziGender') || {}).value || '男';
   try {
     const chart = H.paipan({ year: parseDate(dateStr).getFullYear(), month: parseDate(dateStr).getMonth() + 1, day: parseDate(dateStr).getDate(), hour, gender });
+    state.ui.baziStandaloneLast = chart;
     const g = chart.ganzhi || {};
     const pillars = [g.year, g.month, g.day, g.hour].filter(Boolean).map(x => x.name).join(' · ');
     const yong = Array.isArray(chart.yongshen) ? chart.yongshen.join('、') : '—';
@@ -11610,6 +11614,7 @@ function runJkjStandalone() {
       }
     } catch (e) { /* 不影响 */ }
     const merged = Object.assign({}, shi, wd, cat && cat.known ? { verdict:cat.verdict, dongs:(cat.points||[]).map(p=>({name:p, rule:'分类断', text:p})) } : {});
+    state.ui.jkjStandaloneLast = merged;
     let deep = '';
     try { const PR = ENGINE.PlainReading; if (PR && typeof PR.deepReading === 'function') deep = deepReadingHtml('jinkoujue', merged); } catch (e) { /* 不影响 */ }
     let suoHtml = '';
@@ -11627,6 +11632,35 @@ function runJkjStandalone() {
       suoHtml + wxHtml + catHtml +
       `<p class="zw-source">${esc(shi.boundary)}</p>`;
   } catch (e) { box.innerHTML = '<div class="empty-state">起式失败：' + esc(e.message || String(e)) + '</div>'; }
+}
+
+function runOverview() {
+  const box = $('#overviewResult'); if (!box) return;
+  const PR = ENGINE.PlainReading;
+  if (!PR || typeof PR.overview !== 'function') { box.innerHTML = '<div class="empty-state">白话总览引擎未就绪。</div>'; return; }
+  const ui = state.ui || {}, cache = state.cache || {};
+  const inputs = {};
+  if (ui.qimenStandaloneLast) inputs.qimen = ui.qimenStandaloneLast;
+  if (ui.liurenStandaloneLast) inputs.liuren = ui.liurenStandaloneLast;
+  if (ui.taiyiStandaloneLast) inputs.taiyi = ui.taiyiStandaloneLast;
+  if (ui.liuyaoLast) inputs.liuyao = ui.liuyaoLast;
+  if (ui.mhLast) inputs.meihua = ui.mhLast;
+  if (ui.baziStandaloneLast) inputs.bazi = ui.baziStandaloneLast;
+  if (ui.nmLast) inputs.naming = ui.nmLast;
+  if (cache.lastHunyinResult) inputs.hunyin = cache.lastHunyinResult;
+  if (ui.xlrsResultLast || ui.xlrsLast) inputs.xiaoliuren = ui.xlrsResultLast || ui.xlrsLast;
+  if (ui.jkjStandaloneLast) inputs.jinkoujue = ui.jkjStandaloneLast;
+  try {
+    const r = PR.overview(inputs);
+    if (!r.known) { box.innerHTML = '<div class="empty-state">还没有起出任何盘。先到各测算模块起盘，再回来生成总览。</div>'; return; }
+    const html = `<div class="verdict-line__word">已汇总 ${r.readings.length} 个测算模块</div>` +
+      r.readings.map(rd =>
+        `<details class="card" open><summary class="card__title">${esc(rd.name)} <span class="nm-tag">断：${esc(rd.verdict)}</span></summary>` +
+        `<div class="tool-card__body"><div class="deep-reading__block"><h5>为什么</h5><ul>${rd.why.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>` +
+        `<div class="deep-reading__block"><h5>意味着</h5><p>${esc(rd.how)}</p></div>` +
+        `<div class="deep-reading__block"><h5>建议</h5><ul>${rd.advice.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div></details>`).join('');
+    box.innerHTML = html;
+  } catch (e) { box.innerHTML = '<div class="empty-state">总览生成失败：' + esc(e.message || String(e)) + '</div>'; }
 }
 
 /* ==========================================================================
@@ -13100,6 +13134,7 @@ function bindEvents() {
   bind('#runTaiyiStandalone', runTaiyiStandalone);
   bind('#runBaziStandalone', runBaziStandalone);
   bind('#runJkjStandalone', runJkjStandalone);
+  bind('#runOverview', runOverview);
   const xlrsCard = $('#xlrsCard');
   if (xlrsCard) xlrsCard.addEventListener('toggle', () => {
     if (xlrsCard.open && state.ui.xlrsLast) {

@@ -67,6 +67,7 @@
           <button type="button" class="nav-item" data-go="taiyi"><span>太乙</span><small>九宫积算 · 主客算</small></button>
           <button type="button" class="nav-item" data-go="bazi"><span>八字命盘</span><small>四柱 · 十神 · 喜用 · 大运</small></button>
           <button type="button" class="nav-item" data-go="jinkoujue"><span>金口诀</span><small>大六壬金口诀 · 四位断法</small></button>
+          <button type="button" class="nav-item" data-go="overview"><span>测算总览</span><small>汇总已起各盘 · 白话断语</small></button>
         </div>
       </section>
       <section class="nav-group is-open" data-group="decision">
@@ -1767,6 +1768,18 @@
             <div id="jkjStandaloneResult" class="sanshi-result"><div class="empty-state">选日干/月将/时辰/地分后点「起式并解读」。</div></div>
           </div>
         </details>
+      </div>
+    </section>
+
+    <!-- ============ 测算总览（汇总已起各盘） ============ -->
+    <section id="view-overview" class="view" data-view="overview" aria-label="测算总览">
+      <header class="topbar"><div><p class="topbar__eyebrow">白话汇总 · 已起各盘</p><h1 class="topbar__title">测算总览</h1></div></header>
+      <div class="scroll-body">
+        <div class="card">
+          <p class="hint">汇总你本次已起出的各盘，用白话给出断语、前因、后果与建议。未起的模块不会显示。</p>
+          <button type="button" id="runOverview" class="btn btn--primary btn--block">生成总览</button>
+          <div id="overviewResult" class="sanshi-result"><div class="empty-state">点「生成总览」汇总已起的盘。</div></div>
+        </div>
       </div>
     </section>
 

@@ -408,18 +408,33 @@ export function verdictBadge(rd) {
 /** 统一入口：把多个引擎结果合成一段"今天这事怎么看"的白话 */
 export function overview(inputs = {}) {
   if (!inputs || typeof inputs !== 'object') inputs = {};
+  // 用 deepReading 四段式汇总所有已起出的盘；每个模块传入 {input, ctx}
+  const defs = [
+    ['奇门','qimen'], ['大六壬','liuren'], ['太乙','taiyi'], ['六爻','liuyao'],
+    ['梅花','meihua'], ['八字命盘','bazi'], ['起名','naming'], ['合婚','hunyin'],
+    ['小六壬','xiaoliuren'], ['金口诀','jinkoujue']
+  ];
   const readings = [];
-  if (inputs.qimen) readings.push({ name:'奇门', ...qimenReading(inputs.qimen) });
-  if (inputs.bazi) readings.push({ name:'八字', ...yongshenReading(inputs.bazi) });
-  if (inputs.taiyi) readings.push({ name:'太乙', ...taiyiReading(inputs.taiyi) });
-  if (inputs.naming) readings.push({ name:'起名', ...namingReading(inputs.naming) });
+  for (const [name, mod] of defs) {
+    const entry = inputs[mod];
+    if (!entry) continue;
+    // 兼容直接传结果与传 {input, ctx} 两种形式
+    const raw = entry && entry.input ? entry.input : entry;
+    const ctx = (entry && entry.ctx) || {};
+    const input = Object.keys(ctx).length ? Object.assign({}, raw, ctx) : raw;
+    const r = deepReading(mod, input);
+    if (r.known) {
+      if (!r.why.length) r.why.push('盘面无突出的吉凶信号，按常规看待');
+      readings.push({ name, ...r });
+    }
+  }
   const good = readings.filter(r => r.known);
   if (!good.length) return { known:false, note:'请先起盘再生成白话解读。' };
   return {
     known:true,
-    headline: good.map(r => r.headline).join('；'),
-    plain: good.map(r => `【${r.name}】${r.plain}`).join('\n'),
-    actions: [...new Set(good.flatMap(r => r.actions || []))],
+    headline: good.map(r => `【${r.name}】断：${r.verdict}`).join('；'),
+    plain: good.map(r => `【${r.name}】为什么：${r.why.join('；') || '—'}。意味着：${r.how}`).join('\n'),
+    actions: [...new Set(good.flatMap(r => r.advice || []))],
     readings: good,
     hint:'上面的结论来自你刚起出的盘，换日期时辰会重新计算。'
   };
