@@ -256,6 +256,13 @@ export function deepReading(module, input) {
     out.why.push(`四位：${d.four.map(x=>x.name+x.value).join('、')}——金口诀预测式`);
     out.why.push(`定用爻：${d.yongRule}，用爻为${d.yongYao.name}「${d.yongYao.value}」`);
     if (Array.isArray(d.dongs)) out.why.push(`五动判：${d.dongs.map(x=>x.name+'（'+x.rule+'）').join('、')}——按四位五行生克推出`);
+    if (d.heSummary) out.why.push(`四位合局：${d.heSummary}——原文以三合六合论吉`);
+    if (d.starGan && d.jiangGan) out.why.push(`星座、月将配天干为「${d.starGan}」「${d.jiangGan}」，生克更精细`);
+    if (d.points) for (const p of d.points) {
+      if (/落空|遇空亡/.test(p)) out.why.push(p);
+      else if (/三合局|六合相成|半合局/.test(p)) out.why.push(p);
+      else if (/为「旺」|为「相」|为「休」|为「囚」|为「死」/.test(p)) out.why.push(p.split('——')[0]); // 去掉通用尾巴，避免"死"却说"旺相有力"
+    }
     out.how = /吉/.test(out.verdict) ? '民俗口径此课倾向顺遂' : /凶/.test(out.verdict) ? '民俗口径此课倾向有阻' : '吉凶不显，需结合用爻细断';
     out.advice = ['一课只断一事，聚焦所问，不把课象套到未问之事', '把五动生克当作过程参考，关键仍看现实条件与沟通'];
   } else if (module === 'bazi') {

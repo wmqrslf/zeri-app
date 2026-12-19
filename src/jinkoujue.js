@@ -100,7 +100,7 @@ export function paiShi(c = {}) {
   four[1].gan = starGan; four[1].full = starGan + xingZuoZhi;
   four[2].gan = jiangGan; four[2].full = jiangGan + yueJiang;
   // 三合/六合局：看四位地支（星座、月将、地分）能否成局
-  const zhiSet = [xingZuoZhi, yueJiang, ZHI[di]];
+  const zhiSet = [...new Set([xingZuoZhi, yueJiang, ZHI[di]])]; // 去重，避免同一六合正反列两次
   const sanhe = SANHE.map(g => {
     const hit = g.zhi.filter(z => zhiSet.includes(z));
     return { ...g, hit, complete:hit.length===3 };

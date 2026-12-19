@@ -114,5 +114,20 @@ test('前端显示星将干与合局',()=>{
   assert.ok(app.includes('shi.starGan')&&app.includes('shi.heSummary'));
 });
 
+console.log('\n[8] 白话层覆盖金口诀全部维度');
+test('完整解读含合局/星将干/旺衰',()=>{
+  const shi=J.paiShi({diFen:'子',yueJiangZhi:'子',hourZhi:'亥',dayGan:'甲',isNight:false});
+  const cat=J.categorize(shi,'求财',{monthZhi:'子',dayGanZhi:'甲子'});
+  const r=P.deepReading('jinkoujue',Object.assign({},shi,J.wuDong(shi),cat));
+  assert.ok(r.why.some(x=>x.includes('合局')));
+  assert.ok(r.why.some(x=>x.includes('配天干')));
+  assert.ok(r.why.some(x=>x.includes('为「')));
+  assert.ok(!r.why.some(x=>x.includes('旺相有力、休囚无力')),'不应带通用尾巴');
+});
+test('六合不重复列',()=>{
+  const shi=J.paiShi({diFen:'子',yueJiangZhi:'子',hourZhi:'亥',dayGan:'甲',isNight:false});
+  assert.equal((shi.heSummary.match(/六合/g)||[]).length,1);
+});
+
 console.log(`\n结果：${pass} 通过 / ${fail} 失败\n`);
 process.exit(fail?1:0);
