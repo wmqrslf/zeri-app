@@ -21,6 +21,14 @@ const KE = { 木:'土',土:'水',水:'火',火:'金',金:'木' };
 // 十二贵神顺序（起星座用）：贵人→腾蛇→朱雀→六合→勾陈→青龙→天空→白虎→太常→玄武→太阴→天后
 const GUISHEN = ['贵人','腾蛇','朱雀','六合','勾陈','青龙','天空','白虎','太常','玄武','太阴','天后'];
 const GUISHEN_ZHI = ['丑','寅','卯','辰','巳','午','未','申','酉','戌','亥','子'];
+// 三合局（据第二章：申子辰水局、亥卯未木局、寅午戌火局、巳酉丑金局）与六合（子丑、寅亥、卯戌、辰酉、巳申、午未）
+const SANHE = [
+  { zhi:['申','子','辰'], element:'水', note:'主行移、争战' },
+  { zhi:['亥','卯','未'], element:'木', note:'主交易、婚姻、和会' },
+  { zhi:['寅','午','戌'], element:'火', note:'主文书、财帛之喜' },
+  { zhi:['巳','酉','丑'], element:'金', note:'主阴阳淫滥、轻薄' }
+];
+const LIUHE = { '子':'丑','丑':'子','寅':'亥','亥':'寅','卯':'戌','戌':'卯','辰':'酉','酉':'辰','巳':'申','申':'巳','午':'未','未':'午' };
 // 贵人起点（按日干，白昼顺行/夜晚逆行）：甲戊庚牛羊(丑未)、乙己鼠猴(子申)、丙丁猪鸡(亥酉)、壬癸蛇兔(巳卯)、六辛马虎(午寅)
 const GUIREN_START = { 甲:['丑','未'],戊:['丑','未'],庚:['丑','未'],乙:['子','申'],己:['子','申'],
   丙:['亥','酉'],丁:['亥','酉'],壬:['巳','卯'],癸:['巳','卯'],辛:['午','寅'] };
@@ -84,9 +92,31 @@ export function paiShi(c = {}) {
   else if (yangCount === 2) { yongYao = four.find(x => x.name === '月将'); yongRule = '二阴二阳，以将为用'; }
   else if (yangCount === 0) { yongYao = four.find(isYang); yongYao = yongYao || four[0]; yongRule = '纯阴反阳，以阳为用'; }
   else { yongYao = four.find(x => x.name === '星座'); yongRule = '纯阳反阴，以星为用'; }
-  const summary = `四位（自上而下）：${four.map(x=>x.name+x.value).join('、')}。${yongRule}，用爻为${yongYao.name}「${yongYao.value}」。`;
+  // 星干/将干：按日上起时法（五鼠遁）为星座、月将配天干，使生克更精细（原文第六章）
+  const ganOfZhi = z => GAN[((gIdx(ziGan) + zhIdx(z)) % 10 + 10) % 10];
+  const xingZuoZhi = GUISHEN_ZHI[shenIdx];
+  const starGan = ganOfZhi(xingZuoZhi);
+  const jiangGan = ganOfZhi(yueJiang);
+  four[1].gan = starGan; four[1].full = starGan + xingZuoZhi;
+  four[2].gan = jiangGan; four[2].full = jiangGan + yueJiang;
+  // 三合/六合局：看四位地支（星座、月将、地分）能否成局
+  const zhiSet = [xingZuoZhi, yueJiang, ZHI[di]];
+  const sanhe = SANHE.map(g => {
+    const hit = g.zhi.filter(z => zhiSet.includes(z));
+    return { ...g, hit, complete:hit.length===3 };
+  }).filter(g => g.hit.length>=2);
+  const liuhe = [];
+  for (let i=0;i<zhiSet.length;i++) for (let j=i+1;j<zhiSet.length;j++) {
+    if (LIUHE[zhiSet[i]] === zhiSet[j]) liuhe.push([zhiSet[i], zhiSet[j]]);
+  }
+  const heSummary = [
+    ...sanhe.map(g=>`${g.complete?'三合':'半合'}${g.element}局（${g.hit.join('')}）`),
+    ...liuhe.map(p=>`六合${p.join('')}`)
+  ].join('、');
+  const summary = `四位（自上而下）：${four.map(x=>x.name+x.value).join('、')}。${yongRule}，用爻为${yongYao.name}「${yongYao.value}」。` + (heSummary ? `合局：${heSummary}。` : '');
   return { four, yongYao, yongRule, summary, boundary:BOUNDARY,
-    _detail:{ diFen:ZHI[di], yueJiangInput:yueJiang, hourZhi:ZHI[hr], dayGan, isNight:!!c.isNight, yangCount } };
+    starGan, jiangGan, sanhe, liuhe, heSummary,
+    _detail:{ diFen:ZHI[di], yueJiangInput:yueJiang, hourZhi:ZHI[hr], dayGan, isNight:!!c.isNight, yangCount, xingZuoZhi, ziGan } };
 }
 
 /** 十二贵神所主（据第四章：星座所主与断式口诀） */
@@ -237,6 +267,18 @@ export function categorize(shi, category, ctx = {}) {
   if (out.known && xk && xk.known && xk.isKong) {
     out.points.push('用爻落旬空——原文：遇空亡难成');
     out.verdict = out.verdict === '吉' ? '先成后空' : out.verdict;
+  }
+  // 三合/六合局：原文「四位相生或逢三合六合，求财大利」「分局相克皆主求财难成」，婚姻亦喜合
+  if (out.known && (shi.sanhe || shi.liuhe) && ['求财','婚姻'].includes(category)) {
+    const full = (shi.sanhe || []).some(g => g.complete);
+    const half = (shi.sanhe || []).some(g => !g.complete);
+    const liu = (shi.liuhe || []).length > 0;
+    if (full || liu) {
+      out.points.push(`${full ? '三合局成' : '六合相成'}——原文：三合六合求财/婚姻大利`);
+      if (out.verdict === '平') out.verdict = '吉';
+    } else if (half) {
+      out.points.push('半合局——合而未全，力减');
+    }
   }
   if (out.known) out.summary = `${category}：${out.points.join('；') || '四位未见明确信号'}。倾向「${out.verdict}」。`;
   out.source = '《新编大六壬金口诀》第九、十章分类预测（可计算规则部分，民俗文化层）';

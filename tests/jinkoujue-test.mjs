@@ -88,5 +88,31 @@ test('前端有日干支/月支输入',()=>{
   assert.ok(app.includes('J.wangShuai')&&app.includes('J.xunKong'));
 });
 
+console.log('\n[7] 三合六合与星将干');
+test('星干/将干按五鼠遁配出',()=>{
+  // 原文例：甲日、方午 → 子甲子、卯丁卯(将)、辰戊辰(星)、午庚(人元)
+  const shi=J.paiShi({diFen:'午',yueJiangZhi:'戌',hourZhi:'未',dayGan:'甲',isNight:false});
+  assert.ok(shi.starGan && /^[甲乙丙丁戊己庚辛壬癸]$/.test(shi.starGan));
+  assert.ok(shi.jiangGan && /^[甲乙丙丁戊己庚辛壬癸]$/.test(shi.jiangGan));
+  assert.ok(shi.four[1].full.startsWith(shi.starGan));
+  assert.ok(shi.four[2].full.startsWith(shi.jiangGan));
+});
+test('三合局可判（含半合）',()=>{
+  const shi=J.paiShi({diFen:'戌',yueJiangZhi:'寅',hourZhi:'午',dayGan:'甲',isNight:false});
+  assert.ok(Array.isArray(shi.sanhe)&&shi.sanhe.some(g=>g.element==='火'&&g.hit.length>=2),'应识别寅午戌火局半合');
+});
+test('六合可判（子丑）',()=>{
+  const shi=J.paiShi({diFen:'子',yueJiangZhi:'子',hourZhi:'亥',dayGan:'甲',isNight:false});
+  assert.ok(shi.liuhe.length>0,'应识别六合');
+});
+test('合局修正分类判定',()=>{
+  const shi=J.paiShi({diFen:'子',yueJiangZhi:'子',hourZhi:'亥',dayGan:'甲',isNight:false});
+  const r=J.categorize(shi,'求财',{});
+  assert.ok(r.points.some(x=>x.includes('三合')||x.includes('六合')),'求财应体现合局');
+});
+test('前端显示星将干与合局',()=>{
+  assert.ok(app.includes('shi.starGan')&&app.includes('shi.heSummary'));
+});
+
 console.log(`\n结果：${pass} 通过 / ${fail} 失败\n`);
 process.exit(fail?1:0);

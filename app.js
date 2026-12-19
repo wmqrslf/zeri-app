@@ -11604,6 +11604,8 @@ function runJkjStandalone() {
         const bits = [];
         if (ws && ws.known) bits.push(`用爻旺衰：${ws.state}（${ws.note}）`);
         if (xk && xk.known) bits.push(`旬空：${xk.isKong ? '落空' : '不空'}（本旬空${xk.kongs.join('、')}）`);
+        if (shi.starGan && shi.jiangGan) bits.push(`星干${shi.starGan}、将干${shi.jiangGan}（配天干精断）`);
+        if (shi.heSummary) bits.push(`合局：${shi.heSummary}`);
         if (bits.length) wxHtml = `<div class="sanshi-pan"><div class="sanshi-pan__line">${esc(bits.join('；'))}</div></div>`;
       }
     } catch (e) { /* 不影响 */ }
