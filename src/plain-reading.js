@@ -390,6 +390,28 @@ export function deepReading(module, input) {
     if (d.finalGod && d.finalGod.numbers && d.finalGod.numbers.length) out.why.push(`应期数理主 ${d.finalGod.numbers.join('、')}`);
     out.how = /吉/.test(d.verdict) ? '民俗口径此事倾向顺遂' : /凶/.test(d.verdict) ? '民俗口径此事多阻' : '吉凶不显，随缘自处';
     out.advice = ['一卦只测一事，聚焦所问，不把断辞往未问的事上套', '应期数理只作大致参考，真正进度看现实条件与沟通'];
+  } else if (module === 'ziwei') {
+    if (!d.mingGong) return out;
+    out.known = true;
+    const ps = Array.isArray(d.patterns) ? d.patterns : [];
+    const hua = d.hua && typeof d.hua === 'object' ? d.hua : {};
+    out.verdict = ps.length ? (ps[0].verdict || '有格局') : '命盘已立';
+    out.why.push(`命宫在${d.mingGong.name || '—'}，坐${(Array.isArray(d.mingGong.stars) ? d.mingGong.stars : []).map(s=>s.name||s).join('、') || '主星'}，${d.wuxingJu || '五行局'}——格局起点`);
+    if (ps.length) out.why.push(`主星格局：${ps.slice(0,3).map(p=>p.name + '（' + (p.verdict||'') + '）').join('、')}——据《斗数骨髓赋》可定者`);
+    if (Object.keys(hua).length) out.why.push(`四化：${Object.entries(hua).map(([k,v])=>k + (v && v.star ? v.star : '')).join('、')}——天干带动的变化`);
+    if (d.summary) out.why.push(String(d.summary).slice(0,90));
+    out.how = /吉|上等/.test(out.verdict) ? '命格民俗口径倾向顺遂' : /凶|下等/.test(out.verdict) ? '命格民俗口径提示有阻' : '格局需合三方四正与运限参看，吉凶不绝对';
+    out.advice = ['命宫是格局起点，但需合三方四正与运限同看，不凭一宫下结论', '把命盘当自我认知参考，重大决定仍看现实努力'];
+  } else if (module === 'dream') {
+    if (!d.symbols || !d.overall) return out;
+    out.known = true;
+    out.verdict = d.overall.verdict || d.overall.tone || '民俗参考';
+    if (Array.isArray(d.symbols) && d.symbols.length) out.why.push(`梦中意象：${d.symbols.map(s=>s.image).join('、')}——按传统取象与心理双层解读`);
+    if (d.themes && Array.isArray(d.themes) && d.themes.length) out.why.push(`主题：${d.themes.map(t=>t.name||t).join('、')}`);
+    if (d.overall && d.overall.summary) out.why.push(String(d.overall.summary).slice(0,90));
+    if (d.dream && d.dream.text) out.why.push(`所梦：「${d.dream.text}」`);
+    out.how = '梦境解读属民俗与心理文化层，不作吉凶定论，重在情绪与现实的映照';
+    out.advice = Array.isArray(d.advice) && d.advice.length ? d.advice.slice(0,3).map(a=>typeof a==='string'?a:(a.text||'')) : ['把梦境当情绪信号，关注现实中的压力与期待'];
   } else {
     return out;
   }
@@ -412,7 +434,7 @@ export function overview(inputs = {}) {
   const defs = [
     ['奇门','qimen'], ['大六壬','liuren'], ['太乙','taiyi'], ['六爻','liuyao'],
     ['梅花','meihua'], ['八字命盘','bazi'], ['起名','naming'], ['合婚','hunyin'],
-    ['小六壬','xiaoliuren'], ['金口诀','jinkoujue']
+    ['小六壬','xiaoliuren'], ['金口诀','jinkoujue'], ['紫微','ziwei'], ['梦境','dream']
   ];
   const readings = [];
   for (const [name, mod] of defs) {

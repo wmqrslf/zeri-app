@@ -11650,6 +11650,8 @@ function runOverview() {
   if (cache.lastHunyinResult) inputs.hunyin = cache.lastHunyinResult;
   if (ui.xlrsResultLast || ui.xlrsLast) inputs.xiaoliuren = ui.xlrsResultLast || ui.xlrsLast;
   if (ui.jkjStandaloneLast) inputs.jinkoujue = ui.jkjStandaloneLast;
+  if (ui.ziweiLast) inputs.ziwei = ui.ziweiLast;
+  if (ui.drLast) inputs.dream = ui.drLast;
   try {
     const r = PR.overview(inputs);
     if (!r.known) { box.innerHTML = '<div class="empty-state">还没有起出任何盘。先到各测算模块起盘，再回来生成总览。</div>'; return; }
@@ -11780,6 +11782,7 @@ function renderZiweiResult() {
     } catch (e) { /* 格局判定失败不影响排盘展示 */ }
   }
   box.innerHTML =
+    deepReadingHtml('ziwei', pan) +
     `<div class="zw-meta">${meta}</div>` +
     (pan.summary ? `<p class="zw-summary">${esc(pan.summary)}</p>` : '') +
     patternHtml +
@@ -12240,6 +12243,7 @@ function renderDreamResult() {
     `</div>`).join('');
   const images = (r.dream && r.dream.images || []).map((i) => i.word);
   box.innerHTML =
+    deepReadingHtml('dream', r) +
     `<div class="dr-head"><h3>${r.dream && r.dream.date ? esc(r.dream.date) + ' 的梦境' : '梦境解读'}</h3><span class="nm-seal">梦</span></div>` +
     (images.length ? `<p class="hint" style="margin-top:0">提取意象：${esc(images.join('、'))}</p>` : '') +
     `<div class="dr-overall"><b>${esc(r.overall && r.overall.verdict)}</b> ${esc(r.overall && r.overall.text || '')}</div>` +
