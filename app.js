@@ -11521,7 +11521,16 @@ function renderSanshiStandalone(box, module, pan, extraHtml) {
   const PR = ENGINE.PlainReading;
   let deep = '';
   try { if (PR && typeof PR.deepReading === 'function') deep = deepReadingHtml(module, pan); } catch (e) { /* 不影响 */ }
-  box.innerHTML = deep + (extraHtml || '') +
+  let bifaHtml = '';
+  if (module === 'liuren' && ENGINE.BifaMatch && DATA.bifaData && Array.isArray(DATA.bifaData.laws)) {
+    try {
+      const bm = ENGINE.BifaMatch.matchBifa(pan, DATA.bifaData.laws);
+      if (bm.known) bifaHtml = `<details class="card"><summary class="card__title">毕法赋命中 <small>可严格判定 ${bm.hits.length} 法 · 其余 ${bm.undecided} 法待考</small></summary>` +
+        `<div class="tool-card__body">${bm.hits.length ? '<ul>' + bm.hits.map(h=>`<li><b>${h.n}. ${esc(h.text)}</b> — ${esc(h.why)}</li>`).join('') + '</ul>' : '<p class="hint">本次课盘未命中可严格判定的条目。</p>'}` +
+        `<p class="hint">${esc(bm.note)}</p><p class="zw-source">${esc(bm.source)}</p></div></details>`;
+    } catch (e) { /* 不影响主结果 */ }
+  }
+  box.innerHTML = deep + (extraHtml || '') + bifaHtml +
     `<div class="sanshi-pan"><pre class="sanshi-pan__raw">${esc(pan.summary || JSON.stringify(pan, null, 1).slice(0, 1200))}</pre></div>` +
     (pan.boundary ? `<p class="zw-source">${esc(pan.boundary)}</p>` : '');
 }
