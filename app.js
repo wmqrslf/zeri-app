@@ -537,7 +537,7 @@ function prefetchDataFiles() {
     'data/kege-tables.json','data/qimen-tables.json','data/xuankong-tables.json','data/duanyu-tables.json',
     'data/huangli-tables.json','data/longshui-tables.json','data/liuren-tables.json',
     'data/ziwei-tables.json','data/liuyao-tables.json','data/naming-tables.json','data/kangxi-strokes.json','data/dream-tables.json',
-    'data/meihua-tables.json','data/liuren-jingduan-tables.json','data/bifa-100.json',
+    'data/meihua-tables.json','data/liuren-jingduan-tables.json','data/bifa-100.json','data/qimen-shigan.json',
     'data/taiyi-tables.json','data/cases.json','data/hour-table.json','data/ri-biao.json',
     'data/jiuxing-tables.json','data/rishen-tables.json','data/qili-atlas.json',
     'data/guiren-tables.json','data/xiuzao-tables.json','data/tianke-tables.json',
@@ -767,6 +767,7 @@ async function loadData() {
     const bifa = await fetchJson('data/bifa-100.json');
     DATA.bifaData = bifa;
     if (ENGINE.LiurenJingduan && typeof ENGINE.LiurenJingduan.loadBifa === 'function') ENGINE.LiurenJingduan.loadBifa(bifa);
+    DATA.qimenShigan = await fetchJson('data/qimen-shigan.json');
   } catch (e) { DATA.liurenJingduanTables = null; }
   try {
     const ty = await fetchJson('data/taiyi-tables.json');
@@ -11521,6 +11522,18 @@ function renderSanshiStandalone(box, module, pan, extraHtml) {
   const PR = ENGINE.PlainReading;
   let deep = '';
   try { if (PR && typeof PR.deepReading === 'function') deep = deepReadingHtml(module, pan); } catch (e) { /* 不影响 */ }
+  let shiganHtml = '';
+  if (module === 'qimen' && ENGINE.QimenShigan && DATA.qimenShigan) {
+    try {
+      const sg = ENGINE.QimenShigan.shiGanKeYing(pan, DATA.qimenShigan);
+      if (sg.known) {
+        try { pan.shiganSummary = sg.summary; } catch (e) { /* 只读盘则跳过 */ }
+        shiganHtml = `<details class="card"><summary class="card__title">十干克应·九宫格局 <small>吉象${sg.good.length}宫 · 凶象${sg.bad.length}宫</small></summary>` +
+        `<div class="tool-card__body"><ul>${sg.list.map(x=>`<li><b>第${x.gong}宫 ${esc(x.name)}</b>（天${x.tianGan}/地${x.diGan}）：${esc(x.text)}</li>`).join('')}</ul>` +
+        `<p class="hint">${esc(sg.summary)}</p><p class="zw-source">${esc(sg.source)}</p></div></details>`;
+      }
+    } catch (e) { /* 不影响主结果 */ }
+  }
   let bifaHtml = '';
   if (module === 'liuren' && ENGINE.BifaMatch && DATA.bifaData && Array.isArray(DATA.bifaData.laws)) {
     try {
@@ -11530,7 +11543,7 @@ function renderSanshiStandalone(box, module, pan, extraHtml) {
         `<p class="hint">${esc(bm.note)}</p><p class="zw-source">${esc(bm.source)}</p></div></details>`;
     } catch (e) { /* 不影响主结果 */ }
   }
-  box.innerHTML = deep + (extraHtml || '') + bifaHtml +
+  box.innerHTML = deep + (extraHtml || '') + shiganHtml + bifaHtml +
     `<div class="sanshi-pan"><pre class="sanshi-pan__raw">${esc(pan.summary || JSON.stringify(pan, null, 1).slice(0, 1200))}</pre></div>` +
     (pan.boundary ? `<p class="zw-source">${esc(pan.boundary)}</p>` : '');
 }
