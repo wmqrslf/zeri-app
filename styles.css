@@ -449,6 +449,8 @@ button { cursor: pointer; }
 .result-card__date { font-size: 18px; font-weight: 650; }
 .result-card__sub { font-size: 12px; color: var(--ink-2); }
 .result-card__plain { font-size: 13px; color: var(--accent); font-weight: 600; line-height: 1.6; margin: 6px 0; }
+.result-card .deep-reading { margin: 8px 0 0; border-color: var(--line); }
+.result-card .deep-reading__head { font-size: 12px; padding: 6px 10px; }
 .deep-reading { border: 1px solid var(--accent); border-radius: var(--r-md); margin-bottom: 12px; background: var(--card-1); }
 .deep-reading__head { cursor: pointer; padding: 8px 12px; font-weight: 650; color: var(--accent); }
 .deep-reading__head small { font-weight: 400; color: var(--ink-3); margin-left: 6px; }

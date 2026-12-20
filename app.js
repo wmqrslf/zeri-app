@@ -4297,6 +4297,7 @@ function renderResults() {
       `<div class="result-card__foot"><span>规则包综合分 ${esc(r.score)} · 点击查看详情</span>` +
         `<button type="button" class="star-btn" data-fav-date="${r.date}" aria-label="收藏">${fav ? '★' : '☆'}</button></div>` +
       `<label class="compare-check"><input type="checkbox" data-compare-date="${esc(r.date)}" ${state.ui.comparePick.includes(r.date) ? 'checked' : ''}> 加入对比</label>` +
+      deepReadingHtml('day', r) +
     `</div>`;
   }).join('');
   const countEl = $('#compareCount');

@@ -390,6 +390,22 @@ export function deepReading(module, input) {
     if (d.finalGod && d.finalGod.numbers && d.finalGod.numbers.length) out.why.push(`应期数理主 ${d.finalGod.numbers.join('、')}`);
     out.how = /吉/.test(d.verdict) ? '民俗口径此事倾向顺遂' : /凶/.test(d.verdict) ? '民俗口径此事多阻' : '吉凶不显，随缘自处';
     out.advice = ['一卦只测一事，聚焦所问，不把断辞往未问的事上套', '应期数理只作大致参考，真正进度看现实条件与沟通'];
+  } else if (module === 'day') {
+    // 择日候选日：grade/score 来自规则包综合，packResults 为各流派判词，keyShensha 为关键神煞
+    if (!d.date && !d.grade) return out;
+    out.known = true;
+    out.verdict = d.grade || (Number(d.score) >= 72 ? '吉' : Number(d.score) <= 48 ? '凶' : '平');
+    const packs = Array.isArray(d.packResults) ? d.packResults : [];
+    const good = packs.filter(p=>/大吉|^吉$|宜|吉神/.test(String(p.verdict||'')));
+    const bad = packs.filter(p=>/凶|忌|恶/.test(String(p.verdict||'')));
+    if (Number.isFinite(Number(d.score))) out.why.push(`规则包综合分 ${d.score}——多流派加权的结果`);
+    if (good.length) out.why.push(`${good.length}个流派判宜/吉（${good.slice(0,3).map(p=>p.packName||p.name||'—').join('、')}）`);
+    if (bad.length) out.why.push(`${bad.length}个流派有保留意见`);
+    if (Array.isArray(d.keyShensha) && d.keyShensha.length) out.why.push(`关键神煞：${d.keyShensha.slice(0,4).join('、')}——吉凶信号已计入`);
+    if (d.zaoming && d.zaoming.verdict === '吉') out.why.push('日课补益命主喜用——造命加分');
+    if (d.multi && Array.isArray(d.multi.conflicts) && d.multi.conflicts.length) out.why.push(`双命合择有${d.multi.conflicts.length}处冲突——已降等`);
+    out.how = /吉/.test(out.verdict) ? '此日民俗口径判宜，适合办所选事项' : /凶|慎用/.test(out.verdict) ? '此日有不利信号，重要事项宜另择' : '此日中性，可用但无突出助力';
+    out.advice = ['先看分数与流派一致性，再看关键神煞是否触及所问之事', '候选日之间可横向比较，分数只在同一批内参考', '重大事项请结合实际条件与专业意见，不单凭择日决定'];
   } else if (module === 'ziwei') {
     if (!d.mingGong) return out;
     out.known = true;
