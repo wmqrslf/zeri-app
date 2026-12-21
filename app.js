@@ -11522,6 +11522,19 @@ function renderSanshiStandalone(box, module, pan, extraHtml) {
   const PR = ENGINE.PlainReading;
   let deep = '';
   try { if (PR && typeof PR.deepReading === 'function') deep = deepReadingHtml(module, pan); } catch (e) { /* 不影响 */ }
+  let directionHtml = '';
+  if (module === 'qimen' && ENGINE.QimenDirection && DATA.qimenShigan) {
+    try {
+      const dr = ENGINE.QimenDirection.judgeDirections(pan, DATA.qimenShigan);
+      if (dr.known) {
+        directionHtml = `<details class="card" open><summary class="card__title">方位吉凶综合研判 <small>最佳：${esc(dr.best ? dr.best.fang : '—')} · 最忌：${esc(dr.worst ? dr.worst.fang : '—')}</small></summary>` +
+          `<div class="tool-card__body"><p class="hint">${esc(dr.summary)}</p>` +
+          `<ul>${dr.list.map(x=>`<li><b>${esc(x.fang)}</b> <span class="tag ${x.usable?'tag--good':'tag--bad'}">${esc(x.grade)}</span>：${esc(x.reason)}。${esc(x.advice)}</li>`).join('')}</ul>` +
+          `<p class="zw-source">${esc(dr.boundary)}</p></div></details>`;
+        try { pan.directionSummary = dr.summary; } catch (e) { /* 只读盘跳过 */ }
+      }
+    } catch (e) { /* 不影响主结果 */ }
+  }
   let shiganHtml = '';
   if (module === 'qimen' && ENGINE.QimenShigan && DATA.qimenShigan) {
     try {
@@ -11543,7 +11556,7 @@ function renderSanshiStandalone(box, module, pan, extraHtml) {
         `<p class="hint">${esc(bm.note)}</p><p class="zw-source">${esc(bm.source)}</p></div></details>`;
     } catch (e) { /* 不影响主结果 */ }
   }
-  box.innerHTML = deep + (extraHtml || '') + shiganHtml + bifaHtml +
+  box.innerHTML = deep + (extraHtml || '') + directionHtml + shiganHtml + bifaHtml +
     `<div class="sanshi-pan"><pre class="sanshi-pan__raw">${esc(pan.summary || JSON.stringify(pan, null, 1).slice(0, 1200))}</pre></div>` +
     (pan.boundary ? `<p class="zw-source">${esc(pan.boundary)}</p>` : '');
 }

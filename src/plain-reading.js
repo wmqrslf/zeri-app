@@ -308,6 +308,7 @@ export function deepReading(module, input) {
       if (fang.length) out.why.push(`八门中开/休/生三吉门落第${fang.join('、')}宫——可用方位`);
     }
     if (d.shiganSummary) out.why.push(d.shiganSummary);
+    if (d.directionSummary) out.why.push(d.directionSummary);
     out.how = out.verdict === '不宜大事' ? '重要决定此时推进容易反复，宜改期' : out.verdict === '吉凶参半' ? `整体可行，但吉格与凶格并存（${d.patterns ? d.patterns.filter(p=>/凶格/.test(String(p.type||''))).length : 0}个凶格需留意），要挑对方向和时机` : '盘面无重大冲克，可按常规推进';
     out.advice = out.verdict === '不宜大事' ? ['把签约、开业、出行等大事挪到别的时辰', '若必须此时办，先做准备和沟通，不做最终决定'] : ['优先用开、休、生三门对应的方位办事', '动手前把关键条件和人先落实，别只靠时机'];
     if (d.classic && d.classic.zhirun) out.note = '局数依典籍置闰/超接法校正，非随意取局。';
