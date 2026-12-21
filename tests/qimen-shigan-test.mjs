@@ -14,6 +14,14 @@ test('81格齐全，关键格局对',()=>{
   assert.equal(tbl.geju['庚丙'].name,'太白入荧');
   assert.equal(tbl.geju['丙戊'].name,'飞鸟跌穴');
 });
+test('Excel校正格（与OCR表格一致）',()=>{
+  assert.equal(tbl.geju['乙壬'].name,'日奇入天罗');
+  assert.equal(tbl.geju['庚丁'].name,'亭亭之格');
+  assert.equal(tbl.geju['丁庚'].name,'星奇受阻');
+  assert.equal(tbl.geju['壬壬'].text.includes('内事索索'),true);
+  assert.equal(tbl.geju['癸壬'].name,'复见腾蛇');
+  assert.equal(tbl.geju['壬癸'].name,'幼女奸淫');
+});
 console.log('\n[2] 单宫查表');
 test('按天盘+地盘查格局',()=>{
   const pan=Qimen.paiPan({year:2026,month:12,day:23,hour:8,termName:'冬至'});
