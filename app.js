@@ -537,7 +537,7 @@ function prefetchDataFiles() {
     'data/kege-tables.json','data/qimen-tables.json','data/xuankong-tables.json','data/duanyu-tables.json',
     'data/huangli-tables.json','data/longshui-tables.json','data/liuren-tables.json',
     'data/ziwei-tables.json','data/liuyao-tables.json','data/naming-tables.json','data/kangxi-strokes.json','data/dream-tables.json',
-    'data/meihua-tables.json','data/liuren-jingduan-tables.json','data/bifa-100.json','data/qimen-shigan.json',
+    'data/meihua-tables.json','data/liuren-jingduan-tables.json','data/bifa-100.json','data/qimen-shigan.json','data/zhouyi-yaoci.json',
     'data/taiyi-tables.json','data/cases.json','data/hour-table.json','data/ri-biao.json',
     'data/jiuxing-tables.json','data/rishen-tables.json','data/qili-atlas.json',
     'data/guiren-tables.json','data/xiuzao-tables.json','data/tianke-tables.json',
@@ -768,6 +768,7 @@ async function loadData() {
     DATA.bifaData = bifa;
     if (ENGINE.LiurenJingduan && typeof ENGINE.LiurenJingduan.loadBifa === 'function') ENGINE.LiurenJingduan.loadBifa(bifa);
     DATA.qimenShigan = await fetchJson('data/qimen-shigan.json');
+    DATA.zhouyiYaoci = await fetchJson('data/zhouyi-yaoci.json');
   } catch (e) { DATA.liurenJingduanTables = null; }
   try {
     const ty = await fetchJson('data/taiyi-tables.json');
@@ -12373,12 +12374,26 @@ function renderMeihuaResult() {
         ).join('')}</div><small class="mh-yao__note">原文仅否卦逐爻示例，余卦按体用生克通例仿此；各派取象有异，只作取象参考、不替完整断卦。</small></div>` : '';
     } catch (e) { /* 逐爻取象失败不影响主结果 */ }
   }
+  let yaoCiHtml = '';
+  try {
+    const Z = ENGINE.ZhouyiYaoci;
+    if (Z && DATA.zhouyiYaoci && r.gu && r.changingYao) {
+      const yc = Z.yaoCiOf(r.gu, r.changingYao, DATA.zhouyiYaoci);
+      if (yc.known) {
+        try { r.yaoCi = yc; } catch (e) { /* 只读跳过 */ }
+        yaoCiHtml = `<div class="mh-section"><h4>动爻爻辞（第${r.changingYao}爻）</h4>` +
+        `<p class="mh-yaoci"><b>${esc(yc.yaoName)}：${esc(yc.yaoText)}</b></p>` +
+        `<p class="zw-source">卦辞：${esc(yc.ci)}｜${esc(yc.source)}</p></div>`;
+      }
+    }
+  } catch (e) { /* 爻辞缺失不影响主结果 */ }
   box.innerHTML =
     deepReadingHtml('meihua', r) +
     `<div class="mh-head"><h3>梅花易数 · ${esc(methodName)}起卦</h3><span class="nm-seal">易</span><span class="nm-tag">${esc(r.verdict || '')}</span></div>` +
     `<div class="mh-score"><strong>${esc(r.verdict || '')}</strong><span>体用：${esc(ti.ti || '—')}（${esc(ti.tiElement || '—')}）· ${esc(ti.yong || '—')}（${esc(ti.yongElement || '—')}） — ${esc(ti.verdict || '')}（${esc(ti.relation || '')}）｜应期参考：${esc(r.yingqi || '')}</span></div>` +
     `<div class="mh-gu">${cells}</div>` +
     yaoHtml +
+    yaoCiHtml +
     `<div class="mh-section"><h4>白话解读</h4><p>${esc(r.text || '')}</p></div>` +
     (timeline ? `<div class="mh-section"><h4>起承转合</h4><ol class="mh-timeline">${timeline}</ol></div>` : '') +
     (r.note ? `<div class="mh-section"><h4>口径说明</h4><p>${esc(r.note)}</p></div>` : '') +

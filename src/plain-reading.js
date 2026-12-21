@@ -352,6 +352,7 @@ export function deepReading(module, input) {
     if (d.hu && d.hu.name) out.why.push(`互卦「${d.hu.name}」示过程，变卦「${(d.bian && d.bian.name) || '—'}」示结果`);
     if (t.relation) out.why.push(`体用关系为「${t.relation}」——这是梅花定吉凶的核心依据`);
     if (d.changingYao) out.why.push(`动在第${d.changingYao}爻，吉凶应期据此推移`);
+    if (d.yaoCi) out.why.push(`动爻爻辞「${d.yaoCi.yaoName}：${d.yaoCi.yaoText}」——原典据此爻断吉凶`);
     if (d.yingqi) out.why.push(`应期参考：${d.yingqi}`);
     out.how = /吉/.test(d.verdict) ? '体用配合得宜，事情民俗口径倾向顺' : /凶/.test(d.verdict) ? '体用相悖，事情民俗口径倾向有阻' : '体用平势，顺逆未明';
     out.advice = /吉/.test(d.verdict) ? ['抓住动爻所示的时间窗口推进', '先做自己能掌控的部分，外界配合自然跟上'] : ['先调整自身（体），再看待外界（用）是否转机', '等到应期所示的时间再行动，避免硬冲'];
