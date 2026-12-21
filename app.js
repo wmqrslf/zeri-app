@@ -12629,7 +12629,12 @@ function renderFengshuiResult() {
     `<div class="card fs-section"><h3 class="card__title" style="margin:0 0 8px">${esc(s.title)}</h3>${s.html}` +
     (s.source ? `<p class="zw-source">来源：${esc(s.source)}</p>` : '') +
     (s.boundary ? `<p class="fs-boundary" style="margin:8px 0 0">${esc(s.boundary)}</p>` : '') + `</div>`).join('');
-  box.innerHTML = sections || '<div class="empty-state">相关方位引擎或数据未就绪；请检查引擎/数据后重试，其余功能不受影响。</div>';
+  const classicsNote = `<details class="card fs-classics"><summary class="card__title">典籍源流：形势派与理气派 <small>为什么本页不做"山环水抱"判断</small></summary>` +
+    `<div class="tool-card__body"><p>风水分两派：<b>形势派</b>（峦头）宗《葬经》郭璞「葬者乘生气也」「气乘风则散，界水则止」「风水之法，得水为上，藏风次之」「千尺为势，百尺为形，势来形止，是谓全气」——须实地勘验山川形势，没有可严格计算的起例，故本页不做此类判断。</p>` +
+    `<p><b>理气派</b>以方位、飞星、命卦、分金起例推算——本页的方位吉凶、玄空飞星、八宅命卦、修造吉神方、罗盘分金均属此派，是可计算的文化层展示。</p>` +
+    `<p class="hint">二派关系：形势为体、理气为用。本页只做理气层，形势层请实地勘验或咨询专业人士。</p>` +
+    `<p class="zw-source">形势派依据：《葬经》（郭璞）气感篇/因势篇，见 docs/协纪原文/葬经-郭璞-气感因势篇.md</p></div></details>`;
+  box.innerHTML = classicsNote + (sections || '<div class="empty-state">相关方位引擎或数据未就绪；请检查引擎/数据后重试，其余功能不受影响。</div>');
 }
 
 /**

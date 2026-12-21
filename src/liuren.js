@@ -19,7 +19,7 @@
  *    日干寄宫用通说：甲寅、乙辰、丙戊巳、丁己未、庚申、辛戌、壬亥、癸丑。
  *    此为一种简化取象，非各流派定课的全部细节。
  * 5) 三传：按四课五行生克取用——下克上为「贼」、上克下为「克」，先贼后克；
- *    多处可克时取与日干阴阳比和者（比用），仍不决则取第一课（涉害简化）。
+ *    多处可克时取与日干阴阳比和者（比用），仍不决按涉害深浅（孟深仲浅季休，复等柔辰刚日宜）取。
  *    无克时：伏吟/反吟取干上神为初传；其余按遥克/昴星简化亦取干上神。
  *    中传 = 初传的天盘上神，末传 = 中传的天盘上神（顺推）。
  * 6) 六亲：以日干为「我」，按三传地支五行与日干五行比较（同我兄弟、生我父母、
@@ -213,12 +213,28 @@ export function paipan(opts, tables) {
   const zei = keList.filter((x) => x.rel === '贼');
   const ke = keList.filter((x) => x.rel === '克');
   const dayYY = yinyangOfGan(dayGan, t);
+  // 涉害深浅（据《六壬大全》卷一·渉害法「孟深仲浅季当休，复等柔辰刚日宜」）：
+  // 以克神地支的孟(寅申巳亥)>仲(子午卯酉)>季(辰戌丑未)定深浅，取最深者；
+  // 深浅相同则「复等柔辰刚日宜」——柔日取阴辰、刚日取阳辰。
+  const MENG = ['寅','申','巳','亥'], ZHONG = ['子','午','卯','酉'], JI = ['辰','戌','丑','未'];
+  const shendu = zhi => MENG.includes(zhi) ? 3 : ZHONG.includes(zhi) ? 2 : JI.includes(zhi) ? 1 : 0;
+  const isGang = ['甲','丙','戊','庚','壬'].includes(dayGan);
   const pick = (arr) => {
     if (!arr.length) return null;
     if (arr.length === 1) return arr[0];
     const bi = arr.find((x) => yinyangOfZhi(x.ke[0]) === dayYY && dayYY);
-    if (bi) return bi; // 比用（简化）
-    return arr[0];     // 涉害（简化：取第一处）
+    if (bi) return bi; // 比用（阳日用阳阴用阴，取与日干比和者）
+    // 涉害：按孟仲季深浅排序，取最深；同深浅按刚日取阳辰、柔日取阴辰
+    const sorted = arr.slice().sort((a, b) => {
+      const d = shendu(b.ke[0]) - shendu(a.ke[0]);
+      if (d) return d;
+      const ay = ['子','寅','辰','午','申','戌'].includes(a.ke[0]);
+      const by = ['子','寅','辰','午','申','戌'].includes(b.ke[0]);
+      if (isGang && ay !== by) return ay ? -1 : 1; // 刚日取阳辰
+      if (!isGang && ay !== by) return ay ? 1 : -1; // 柔日取阴辰
+      return a.i - b.i;
+    });
+    return sorted[0];
   };
   const chosen = pick(zei) || pick(ke);
   let chu1;
@@ -237,7 +253,9 @@ export function paipan(opts, tables) {
     } else {
       keShiName = ke.length > 1 ? (ke.some((x) => yinyangOfZhi(x.ke[0]) === dayYY && dayYY) ? '比用' : '涉害') : '贼克';
     }
-    quYongBasis = `取第${chosen.i}课${chosen.rel === '贼' ? '（下克上为贼，先贼后克）' : '（上克下为克）'}上神「${chu1}」为初传`;
+    const how = chosen.rel === '贼' ? '下克上为贼，先贼后克' : '上克下为克';
+    const deeper = keShiName === '涉害' ? '（涉害取孟深仲浅季休，同深浅刚日取阳辰、柔日取阴辰）' : '';
+    quYongBasis = `取第${chosen.i}课${how}上神「${chu1}」为初传${deeper}`;
   } else {
     // 无克：日干与课之上神遥相克则归遥克，否则归昴星；二者均简化取干上神
     const yao = siKe && [ke1, ke2, ke3, ke4].some((kk) => {
