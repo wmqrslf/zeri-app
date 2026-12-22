@@ -133,6 +133,7 @@ import { BifaMatch as BifaMatchEngine } from './bifa-match.js';
 import { QimenShigan as QimenShiganEngine } from './qimen-shigan.js';
 import { QimenDirection as QimenDirectionEngine } from './qimen-direction.js';
 import { ZhouyiYaoci as ZhouyiYaociEngine } from './zhouyi-yaoci.js';
+import { ShenshaXiong as ShenshaXiongEngine } from './shensha-xiong.js';
 import { TiaohouClassic as TiaohouClassicEngine } from './tiaohou-classic.js';
 import { TaiyiClassic as TaiyiClassicEngine } from './taiyi-classic.js';
 import { TaiyiHe as TaiyiHeEngine } from './taiyi-he.js';
@@ -557,6 +558,8 @@ export const QimenShigan = QimenShiganEngine;
 export const QimenDirection = QimenDirectionEngine;
 /** 周易爻辞（梅花动爻用） */
 export const ZhouyiYaoci = ZhouyiYaociEngine;
+/** 择日凶神方位（协纪义例一） */
+export const ShenshaXiong = ShenshaXiongEngine;
 
 /** 十干逐月调候用神（《穷通宝鉴》） */
 export const TiaohouClassic = TiaohouClassicEngine;
@@ -567,4 +570,4 @@ export const TaiyiClassic = TaiyiClassicEngine;
 /** 太乙阴阳和否与主客胜负倾向（《太乙金镜式经》卷二） */
 export const TaiyiHe = TaiyiHeEngine;
 
-export default { ZR, Shensha, RuleEngine, Hunyin, Shichen, Yiji, Fangwei, Yuejiang, Qizheng, ScoreEnhance, Fenjin, Zaozang, Bulong, Master, Taiyang, Kege, Zaoming, Ephemeris, Report, Recommend, Qimen, QimenJieqi, Xuankong, Wuhuang, Applicability, Duanyu, Huangli, PackIO, QizhengApp, HunyinSchools, CalendarModes, QimenMethods, Compass, Cases, Longshui, Liuren, Taiyi, TaiyiClassic, TaiyiHe, TaiyiGeju, TaiyiZhuke, TaiyiSuan, TaiyiMishu, TaiyiSigeshu, PlainReading, TermExplainer, Jinkoujue, BifaMatch, QimenShigan, QimenDirection, ZhouyiYaoci, Auditor, Dashboard, Plugins, Exporter, Backup, ICS, Explanation, Document, MultiChart, Yingqi, Tiaohou, TiaohouClassic, ShenshaDetail, KesiDiagnosis, RiskAudit, ExecutionGuide, PlainTerms, Canonical, AnnualCustoms, Sunrise, GeneralTaboo, Youshen, HourTable, Suishen, Chunniu, ShichenJiuxing, RishenTable, Classics, QiliAtlas, Knowledge, KeArchive, Dahui, Yanjian, Guiren, Xiuzao, RiBiao, Tianke, Zhisha, Wangxiang, Hongfan, Minggua, YingqiPrecision, HunyinTiming, AnnualOverview, ZaofuGods, Xiaoliuren, LiurenJingduan, ScenarioForecast, DateScreener, CalendarHeatmap, MultiAffair, MarryDateMatch, DoneRemedy, LunarConvert, WeddingSchedule, DecisionAdvisor, Ziwei, Liuyao, Naming, Dream, Meihua, ThreeNeedles, YouNian, NajiaSanhe, CompassSensorMath, Yancuo, LiuyaoEnhance, LiuyaoFushen, LiuyaoFushenDetail, GuaShen, ZiweiPatterns, LiuyaoJinTui, DaYunLiunian, MeihuaYao, LiuyaoRelations, BulongSanhe, MeihuaYingqi, QimenWubuyu, ZiweiAstrology, LiuyaoYingqi, LiurenQuyong, QimenZhiRun };
+export default { ZR, Shensha, RuleEngine, Hunyin, Shichen, Yiji, Fangwei, Yuejiang, Qizheng, ScoreEnhance, Fenjin, Zaozang, Bulong, Master, Taiyang, Kege, Zaoming, Ephemeris, Report, Recommend, Qimen, QimenJieqi, Xuankong, Wuhuang, Applicability, Duanyu, Huangli, PackIO, QizhengApp, HunyinSchools, CalendarModes, QimenMethods, Compass, Cases, Longshui, Liuren, Taiyi, TaiyiClassic, TaiyiHe, TaiyiGeju, TaiyiZhuke, TaiyiSuan, TaiyiMishu, TaiyiSigeshu, PlainReading, TermExplainer, Jinkoujue, BifaMatch, QimenShigan, QimenDirection, ZhouyiYaoci, ShenshaXiong, Auditor, Dashboard, Plugins, Exporter, Backup, ICS, Explanation, Document, MultiChart, Yingqi, Tiaohou, TiaohouClassic, ShenshaDetail, KesiDiagnosis, RiskAudit, ExecutionGuide, PlainTerms, Canonical, AnnualCustoms, Sunrise, GeneralTaboo, Youshen, HourTable, Suishen, Chunniu, ShichenJiuxing, RishenTable, Classics, QiliAtlas, Knowledge, KeArchive, Dahui, Yanjian, Guiren, Xiuzao, RiBiao, Tianke, Zhisha, Wangxiang, Hongfan, Minggua, YingqiPrecision, HunyinTiming, AnnualOverview, ZaofuGods, Xiaoliuren, LiurenJingduan, ScenarioForecast, DateScreener, CalendarHeatmap, MultiAffair, MarryDateMatch, DoneRemedy, LunarConvert, WeddingSchedule, DecisionAdvisor, Ziwei, Liuyao, Naming, Dream, Meihua, ThreeNeedles, YouNian, NajiaSanhe, CompassSensorMath, Yancuo, LiuyaoEnhance, LiuyaoFushen, LiuyaoFushenDetail, GuaShen, ZiweiPatterns, LiuyaoJinTui, DaYunLiunian, MeihuaYao, LiuyaoRelations, BulongSanhe, MeihuaYingqi, QimenWubuyu, ZiweiAstrology, LiuyaoYingqi, LiurenQuyong, QimenZhiRun };

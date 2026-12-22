@@ -12589,6 +12589,20 @@ function runFengshui() {
     } catch (e) { console.warn('修造吉神方失败', e); }
   }
 
+  // 5.5) 年凶神方（协纪义例一：丧门/吊客/官符/白虎/死符/小耗/大耗/飞廉）
+  const fengshuiYearZhi = (ENGINE.ZR && typeof ENGINE.ZR.ganzhiYearIndex === 'function')
+    ? HY_ZHI[((ENGINE.ZR.ganzhiYearIndex(year).zi % 12) + 12) % 12] : '';
+  if (ENGINE.ShenshaXiong && fengshuiYearZhi) {
+    try {
+      const xs = ENGINE.ShenshaXiong.xiongShaOfYear(fengshuiYearZhi);
+      if (xs.known) push('年凶神方（协纪义例一）',
+        `<p class="fs-star-line">${esc(xs.yearZhi)}年凶神方位：</p>` +
+        `<ul>${xs.list.map(x=>`<li><b>${esc(x.name)}</b>：${esc(x.fang)}（${esc(x.note)}）</li>`).join('')}</ul>`,
+        xs.list[0] && xs.list[0].source || '', xs.boundary);
+      collectBoundary(xs.boundary);
+    } catch (e) { console.warn('年凶神方失败', e); }
+  }
+
   // 5) 罗盘方位图
   if (ENGINE.Compass && Number.isFinite(degree)) {
     try {
