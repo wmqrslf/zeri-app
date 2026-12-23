@@ -11614,7 +11614,21 @@ function runTaiyiStandalone() {
     const pan = T.paipan({ year: d.getFullYear(), month: d.getMonth() + 1, day: d.getDate(), hour: 8 });
     state.ui.taiyiStandaloneLast = pan;
     const res = (typeof T.evaluateTaiyi === 'function') ? T.evaluateTaiyi(pan, '独立起局') : null;
-    renderSanshiStandalone(box, 'taiyi', pan, res ? `<p class="sanshi-eval__summary">${esc(res.verdict || '')} ${res.score != null ? esc(res.score) + '分' : ''}</p>` : '');
+    let classicHtml = '';
+    try {
+      const C = ENGINE.TaiyiClassic;
+      if (C && typeof C.juOfYear === 'function') {
+        const yang = C.juOfYear(d.getFullYear(), '阳'), yin = C.juOfYear(d.getFullYear(), '阴');
+        const rowHtml = (o) => o && o.row
+          ? `<li><b>${o.dun}遁</b>：积${o.jinian}筭，周余${o.zhouYu}，第${o.ju}局，太乙${o.row.taibiGong}宫｜天目${o.row.tianMu}｜主算${o.row.zhuSuan}｜客目${o.row.keMu}｜客算${o.row.keSuan}｜计神${o.row.jiShen}</li>`
+          : '';
+        classicHtml = `<details class="card"><summary class="card__title">金镜式经·四库本立成起局 <small>阳/阴遁并列 · 原文可严格计算</small></summary>` +
+          `<div class="tool-card__body"><ul>${rowHtml(yang)}${rowHtml(yin)}</ul>` +
+          `<p class="hint">${esc(yang && yang.note || '')}</p>` +
+          `<p class="zw-source">${esc(yang && yang.source || '')}｜${esc(C.boundaryNote())}</p></div></details>`;
+      }
+    } catch (e) { /* 不影响简化排盘 */ }
+    renderSanshiStandalone(box, 'taiyi', pan, classicHtml + (res ? `<p class="sanshi-eval__summary">${esc(res.verdict || '')} ${res.score != null ? esc(res.score) + '分' : ''}</p>` : ''));
   } catch (e) { box.innerHTML = '<div class="empty-state">起局失败：' + esc(e.message || String(e)) + '</div>'; }
 }
 
