@@ -6,6 +6,7 @@
 
 import { GAN, ZHI } from './calendar.js';
 import { wuhuangGong } from './wuhuang.js';
+import { xiongShaOfYear } from './shensha-xiong.js';
 
 // 干支序号辅助
 const gi = (d) => d.ganzhi.day.gi;
@@ -548,9 +549,24 @@ export function calculateShensha(dayInfo, options = {}) {
   return out;
 }
 
-/** 方位煞汇总（供「方位煞」页使用） */
+/** 方位煞汇总（供「方位煞」页使用），含协纪义例一年凶神 */
 export function directionSha(dayInfo) {
   const hits = calculateShensha(dayInfo, { include: SHENSHA.filter((s) => s.scope === '方').map((s) => s.id) });
+  // 追加协纪义例一年凶神（丧门/吊客/官符/白虎/死符/小耗/大耗/飞廉/黄幡/豹尾/金神）
+  try {
+    const yName = String((dayInfo.ganzhi && dayInfo.ganzhi.year && dayInfo.ganzhi.year.name) || '');
+    const xs = xiongShaOfYear(yName[1] || '', yName[0] || '');
+    if (xs.known) {
+      for (const x of xs.list) hits.push({
+        id: 'xiong_' + x.name, name: x.name, category: '年凶神', auspicious: '凶', scope: '方',
+        value: x.fang, desc: x.note, gloss: x.note, source: x.source
+      });
+      if (xs.jinShen && xs.jinShen.known) hits.push({
+        id: 'xiong_jinshen', name: '金神', category: '年凶神', auspicious: '凶', scope: '方',
+        value: xs.jinShen.fangs.join('、'), desc: xs.jinShen.note, gloss: xs.jinShen.note, source: xs.jinShen.source
+      });
+    }
+  } catch (e) { /* 不影响基础方位煞 */ }
   return {
     date: dayInfo.solar.iso,
     year: dayInfo.ganzhi.year.name,

@@ -6218,7 +6218,23 @@ function renderDirection() {
         `<span class="dir-item__name">${e.name}</span>` +
         `<span class="dir-item__value">${esc(value || '—')}</span>` +
       `</div>${plain}</div>`;
-  }).join('') + (ENGINE.ready ? '' : '<div class="empty-state">引擎未就绪，方位数据暂不可用。</div>');
+  }).join('') +
+  (() => {
+    if (!ENGINE.ShenshaXiong || !info || !info.ganzhi || !info.ganzhi.year) return '';
+    try {
+      const yName = String(info.ganzhi.year.name || '');
+      const yz = yName[1] || '', yg = yName[0] || '';
+      const xs = ENGINE.ShenshaXiong.xiongShaOfYear(yz, yg);
+      if (!xs.known) return '';
+      const list = xs.list.map(x => `<li><b>${esc(x.name)}</b>：${esc(x.fang)}</li>`).join('');
+      const jin = xs.jinShen && xs.jinShen.known
+        ? `<li><b>金神</b>：${esc(xs.jinShen.fangs.join('、'))}</li>` : '';
+      return `<details class="card"><summary class="card__title">${esc(yName)}年凶神方 <small>协纪义例一 · ${xs.list.length + (jin?1:0)} 组</small></summary>` +
+        `<div class="tool-card__body"><ul>${list}${jin}</ul>` +
+        `<p class="hint">${esc(xs.summary)}</p><p class="zw-source">${esc(xs.boundary)}</p></div></details>`;
+    } catch (e) { return ''; }
+  })() +
+  (ENGINE.ready ? '' : '<div class="empty-state">引擎未就绪，方位数据暂不可用。</div>');
 }
 
 /* ------------------------------------------------------------------ 年度方位总览（协纪年表） */
