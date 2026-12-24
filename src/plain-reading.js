@@ -276,6 +276,7 @@ export function deepReading(module, input) {
     if (d.yongshenDetail && d.yongshenDetail.note) out.why.push(`喜用说明：${d.yongshenDetail.note}`);
     if (Array.isArray(d.daYun) && d.daYun.length) out.why.push(`大运已排${d.daYun.length}步，可看不同阶段的运势走向`);
     if (d.naYin) out.why.push(`纳音${typeof d.naYin === 'object' ? JSON.stringify(d.naYin).slice(0,40) : d.naYin}，用于合婚等五行参考`);
+    if (d.tiaohou && d.tiaohou.known) out.why.push(`《穷通宝鉴》调候要用「${(d.tiaohou.yongshen||[]).join('、')}」——${d.tiaohou.note || '按日主生月取调候用神'}`);
     out.how = '命盘给出的是先天气质与五行偏颇的结构，不是固定命运；喜用指出补益方向';
     out.advice = ['取名、择日、选方位时优先往喜用五行方向靠', '把八字当自我认知的参考，重大决定仍看现实条件与努力', '结合大运看阶段重点，顺境布局、逆境蓄力'];
   } else if (module === 'liuren') {
@@ -326,6 +327,7 @@ export function deepReading(module, input) {
     if (c.suan && c.suan.wuYin && c.suan.wuYin.known) out.why.push(`卷六五音：主算得「${c.suan.wuYin.wuyin}」`);
     if (c.suan && c.suan.suoZhu && c.suan.suoZhu.zhuFull && c.suan.suoZhu.keFull) out.why.push('主客算皆十六以上，将吏卒俱备，传统视为诸事吉');
     if (c.geju && c.geju.patterns && c.geju.patterns.length) out.why.push(`盘中见「${c.geju.patterns.map(x=>x.name).join('、')}」格局，是需要留意的信号`);
+    if (c.zhuke && c.zhuke.neiWai && c.zhuke.neiWai.known) out.why.push(`主客相关·内外宫：${c.zhuke.neiWai.note}`);
     out.how = out.verdict === '宜主动进取' ? '主动方（先出手、求变的一方）占优，局势利于推进' : out.verdict === '宜稳守' ? '守方（后发、守成的一方）占优，贸然冒进不利' : '主客力量接近，宜守常规、不偏激';
     out.advice = out.verdict === '宜主动进取' ? ['先手布局、主动沟通、把握时间窗口', '把最有把握的一步放在前面，用势头带动后面的事'] : out.verdict === '宜稳守' ? ['先稳住基本面，等对方或环境先动再应对', '不急于表态或投入，保留余地'] : ['维持现状、按部就班', '把精力放在准备和观察上，不做大的方向切换'];
   } else if (module === 'liuyao') {
@@ -341,6 +343,9 @@ export function deepReading(module, input) {
       const tl = ['start','develop','turn','result'].map(k=>d.timeline[k]).filter(Boolean);
       if (tl.length) out.why.push(`事态起承转合：${tl.join(' → ')}`);
     }
+    if (d.yingqi && d.yingqi.known && d.yingqi.rules && d.yingqi.rules.length) {
+      out.why.push(`《增删卜易》应期：${d.yingqi.rules.map(r=>r.name + '（' + (r.zhi||[]).join('、') + '）').join('、')}——文化层时间参考`);
+    }
     out.how = /吉/.test(d.verdict) ? '用神得力，所问之事民俗口径倾向顺遂' : /凶/.test(d.verdict) ? '用神受制，所问之事民俗口径倾向多阻' : '吉凶不显，事情走向未定';
     out.advice = /吉/.test(d.verdict) ? ['把现在最有把握的一步先落实，别等条件全齐', '顺势推进，同时保留一个备用方案'] : /凶/.test(d.verdict) ? ['先放缓，找出用神受制的具体原因（人、财、时机）再补', '重要投入暂缓，等条件转好再动'] : ['先补充信息、明确诉求，再决定是否推进', '小步试做，看反馈再调整'];
   } else if (module === 'meihua') {
@@ -353,6 +358,9 @@ export function deepReading(module, input) {
     if (t.relation) out.why.push(`体用关系为「${t.relation}」——这是梅花定吉凶的核心依据`);
     if (d.changingYao) out.why.push(`动在第${d.changingYao}爻，吉凶应期据此推移`);
     if (d.yaoCi) out.why.push(`动爻爻辞「${d.yaoCi.yaoName}：${d.yaoCi.yaoText}」——原典据此爻断吉凶`);
+    if (d.qiYingqi && d.qiYingqi.known && d.qiYingqi.items && d.qiYingqi.items.length) {
+      out.why.push(`卦气应期：${d.qiYingqi.items.map(x=>x.layer + '「' + x.gu + '」' + x.relation + '→' + x.speed).join('、')}——生体之卦定迟速`);
+    }
     if (d.yingqi) out.why.push(`应期参考：${d.yingqi}`);
     out.how = /吉/.test(d.verdict) ? '体用配合得宜，事情民俗口径倾向顺' : /凶/.test(d.verdict) ? '体用相悖，事情民俗口径倾向有阻' : '体用平势，顺逆未明';
     out.advice = /吉/.test(d.verdict) ? ['抓住动爻所示的时间窗口推进', '先做自己能掌控的部分，外界配合自然跟上'] : ['先调整自身（体），再看待外界（用）是否转机', '等到应期所示的时间再行动，避免硬冲'];
@@ -418,6 +426,11 @@ export function deepReading(module, input) {
     out.why.push(`命宫在${d.mingGong.name || '—'}，坐${(Array.isArray(d.mingGong.stars) ? d.mingGong.stars : []).map(s=>s.name||s).join('、') || '主星'}，${d.wuxingJu || '五行局'}——格局起点`);
     if (ps.length) out.why.push(`主星格局：${ps.slice(0,3).map(p=>p.name + '（' + (p.verdict||'') + '）').join('、')}——据《斗数骨髓赋》可定者`);
     if (Object.keys(hua).length) out.why.push(`四化：${Object.entries(hua).map(([k,v])=>k + (v && v.star ? v.star : '')).join('、')}——天干带动的变化`);
+    if (d.auxStars && typeof d.auxStars === 'object') {
+      const keys = Object.keys(d.auxStars);
+      const gm = d.auxStars['天马'] && d.auxStars['天马'].zhi;
+      out.why.push(`按《紫微斗数全书》卷二安出${keys.length}颗辅佐煞化星${gm ? '，天马在' + gm + '宫' : ''}——主星之外的细节参照`);
+    }
     if (d.summary) out.why.push(String(d.summary).slice(0,90));
     out.how = /吉|上等/.test(out.verdict) ? '命格民俗口径倾向顺遂' : /凶|下等/.test(out.verdict) ? '命格民俗口径提示有阻' : '格局需合三方四正与运限参看，吉凶不绝对';
     out.advice = ['命宫是格局起点，但需合三方四正与运限同看，不凭一宫下结论', '把命盘当自我认知参考，重大决定仍看现实努力'];

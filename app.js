@@ -11674,17 +11674,20 @@ function runBaziStandalone() {
     const g = chart.ganzhi || {};
     const pillars = [g.year, g.month, g.day, g.hour].filter(Boolean).map(x => x.name).join(' · ');
     const yong = Array.isArray(chart.yongshen) ? chart.yongshen.join('、') : '—';
-    let deep = '';
-    try { const PR = ENGINE.PlainReading; if (PR && typeof PR.deepReading === 'function') deep = deepReadingHtml('bazi', chart); } catch (e) { /* 不影响 */ }
     let tiaohouHtml = '';
     try {
       const TC = ENGINE.TiaohouClassic;
       const dg = String(chart.dayMaster || '')[0], mz = String((g.month && g.month.name) || '')[1];
       if (TC && typeof TC.tiaohouOf === 'function' && dg && mz) {
         const th = TC.tiaohouOf(dg, mz);
-        if (th && th.known) tiaohouHtml = `<div class="sanshi-pan__line"><strong>调候要用</strong>：${esc((th.yongshen || []).join('、'))}（${esc(th.note)}）</div>`;
+        if (th && th.known) {
+          try { chart.tiaohou = th; } catch (e) { /* 只读跳过 */ }
+          tiaohouHtml = `<div class="sanshi-pan__line"><strong>调候要用</strong>：${esc((th.yongshen || []).join('、'))}（${esc(th.note)}）</div>`;
+        }
       }
     } catch (e) { /* 不影响主结果 */ }
+    let deep = '';
+    try { const PR = ENGINE.PlainReading; if (PR && typeof PR.deepReading === 'function') deep = deepReadingHtml('bazi', chart); } catch (e) { /* 不影响 */ }
     box.innerHTML = deep +
       `<div class="sanshi-pan"><div class="sanshi-pan__line"><strong>四柱</strong>：${esc(pillars)}　<strong>日主</strong>：${esc(chart.dayMaster || '—')}</div>` +
       `<div class="sanshi-pan__line"><strong>喜用</strong>：${esc(yong)}　<strong>生肖</strong>：${esc(chart.zodiac || '—')}</div>` +
@@ -12007,21 +12010,23 @@ function renderLiuyaoResult() {
       `<p>${esc(it.text)}</p><ul>${(it.advice || []).map((a) => `<li>${esc(a)}</li>`).join('')}</ul>` +
       `<small class="zw-source">来源：${esc(it.source || '')}</small></div>`;
   }
-  let yingqiHtml = '';
+  // 应期推断先算并挂到 p，供 deepReading 白话层一同解释
   try {
     const LY = ENGINE.LiuyaoYingqi;
     const ys = p.yongShen || {}, yRow = (p.naJia || []).find(x => Number(x.yao) === Number(ys.yao));
     if (LY && typeof LY.yingqiOf === 'function' && yRow && yRow.zhi) {
       const strong = /旺|得力|偏旺/.test(String(ys.verdict || '')) ? '旺' : /衰|弱|休囚/.test(String(ys.verdict || '')) ? '衰' : '平';
       const yq = LY.yingqiOf({ yaoZhi:yRow.zhi, dong:!!yRow.dong, kong:!!yRow.kong, po:!!yRow.po, strong, scope:'近' });
-      if (yq && yq.known && yq.rules && yq.rules.length) {
-        yingqiHtml = `<div class="ly-section"><h4>应期推断 <small>《增删卜易》应期总注章</small></h4>` +
-          `<ul>${yq.rules.map(r=>`<li><b>${esc(r.name)}</b>：${esc(r.note)}（应期地支 ${esc((r.zhi||[]).join('、'))}）</li>`).join('')}</ul>` +
-          (yq.summary ? `<p>${esc(yq.summary)}</p>` : '') +
-          (typeof LY.boundaryNote === 'function' ? `<small class="zw-source">${esc(LY.boundaryNote())}</small>` : '') + `</div>`;
-      }
+      if (yq && yq.known) { try { p.yingqi = yq; } catch (e) { /* 只读跳过 */ } }
     }
   } catch (e) { /* 不影响主结果 */ }
+  const yq = p.yingqi;
+  const yingqiHtml = (yq && yq.known && yq.rules && yq.rules.length)
+    ? `<div class="ly-section"><h4>应期推断 <small>《增删卜易》应期总注章</small></h4>` +
+      `<ul>${yq.rules.map(r=>`<li><b>${esc(r.name)}</b>：${esc(r.note)}（应期地支 ${esc((r.zhi||[]).join('、'))}）</li>`).join('')}</ul>` +
+      (yq.summary ? `<p>${esc(yq.summary)}</p>` : '') +
+      (ENGINE.LiuyaoYingqi && typeof ENGINE.LiuyaoYingqi.boundaryNote === 'function' ? `<small class="zw-source">${esc(ENGINE.LiuyaoYingqi.boundaryNote())}</small>` : '') + `</div>`
+    : '';
   box.innerHTML =
     deepReadingHtml('liuyao', p) +
     `<div class="ly-gu"><h3>${esc(gu.name || '本卦')}</h3>` +
@@ -12476,6 +12481,7 @@ function renderMeihuaResult() {
       const q = MY.qiYingqi(ti.tiElement, {
         yong: ti.yong, hu: r.hu && r.hu.name, bian: r.bian && r.bian.name
       });
+      if (q && q.known) { try { r.qiYingqi = q; } catch (e) { /* 只读跳过 */ } }
       if (q && q.known && q.items && q.items.length) {
         qiYqHtml = `<div class="mh-section"><h4>卦气应期 <small>《梅花易数》生体卦气迟速</small></h4>` +
           `<ul>${q.items.map(x=>`<li><b>${esc(x.layer)}「${esc(x.gu)}」${esc(x.relation)}</b>：${esc(x.speed)}（卦气 ${esc((x.zhi||[]).join('、'))}）</li>`).join('')}</ul>` +
