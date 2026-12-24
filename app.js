@@ -11600,9 +11600,21 @@ function runQimenStandalone() {
   try {
     const pan = X.paiPan({ termName: term, year: d.getFullYear(), month: d.getMonth() + 1, day: d.getDate(), hour });
     state.ui.qimenStandaloneLast = pan;
+    let wubuyuHtml = '';
+    try {
+      const QW = ENGINE.QimenWubuyu;
+      if (pan.wuBuYu || pan.sanQiRuMu) {
+        const w = pan.wuBuYu || {}, s = pan.sanQiRuMu || {};
+        wubuyuHtml = `<details class="card"><summary class="card__title">格局忌讳 <small>五不遇时${w.hit ? '· 命中' : '· 不犯'} / 三奇入墓${s.hit ? '· 命中' : '· 不犯'}</small></summary>` +
+          `<div class="tool-card__body"><ul>` +
+          `<li><b>五不遇时</b>：${esc(w.note || '')}${w.hit ? '（忌举事）' : ''}</li>` +
+          `<li><b>三奇入墓</b>：${esc(s.note || '')}${s.hit ? '（忌谋为）' : ''}</li>` +
+          `</ul>${QW && typeof QW.boundaryNote === 'function' ? `<p class="zw-source">${esc(QW.boundaryNote())}</p>` : ''}</div></details>`;
+      }
+    } catch (e) { /* 不影响主盘 */ }
     let methodsHtml = '';
     try { methodsHtml = qimenMethodsHtml({ year: d.getFullYear(), month: d.getMonth() + 1, day: d.getDate(), hour, termName: term }); } catch (e) { /* 不影响主盘 */ }
-    renderSanshiStandalone(box, 'qimen', pan, methodsHtml);
+    renderSanshiStandalone(box, 'qimen', pan, wubuyuHtml + methodsHtml);
   } catch (e) { box.innerHTML = '<div class="empty-state">起局失败：' + esc(e.message || String(e)) + '</div>'; }
 }
 function runTaiyiStandalone() {
@@ -11627,6 +11639,22 @@ function runTaiyiStandalone() {
           `<div class="tool-card__body"><ul>${rowHtml(yang)}${rowHtml(yin)}</ul>` +
           `<p class="hint">${esc(yang && yang.note || '')}</p>` +
           `<p class="zw-source">${esc(yang && yang.source || '')}｜${esc(C.boundaryNote())}</p></div></details>`;
+        // 太乙典籍细断（阴阳和/主客算/主客相关/四势书/秘书格局，均来自 pan.classic）
+        const cl = pan.classic || {};
+        const su = cl.suan || {}, he = cl.he || {}, zk = cl.zhuke || {}, mj = cl.mishuGeju || {};
+        const suanItems = ['guDan','duoShao','changDuan','sanCai','eHui','neiGong','suoZhu','wuYin']
+          .filter(k => su[k] && su[k].note).map(k => `<li><b>${esc(k)}</b>：${esc(su[k].note)}${su[k].win ? '（' + esc(su[k].win) + '）' : ''}</li>`).join('');
+        const detailBits = [
+          he.known ? `<li><b>阴阳和</b>：${esc(he.verdict || he.relation || '')} ${esc(he.note || '')}</li>` : '',
+          zk && zk.neiWai && zk.neiWai.known ? `<li><b>主客相关·内外宫</b>：${esc(zk.neiWai.note)}</li>` : '',
+          mj.patterns && mj.patterns.length ? `<li><b>《太乙秘书》格局</b>：${esc(mj.patterns.map(p=>p.name).join('、'))}——${esc(mj.note || '')}</li>` : '',
+          cl.geju && cl.geju.known ? `<li><b>四势书格局</b>：${esc(cl.geju.note || cl.geju.name || '')}</li>` : ''
+        ].filter(Boolean).join('');
+        if (suanItems || detailBits) {
+          classicHtml += `<details class="card"><summary class="card__title">太乙典籍细断 <small>阴阳和 / 主客算 / 主客相关 / 秘书格局</small></summary>` +
+            `<div class="tool-card__body"><ul>${detailBits}${suanItems}</ul>` +
+            `<p class="zw-source">${esc(cl.boundary || '')}</p></div></details>`;
+        }
       }
     } catch (e) { /* 不影响简化排盘 */ }
     renderSanshiStandalone(box, 'taiyi', pan, classicHtml + (res ? `<p class="sanshi-eval__summary">${esc(res.verdict || '')} ${res.score != null ? esc(res.score) + '分' : ''}</p>` : ''));
@@ -12440,6 +12468,22 @@ function renderMeihuaResult() {
         ).join('')}</div><small class="mh-yao__note">原文仅否卦逐爻示例，余卦按体用生克通例仿此；各派取象有异，只作取象参考、不替完整断卦。</small></div>` : '';
     } catch (e) { /* 逐爻取象失败不影响主结果 */ }
   }
+  let qiYqHtml = '';
+  try {
+    const MY = ENGINE.MeihuaYingqi;
+    const ti = r.tiYong || {};
+    if (MY && typeof MY.qiYingqi === 'function' && ti.tiElement) {
+      const q = MY.qiYingqi(ti.tiElement, {
+        yong: ti.yong, hu: r.hu && r.hu.name, bian: r.bian && r.bian.name
+      });
+      if (q && q.known && q.items && q.items.length) {
+        qiYqHtml = `<div class="mh-section"><h4>卦气应期 <small>《梅花易数》生体卦气迟速</small></h4>` +
+          `<ul>${q.items.map(x=>`<li><b>${esc(x.layer)}「${esc(x.gu)}」${esc(x.relation)}</b>：${esc(x.speed)}（卦气 ${esc((x.zhi||[]).join('、'))}）</li>`).join('')}</ul>` +
+          (q.summary ? `<p>${esc(q.summary)}</p>` : '') +
+          (typeof MY.boundaryNote === 'function' ? `<small class="zw-source">${esc(MY.boundaryNote())}</small>` : '') + `</div>`;
+      }
+    }
+  } catch (e) { /* 不影响主结果 */ }
   let yaoCiHtml = '';
   try {
     const Z = ENGINE.ZhouyiYaoci;
@@ -12460,6 +12504,7 @@ function renderMeihuaResult() {
     `<div class="mh-gu">${cells}</div>` +
     yaoHtml +
     yaoCiHtml +
+    qiYqHtml +
     `<div class="mh-section"><h4>白话解读</h4><p>${esc(r.text || '')}</p></div>` +
     (timeline ? `<div class="mh-section"><h4>起承转合</h4><ol class="mh-timeline">${timeline}</ol></div>` : '') +
     (r.note ? `<div class="mh-section"><h4>口径说明</h4><p>${esc(r.note)}</p></div>` : '') +

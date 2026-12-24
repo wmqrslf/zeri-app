@@ -13,7 +13,7 @@ test('独立页复用三法对照',()=>{
   assert.ok(app.includes('function qimenMethodsHtml'));
   assert.ok(app.includes('renderQimenMethods(ctx)'));
   assert.ok(app.includes('methodsHtml = qimenMethodsHtml('));
-  assert.ok(app.includes("renderSanshiStandalone(box, 'qimen', pan, methodsHtml)"));
+  assert.ok(app.includes("renderSanshiStandalone(box, 'qimen', pan, wubuyuHtml + methodsHtml)"));
 });
 
 console.log(`\n结果：${pass} 通过 / ${fail} 失败\n`);
