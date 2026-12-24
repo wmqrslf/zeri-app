@@ -4,7 +4,7 @@
  * 引擎全部 src 模块与数据文件逐个 add，失败也不阻塞安装。
  * ========================================================================== */
 
-const CACHE = 'zerri-v6';
+const CACHE = 'zerri-v7';
 
 const CORE = [
   './',
@@ -38,6 +38,13 @@ const OPTIONAL = [
   './data/kangxi-strokes.json', './data/liuyao-tables.json',
   './data/ziwei-tables.json', './data/taiyi-tables.json',
   './data/qimen-tables.json', './data/naming-tables.json',
+  // 2026-12 深化批次：金口诀、毕法赋、十干克应、方位研判、周易爻辞、凶神方位等
+  './src/jinkoujue.js', './src/bifa-match.js', './src/qimen-shigan.js',
+  './src/qimen-direction.js', './src/zhouyi-yaoci.js', './src/shensha-xiong.js',
+  './src/qimen-wubuyu.js', './src/liuyao-jin-tui.js',
+  './src/liuyao-yongshen-relations.js', './src/meihua-yingqi.js',
+  './src/bulong-sanhe.js',
+  './data/qimen-shigan.json', './data/zhouyi-yaoci.json', './data/bifa-100.json',
 ];
 
 self.addEventListener('install', (event) => {
