@@ -11764,6 +11764,7 @@ function runOverview() {
   try {
     const r = PR.overview(inputs);
     if (!r.known) { box.innerHTML = '<div class="empty-state">还没有起出任何盘。先到各测算模块起盘，再回来生成总览。</div>'; return; }
+    state.ui.overviewLast = r;
     const html = `<div class="verdict-line__word">已汇总 ${r.readings.length} 个测算模块</div>` +
       r.readings.map(rd =>
         `<details class="card" open><summary class="card__title">${esc(rd.name)} <span class="nm-tag">断：${esc(rd.verdict)}</span></summary>` +
@@ -11772,6 +11773,58 @@ function runOverview() {
         `<div class="deep-reading__block"><h5>建议</h5><ul>${rd.advice.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div></details>`).join('');
     box.innerHTML = html;
   } catch (e) { box.innerHTML = '<div class="empty-state">总览生成失败：' + esc(e.message || String(e)) + '</div>'; }
+}
+
+/** 总览导出为纯文本（四段式全量） */
+function overviewText() {
+  const r = state.ui && state.ui.overviewLast;
+  if (!r || !r.known) return '';
+  const lines = [`择日APP · 测算总览（${fmtDate(new Date())}）`, `已汇总 ${r.readings.length} 个模块`, ''];
+  for (const rd of r.readings) {
+    lines.push(`【${rd.name}】断：${rd.verdict}`);
+    lines.push('为什么：');
+    for (const w of (rd.why || [])) lines.push('  · ' + w);
+    lines.push('意味着：' + (rd.how || '—'));
+    lines.push('建议：');
+    for (const a of (rd.advice || [])) lines.push('  · ' + a);
+    lines.push('');
+  }
+  lines.push('以上为术数文化层参考，不构成现实决策依据。');
+  return lines.join('\n');
+}
+function exportOverview() {
+  const t = overviewText();
+  if (!t) { toast('请先生成总览'); return; }
+  downloadTextFile(t, `测算总览_${fmtDate(new Date())}.txt`, 'text/plain;charset=utf-8');
+  toast('总览已导出为 .txt');
+}
+function printOverview() {
+  const r = state.ui && state.ui.overviewLast;
+  if (!r || !r.known) { toast('请先生成总览'); return; }
+  const t = overviewText();
+  const html = '<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><title>测算总览</title>' +
+    '<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:24px auto;line-height:1.8;color:#222}' +
+    'h1{font-size:20px}h2{font-size:16px;border-bottom:1px solid #ddd;padding-bottom:4px;margin-top:20px}' +
+    'ul{margin:6px 0;padding-left:20px}li{margin:3px 0}.note{color:#666;font-size:12px;margin-top:24px}</style></head><body>' +
+    '<h1>择日APP · 测算总览</h1>' +
+    r.readings.map(rd =>
+      `<h2>【${esc(rd.name)}】断：${esc(rd.verdict)}</h2>` +
+      `<p><b>为什么</b></p><ul>${(rd.why||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>` +
+      `<p><b>意味着</b>：${esc(rd.how)}</p>` +
+      `<p><b>建议</b></p><ul>${(rd.advice||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`
+    ).join('') +
+    '<p class="note">以上为术数文化层参考，不构成现实决策依据。</p></body></html>';
+  const url = URL.createObjectURL(new Blob([html], { type: 'text/html;charset=utf-8' }));
+  const iframe = document.createElement('iframe');
+  iframe.setAttribute('aria-hidden', 'true');
+  iframe.style.cssText = 'position:fixed;left:-99999px;top:0;width:1px;height:1px;border:0;';
+  iframe.onload = () => {
+    try { iframe.contentWindow.focus(); iframe.contentWindow.print(); }
+    catch (e) { console.warn('总览打印失败，回退主窗口', e); window.print(); }
+    setTimeout(() => { iframe.remove(); try { URL.revokeObjectURL(url); } catch (_) {} }, 60000);
+  };
+  iframe.src = url;
+  if (document.body) document.body.appendChild(iframe);
 }
 
 /* ==========================================================================
@@ -13328,6 +13381,8 @@ function bindEvents() {
   bind('#runBaziStandalone', runBaziStandalone);
   bind('#runJkjStandalone', runJkjStandalone);
   bind('#runOverview', runOverview);
+  bind('#exportOverview', exportOverview);
+  bind('#printOverview', printOverview);
   const xlrsCard = $('#xlrsCard');
   if (xlrsCard) xlrsCard.addEventListener('toggle', () => {
     if (xlrsCard.open && state.ui.xlrsLast) {
