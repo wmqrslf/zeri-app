@@ -11648,11 +11648,21 @@ function runBaziStandalone() {
     const yong = Array.isArray(chart.yongshen) ? chart.yongshen.join('、') : '—';
     let deep = '';
     try { const PR = ENGINE.PlainReading; if (PR && typeof PR.deepReading === 'function') deep = deepReadingHtml('bazi', chart); } catch (e) { /* 不影响 */ }
+    let tiaohouHtml = '';
+    try {
+      const TC = ENGINE.TiaohouClassic;
+      const dg = String(chart.dayMaster || '')[0], mz = String((g.month && g.month.name) || '')[1];
+      if (TC && typeof TC.tiaohouOf === 'function' && dg && mz) {
+        const th = TC.tiaohouOf(dg, mz);
+        if (th && th.known) tiaohouHtml = `<div class="sanshi-pan__line"><strong>调候要用</strong>：${esc((th.yongshen || []).join('、'))}（${esc(th.note)}）</div>`;
+      }
+    } catch (e) { /* 不影响主结果 */ }
     box.innerHTML = deep +
       `<div class="sanshi-pan"><div class="sanshi-pan__line"><strong>四柱</strong>：${esc(pillars)}　<strong>日主</strong>：${esc(chart.dayMaster || '—')}</div>` +
       `<div class="sanshi-pan__line"><strong>喜用</strong>：${esc(yong)}　<strong>生肖</strong>：${esc(chart.zodiac || '—')}</div>` +
       `<div class="sanshi-pan__line"><strong>十神</strong>：${esc(JSON.stringify(chart.tenGods || {}).slice(0,120))}</div>` +
-      `<div class="sanshi-pan__line"><strong>大运</strong>：${esc(Array.isArray(chart.daYun) ? chart.daYun.length + ' 步' : '—')}</div></div>` +
+      `<div class="sanshi-pan__line"><strong>大运</strong>：${esc(Array.isArray(chart.daYun) ? chart.daYun.length + ' 步' : '—')}</div>` +
+      tiaohouHtml + `</div>` +
       (chart.boundary ? `<p class="zw-source">${esc(chart.boundary)}</p>` : '');
   } catch (e) { box.innerHTML = '<div class="empty-state">排盘失败：' + esc(e.message || String(e)) + '</div>'; }
 }
@@ -11849,11 +11859,20 @@ function renderZiweiResult() {
       }
     } catch (e) { /* 格局判定失败不影响排盘展示 */ }
   }
+  let auxHtml = '';
+  if (pan.auxStars && typeof pan.auxStars === 'object' && Object.keys(pan.auxStars).length) {
+    const items = Object.entries(pan.auxStars).map(([k, v]) =>
+      `<li><b>${esc(v.name || k)}</b>：${esc((v.zhi || '—') + '宫')}${v.basis ? ' <small>（' + esc(v.basis) + '）</small>' : ''}</li>`).join('');
+    auxHtml = `<details class="card"><summary class="card__title">辅佐煞化星 <small>《紫微斗数全书》卷二安星诀 · ${Object.keys(pan.auxStars).length} 颗</small></summary>` +
+      `<div class="tool-card__body"><ul>${items}</ul>` +
+      (pan.astrologySource || pan.note ? `<p class="zw-source">${esc(pan.astrologySource || pan.note)}</p>` : '') +
+      `</div></details>`;
+  }
   box.innerHTML =
     deepReadingHtml('ziwei', pan) +
     `<div class="zw-meta">${meta}</div>` +
     (pan.summary ? `<p class="zw-summary">${esc(pan.summary)}</p>` : '') +
-    patternHtml +
+    auxHtml + patternHtml +
     `<div class="zw-grid">${grid}</div>` +
     readingHtml +
     (pan.source ? `<p class="zw-source">来源：${esc(pan.source)}</p>` : '');
@@ -11960,6 +11979,21 @@ function renderLiuyaoResult() {
       `<p>${esc(it.text)}</p><ul>${(it.advice || []).map((a) => `<li>${esc(a)}</li>`).join('')}</ul>` +
       `<small class="zw-source">来源：${esc(it.source || '')}</small></div>`;
   }
+  let yingqiHtml = '';
+  try {
+    const LY = ENGINE.LiuyaoYingqi;
+    const ys = p.yongShen || {}, yRow = (p.naJia || []).find(x => Number(x.yao) === Number(ys.yao));
+    if (LY && typeof LY.yingqiOf === 'function' && yRow && yRow.zhi) {
+      const strong = /旺|得力|偏旺/.test(String(ys.verdict || '')) ? '旺' : /衰|弱|休囚/.test(String(ys.verdict || '')) ? '衰' : '平';
+      const yq = LY.yingqiOf({ yaoZhi:yRow.zhi, dong:!!yRow.dong, kong:!!yRow.kong, po:!!yRow.po, strong, scope:'近' });
+      if (yq && yq.known && yq.rules && yq.rules.length) {
+        yingqiHtml = `<div class="ly-section"><h4>应期推断 <small>《增删卜易》应期总注章</small></h4>` +
+          `<ul>${yq.rules.map(r=>`<li><b>${esc(r.name)}</b>：${esc(r.note)}（应期地支 ${esc((r.zhi||[]).join('、'))}）</li>`).join('')}</ul>` +
+          (yq.summary ? `<p>${esc(yq.summary)}</p>` : '') +
+          (typeof LY.boundaryNote === 'function' ? `<small class="zw-source">${esc(LY.boundaryNote())}</small>` : '') + `</div>`;
+      }
+    }
+  } catch (e) { /* 不影响主结果 */ }
   box.innerHTML =
     deepReadingHtml('liuyao', p) +
     `<div class="ly-gu"><h3>${esc(gu.name || '本卦')}</h3>` +
@@ -11972,6 +12006,7 @@ function renderLiuyaoResult() {
     (p.detail && p.detail.text ? `<div class="ly-section"><h4>排盘详解</h4><p>${esc(p.detail.text)}</p></div>` : '') +
     (reason.length ? `<div class="ly-section"><h4>判断依据</h4><ul>${reason.map((r) => `<li>${esc(r)}</li>`).join('')}</ul></div>` : '') +
     (tl ? `<div class="ly-section"><h4>事态时间线</h4><ol>${tl}</ol></div>` : '') +
+    yingqiHtml +
     interpretHtml +
     (p.note ? `<p class="hint">${esc(p.note)}</p>` : '') +
     (p.source ? `<p class="zw-source">来源：${esc(p.source)}</p>` : '') +
