@@ -6659,24 +6659,20 @@ function showQimenPan() {
  * 由 showQimenPan 在起局后调用，结果渲染到独立区块 #qimenMethodsResult。
  * 展示各法 method/dun/ju/yuan 与 agreements（局数/阴阳遁是否一致），并附 boundaryNote。
  */
-function renderQimenMethods(ctx) {
-  const box = $('#qimenMethodsResult');
-  if (!box) return;
+function qimenMethodsHtml(ctx) {
   const QM = ENGINE.QimenMethods;
   if (!QM || typeof QM.compareMethods !== 'function' || !DATA.qimenTables) {
-    box.innerHTML = '<div class="empty-state">三法起局引擎或奇门数据表未加载，对照暂不可用。</div>';
-    return;
+    return '<div class="empty-state">三法起局引擎或奇门数据表未加载，对照暂不可用。</div>';
   }
   let r;
   try {
     r = QM.compareMethods(ctx, DATA.qimenTables);
   } catch (e) {
     console.warn('三法起局对照失败（已跳过）', e);
-    box.innerHTML = '<div class="empty-state">三法起局对照失败：' + esc(e.message || String(e)) + '</div>';
-    return;
+    return '<div class="empty-state">三法起局对照失败：' + esc(e.message || String(e)) + '</div>';
   }
   const methods = Array.isArray(r && r.methods) ? r.methods : [];
-  if (!methods.length) { box.innerHTML = '<div class="empty-state">引擎未返回三法起局结果。</div>'; return; }
+  if (!methods.length) return '<div class="empty-state">引擎未返回三法起局结果。</div>';
   const ag = r.agreements || {};
   const rows = methods.map((m) =>
     `<div class="qm-method">` +
@@ -6692,8 +6688,7 @@ function renderQimenMethods(ctx) {
       `</details>` +
     `</div>`).join('');
 
-  box.innerHTML =
-    `<div class="qm-block">` +
+  return `<div class="qm-block">` +
       `<h3 class="qm-title">三法起局对照 <small>拆补法 / 置闰法 / 茅山法 · 置闰/茅山据天文精确节气与典籍规则</small></h3>` +
       `<div class="qm-agreements">` +
         `<span class="tag ${ag.sameJu ? 'tag--good' : ''}">局数${ag.sameJu ? '一致' : '不一致'}</span>` +
@@ -6703,6 +6698,10 @@ function renderQimenMethods(ctx) {
       `<p class="qm-note">${esc(r.note || '')}</p>` +
       (typeof QM.boundaryNote === 'function' ? `<div class="qm-boundary">${esc(QM.boundaryNote())}</div>` : '') +
     `</div>`;
+}
+function renderQimenMethods(ctx) {
+  const box = $('#qimenMethodsResult');
+  if (box) box.innerHTML = qimenMethodsHtml(ctx);
 }
 
 /** 排玄空盘，展示旺山旺向（文化层） */
@@ -11601,7 +11600,9 @@ function runQimenStandalone() {
   try {
     const pan = X.paiPan({ termName: term, year: d.getFullYear(), month: d.getMonth() + 1, day: d.getDate(), hour });
     state.ui.qimenStandaloneLast = pan;
-    renderSanshiStandalone(box, 'qimen', pan);
+    let methodsHtml = '';
+    try { methodsHtml = qimenMethodsHtml({ year: d.getFullYear(), month: d.getMonth() + 1, day: d.getDate(), hour, termName: term }); } catch (e) { /* 不影响主盘 */ }
+    renderSanshiStandalone(box, 'qimen', pan, methodsHtml);
   } catch (e) { box.innerHTML = '<div class="empty-state">起局失败：' + esc(e.message || String(e)) + '</div>'; }
 }
 function runTaiyiStandalone() {
