@@ -4184,7 +4184,7 @@ function runWizard() {
   if (!ENGINE.ready) {
     toast('引擎尚未就绪，暂无法推算候选吉日');
     $('#wizardResults').hidden = false;
-    $('#resultsNote').textContent = '历法引擎加载中或缺失。请稍后点「引擎缺失」横幅上的重试，或由维护者提供 src/index.js。';
+    const rn = $('#resultsNote'); if (rn) rn.textContent = '历法引擎加载中或缺失。请稍后点「引擎缺失」横幅上的重试，或由维护者提供 src/index.js。';
     $('#resultList').innerHTML = '<div class="empty-state">引擎缺失，候选结果不可用。</div>';
     return;
   }
@@ -4260,7 +4260,8 @@ function runWizard() {
   persist();
 
   $('#wizardResults').hidden = false;
-  $('#resultsNote').textContent = `在 ${span} 天中筛出 ${results.length} 个候选（至少一个流派判宜/吉）。结论为规则推演，请结合实际情况判断。`;
+  const resultsNote = $('#resultsNote');
+  if (resultsNote) resultsNote.textContent = `在 ${span} 天中筛出 ${results.length} 个候选（至少一个流派判宜/吉）。结论为规则推演，请结合实际情况判断。`;
   renderResults();
   $('#wizardResults').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
