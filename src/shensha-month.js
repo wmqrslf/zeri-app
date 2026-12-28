@@ -13,8 +13,13 @@ const gi = g => GAN.indexOf(String(g || ''));
 const zi = z => ZHI.indexOf(String(z || ''));
 const gAt = i => GAN[((i % 10) + 10) % 10];
 
-/** 判断某日干支是否命中下列神煞；day = {gan, zhi} 或 '甲子' */
-export function monthShenshaOf(day, monthZhi) {
+/**
+ * 判断某日干支是否命中下列神煞。
+ * @param day {string|object} '甲子' 或 {gan,zhi}
+ * @param monthZhi 月支（寅=正月）
+ * @param opts 可选：{yearGan 年干（上朔用）, monthShuo 月朔地支, dayOfMonth 农历日（反支用）}
+ */
+export function monthShenshaOf(day, monthZhi, opts = {}) {
   const s = typeof day === 'string' ? day : ((day && day.gan || '') + (day && day.zhi || ''));
   const g = s[0], z = s[1];
   const gi_ = gi(g), zi_ = zi(z), mz = String(monthZhi || '');
@@ -122,6 +127,31 @@ export function monthShenshaOf(day, monthZhi) {
   add('往亡', '凶', wwIdx >= 0 && ww.zhi[wwIdx] === z,
     '《协纪辨方书》卷六·义例四·往亡「寅午戌火月顺行寅卯辰、卯未亥木月顺行巳午未、辰申子水月顺行申酉戌、巳酉丑金月顺行亥子丑」',
     '往而不反之意，忌远行、出师、移徙');
+  // 阳德：正月起戌顺行六阳辰（索引+2循环）
+  add('阳德', '吉', cycle('戌', 2, mOrd) === z,
+    '《协纪辨方书》卷六·义例四·阳德引《历例》「正月起戌顺行六阳辰」', '宜交易、开市、结亲姻');
+  // 阴德：正月起酉逆行六阴辰（索引-2循环）
+  add('阴德', '吉', cycle('酉', -2, mOrd) === z,
+    '《协纪辨方书》卷六·义例四·阴德引《历例》「正月起酉逆行六阴辰」', '宜施阴骘、行惠爱、雪冤枉、举正直');
+  // 上朔：阳年年干加寅顺数至亥（干+9临亥），阴年年干加丑顺数至巳（干+4临巳）
+  const yg = String(opts.yearGan || '');
+  const ygi = gi(yg);
+  if (ygi >= 0) {
+    const isYangGan = ['甲','丙','戊','庚','壬'].includes(yg);
+    const shangshuo = isYangGan ? gAt(ygi + 9) + '亥' : gAt(ygi + 4) + '巳';
+    add('上朔', '凶', shangshuo === s,
+      '《协纪辨方书》卷六·义例四·上朔引《历例》「阳年以年干加寅顺数至亥，阴年以年干加丑顺数至巳」',
+      '阴阳与德俱尽，忌宴会、嫁娶、远行、上官');
+  }
+  // 反支：月朔支定反支日序（戌亥朔一日、申酉朔二日…子丑朔六日）
+  const sz = zi(opts.monthShuo), dom = Number(opts.dayOfMonth);
+  if (sz >= 0 && Number.isInteger(dom) && dom >= 1 && dom <= 30) {
+    const fanZhiN = (sz >= 10 || sz <= 1) ? (sz >= 10 ? 1 : 6)
+      : sz >= 8 ? 2 : sz >= 6 ? 3 : sz >= 4 ? 4 : 5;
+    add('反支', '凶', dom === fanZhiN,
+      '《协纪辨方书》卷六·义例四·反支「戌亥朔一日反支、申酉朔二日反支、午未朔三日、辰巳朔四日、寅卯朔五日、子丑朔六日」',
+      '忌上表章、结婚姻、纳财');
+  }
 
   return { known:true, day:s, monthZhi:mz, season, hits:out,
     verdict: out.some(x=>x.auspicious==='凶') ? '凶' : out.length ? '吉' : '平',

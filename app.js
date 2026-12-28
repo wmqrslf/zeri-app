@@ -5768,7 +5768,13 @@ function renderDay() {
     const SM = ENGINE.ShenshaMonth;
     if (SM && typeof SM.monthShenshaOf === 'function' && info.ganzhi && info.ganzhi.day && info.ganzhi.month) {
       const mz = String(info.ganzhi.month.name || '')[1] || '';
-      const mr = SM.monthShenshaOf(info.ganzhi.day.name, mz);
+      const zhiArr = '子丑寅卯辰巳午未申酉戌亥';
+      const dayZ = String(info.ganzhi.day.name || '')[1] || '';
+      const ld = Number(info.lunar && info.lunar.day) || 0;
+      const shuo = (dayZ && ld > 0) ? zhiArr[((zhiArr.indexOf(dayZ) - (ld - 1)) % 12 + 12) % 12] : '';
+      const mr = SM.monthShenshaOf(info.ganzhi.day.name, mz, {
+        yearGan: String(info.ganzhi.year.name || '')[0] || '', monthShuo:shuo, dayOfMonth:ld
+      });
       if (mr.known) for (const h of mr.hits) {
         ss.push({ name:h.name, auspicious:h.auspicious, category:'协纪月神日神', gloss:h.note, source:h.source });
       }

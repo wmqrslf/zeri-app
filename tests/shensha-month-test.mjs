@@ -44,6 +44,19 @@ test('往亡按年支三合局',()=>{
   const c=[['乙寅','寅'],['乙卯','午'],['乙辰','戌'],['乙巳','卯'],['乙申','辰'],['乙亥','巳'],['乙丑','丑']];
   for(const [d,m] of c) assert.ok(M.monthShenshaOf(d,m).hits.some(x=>x.name==='往亡'),d+m);
 });
+test('阳德/阴德顺逆六阳六阴辰',()=>{
+  assert.ok(M.monthShenshaOf('乙戌','寅').hits.some(x=>x.name==='阳德'));
+  assert.ok(M.monthShenshaOf('乙酉','寅').hits.some(x=>x.name==='阴德'));
+  assert.ok(M.monthShenshaOf('乙子','卯').hits.some(x=>x.name==='阳德'));
+});
+test('上朔（阳年癸亥/阴年己巳）',()=>{
+  assert.ok(M.monthShenshaOf('癸亥','寅',{yearGan:'甲'}).hits.some(x=>x.name==='上朔'));
+  assert.ok(M.monthShenshaOf('己巳','寅',{yearGan:'乙'}).hits.some(x=>x.name==='上朔'));
+});
+test('反支（月朔支定日序）',()=>{
+  assert.ok(M.monthShenshaOf('甲子','寅',{monthShuo:'戌',dayOfMonth:1}).hits.some(x=>x.name==='反支'));
+  assert.ok(M.monthShenshaOf('甲子','寅',{monthShuo:'申',dayOfMonth:2}).hits.some(x=>x.name==='反支'));
+});
 test('前端已接入日详情',()=>{
   const app=fs.readFileSync('app.js','utf8');
   assert.ok(app.includes('ShenshaMonth')&&app.includes('协纪月神日神'));
