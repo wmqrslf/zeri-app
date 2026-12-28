@@ -5762,7 +5762,18 @@ function renderDay() {
       ].map(([k, v]) => `<div class="kv"><div class="kv__k">${k}</div><div class="kv__v">${esc(v)}</div></div>`).join('') +
     `</div>`;
 
-  const ss = getShensha(info);
+  const ss = (getShensha(info) || []).slice();
+  // 协纪义例三/四月神日神（天恩/天愿/母仓/四相/四废/四忌/四穷/归忌）并入日神煞列表
+  try {
+    const SM = ENGINE.ShenshaMonth;
+    if (SM && typeof SM.monthShenshaOf === 'function' && info.ganzhi && info.ganzhi.day && info.ganzhi.month) {
+      const mz = String(info.ganzhi.month.name || '')[1] || '';
+      const mr = SM.monthShenshaOf(info.ganzhi.day.name, mz);
+      if (mr.known) for (const h of mr.hits) {
+        ss.push({ name:h.name, auspicious:h.auspicious, category:'协纪月神日神', gloss:h.note, source:h.source });
+      }
+    }
+  } catch (e) { /* 不影响主神煞列表 */ }
   const category = currentAffairCategory();
   // 典籍立场（协纪辨方书校订）：用 Canonical.annotate 给每条神煞附注立场，引擎/数据缺失时维持原样
   const canonOn = Boolean(getCanonical() && typeof ENGINE.Canonical.annotate === 'function');

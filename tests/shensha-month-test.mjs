@@ -1,0 +1,36 @@
+/** 协纪月神日神8组起例 */
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { ShenshaMonth as M } from '../src/index.js';
+let pass=0,fail=0;
+const test=(n,f)=>{try{f();console.log('  ✓ '+n);pass++;}catch(e){console.log('  ✗ '+n+' → '+e.message);fail++;}};
+
+test('天恩15日（甲子戊辰/己卯癸未/己酉癸丑）',()=>{
+  for(const d of ['甲子','戊辰','己卯','癸未','己酉','癸丑']) assert.ok(M.monthShenshaOf(d,'寅').hits.some(x=>x.name==='天恩'),d);
+  assert.ok(!M.monthShenshaOf('己巳','寅').hits.some(x=>x.name==='天恩'));
+});
+test('天愿逐月表',()=>{
+  const tbl={寅:'甲午',卯:'甲戌',辰:'乙酉',巳:'丙子',午:'丁丑',未:'戊午',申:'甲寅',酉:'丙辰',戌:'辛卯',亥:'戊辰',子:'甲子',丑:'癸未'};
+  for(const [m,d] of Object.entries(tbl)) assert.ok(M.monthShenshaOf(d,m).hits.some(x=>x.name==='天愿'),m+d);
+});
+test('母仓/四相按季',()=>{
+  assert.ok(M.monthShenshaOf('乙亥','寅').hits.some(x=>x.name==='母仓'));
+  assert.ok(M.monthShenshaOf('丙子','寅').hits.some(x=>x.name==='四相'));
+});
+test('四废/四忌/四穷',()=>{
+  assert.ok(M.monthShenshaOf('庚申','寅').hits.some(x=>x.name==='四废'));
+  assert.ok(M.monthShenshaOf('甲子','寅').hits.some(x=>x.name==='四忌'));
+  assert.ok(M.monthShenshaOf('乙亥','寅').hits.some(x=>x.name==='四穷'));
+});
+test('归忌孟丑仲寅季子',()=>{
+  assert.ok(M.monthShenshaOf('乙丑','寅').hits.some(x=>x.name==='归忌'));
+  assert.ok(M.monthShenshaOf('甲寅','卯').hits.some(x=>x.name==='归忌'));
+  assert.ok(M.monthShenshaOf('甲子','辰').hits.some(x=>x.name==='归忌'));
+});
+test('前端已接入日详情',()=>{
+  const app=fs.readFileSync('app.js','utf8');
+  assert.ok(app.includes('ShenshaMonth')&&app.includes('协纪月神日神'));
+});
+
+console.log(`\n结果：${pass} 通过 / ${fail} 失败\n`);
+process.exit(fail?1:0);
