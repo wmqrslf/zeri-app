@@ -449,6 +449,7 @@ button { cursor: pointer; }
 .result-card__date { font-size: 18px; font-weight: 650; }
 .result-card__sub { font-size: 12px; color: var(--ink-2); }
 .result-card__plain { font-size: 13px; color: var(--accent); font-weight: 600; line-height: 1.6; margin: 6px 0; }
+.overview-brief { font-size: 12px; color: var(--ink-2); background: var(--card-2); border-left: 3px solid var(--accent); padding: 5px 9px; margin-bottom: 10px; }
 .result-card__monthsha { font-size: 12px; color: var(--ink-2); margin-top: 4px; }
 .fs-classics { margin-bottom: 12px; }
 .fs-classics .tool-card__body p { font-size: 13px; line-height: 1.8; color: var(--ink-2); margin: 6px 0; }

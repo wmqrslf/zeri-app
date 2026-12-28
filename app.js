@@ -11805,6 +11805,34 @@ function runJkjStandalone() {
   } catch (e) { box.innerHTML = '<div class="empty-state">起式失败：' + esc(e.message || String(e)) + '</div>'; }
 }
 
+/** 总览模块显示名 → inputs 键名 */
+function briefKeyOf(name) {
+  return ({ '奇门':'qimen','大六壬':'liuren','太乙':'taiyi','六爻':'liuyao','梅花':'meihua',
+    '八字命盘':'bazi','起名':'naming','合婚':'hunyin','小六壬':'xiaoliuren','金口诀':'jinkoujue',
+    '紫微':'ziwei','梦境':'dream' })[name] || '';
+}
+/** 为总览每个模块提取一行关键盘面数据（纯展示，不参与任何计算） */
+function overviewBrief(name, d) {
+  if (!d) return '';
+  try {
+    switch (name) {
+      case '奇门': return [d.dun, d.ju != null ? d.ju + '局' : '', d.termName || ''].filter(Boolean).join(' · ');
+      case '大六壬': return [d.keShi && d.keShi.name, d.sanChuan && `三传 ${d.sanChuan['初']||'—'}/${d.sanChuan['中']||'—'}/${d.sanChuan['末']||'—'}`].filter(Boolean).join(' · ');
+      case '太乙': return d.classic && d.classic.row ? `积${d.classic.jinian}筭 · 第${d.classic.ju}局 · 太乙${d.classic.row.taibiGong}宫` : '';
+      case '六爻': return [d.gu && d.gu.name, d.bianGua && d.bianGua.name ? '变 ' + d.bianGua.name : '', d.yongShen && '用神 ' + d.yongShen.name].filter(Boolean).join(' · ');
+      case '梅花': return [d.tiYong && `体${d.tiYong.ti}/用${d.tiYong.yong}`, d.changingYao ? '动第' + d.changingYao + '爻' : ''].filter(Boolean).join(' · ');
+      case '八字命盘': return d.ganzhi ? [d.dayMaster && '日主 ' + d.dayMaster, [d.ganzhi.year,d.ganzhi.month,d.ganzhi.day,d.ganzhi.hour].filter(Boolean).map(x=>x.name).join(' ')].filter(Boolean).join(' · ') : '';
+      case '起名': return d.name ? `${d.name} · 综合${d.scores && d.scores.total != null ? d.scores.total + '分' : '—'}` : '';
+      case '合婚': return d.totalScore != null ? `综合 ${d.totalScore} 分 · ${d.grade || ''}` : '';
+      case '小六壬': return Array.isArray(d.chain) ? '三宫 ' + d.chain.join('→') : '';
+      case '金口诀': return Array.isArray(d.four) ? '四位 ' + d.four.map(x=>x.value).join('·') + (d.yongYao ? ' · 用 ' + d.yongYao.value : '') : '';
+      case '紫微': return d.mingGong ? `命宫${d.mingGong.zhi || ''} · ${(d.mingGong.stars||[]).map(s=>s.name||s).join('、') || '—'}` : '';
+      case '梦境': return Array.isArray(d.symbols) ? '意象 ' + d.symbols.map(s=>s.image).join('、') : '';
+      default: return '';
+    }
+  } catch (e) { return ''; }
+}
+
 function runOverview() {
   const box = $('#overviewResult'); if (!box) return;
   const PR = ENGINE.PlainReading;
@@ -11827,10 +11855,13 @@ function runOverview() {
     const r = PR.overview(inputs);
     if (!r.known) { box.innerHTML = '<div class="empty-state">还没有起出任何盘。先到各测算模块起盘，再回来生成总览。</div>'; return; }
     state.ui.overviewLast = r;
+    state.ui.overviewBriefs = Object.fromEntries(r.readings.map(rd=>[rd.name, overviewBrief(rd.name, inputs[briefKeyOf(rd.name)])]));
     const html = `<div class="verdict-line__word">已汇总 ${r.readings.length} 个测算模块</div>` +
       r.readings.map(rd =>
         `<details class="card" open><summary class="card__title">${esc(rd.name)} <span class="nm-tag">断：${esc(rd.verdict)}</span></summary>` +
-        `<div class="tool-card__body"><div class="deep-reading__block"><h5>为什么</h5><ul>${rd.why.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>` +
+        `<div class="tool-card__body">` +
+        (state.ui.overviewBriefs[rd.name] ? `<div class="overview-brief">${esc(state.ui.overviewBriefs[rd.name])}</div>` : '') +
+        `<div class="deep-reading__block"><h5>为什么</h5><ul>${rd.why.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>` +
         `<div class="deep-reading__block"><h5>意味着</h5><p>${esc(rd.how)}</p></div>` +
         `<div class="deep-reading__block"><h5>建议</h5><ul>${rd.advice.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div></details>`).join('');
     box.innerHTML = html;
@@ -11842,8 +11873,10 @@ function overviewText() {
   const r = state.ui && state.ui.overviewLast;
   if (!r || !r.known) return '';
   const lines = [`择日APP · 测算总览（${fmtDate(new Date())}）`, `已汇总 ${r.readings.length} 个模块`, ''];
+  const briefs = (state.ui && state.ui.overviewBriefs) || {};
   for (const rd of r.readings) {
     lines.push(`【${rd.name}】断：${rd.verdict}`);
+    if (briefs[rd.name]) lines.push('盘面：' + briefs[rd.name]);
     lines.push('为什么：');
     for (const w of (rd.why || [])) lines.push('  · ' + w);
     lines.push('意味着：' + (rd.how || '—'));
@@ -11871,6 +11904,7 @@ function printOverview() {
     '<h1>择日APP · 测算总览</h1>' +
     r.readings.map(rd =>
       `<h2>【${esc(rd.name)}】断：${esc(rd.verdict)}</h2>` +
+      ((state.ui && state.ui.overviewBriefs && state.ui.overviewBriefs[rd.name]) ? `<p><b>盘面</b>：${esc(state.ui.overviewBriefs[rd.name])}</p>` : '') +
       `<p><b>为什么</b></p><ul>${(rd.why||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>` +
       `<p><b>意味着</b>：${esc(rd.how)}</p>` +
       `<p><b>建议</b></p><ul>${(rd.advice||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`
