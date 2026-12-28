@@ -35,6 +35,15 @@ test('卷六9组起例',()=>{
   assert.ok(M.monthShenshaOf('乙寅','卯').hits.some(x=>x.name==='五富'));
   assert.ok(M.monthShenshaOf('乙亥','辰').hits.some(x=>x.name==='游祸'));
 });
+test('九神八组逐月表',()=>{
+  const c=[['玉宇','乙卯','寅'],['金堂','乙辰','寅'],['敬安','乙未','寅'],['普护','乙申','寅'],
+    ['福生','乙酉','寅'],['圣心','乙亥','寅'],['益后','乙子','寅'],['续世','乙丑','寅']];
+  for(const [e,d,m] of c) assert.ok(M.monthShenshaOf(d,m).hits.some(x=>x.name===e),e);
+});
+test('往亡按年支三合局',()=>{
+  const c=[['乙寅','寅'],['乙卯','午'],['乙辰','戌'],['乙巳','卯'],['乙申','辰'],['乙亥','巳'],['乙丑','丑']];
+  for(const [d,m] of c) assert.ok(M.monthShenshaOf(d,m).hits.some(x=>x.name==='往亡'),d+m);
+});
 test('前端已接入日详情',()=>{
   const app=fs.readFileSync('app.js','utf8');
   assert.ok(app.includes('ShenshaMonth')&&app.includes('协纪月神日神'));
