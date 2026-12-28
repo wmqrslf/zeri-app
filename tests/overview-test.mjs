@@ -9,7 +9,7 @@ console.log('\n[1] 单模块汇总');
 test('单个奇门也能汇总',()=>{
   const r=P.overview({qimen:{dun:'阳',ju:2,patterns:[],wuBuYu:{hit:false}}});
   assert.ok(r.known);
-  assert.ok(r.headline.includes('奇门')&&r.headline.includes('断：'));
+  assert.ok(r.headline.includes('奇门')&&r.headline.includes('判词：'));
   assert.ok(r.readings.length===1&&r.readings[0].why.length>0);
 });
 console.log('\n[2] 多模块汇总');

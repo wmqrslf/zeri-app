@@ -2396,6 +2396,10 @@ function navigate(view) {
   if (view === 'liuren' || view === 'qimen' || view === 'taiyi' || view === 'bazi') {
     const inp = $(`#${view}Date`); if (inp && !inp.value) inp.value = fmtDate(new Date());
   }
+  if (view === 'jinkoujue') {
+    const inp = $('#jkjDate'); if (inp && !inp.value) inp.value = fmtDate(new Date());
+    autoFillJkj();
+  }
 }
 
 /* ------------------------------------------------------------------ 日历页 */
@@ -10432,9 +10436,9 @@ function deepReadingHtml(module, input) {
   try {
     const r = PR.deepReading(module, input);
     if (!r.known) return '';
-    return `<details class="deep-reading" open><summary class="deep-reading__head">完整解读 <small>断语 · 前因 · 后果 · 建议</small></summary>` +
+    return `<details class="deep-reading" open><summary class="deep-reading__head">完整解读 <small>详细判词 · 前因 · 后果 · 建议</small></summary>` +
       `<div class="deep-reading__body">` +
-        `<div class="deep-reading__verdict">断：${esc(r.verdict)}</div>` +
+        `<div class="deep-reading__verdict"><span class="nm-tag">${esc(r.verdict)}</span> ${esc(r.statement || ('判词：' + r.verdict))}</div>` +
         (r.why.length ? `<div class="deep-reading__block"><h5>为什么这么判（前因）</h5><ul>${r.why.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>` : '') +
         (r.how ? `<div class="deep-reading__block"><h5>意味着什么（后果）</h5><p>${esc(r.how)}</p></div>` : '') +
         (r.advice.length ? `<div class="deep-reading__block"><h5>建议你怎么做</h5><ul>${r.advice.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>` : '') +
@@ -11760,6 +11764,22 @@ function runBaziStandalone() {
   } catch (e) { box.innerHTML = '<div class="empty-state">排盘失败：' + esc(e.message || String(e)) + '</div>'; }
 }
 
+/** 金口诀：按公历日期自动带入日干支/日干/月支/月将，减少手填专业字段 */
+const JKJ_YUEJIANG = { '寅':'亥','卯':'戌','辰':'酉','巳':'申','午':'未','未':'午','申':'巳','酉':'辰','戌':'卯','亥':'寅','子':'丑','丑':'子' };
+function autoFillJkj() {
+  const dateEl = $('#jkjDate'); if (!dateEl || !dateEl.value) return;
+  try {
+    const info = getDayInfo(dateEl.value);
+    if (!info || !info.ganzhi) return;
+    const dayName = String((info.ganzhi.day && info.ganzhi.day.name) || '');
+    const monthZhi = String((info.ganzhi.month && info.ganzhi.month.name) || '')[1] || '';
+    const setVal = (id, v) => { const el = $(id); if (el && v) el.value = v; };
+    if (dayName) { setVal('#jkjDayGanZhi', dayName); setVal('#jkjDayGan', dayName[0]); }
+    if (monthZhi) { setVal('#jkjMonthZhi', monthZhi); setVal('#jkjYueJiang', JKJ_YUEJIANG[monthZhi] || ''); }
+    const note = $('#jkjAutoNote');
+    if (note) note.textContent = `已按 ${dateEl.value} 带入：${dayName}日、${monthZhi}月、月将${JKJ_YUEJIANG[monthZhi] || '—'}；可手动改。`;
+  } catch (e) { /* 不影响手动填写 */ }
+}
 function runJkjStandalone() {
   const box = $('#jkjStandaloneResult'); if (!box) return;
   const J = ENGINE.Jinkoujue;
@@ -13476,6 +13496,8 @@ function bindEvents() {
   bind('#runTaiyiStandalone', runTaiyiStandalone);
   bind('#runBaziStandalone', runBaziStandalone);
   bind('#runJkjStandalone', runJkjStandalone);
+  const jkjDateEl = $('#jkjDate');
+  if (jkjDateEl) jkjDateEl.addEventListener('change', autoFillJkj);
   bind('#runOverview', runOverview);
   bind('#exportOverview', exportOverview);
   bind('#printOverview', printOverview);

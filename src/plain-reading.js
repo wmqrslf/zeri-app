@@ -353,7 +353,7 @@ export function deepReading(module, input) {
     out.known = true;
     out.verdict = d.verdict;
     const t = d.tiYong || {};
-    if (t.ti) out.why.push(`体卦「${t.ti}」（${t.tiElement}）代表自己/主体，用卦「${t.yong}」（${t.yongElement}）代表外界/事情`);
+    if (t.ti) out.why.push(`体卦「${t.ti}」（${t.tiElement || '—'}）代表自己/主体，用卦「${t.yong || '—'}」（${t.yongElement || '—'}）代表外界/事情`);
     if (d.hu && d.hu.name) out.why.push(`互卦「${d.hu.name}」示过程，变卦「${(d.bian && d.bian.name) || '—'}」示结果`);
     if (t.relation) out.why.push(`体用关系为「${t.relation}」——这是梅花定吉凶的核心依据`);
     if (d.changingYao) out.why.push(`动在第${d.changingYao}爻，吉凶应期据此推移`);
@@ -371,7 +371,7 @@ export function deepReading(module, input) {
     if (d._wugeDetail) out.why.push('五格按康熙笔画计算，数理吉凶已逐格核对');
     if (d.wuxing && d.wuxing.match === '吉') out.why.push('用字五行补上命局喜用，取名以命择日思路相合');
     else if (d.wuxing && d.wuxing.match === '需调和') out.why.push('用字五行与喜用有偏离，补益打折');
-    if (d.scores) out.why.push(`五格${d.scores.wuge}、三才${d.scores.sanHe}、五行${d.scores.wuxing}、音义${d.scores.yinyi}分，综合${d.scores.total}分`);
+    if (d.scores) out.why.push(`五格${d.scores.wuge ?? '—'}、三才${d.scores.sanHe ?? '—'}、五行${d.scores.wuxing ?? '—'}、音义${d.scores.yinyi ?? '—'}分，综合${d.scores.total ?? '—'}分`);
     if (d.sane) out.why.push(`三才「${d.sane.verdict}」：${d.sane.config || '天人地五行组合'}`);
     if (d.yinyi && d.yinyi.tone) out.why.push(`音韵「${d.yinyi.tone.verdict}」：${d.yinyi.tone.note || ''}`);
     out.how = /吉/.test(out.verdict) ? '这个名字在康熙笔画、五行补益、音义上整体相合' : '名字可用，但在某些维度还有改进空间';
@@ -453,6 +453,12 @@ export function deepReading(module, input) {
   } else {
     return out;
   }
+  // 统一生成详细白话判词：判词 + 最关键的两条前因 + 后果，直接给结论不绕弯
+  const keyWhy = (out.why || []).filter(Boolean).slice(0, 2).map(s => String(s).replace(/——.*$/, '').trim());
+  const stmt = [`判词：${out.verdict}`];
+  if (keyWhy.length) stmt.push(keyWhy.join('；'));
+  if (out.how) stmt.push(String(out.how).replace(/。$/, ''));
+  out.statement = (stmt.join('。') + '。').replace(/undefined/g, '—');
   out.note = out.note || '以上前因后果只翻译已算出的信号，不新增测算；具体决策请结合现实条件。';
   return out;
 }
@@ -492,7 +498,7 @@ export function overview(inputs = {}) {
   if (!good.length) return { known:false, note:'请先起盘再生成白话解读。' };
   return {
     known:true,
-    headline: good.map(r => `【${r.name}】断：${r.verdict}`).join('；'),
+    headline: good.map(r => `【${r.name}】${r.statement || ('判词：' + r.verdict)}`).join('；'),
     plain: good.map(r => `【${r.name}】为什么：${r.why.join('；') || '—'}。意味着：${r.how}`).join('\n'),
     actions: [...new Set(good.flatMap(r => r.advice || []))],
     readings: good,
