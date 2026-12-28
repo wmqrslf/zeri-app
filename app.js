@@ -3973,6 +3973,28 @@ function runCompare() {
     });
     html += `</tr>`;
   });
+  // 追加展示行：协纪月神日神（吉凶分层，只展示不计分）与候选卡白话断语
+  const cmpInfoOf = (date) => (state.cache.results || []).find((x) => x.date === date) || null;
+  html += `<tr><td class="dim-label">协纪月神日神<small>（官修义例，不计分）</small></td>`;
+  rows.forEach((r) => {
+    const info = cmpInfoOf(r.date);
+    const mr = monthShaResult(info && info.info);
+    const good = mr && mr.known ? mr.hits.filter(x=>x.auspicious==='吉').map(x=>x.name) : [];
+    const bad = mr && mr.known ? mr.hits.filter(x=>x.auspicious==='凶').map(x=>x.name) : [];
+    const bits = [];
+    if (good.length) bits.push(`<span class="tag tag--good">吉</span> ${esc(good.slice(0,4).join('、'))}`);
+    if (bad.length) bits.push(`<span class="tag tag--bad">凶</span> ${esc(bad.slice(0,4).join('、'))}`);
+    html += `<td class="${r.date === best ? 'is-best' : ''}">${bits.join('<br>') || '—'}</td>`;
+  });
+  html += `</tr>`;
+  html += `<tr><td class="dim-label">白话断语</td>`;
+  rows.forEach((r) => {
+    const item = cmpInfoOf(r.date);
+    let line = '—';
+    try { if (item && ENGINE.PlainReading && ENGINE.PlainReading.resultCardReading) line = ENGINE.PlainReading.resultCardReading(item).headline || '—'; } catch (e) { /* 保持占位 */ }
+    html += `<td class="${r.date === best ? 'is-best' : ''}">${esc(line)}</td>`;
+  });
+  html += `</tr>`;
   html += `</tbody></table></div>`;
   if (result.note) html += `<p class="compare-view__note">${esc(result.note)}</p>`;
   html += `<p class="compare-view__note">口径已统一：表头的评分/等级/★最优与候选卡片一致（规则包综合分）；下方维度分解含您的权重，标为「调权分」，仅作微调参考，不改变结论。同一对象结论一致，流派/权重差异只体现为近似判词。</p>`;
