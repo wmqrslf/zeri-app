@@ -415,6 +415,12 @@ export function deepReading(module, input) {
     if (Array.isArray(d.keyShensha) && d.keyShensha.length) out.why.push(`关键神煞：${d.keyShensha.slice(0,4).join('、')}——吉凶信号已计入`);
     if (d.zaoming && d.zaoming.verdict === '吉') out.why.push('日课补益命主喜用——造命加分');
     if (d.multi && Array.isArray(d.multi.conflicts) && d.multi.conflicts.length) out.why.push(`双命合择有${d.multi.conflicts.length}处冲突——已降等`);
+    if (Array.isArray(d.monthSha) && d.monthSha.length) {
+      const gh = d.monthSha.filter(x=>x.auspicious==='吉').map(x=>x.name);
+      const bh = d.monthSha.filter(x=>x.auspicious==='凶').map(x=>x.name);
+      if (bh.length) out.why.push(`协纪月神日神犯凶：${bh.join('、')}——官修义例避忌提示（未计入分数）`);
+      if (gh.length) out.why.push(`协纪月神日神得吉：${gh.join('、')}——官修义例吉辰（未计入分数）`);
+    }
     out.how = /吉/.test(out.verdict) ? '此日民俗口径判宜，适合办所选事项' : /凶|慎用/.test(out.verdict) ? '此日有不利信号，重要事项宜另择' : '此日中性，可用但无突出助力';
     out.advice = ['先看分数与流派一致性，再看关键神煞是否触及所问之事', '候选日之间可横向比较，分数只在同一批内参考', '重大事项请结合实际条件与专业意见，不单凭择日决定'];
   } else if (module === 'ziwei') {

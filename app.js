@@ -4266,6 +4266,31 @@ function runWizard() {
   $('#wizardResults').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
+/** 候选日卡片协纪月神日神简要提示（只展示，不参与评分） */
+function monthShaBrief(info) {
+  const SM = ENGINE.ShenshaMonth;
+  if (!SM || typeof SM.monthShenshaOf !== 'function' || !info || !info.ganzhi) return '';
+  try {
+    const g = info.ganzhi;
+    const dayName = String((g.day && g.day.name) || '');
+    const mz = String((g.month && g.month.name) || '')[1] || '';
+    const zhiArr = '子丑寅卯辰巳午未申酉戌亥';
+    const dayZ = dayName[1] || '';
+    const ld = Number(info.lunar && info.lunar.day) || 0;
+    const shuo = (dayZ && ld > 0) ? zhiArr[((zhiArr.indexOf(dayZ) - (ld - 1)) % 12 + 12) % 12] : '';
+    const mr = SM.monthShenshaOf(dayName, mz, {
+      yearGan: String((g.year && g.year.name) || '')[0] || '', monthShuo:shuo, dayOfMonth:ld
+    });
+    if (!mr.known || !mr.hits.length) return '';
+    const good = mr.hits.filter(x=>x.auspicious==='吉').map(x=>x.name);
+    const bad = mr.hits.filter(x=>x.auspicious==='凶').map(x=>x.name);
+    const bits = [];
+    if (good.length) bits.push(`吉：${good.slice(0,4).join('、')}`);
+    if (bad.length) bits.push(`凶：${bad.slice(0,4).join('、')}`);
+    return `<div class="result-card__monthsha">协纪月神日神：${esc(bits.join('｜'))}</div>`;
+  } catch (e) { return ''; }
+}
+
 function renderResults() {
   const list = (state.cache.results || []).slice();
   const sort = $('#sortBy').value;
@@ -4291,6 +4316,7 @@ function renderResults() {
           : '') +
         `<div class="badges">${r.packResults.map((p) => packBadge(p, p.verdict)).join('')}</div>` +
         `<div class="result-card__key">关键神煞：${esc(r.keyShensha.join('、') || '—')}</div>` +
+        monthShaBrief(r.info) +
         (r.zaoming ? `<div class="result-card__zaoming">造命：${esc(r.zaoming.verdict)} · ${esc((r.zaoming.summary || '').slice(0, 40))}</div>` : '') +
         (r.multi && (state.cache.birthCharts || []).length > 1
           ? `<div class="result-card__multi">双命合择：<span class="tag ${verdictKind(r.multi.verdict) === 'good' ? 'tag--good' : verdictKind(r.multi.verdict) === 'bad' ? 'tag--bad' : ''}">${esc(r.multi.verdict || '中性')}</span>` +
@@ -4300,7 +4326,22 @@ function renderResults() {
       `<div class="result-card__foot"><span>规则包综合分 ${esc(r.score)} · 点击查看详情</span>` +
         `<button type="button" class="star-btn" data-fav-date="${r.date}" aria-label="收藏">${fav ? '★' : '☆'}</button></div>` +
       `<label class="compare-check"><input type="checkbox" data-compare-date="${esc(r.date)}" ${state.ui.comparePick.includes(r.date) ? 'checked' : ''}> 加入对比</label>` +
-      deepReadingHtml('day', r) +
+      (() => {
+        try {
+          const SM = ENGINE.ShenshaMonth;
+          if (SM && r.info && r.info.ganzhi) {
+            const g = r.info.ganzhi, zhiArr = '子丑寅卯辰巳午未申酉戌亥';
+            const dayZ = String((g.day && g.day.name) || '')[1] || '';
+            const ld = Number(r.info.lunar && r.info.lunar.day) || 0;
+            const shuo = (dayZ && ld > 0) ? zhiArr[((zhiArr.indexOf(dayZ) - (ld - 1)) % 12 + 12) % 12] : '';
+            const mr = SM.monthShenshaOf(String((g.day && g.day.name) || ''), String((g.month && g.month.name) || '')[1] || '', {
+              yearGan: String((g.year && g.year.name) || '')[0] || '', monthShuo:shuo, dayOfMonth:ld
+            });
+            if (mr.known && mr.hits.length) { r.monthSha = mr.hits; r.monthShaVerdict = mr.verdict; }
+          }
+        } catch (e) { /* 不影响 */ }
+        return deepReadingHtml('day', r);
+      })() +
     `</div>`;
   }).join('');
   const countEl = $('#compareCount');
