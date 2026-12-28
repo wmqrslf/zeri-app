@@ -4266,10 +4266,10 @@ function runWizard() {
   $('#wizardResults').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
-/** 候选日卡片协纪月神日神简要提示（只展示，不参与评分） */
-function monthShaBrief(info) {
+/** 从 dayInfo 统一构造协纪月神日神入参并计算（候选卡/日详情共用，只展示不计分） */
+function monthShaResult(info) {
   const SM = ENGINE.ShenshaMonth;
-  if (!SM || typeof SM.monthShenshaOf !== 'function' || !info || !info.ganzhi) return '';
+  if (!SM || typeof SM.monthShenshaOf !== 'function' || !info || !info.ganzhi) return null;
   try {
     const g = info.ganzhi;
     const dayName = String((g.day && g.day.name) || '');
@@ -4278,17 +4278,21 @@ function monthShaBrief(info) {
     const dayZ = dayName[1] || '';
     const ld = Number(info.lunar && info.lunar.day) || 0;
     const shuo = (dayZ && ld > 0) ? zhiArr[((zhiArr.indexOf(dayZ) - (ld - 1)) % 12 + 12) % 12] : '';
-    const mr = SM.monthShenshaOf(dayName, mz, {
+    return SM.monthShenshaOf(dayName, mz, {
       yearGan: String((g.year && g.year.name) || '')[0] || '', monthShuo:shuo, dayOfMonth:ld
     });
-    if (!mr.known || !mr.hits.length) return '';
-    const good = mr.hits.filter(x=>x.auspicious==='吉').map(x=>x.name);
-    const bad = mr.hits.filter(x=>x.auspicious==='凶').map(x=>x.name);
-    const bits = [];
-    if (good.length) bits.push(`吉：${good.slice(0,4).join('、')}`);
-    if (bad.length) bits.push(`凶：${bad.slice(0,4).join('、')}`);
-    return `<div class="result-card__monthsha">协纪月神日神：${esc(bits.join('｜'))}</div>`;
-  } catch (e) { return ''; }
+  } catch (e) { return null; }
+}
+/** 候选日卡片协纪月神日神简要提示（只展示，不参与评分） */
+function monthShaBrief(info) {
+  const mr = monthShaResult(info);
+  if (!mr || !mr.known || !mr.hits.length) return '';
+  const good = mr.hits.filter(x=>x.auspicious==='吉').map(x=>x.name);
+  const bad = mr.hits.filter(x=>x.auspicious==='凶').map(x=>x.name);
+  const bits = [];
+  if (good.length) bits.push(`吉：${good.slice(0,4).join('、')}`);
+  if (bad.length) bits.push(`凶：${bad.slice(0,4).join('、')}`);
+  return `<div class="result-card__monthsha">协纪月神日神：${esc(bits.join('｜'))}</div>`;
 }
 
 function renderResults() {
@@ -4327,19 +4331,8 @@ function renderResults() {
         `<button type="button" class="star-btn" data-fav-date="${r.date}" aria-label="收藏">${fav ? '★' : '☆'}</button></div>` +
       `<label class="compare-check"><input type="checkbox" data-compare-date="${esc(r.date)}" ${state.ui.comparePick.includes(r.date) ? 'checked' : ''}> 加入对比</label>` +
       (() => {
-        try {
-          const SM = ENGINE.ShenshaMonth;
-          if (SM && r.info && r.info.ganzhi) {
-            const g = r.info.ganzhi, zhiArr = '子丑寅卯辰巳午未申酉戌亥';
-            const dayZ = String((g.day && g.day.name) || '')[1] || '';
-            const ld = Number(r.info.lunar && r.info.lunar.day) || 0;
-            const shuo = (dayZ && ld > 0) ? zhiArr[((zhiArr.indexOf(dayZ) - (ld - 1)) % 12 + 12) % 12] : '';
-            const mr = SM.monthShenshaOf(String((g.day && g.day.name) || ''), String((g.month && g.month.name) || '')[1] || '', {
-              yearGan: String((g.year && g.year.name) || '')[0] || '', monthShuo:shuo, dayOfMonth:ld
-            });
-            if (mr.known && mr.hits.length) { r.monthSha = mr.hits; r.monthShaVerdict = mr.verdict; }
-          }
-        } catch (e) { /* 不影响 */ }
+        const mr = monthShaResult(r.info);
+        if (mr && mr.known && mr.hits.length) { r.monthSha = mr.hits; r.monthShaVerdict = mr.verdict; }
         return deepReadingHtml('day', r);
       })() +
     `</div>`;
@@ -5804,23 +5797,11 @@ function renderDay() {
     `</div>`;
 
   const ss = (getShensha(info) || []).slice();
-  // 协纪义例三/四月神日神（天恩/天愿/母仓/四相/四废/四忌/四穷/归忌）并入日神煞列表
-  try {
-    const SM = ENGINE.ShenshaMonth;
-    if (SM && typeof SM.monthShenshaOf === 'function' && info.ganzhi && info.ganzhi.day && info.ganzhi.month) {
-      const mz = String(info.ganzhi.month.name || '')[1] || '';
-      const zhiArr = '子丑寅卯辰巳午未申酉戌亥';
-      const dayZ = String(info.ganzhi.day.name || '')[1] || '';
-      const ld = Number(info.lunar && info.lunar.day) || 0;
-      const shuo = (dayZ && ld > 0) ? zhiArr[((zhiArr.indexOf(dayZ) - (ld - 1)) % 12 + 12) % 12] : '';
-      const mr = SM.monthShenshaOf(info.ganzhi.day.name, mz, {
-        yearGan: String(info.ganzhi.year.name || '')[0] || '', monthShuo:shuo, dayOfMonth:ld
-      });
-      if (mr.known) for (const h of mr.hits) {
-        ss.push({ name:h.name, auspicious:h.auspicious, category:'协纪月神日神', gloss:h.note, source:h.source });
-      }
-    }
-  } catch (e) { /* 不影响主神煞列表 */ }
+  // 协纪义例三/四月神日神（30组）并入日神煞列表，与候选卡共用 monthShaResult
+  const dayMr = monthShaResult(info);
+  if (dayMr && dayMr.known) for (const h of dayMr.hits) {
+    ss.push({ name:h.name, auspicious:h.auspicious, category:'协纪月神日神', gloss:h.note, source:h.source });
+  }
   const category = currentAffairCategory();
   // 典籍立场（协纪辨方书校订）：用 Canonical.annotate 给每条神煞附注立场，引擎/数据缺失时维持原样
   const canonOn = Boolean(getCanonical() && typeof ENGINE.Canonical.annotate === 'function');
