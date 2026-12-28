@@ -27,6 +27,14 @@ test('归忌孟丑仲寅季子',()=>{
   assert.ok(M.monthShenshaOf('甲寅','卯').hits.some(x=>x.name==='归忌'));
   assert.ok(M.monthShenshaOf('甲子','辰').hits.some(x=>x.name==='归忌'));
 });
+test('卷六9组起例',()=>{
+  const c=[['临日','乙午','寅'],['天马','乙午','寅'],['五富','乙亥','寅'],['要安','乙寅','寅'],
+    ['月害','乙巳','寅'],['游祸','乙巳','寅'],['兵禁','乙寅','寅'],['大煞','乙戌','寅'],['天贼','乙丑','寅']];
+  for(const [exp,d,m] of c) assert.ok(M.monthShenshaOf(d,m).hits.some(x=>x.name===exp),exp);
+  // 顺行四孟/逆行四孟后续月
+  assert.ok(M.monthShenshaOf('乙寅','卯').hits.some(x=>x.name==='五富'));
+  assert.ok(M.monthShenshaOf('乙亥','辰').hits.some(x=>x.name==='游祸'));
+});
 test('前端已接入日详情',()=>{
   const app=fs.readFileSync('app.js','utf8');
   assert.ok(app.includes('ShenshaMonth')&&app.includes('协纪月神日神'));
