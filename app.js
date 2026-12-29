@@ -2395,9 +2395,13 @@ function navigate(view) {
   if (view === 'xiaoliuren') { /* 独立模块：数据由掐指按钮按需惰性注入，不污染其它模块 */ }
   if (view === 'liuren' || view === 'qimen' || view === 'taiyi' || view === 'bazi') {
     const inp = $(`#${view}Date`); if (inp && !inp.value) inp.value = fmtDate(new Date());
+    const hEl = $(`#${view}Hour`);
+    if (hEl && !hEl.dataset.userSet) hEl.value = String(currentShichenHour());
   }
   if (view === 'jinkoujue') {
     const inp = $('#jkjDate'); if (inp && !inp.value) inp.value = fmtDate(new Date());
+    const hEl = $('#jkjHour');
+    if (hEl && !hEl.dataset.userSet) hEl.value = currentShichenZhi();
     autoFillJkj();
   }
 }
@@ -11471,7 +11475,7 @@ function xlrsShow(html) {
 /** 诸葛亮行军课：采用当前时辰并自动带入当前农历月、日 */
 function fillXlrsNow() {
   const now = new Date();
-  const zhi = '子丑寅卯辰巳午未申酉戌亥'[Math.floor(((now.getHours() + 1) % 24) / 2)];
+  const zhi = currentShichenZhi(now);
   const hourEl = $('#xlrsHour'); if (hourEl) hourEl.value = zhi;
   try {
     const info = getDayInfo(fmtDate(now));
@@ -11778,6 +11782,19 @@ function runBaziStandalone() {
       tiaohouHtml + `</div>` +
       (chart.boundary ? `<p class="zw-source">${esc(chart.boundary)}</p>` : '');
   } catch (e) { box.innerHTML = '<div class="empty-state">排盘失败：' + esc(e.message || String(e)) + '</div>'; }
+}
+
+/** 当前时辰：地支与偶数小时值（0/2/.../22），供各起局模块共用 */
+function currentShichenZhi(d = new Date()) {
+  return '子丑寅卯辰巳午未申酉戌亥'[Math.floor(((d.getHours() + 1) % 24) / 2)];
+}
+function currentShichenHour(d = new Date()) {
+  return Math.floor(((d.getHours() + 1) % 24) / 2) * 2;
+}
+/** 一键把某模块的时辰设为当前时辰；hourMode='zhi' 填地支字，否则填偶数小时 */
+function applyCurrentShichen(selectId, hourMode) {
+  const el = $(selectId); if (!el) return;
+  el.value = hourMode === 'zhi' ? currentShichenZhi() : String(currentShichenHour());
 }
 
 /** 金口诀：按公历日期自动带入日干支/日干/月支/月将，减少手填专业字段 */
@@ -13506,6 +13523,24 @@ function bindEvents() {
   if (xlrsBtn) xlrsBtn.addEventListener('click', runXiaoliuren);
   const xlrsNowBtn = $('#xlrsNowBtn');
   if (xlrsNowBtn) xlrsNowBtn.addEventListener('click', fillXlrsNow);
+
+  // 各起局模块：记录用户手动改过时辰，并在点「当前时辰」时一键带入
+  for (const id of ['liurenHour','qimenHour','taiyiHour','baziHour','jkjHour']) {
+    const el = $('#' + id);
+    if (el) el.addEventListener('change', () => { el.dataset.userSet = '1'; });
+  }
+  const nowHourBtns = [
+    ['#liurenNowHour','#liurenHour','hour'], ['#qimenNowHour','#qimenHour','hour'],
+    ['#taiyiNowHour','#taiyiHour','hour'], ['#baziNowHour','#baziHour','hour'],
+    ['#jkjNowHour','#jkjHour','zhi']
+  ];
+  for (const [btnId, selId, mode] of nowHourBtns) {
+    const b = $(btnId);
+    if (b) b.addEventListener('click', () => {
+      applyCurrentShichen(selId, mode);
+      const el = $(selId); if (el) delete el.dataset.userSet;
+    });
+  }
   const xlrsNumBtn = $('#xlrsNumBtn');
   if (xlrsNumBtn) xlrsNumBtn.addEventListener('click', runXiaoliurenNumbers);
   const bind = (id, fn) => { const b = $(id); if (b) b.addEventListener('click', fn); };

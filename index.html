@@ -1695,6 +1695,7 @@
           <summary class="sanshi-card__head"><span class="sanshi-card__name">起六壬课 <small>月将加时 · 四课三传 · 文化层</small></span></summary>
           <div class="sanshi-card__body">
             <p class="hint">新手用法：选日期时辰（默认今天午时），点「起课并解读」。结果第一行直接给白话判词，再看「为什么这么判 / 意味着什么 / 建议你怎么做」，不必先懂四课三传。</p>
+            <div class="field-row"><button type="button" id="liurenNowHour" class="chip">用当前时辰</button></div>
             <div class="field-row"><label class="field">日期<input type="date" id="liurenDate"></label><label class="field">时辰<select id="liurenHour"><option value="12">午（默认）</option><option value="0">子</option><option value="2">丑</option><option value="4">寅</option><option value="6">卯</option><option value="8">辰</option><option value="10">巳</option><option value="14">未</option><option value="16">申</option><option value="18">酉</option><option value="20">戌</option><option value="22">亥</option></select></label></div>
             <button type="button" id="runLiurenStandalone" class="btn btn--primary btn--block">起课并解读</button>
             <div id="liurenStandaloneResult" class="sanshi-result"><div class="empty-state">选日期时辰后点「起课并解读」。</div></div>
@@ -1710,6 +1711,7 @@
           <summary class="sanshi-card__head"><span class="sanshi-card__name">起奇门局 <small>拆补/置闰三法 · 文化层</small></span></summary>
           <div class="sanshi-card__body">
             <p class="hint">新手用法：选日期时辰，点「起局并解读」。先看第一行白话判词和吉方建议，再往下看三法对照、方位吉凶与九宫格局；术语都会配白话解释。</p>
+            <div class="field-row"><button type="button" id="qimenNowHour" class="chip">用当前时辰</button></div>
             <div class="field-row"><label class="field">日期<input type="date" id="qimenDate"></label><label class="field">时辰<select id="qimenHour"><option value="2">丑（默认）</option><option value="0">子</option><option value="4">寅</option><option value="6">卯</option><option value="8">辰</option><option value="10">巳</option><option value="12">午</option><option value="14">未</option><option value="16">申</option><option value="18">酉</option><option value="20">戌</option><option value="22">亥</option></select></label></div>
             <button type="button" id="runQimenStandalone" class="btn btn--primary btn--block">起局并解读</button>
             <div id="qimenStandaloneResult" class="sanshi-result"><div class="empty-state">选日期时辰后点「起局并解读」。</div></div>
@@ -1725,6 +1727,7 @@
           <summary class="sanshi-card__head"><span class="sanshi-card__name">起太乙局 <small>典籍起局 · 阴阳和否 · 文化层</small></span></summary>
           <div class="sanshi-card__body">
             <p class="hint">新手用法：选日期时辰，点「起局并解读」。第一行给出「宜主动进取 / 宜稳守」这类白话判词，再解释主客算与典籍依据，不必先懂积算起局。</p>
+            <div class="field-row"><button type="button" id="taiyiNowHour" class="chip">用当前时辰</button></div>
             <div class="field-row"><label class="field">日期<input type="date" id="taiyiDate"></label><label class="field">时辰<select id="taiyiHour"><option value="8">辰（默认）</option><option value="0">子</option><option value="2">丑</option><option value="4">寅</option><option value="6">卯</option><option value="10">巳</option><option value="12">午</option><option value="14">未</option><option value="16">申</option><option value="18">酉</option><option value="20">戌</option><option value="22">亥</option></select></label></div>
             <button type="button" id="runTaiyiStandalone" class="btn btn--primary btn--block">起局并解读</button>
             <div id="taiyiStandaloneResult" class="sanshi-result"><div class="empty-state">选日期时辰后点「起局并解读」。</div></div>
@@ -1741,6 +1744,7 @@
           <summary class="card__title">排八字 <small>四柱 · 十神 · 喜用 · 大运</small></summary>
           <div class="tool-card__body">
             <p class="hint">新手用法：填生日、时辰（不确定可选午时）、性别，点「排盘并解读」。先看第一行白话判词与喜用方向，再看四柱、十神、调候与大运；不识字诀也能用。</p>
+            <div class="field-row"><button type="button" id="baziNowHour" class="chip">用当前时辰</button></div>
             <div class="field-row">
               <label class="field">生日<input type="date" id="baziDate"></label>
               <label class="field">时辰<select id="baziHour"><option value="12">午（默认）</option><option value="0">子</option><option value="2">丑</option><option value="4">寅</option><option value="6">卯</option><option value="8">辰</option><option value="10">巳</option><option value="14">未</option><option value="16">申</option><option value="18">酉</option><option value="20">戌</option><option value="22">亥</option></select></label>
@@ -1760,6 +1764,7 @@
         <details class="card" id="jkjCard" open>
           <summary class="card__title">起金口诀 <small>选日期自动带入日干/月将/月支，再选来人方位即可</small></summary>
           <div class="tool-card__body">
+            <div class="field-row"><button type="button" id="jkjNowHour" class="chip">用当前时辰</button></div>
             <div class="field-row">
               <label class="field">公历日期<input type="date" id="jkjDate" aria-label="起课公历日期"></label>
               <label class="field">时辰<select id="jkjHour"><option value="子">子</option><option value="丑">丑</option><option value="寅">寅</option><option value="卯">卯</option><option value="辰">辰</option><option value="巳">巳</option><option value="午">午</option><option value="未">未</option><option value="申">申</option><option value="酉">酉</option><option value="戌">戌</option><option value="亥">亥</option></select></label>
