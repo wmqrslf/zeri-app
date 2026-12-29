@@ -11468,6 +11468,22 @@ function xlrsShow(html) {
   state.ui.xlrsLast = html;
 }
 
+/** 诸葛亮行军课：采用当前时辰并自动带入当前农历月、日 */
+function fillXlrsNow() {
+  const now = new Date();
+  const zhi = '子丑寅卯辰巳午未申酉戌亥'[Math.floor(((now.getHours() + 1) % 24) / 2)];
+  const hourEl = $('#xlrsHour'); if (hourEl) hourEl.value = zhi;
+  try {
+    const info = getDayInfo(fmtDate(now));
+    const lm = info && info.lunar && Math.abs(Number(info.lunar.month) || 0);
+    const ld = info && info.lunar && Number(info.lunar.day) || 0;
+    if (lm >= 1 && lm <= 12) { const el = $('#xlrsMonth'); if (el) el.value = lm; }
+    if (ld >= 1 && ld <= 30) { const el = $('#xlrsDay'); if (el) el.value = ld; }
+  } catch (e) { /* 历法不可用时至少填时辰 */ }
+  const hint = $('#xlrsAutoNote');
+  if (hint) hint.textContent = `已带入当前时辰「${zhi}」及农历 ${$('#xlrsMonth') ? $('#xlrsMonth').value : '—'}月${$('#xlrsDay') ? $('#xlrsDay').value : '—'}日，可直接点「掐指一算」。`;
+}
+
 /** 掐指一算：读输入 → paiPan → interpret → 仅本卡展示；引擎/数据缺失优雅降级 */
 async function runXiaoliuren() {
   const X = getXiaoliuren();
@@ -13488,6 +13504,8 @@ function bindEvents() {
   // 小六壬（民间占法·非择日）：仅本卡按钮与折叠展开触发，结果只写本卡
   const xlrsBtn = $('#xlrsCalcBtn');
   if (xlrsBtn) xlrsBtn.addEventListener('click', runXiaoliuren);
+  const xlrsNowBtn = $('#xlrsNowBtn');
+  if (xlrsNowBtn) xlrsNowBtn.addEventListener('click', fillXlrsNow);
   const xlrsNumBtn = $('#xlrsNumBtn');
   if (xlrsNumBtn) xlrsNumBtn.addEventListener('click', runXiaoliurenNumbers);
   const bind = (id, fn) => { const b = $(id); if (b) b.addEventListener('click', fn); };

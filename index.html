@@ -1643,6 +1643,9 @@
             <p class="xlrs-disclaimer">诸葛亮行军课（民间称小六壬／马前课／六壬时课）：民间传说为诸葛亮所创，《协纪辩方书》不载，与大六壬（三式之一）无关，不属于本 APP 择日体系，仅供民俗文化了解，不构成现实决策依据</p>
 
             <div class="field-row xlrs-fields">
+              <button type="button" id="xlrsNowBtn" class="btn btn--sm">采用当前时辰（自动带入农历月日）</button>
+            </div>
+            <div class="field-row xlrs-fields">
               <label class="field">农历月<input type="number" id="xlrsMonth" min="1" max="12" step="1" inputmode="numeric" placeholder="1-12"></label>
               <label class="field">农历日<input type="number" id="xlrsDay" min="1" max="30" step="1" inputmode="numeric" placeholder="1-30"></label>
               <label class="field">时辰
@@ -1663,6 +1666,7 @@
                 </select>
               </label>
             </div>
+            <p class="hint" id="xlrsAutoNote" style="margin:0 0 8px"></p>
             <label class="field xlrs-question">所问之事（选填，用于断语参考）<input type="text" id="xlrsQuestion" placeholder="如：出行 / 求财 / 访友" autocomplete="off"></label>
             <button type="button" id="xlrsCalcBtn" class="btn btn--block xlrs-calc-btn">掐指一算（月日时）</button>
 
