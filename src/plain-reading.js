@@ -275,7 +275,16 @@ export function deepReading(module, input) {
       : /吉/.test(out.verdict) ? '民俗口径此课财官得力、合局有助，所问之事倾向顺遂'
       : /凶/.test(out.verdict) ? '民俗口径此课见克害或落空，所问之事易有阻滞，宜缓图或改法'
       : '四位生克无突出偏颇，属平稳之象：按常规推进，不冒进也不必回避';
-    out.advice = ['一课只断一事，聚焦所问，不把课象套到未问之事', '把五动生克当作过程参考，关键仍看现实条件与沟通'];
+    const dnTxt = (Array.isArray(d.dongs) ? d.dongs : []).map(x=>x.name).join('、');
+    const adv = [];
+    if (/贼动/.test(dnTxt)) adv.push('课见贼动：合作与财物往来先核实身份、留书面凭据，防暗损');
+    else if (/妻动/.test(dnTxt)) adv.push('课见妻动：求财与交涉留余地，先谈清权责再推进');
+    else if (/官动/.test(dnTxt)) adv.push('课见官动：求职、报批、赴任可主动推进，按规矩走流程');
+    else if (/财动/.test(dnTxt)) adv.push('课见财动：求财有利，但防「得财防暗损」，到账前不先垫资');
+    if ((d.points||[]).some(p=>/落空|遇空亡/.test(p))) adv.push('用爻落旬空：所问事宜缓一拍或换时辰再起，别急着定局');
+    if ((d.points||[]).some(p=>/为「囚」|为「死」/.test(p))) adv.push('用爻休囚无力：先补资源与人手，条件齐了再动');
+    adv.push(adv.length ? '以上按四位生克与五动给出，落入现实仍以可核实条件为准' : '四位平稳无偏：按原计划推进，不额外加码也不必回避');
+    out.advice = adv;
   } else if (module === 'bazi') {
     if (!d.ganzhi || !d.dayMaster) return out;
     out.known = true;
@@ -291,7 +300,11 @@ export function deepReading(module, input) {
     if (d.naYin) out.why.push(`纳音${typeof d.naYin === 'object' ? JSON.stringify(d.naYin).slice(0,40) : d.naYin}，用于合婚等五行参考`);
     if (d.tiaohou && d.tiaohou.known) out.why.push(`《穷通宝鉴》调候要用「${(d.tiaohou.yongshen||[]).join('、')}」——${d.tiaohou.note || '按日主生月取调候用神'}`);
     out.how = `日主「${d.dayMaster}」${d.monthEl ? '生于'+d.monthEl+'月' : ''}${ysTxt ? '，五行补益宜取'+ysTxt : ''}${thTxt ? '；按《穷通宝鉴》调候尚需'+thTxt : ''}——取名、择日、选方位往此方向靠更相契，属先天气质结构而非固定命运`;
-    out.advice = ['取名、择日、选方位时优先往喜用五行方向靠', '把八字当自我认知的参考，重大决定仍看现实条件与努力', '结合大运看阶段重点，顺境布局、逆境蓄力'];
+    out.advice = [
+      ysTxt ? `取名、择日、选方位优先往「${ysTxt}」五行方向靠` : '取名、择日、选方位以日主喜用为准',
+      thTxt ? `调候需「${thTxt}」：起居、行事与重要安排可适当补此二行以顺时节` : '结合月令与日主旺衰定补益重点',
+      d.monthEl ? `生于${d.monthEl}月，起居与重要安排顺当月气令，避免逆令硬冲；大运若已排则按当前运看阶段侧重` : '结合月令与日主旺衰定补益重点'
+    ];
   } else if (module === 'liuren') {
     if (!d.siKe || !d.sanChuan) return out;
     out.known = true;
@@ -315,7 +328,11 @@ export function deepReading(module, input) {
       : /吉|宜/.test(out.verdict) ? `课式民俗口径倾向顺遂，${course}；可顺势推进`
       : /凶|忌/.test(out.verdict) ? `课式民俗口径倾向有阻，${course}；宜改期或调整做法`
       : `${course}；按课式「${kn || '取用'}」的取象推进，先落实可控条件再观后续变化`;
-    out.advice = ['先确认所问之事，一课只断一事，不把课象套到未问的事上', '把三传的起承转合当作过程参考，关键仍看现实沟通与条件'];
+    out.advice = /伏吟|静守|以静制动/.test(out.verdict)
+      ? ['课主静守：先守现有盘子，不新开战线，待时机动了再跟进', `三传自「${chuan['初']||'—'}」到「${chuan['末']||'—'}」，把初传所示的事先做实`]
+      : /反吟|动荡|反复|涉险|宜慎/.test(out.verdict)
+      ? ['课主反复：签约、投入前把退路与备选方案写清，不一次押满', '先核实对方与条件是否前后一致，再决定进或退']
+      : [`按课式「${kn||'取用'}」顺势推进，先落实初传「${chuan['初']||'—'}」对应的第一步`, `末传「${chuan['末']||'—'}」示收束方向，提前安排后续衔接`];
   } else if (module === 'qimen') {
     if (!d.dun) return out;
     out.known = true;
@@ -428,7 +445,14 @@ export function deepReading(module, input) {
     out.how = /吉/.test(d.verdict) ? `三宫落「${d.chain.join('→')}」，民俗口径此事倾向顺遂，可顺势推进`
       : /凶|赤口|空亡|留连/.test(d.verdict) ? `三宫落「${d.chain.join('→')}」，民俗口径此事易有反复或口舌，宜缓一步并先核实`
       : `三宫落「${d.chain.join('→')}」，属不急不滞之象：按原计划稳走，遇阻再调整，不贸然加码`;
-    out.advice = ['一卦只测一事，聚焦所问，不把断辞往未问的事上套', '应期数理只作大致参考，真正进度看现实条件与沟通'];
+    const v = String(d.verdict || '');
+    out.advice = /大安/.test(v) ? ['落大安：稳守慢行，按既定节奏办，不急于求变']
+      : /速喜/.test(v) ? ['落速喜：时机偏快，有把握就尽早办，别反复斟酌错过窗口']
+      : /赤口/.test(v) ? ['落赤口：慎言防口舌，重要沟通留文字记录、避开争执']
+      : /小吉/.test(v) ? ['落小吉：和顺可成，借熟人或既有关系推进更省力']
+      : /空亡/.test(v) ? ['落空亡：此事易落空或延宕，先补信息或改期再起']
+      : /留连/.test(v) ? ['落留连：事多牵缠拖延，主动定节点催办，别被动等']
+      : ['三宫已定：按时宫所示去向安排下一步，应期数理只作大致参考'];
   } else if (module === 'day') {
     // 择日候选日：grade/score 来自规则包综合，packResults 为各流派判词，keyShensha 为关键神煞
     if (!d.date && !d.grade) return out;
@@ -450,7 +474,15 @@ export function deepReading(module, input) {
       if (gh.length) out.why.push(`协纪月神日神得吉：${gh.join('、')}——官修义例吉辰（未计入分数）`);
     }
     out.how = /吉/.test(out.verdict) ? '此日民俗口径判宜，适合办所选事项' : /凶|慎用/.test(out.verdict) ? '此日有不利信号，重要事项宜另择' : '此日中性，可用但无突出助力';
-    out.advice = ['先看分数与流派一致性，再看关键神煞是否触及所问之事', '候选日之间可横向比较，分数只在同一批内参考', '重大事项请结合实际条件与专业意见，不单凭择日决定'];
+    const mBad = Array.isArray(d.monthSha) ? d.monthSha.filter(x=>x.auspicious==='凶').map(x=>x.name) : [];
+    const cAdv = [];
+    if (bad.length && good.length) cAdv.push(`流派分歧：${bad.length}个有保留、${good.length}个判宜，先看分歧是否落在你所办之事上`);
+    else if (bad.length) cAdv.push(`有${bad.length}个流派持保留意见，此日重要事项宜另择或缩小范围`);
+    if (mBad.length) cAdv.push(`协纪月神日神犯「${mBad.slice(0,3).join('、')}」，若涉及远行、嫁娶、开市等宜避开`);
+    if (Array.isArray(d.keyShensha) && d.keyShensha.length) cAdv.push(`关键神煞「${d.keyShensha.slice(0,3).join('、')}」与所办事项对照，触及者优先规避`);
+    if (d.multi && Array.isArray(d.multi.conflicts) && d.multi.conflicts.length) cAdv.push(`双命合择有${d.multi.conflicts.length}处冲突，另一半的忌讳需一并核对`);
+    cAdv.push('候选日之间可横向比较，分数只在同一批内参考');
+    out.advice = cAdv;
   } else if (module === 'ziwei') {
     if (!d.mingGong) return out;
     out.known = true;
@@ -473,7 +505,12 @@ export function deepReading(module, input) {
     out.how = /吉|上等/.test(out.verdict) ? `命宫${mgStars || '主星'}得${juName || '本局'}之势，民俗口径倾向顺遂，可顺势布局`
       : /凶|下等/.test(out.verdict) ? `命宫${mgStars || '主星'}逢${out.verdict}，民俗口径提示有阻，宜先稳基础再求进`
       : `以${mgStars || '主星'}定基调，${juName || '本局'}配合四化与${Object.keys(d.auxStars||{}).length}颗辅星细化；先按命宫特质取长避短，再合三方四正与运限看阶段重心`;
-    out.advice = ['命宫是格局起点，但需合三方四正与运限同看，不凭一宫下结论', '把命盘当自我认知参考，重大决定仍看现实努力'];
+    const huaStr = Object.keys(hua).length ? Object.entries(hua).map(([k,v])=>k+(typeof v==='string'?v:(v&&v.star||''))).join('、') : '';
+    out.advice = [
+      mgStars ? `命宫坐${mgStars}：按此星特质取长避短，${juName || '本局'}定行事基调` : `命宫在${mgZhi||'—'}宫：先据此宫定位行事基调`,
+      huaStr ? `四化「${huaStr}」标出十年与流年的变化点，重点留意化禄、化忌所落之宫` : '四化未定，先以主星与辅星为参照',
+      `辅星${Object.keys(d.auxStars||{}).length}颗已安，可对照天马等星看迁移与行动力，再合三方四正与运限定阶段重点`
+    ];
   } else if (module === 'dream') {
     if (!d.symbols || !d.overall) return out;
     out.known = true;
