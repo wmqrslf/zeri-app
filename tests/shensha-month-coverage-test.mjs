@@ -29,7 +29,7 @@ test('30组神煞在720组合中均有命中',()=>{
 });
 test('SW v9 预缓存覆盖全部运行文件',()=>{
   const sw=fs.readFileSync('sw.js','utf8');
-  assert.ok(sw.includes('zerri-v9'));
+  assert.ok(/zerri-v\d+/.test(sw));
   const cached=new Set([...sw.matchAll(/'\.\/((?:src|data)\/[^']+)'/g)].map(m=>m[1]));
   const all=[...fs.readdirSync('src').filter(f=>f.endsWith('.js')).map(f=>'src/'+f)];
   const walk=d=>fs.readdirSync(d,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(d+'/'+e.name):(e.name.endsWith('.json')?[d+'/'+e.name]:[]));

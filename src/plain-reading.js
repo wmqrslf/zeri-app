@@ -389,7 +389,16 @@ export function deepReading(module, input) {
       out.why.push(`《增删卜易》应期：${d.yingqi.rules.map(r=>r.name + '（' + (r.zhi||[]).join('、') + '）').join('、')}——文化层时间参考`);
     }
     out.how = /吉/.test(d.verdict) ? '用神得力，所问之事民俗口径倾向顺遂' : /凶/.test(d.verdict) ? '用神受制，所问之事民俗口径倾向多阻' : '吉凶不显，事情走向未定';
-    out.advice = /吉/.test(d.verdict) ? ['把现在最有把握的一步先落实，别等条件全齐', '顺势推进，同时保留一个备用方案'] : /凶/.test(d.verdict) ? ['先放缓，找出用神受制的具体原因（人、财、时机）再补', '重要投入暂缓，等条件转好再动'] : ['先补充信息、明确诉求，再决定是否推进', '小步试做，看反馈再调整'];
+    const yv = String(y.verdict || '');
+    const vRow = y.fushen || null;
+    const la = [];
+    if (vRow) la.push(`用神「${y.name}」不上本卦，伏于「${vRow.fuYao || '飞神'}」之下${String(vRow.note||'').includes('飞来克伏') ? '且飞来克伏' : ''}：先别投入，待用神透出或飞神受制再议`);
+    else if (/不上卦/.test(yv)) la.push(`用神「${y.name}」不上本卦：先确认所问之事对应的落点，暂缓投入，待条件明确或财爻透出再议`);
+    const shiQin = (d.naJia || []).find(x => x.shi || x.isShi);
+    if (shiQin && /兄弟/.test(String(shiQin.liuQin || ''))) la.push('兄弟持世为劫财之神：涉及分利、合伙先写清权责，不垫资、不口头约定');
+    if (d.yingqi && d.yingqi.rules && d.yingqi.rules.length) la.push(`应期看「${d.yingqi.rules[0].name}」，把关键动作排在对应地支时段前后，别抢在条件未齐时动手`);
+    if (!la.length) la.push(/吉/.test(d.verdict) ? `用神「${y.name||'—'}」得力：先把最有把握的一步落实，同时留一个备用方案` : `用神「${y.name||'—'}」受制：暂缓重要投入，先补人、财或时机上缺失的一环`);
+    out.advice = la.slice(0,3);
   } else if (module === 'meihua') {
     if (!d.verdict) return out;
     out.known = true;
