@@ -252,7 +252,15 @@ export function deepReading(module, input) {
   if (module === 'jinkoujue') {
     if (!d.four || !d.yongYao) return out;
     out.known = true;
-    out.verdict = d.verdict || '课式已立';
+    // 未选问事分类时，仍按五动/旺衰/旬空/合局给出明确倾向，不说「课式已立/需细断」
+    if (!d.verdict) {
+      const dn = (Array.isArray(d.dongs) ? d.dongs : []).map(x=>x.name).join('、');
+      const goodSig = /财动|官动|三合|六合|为「旺」|为「相」/.test(dn + (d.heSummary||'') + (d.points||[]).join(''));
+      const badSig = /妻动|贼动|落空|为「囚」|为「死」/.test(dn + (d.points||[]).join(''));
+      out.verdict = goodSig && badSig ? '吉中有阻' : goodSig ? '偏吉' : badSig ? '偏凶' : '平势可参';
+    } else {
+      out.verdict = d.verdict;
+    }
     out.why.push(`四位：${d.four.map(x=>x.name+x.value).join('、')}——金口诀预测式`);
     out.why.push(`定用爻：${d.yongRule}，用爻为${d.yongYao.name}「${d.yongYao.value}」`);
     if (Array.isArray(d.dongs)) out.why.push(`五动判：${d.dongs.map(x=>x.name+'（'+x.rule+'）').join('、')}——按四位五行生克推出`);
@@ -263,12 +271,17 @@ export function deepReading(module, input) {
       else if (/三合局|六合相成|半合局/.test(p)) out.why.push(p);
       else if (/为「旺」|为「相」|为「休」|为「囚」|为「死」/.test(p)) out.why.push(p.split('——')[0]); // 去掉通用尾巴，避免"死"却说"旺相有力"
     }
-    out.how = /吉/.test(out.verdict) ? '民俗口径此课倾向顺遂' : /凶/.test(out.verdict) ? '民俗口径此课倾向有阻' : '吉凶不显，需结合用爻细断';
+    out.how = /吉中有阻/.test(out.verdict) ? '有利有阻，推进时先避开五动与旬空所示的不利环节，再顺财官之象行事'
+      : /吉/.test(out.verdict) ? '民俗口径此课财官得力、合局有助，所问之事倾向顺遂'
+      : /凶/.test(out.verdict) ? '民俗口径此课见克害或落空，所问之事易有阻滞，宜缓图或改法'
+      : '四位生克无突出偏颇，属平稳之象：按常规推进，不冒进也不必回避';
     out.advice = ['一课只断一事，聚焦所问，不把课象套到未问之事', '把五动生克当作过程参考，关键仍看现实条件与沟通'];
   } else if (module === 'bazi') {
     if (!d.ganzhi || !d.dayMaster) return out;
     out.known = true;
-    out.verdict = '命盘已立';
+    const ysTxt = Array.isArray(d.yongshen) ? d.yongshen.join('、') : '';
+    const thTxt = d.tiaohou && d.tiaohou.known && Array.isArray(d.tiaohou.yongshen) ? d.tiaohou.yongshen.join('、') : '';
+    out.verdict = ysTxt ? `喜用${ysTxt}` : `${d.dayMaster}日主`;
     const g = d.ganzhi;
     out.why.push(`四柱：${[g.year, g.month, g.day, g.hour].filter(Boolean).map(x=>x.name).join('、')}——以日主「${d.dayMaster}」为中心`);
     if (d.monthEl) out.why.push(`月令「${d.monthEl}」，得令与否看${d.deLing || '日主旺衰'}`);
@@ -277,19 +290,31 @@ export function deepReading(module, input) {
     if (Array.isArray(d.daYun) && d.daYun.length) out.why.push(`大运已排${d.daYun.length}步，可看不同阶段的运势走向`);
     if (d.naYin) out.why.push(`纳音${typeof d.naYin === 'object' ? JSON.stringify(d.naYin).slice(0,40) : d.naYin}，用于合婚等五行参考`);
     if (d.tiaohou && d.tiaohou.known) out.why.push(`《穷通宝鉴》调候要用「${(d.tiaohou.yongshen||[]).join('、')}」——${d.tiaohou.note || '按日主生月取调候用神'}`);
-    out.how = '命盘给出的是先天气质与五行偏颇的结构，不是固定命运；喜用指出补益方向';
+    out.how = `日主「${d.dayMaster}」${d.monthEl ? '生于'+d.monthEl+'月' : ''}${ysTxt ? '，五行补益宜取'+ysTxt : ''}${thTxt ? '；按《穷通宝鉴》调候尚需'+thTxt : ''}——取名、择日、选方位往此方向靠更相契，属先天气质结构而非固定命运`;
     out.advice = ['取名、择日、选方位时优先往喜用五行方向靠', '把八字当自我认知的参考，重大决定仍看现实条件与努力', '结合大运看阶段重点，顺境布局、逆境蓄力'];
   } else if (module === 'liuren') {
     if (!d.siKe || !d.sanChuan) return out;
     out.known = true;
     const ke = d.keShi || {};
     const chuan = d.sanChuan || {};
-    out.verdict = ke.verdict || (d.result && d.result.verdict) || '需细断';
+    const kn = String(ke.name || '');
+    const keVerdictMap = {
+      '伏吟':'静守为宜', '反吟':'动荡宜慎', '元首':'顺势可进', '重审':'审慎后动',
+      '知一':'择一而行', '涉害':'涉险缓图', '遥克':'以静制动', '昴星':'谨防暗昧',
+      '别责':'借力而成', '八专':'事多反复', '贼克':'先辨主客', '比用':'择类取用'
+    };
+    const rawV = ke.verdict || (d.result && d.result.verdict) || '';
+    out.verdict = (!rawV || /需细断|^课式/.test(rawV)) ? (keVerdictMap[kn] || `课式${kn || '未定'}`) : rawV;
     if (ke.name) out.why.push(`课式「${ke.name}」——四课三传取用的核心结论`);
     if (ke.note) out.why.push(`取用说明：${ke.note}`);
     if (d.yuejiang) out.why.push(`月将「${d.yuejiang.jiang || ''}」加时，定四课三传`);
     if (chuan['初']) out.why.push(`三传初「${chuan['初']}」、中「${chuan['中'] || '—'}」、末「${chuan['末'] || '—'}」——示事情起承转合`);
-    out.how = /吉|宜/.test(out.verdict) ? '课式民俗口径倾向顺遂' : /凶|忌/.test(out.verdict) ? '课式民俗口径倾向有阻' : '吉凶不显，需结合课式精断细看三传';
+    const course = chuan['初'] && chuan['末'] ? `三传自「${chuan['初']}」至「${chuan['末']}」示事情起落` : '';
+    out.how = /静守|以静制动/.test(out.verdict) ? `课式主静，${course}；不宜冒进，守成待时而动`
+      : /动荡|反复|涉险|暗昧|宜慎|审慎|缓图/.test(out.verdict) ? `课式多反复，${course}；先核实条件、留余地，不急于定局`
+      : /吉|宜/.test(out.verdict) ? `课式民俗口径倾向顺遂，${course}；可顺势推进`
+      : /凶|忌/.test(out.verdict) ? `课式民俗口径倾向有阻，${course}；宜改期或调整做法`
+      : `${course}；按课式「${kn || '取用'}」的取象推进，先落实可控条件再观后续变化`;
     out.advice = ['先确认所问之事，一课只断一事，不把课象套到未问的事上', '把三传的起承转合当作过程参考，关键仍看现实沟通与条件'];
   } else if (module === 'qimen') {
     if (!d.dun) return out;
@@ -458,7 +483,7 @@ export function deepReading(module, input) {
   const stmt = [`判词：${out.verdict}`];
   if (keyWhy.length) stmt.push(keyWhy.join('；'));
   if (out.how) stmt.push(String(out.how).replace(/。$/, ''));
-  out.statement = (stmt.join('。') + '。').replace(/undefined/g, '—');
+  out.statement = (stmt.join('。') + '。').replace(/undefined/g, '—').replace(/。+/g, '。');
   out.note = out.note || '以上前因后果只翻译已算出的信号，不新增测算；具体决策请结合现实条件。';
   return out;
 }

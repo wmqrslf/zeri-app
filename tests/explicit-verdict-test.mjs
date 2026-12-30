@@ -1,0 +1,35 @@
+/** 消除模棱两可判词：金口诀/大六壬/八字给明确断语 */
+import assert from 'node:assert/strict';
+import { PlainReading as P, Liuren, Jinkoujue, Hunyin } from '../src/index.js';
+import fs from 'node:fs';
+Liuren.loadTables(JSON.parse(fs.readFileSync('data/liuren-tables.json','utf8')));
+let pass=0,fail=0;
+const test=(n,f)=>{try{f();console.log('  ✓ '+n);pass++;}catch(e){console.log('  ✗ '+n+' → '+e.message);fail++;}};
+const vague=/课式已立|命盘已立|需细断|吉凶不显/;
+
+test('大六壬反吟给明确判词「动荡宜慎」',()=>{
+  const l=Liuren.paipan({year:2026,month:12,day:29,hour:14,termName:'冬至'});
+  const r=P.deepReading('liuren',l);
+  assert.equal(r.verdict,'动荡宜慎');
+  assert.ok(!vague.test(r.statement));
+  assert.ok(r.statement.includes('先核实条件'));
+});
+test('金口诀未分类时给明确倾向',()=>{
+  const jk=Jinkoujue.paiShi({diFen:'午',yueJiangZhi:'丑',hourZhi:'未',dayGan:'丙',isNight:false});
+  const r=P.deepReading('jinkoujue',jk);
+  assert.ok(!vague.test(r.statement),r.statement);
+  assert.ok(['偏吉','偏凶','吉中有阻','平势可参'].includes(r.verdict),r.verdict);
+});
+test('八字命盘给喜用方向判词',()=>{
+  const bz=Hunyin.paipan({year:1990,month:6,day:15,hour:6,gender:'男'});
+  const r=P.deepReading('bazi',bz);
+  assert.ok(r.verdict.startsWith('喜用'),r.verdict);
+  assert.ok(!vague.test(r.statement));
+});
+test('判词无双句号',()=>{
+  const l=Liuren.paipan({year:2026,month:12,day:29,hour:14,termName:'冬至'});
+  assert.ok(!P.deepReading('liuren',l).statement.includes('。。'));
+});
+
+console.log(`\n结果：${pass} 通过 / ${fail} 失败\n`);
+process.exit(fail?1:0);
