@@ -4,7 +4,7 @@
  * 安装时全量预缓存采用分批并发，单个失败不阻塞安装。
  * ========================================================================== */
 
-const CACHE = 'zerri-v10';
+const CACHE = 'zerri-v11';
 
 const CORE = [
   './',
@@ -168,7 +168,8 @@ self.addEventListener('fetch', (event) => {
   // 静态资源与数据：网络优先，后台写缓存；离线回退缓存
   event.respondWith((async () => {
     const cache = await caches.open(CACHE);
-    const network = fetch(req).then((res) => {
+    // no-store 绕过浏览器 HTTP 缓存，保证发布后立刻拿到最新版；离线时仍回退 SW 缓存
+    const network = fetch(req, { cache: 'no-store' }).then((res) => {
       if (res && (res.ok || res.type === 'opaque')) cache.put(req, res.clone()).catch(() => {});
       return res;
     }).catch(() => null);
