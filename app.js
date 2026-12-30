@@ -2403,6 +2403,19 @@ function navigate(view) {
     if (hEl && !hEl.dataset.userSet) hEl.value = currentShichenZhi();
     autoFillJkj();
   }
+  if (view === 'shensha-lookup') {
+    const inp = $('#slDate'); if (inp && !inp.value) inp.value = fmtDate(new Date());
+    runSlLookup();
+  }
+  if (view === 'archive') {
+    const sel = $('#arFilter');
+    if (sel && sel.options.length <= 1) {
+      for (const [k,v] of Object.entries(MODULE_LABELS)) {
+        const o = document.createElement('option'); o.value = k; o.textContent = v; sel.appendChild(o);
+      }
+    }
+    renderArchive();
+  }
 }
 
 /* ------------------------------------------------------------------ 日历页 */
@@ -10433,12 +10446,79 @@ function renderLiurenScenario(pan, result, info, affairTxt) {
 const DOC_STATE = { format: 'formal', lastClassicFormat: 'formal', doc: null, text: '' };
 const DOC_FORMAT_NAMES = { formal: '正式择日书', brief: '简明课单', memorial: '告白文书', plain: '白话择日单' };
 /** 完整解读卡：断语 + 前因(为什么) + 后果(意味着什么) + 建设性建议(怎么做) */
+/* ==========================================================================
+ * 我的测算归档：本地自动存档，串起全部测算模块
+ * ========================================================================== */
+const ARCHIVE_KEY = 'zerri.archive.v1';
+const MODULE_LABELS = {
+  qimen:'奇门遁甲', liuren:'大六壬', taiyi:'太乙', liuyao:'六爻', meihua:'梅花易数',
+  bazi:'八字命盘', naming:'起名', hunyin:'八字合婚', xiaoliuren:'诸葛亮行军课',
+  jinkoujue:'金口诀', ziwei:'紫微斗数', dream:'梦境解读', day:'择日候选日'
+};
+function loadArchive() {
+  try { const a = JSON.parse(localStorage.getItem(ARCHIVE_KEY) || '[]'); return Array.isArray(a) ? a : []; }
+  catch (e) { return []; }
+}
+function saveArchive(list) {
+  try { localStorage.setItem(ARCHIVE_KEY, JSON.stringify(list.slice(0, 100))); } catch (e) { /* 存储满时静默降级 */ }
+}
+/** 深度解读渲染时自动归档一条（去重、只存摘要不存完整盘面，零评分影响） */
+function archiveFromReading(module, input) {
+  try {
+    const PR = ENGINE.PlainReading;
+    if (!PR || typeof PR.deepReading !== 'function' || !input || typeof input !== 'object') return;
+    const rd = PR.deepReading(module, input);
+    if (!rd || !rd.known) return;
+    const label = MODULE_LABELS[module] || module;
+    const date = String(input.date || (input.solar && input.solar.iso) || state.selectedDate || fmtDate(new Date()));
+    const key = module + '|' + date + '|' + String(rd.statement || rd.verdict);
+    const list = loadArchive();
+    if (list.some(x => x.key === key)) return;
+    const brief = typeof overviewBrief === 'function' ? (() => { try { return overviewBrief(label, input); } catch (e) { return ''; } })() : '';
+    list.unshift({ id: Date.now() + '-' + Math.random().toString(36).slice(2,6), key, module, label, date,
+      verdict:rd.verdict, statement:rd.statement, why:rd.why||[], how:rd.how||'', advice:rd.advice||[],
+      brief, at:new Date().toISOString() });
+    saveArchive(list);
+  } catch (e) { /* 归档失败不影响测算 */ }
+}
+function renderArchive() {
+  const box = $('#arResult'); if (!box) return;
+  const filter = $('#arFilter') ? $('#arFilter').value : 'all';
+  const list = loadArchive().filter(x => filter === 'all' || x.module === filter);
+  if (!list.length) { box.innerHTML = '<div class="empty-state">还没有归档记录，起一盘即自动存入。</div>'; return; }
+  box.innerHTML = `<div class="hint">共 ${list.length} 条${filter==='all'?'':'（已按模块筛选）'}</div>` +
+    list.map(x => `<details class="card"><summary class="card__title">${esc(x.label)} <span class="nm-tag">${esc(x.verdict)}</span> <small>${esc(x.date)}</small></summary>` +
+      `<div class="tool-card__body">` +
+      (x.brief ? `<div class="overview-brief">${esc(x.brief)}</div>` : '') +
+      `<div class="deep-reading__block"><h5>判词</h5><p>${esc(x.statement)}</p></div>` +
+      (x.why && x.why.length ? `<div class="deep-reading__block"><h5>为什么</h5><ul>${x.why.map(w=>`<li>${esc(w)}</li>`).join('')}</ul></div>` : '') +
+      (x.how ? `<div class="deep-reading__block"><h5>意味着</h5><p>${esc(x.how)}</p></div>` : '') +
+      (x.advice && x.advice.length ? `<div class="deep-reading__block"><h5>建议</h5><ul>${x.advice.map(a=>`<li>${esc(a)}</li>`).join('')}</ul></div>` : '') +
+      `<button type="button" class="link-btn ar-del" data-ar-del="${esc(x.id)}">删除此条</button>` +
+      `</div></details>`).join('');
+}
+function exportArchive() {
+  const list = loadArchive();
+  if (!list.length) { toast('暂无归档可导出'); return; }
+  const lines = ['择日APP · 我的测算归档', ''];
+  for (const x of list) {
+    lines.push(`【${x.label}】${x.date}　判词：${x.verdict}`);
+    if (x.brief) lines.push('盘面：' + x.brief);
+    lines.push(x.statement);
+    if (x.advice && x.advice.length) x.advice.forEach(a => lines.push('  · ' + a));
+    lines.push('');
+  }
+  downloadTextFile(lines.join('\n'), `测算归档_${fmtDate(new Date())}.txt`, 'text/plain;charset=utf-8');
+  toast('归档已导出');
+}
+
 function deepReadingHtml(module, input, showStatement = true) {
   const PR = ENGINE.PlainReading;
   if (!PR || typeof PR.deepReading !== 'function') return '';
   try {
     const r = PR.deepReading(module, input);
     if (!r.known) return '';
+    archiveFromReading(module, input);
     return `<details class="deep-reading" open><summary class="deep-reading__head">完整解读 <small>详细判词 · 前因 · 后果 · 建议</small></summary>` +
       `<div class="deep-reading__body">` +
         (showStatement ? `<div class="deep-reading__verdict"><span class="nm-tag">${esc(r.verdict)}</span> ${esc(r.statement || ('判词：' + r.verdict))}</div>` : '') +
@@ -11891,6 +11971,31 @@ function overviewBrief(name, d) {
       default: return '';
     }
   } catch (e) { return ''; }
+}
+
+/** 神煞速查：汇总全APP四层神煞并按名称/吉凶筛选 */
+function runSlLookup() {
+  const box = $('#slResult'); if (!box) return;
+  const SL = ENGINE.ShenshaLookup;
+  if (!SL || typeof SL.lookupShensha !== 'function') { box.innerHTML = '<div class="empty-state">速查引擎未就绪。</div>'; return; }
+  const dateStr = $('#slDate') ? $('#slDate').value : '';
+  if (!dateStr) { box.innerHTML = '<div class="empty-state">请先选日期。</div>'; return; }
+  try {
+    const info = getDayInfo(dateStr);
+    if (!info) { box.innerHTML = '<div class="empty-state">历法引擎未就绪，无法查询。</div>'; return; }
+    const r = SL.lookupShensha(info, {
+      keyword:($('#slKeyword')||{}).value || '',
+      auspicious:($('#slFilter')||{}).value || 'all'
+    });
+    if (!r.known || !r.matched) { box.innerHTML = '<div class="empty-state">当天无符合条件神煞，可放宽筛选。</div>'; return; }
+    const kind = a => /吉/.test(a) ? 'tag--good' : /凶/.test(a) ? 'tag--bad' : '';
+    box.innerHTML = `<div class="verdict-line__word">${esc(r.day)}日 · 命中 ${r.matched} / ${r.total} 条（吉 ${r.good} · 凶 ${r.bad}）</div>` +
+      r.list.map(x => `<details class="card"><summary class="card__title">${esc(x.name)} <span class="tag ${kind(x.auspicious)}">${esc(x.auspicious)}</span> <small>${esc(x.layer)}</small></summary>` +
+        `<div class="tool-card__body"><p>${esc(x.desc || x.gloss || '')}</p>` +
+        (x.value ? `<p class="hint">值：${esc(x.value)}</p>` : '') +
+        `<p class="zw-source">出处：${esc(x.source || '未注明')}</p></div></details>`).join('') +
+      `<p class="zw-source">${esc(r.boundary)}</p>`;
+  } catch (e) { box.innerHTML = '<div class="empty-state">查询失败：' + esc(e.message || String(e)) + '</div>'; }
 }
 
 function runOverview() {
@@ -13559,6 +13664,21 @@ function bindEvents() {
   const jkjDateEl = $('#jkjDate');
   if (jkjDateEl) jkjDateEl.addEventListener('change', autoFillJkj);
   bind('#runOverview', runOverview);
+  bind('#runSlLookup', runSlLookup);
+  bind('#arExport', exportArchive);
+  const slDate = $('#slDate'); if (slDate) slDate.addEventListener('change', runSlLookup);
+  const slKw = $('#slKeyword'); if (slKw) slKw.addEventListener('input', runSlLookup);
+  const slFl = $('#slFilter'); if (slFl) slFl.addEventListener('change', runSlLookup);
+  const arFl = $('#arFilter'); if (arFl) arFl.addEventListener('change', renderArchive);
+  const arClear = $('#arClear');
+  if (arClear) arClear.addEventListener('click', () => {
+    if (confirm('确定清空全部本地测算归档？此操作不可撤销。')) { saveArchive([]); renderArchive(); toast('归档已清空'); }
+  });
+  const arResult = $('#arResult');
+  if (arResult) arResult.addEventListener('click', (e) => {
+    const del = e.target.closest('[data-ar-del]');
+    if (del) { const id = del.dataset.arDel; saveArchive(loadArchive().filter(x=>x.id!==id)); renderArchive(); }
+  });
   bind('#exportOverview', exportOverview);
   bind('#printOverview', printOverview);
   const xlrsCard = $('#xlrsCard');

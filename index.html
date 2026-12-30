@@ -88,6 +88,8 @@
           <button type="button" class="nav-item" data-go="fengshui"><span>风水居家方位</span><small>24山 · 玄空飞星 · 八宅命卦</small></button>
           <button type="button" class="nav-item" data-go="profile"><span>我的 / 档案</span><small>偏好 · 收藏 · 设置</small></button>
           <button type="button" class="nav-item" data-go="profile" data-focus="knowledge"><span>典籍知识中心</span><small>原文检索 · 知识索引</small></button>
+          <button type="button" class="nav-item" data-go="shensha-lookup"><span>神煞速查</span><small>输日期查全部命中 · 附典籍出处</small></button>
+          <button type="button" class="nav-item" data-go="archive"><span>我的测算归档</span><small>自动存档 · 回看 · 导出</small></button>
         </div>
       </section>
     </nav>
@@ -1802,6 +1804,41 @@
             <button type="button" id="printOverview" class="btn btn--block">打印总览</button>
           </div>
           <div id="overviewResult" class="sanshi-result"><div class="empty-state">点「生成总览」汇总已起的盘。</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 神煞速查 ============ -->
+    <section id="view-shensha-lookup" class="view" data-view="shensha-lookup" aria-label="神煞速查">
+      <header class="topbar"><div><p class="topbar__eyebrow">全APP神煞 · 一页速查</p><h1 class="topbar__title">神煞速查</h1></div></header>
+      <div class="scroll-body">
+        <div class="card">
+          <p class="hint">输入日期，一次查出当天全部神煞（核心99条＋协纪月神日神30组＋年凶神11组），逐条附典籍出处；可按名称、吉凶筛选。</p>
+          <div class="field-row">
+            <label class="field">公历日期<input type="date" id="slDate"></label>
+            <label class="field">按名称筛选<input type="text" id="slKeyword" placeholder="如 岁德 / 丧门 / 往亡"></label>
+            <label class="field">吉凶<select id="slFilter"><option value="all">全部</option><option value="吉">只显示吉</option><option value="凶">只显示凶</option></select></label>
+          </div>
+          <button type="button" id="runSlLookup" class="btn btn--primary btn--block">查询</button>
+          <div id="slResult" class="sanshi-result"><div class="empty-state">选日期后点「查询」。</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 我的测算归档 ============ -->
+    <section id="view-archive" class="view" data-view="archive" aria-label="我的测算归档">
+      <header class="topbar"><div><p class="topbar__eyebrow">本地存档 · 自动记录</p><h1 class="topbar__title">我的测算归档</h1></div></header>
+      <div class="scroll-body">
+        <div class="card">
+          <p class="hint">每次起盘自动生成一条白话判词与建议存档在本机（不上传），可回看、导出、删除；刷新页面不丢失。</p>
+          <div class="field-row">
+            <label class="field">按模块筛选<select id="arFilter"><option value="all">全部模块</option></select></label>
+          </div>
+          <div class="field-row" style="margin-top:8px">
+            <button type="button" id="arExport" class="btn btn--block">导出归档（.txt）</button>
+            <button type="button" id="arClear" class="btn btn--block">清空归档</button>
+          </div>
+          <div id="arResult" class="sanshi-result"><div class="empty-state">还没有归档记录，起一盘即自动存入。</div></div>
         </div>
       </div>
     </section>
