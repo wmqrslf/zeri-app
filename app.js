@@ -10434,7 +10434,7 @@ function renderLiurenScenario(pan, result, info, affairTxt) {
 const DOC_STATE = { format: 'formal', lastClassicFormat: 'formal', doc: null, text: '' };
 const DOC_FORMAT_NAMES = { formal: '正式择日书', brief: '简明课单', memorial: '告白文书', plain: '白话择日单' };
 /** 完整解读卡：断语 + 前因(为什么) + 后果(意味着什么) + 建设性建议(怎么做) */
-function deepReadingHtml(module, input) {
+function deepReadingHtml(module, input, showStatement = true) {
   const PR = ENGINE.PlainReading;
   if (!PR || typeof PR.deepReading !== 'function') return '';
   try {
@@ -10442,7 +10442,7 @@ function deepReadingHtml(module, input) {
     if (!r.known) return '';
     return `<details class="deep-reading" open><summary class="deep-reading__head">完整解读 <small>详细判词 · 前因 · 后果 · 建议</small></summary>` +
       `<div class="deep-reading__body">` +
-        `<div class="deep-reading__verdict"><span class="nm-tag">${esc(r.verdict)}</span> ${esc(r.statement || ('判词：' + r.verdict))}</div>` +
+        (showStatement ? `<div class="deep-reading__verdict"><span class="nm-tag">${esc(r.verdict)}</span> ${esc(r.statement || ('判词：' + r.verdict))}</div>` : '') +
         (r.why.length ? `<div class="deep-reading__block"><h5>为什么这么判（前因）</h5><ul>${r.why.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>` : '') +
         (r.how ? `<div class="deep-reading__block"><h5>意味着什么（后果）</h5><p>${esc(r.how)}</p></div>` : '') +
         (r.advice.length ? `<div class="deep-reading__block"><h5>建议你怎么做</h5><ul>${r.advice.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>` : '') +
@@ -10451,16 +10451,24 @@ function deepReadingHtml(module, input) {
   } catch (e) { return ''; }
 }
 
-/** 测算结果首行判词：由引擎 verdict 直接生成醒目断语，插到结果容器最前 */
-function prependVerdictLine(box, verdict, score, summary) {
+/** 取某模块的详细白话判词（判词+前因+后果），供首行展示 */
+function statementOf(module, input) {
+  try {
+    const PR = ENGINE.PlainReading;
+    if (PR && typeof PR.deepReading === 'function') return PR.deepReading(module, input).statement || '';
+  } catch (e) { /* 不影响结果渲染 */ }
+  return '';
+}
+/** 测算结果首行详细白话判词：判词 + 前因 + 后果，插到结果容器最前 */
+function prependVerdictLine(box, verdict, score, summary, statement) {
   if (!box || !verdict) return;
   const s = String(verdict);
   const kind = /大吉|^吉$|小吉|偏吉/.test(s) ? 'good' : /凶|忌|不宜/.test(s) ? 'bad' : 'neutral';
-  const word = s;
+  const detail = statement ? String(statement).replace(/^判词：[^。]*。?/, '').replace(/undefined/g, '—') : '';
   const html = `<div class="verdict-line verdict-line--${kind}">` +
-    `<b class="verdict-line__word">断：${esc(word)}</b>` +
+    `<b class="verdict-line__word">断：${esc(s)}</b>` +
     (score != null ? `<span class="verdict-line__score">${esc(score)} 分</span>` : '') +
-    (summary ? `<span class="verdict-line__summary">${esc(String(summary).slice(0,80))}</span>` : '') +
+    (detail ? `<span class="verdict-line__statement">${esc(detail)}</span>` : (summary ? `<span class="verdict-line__summary">${esc(String(summary).slice(0,80))}</span>` : '')) +
   `</div>`;
   box.insertAdjacentHTML('afterbegin', html);
 }
@@ -11567,9 +11575,9 @@ async function runXiaoliuren() {
   xlrsShow(parts.join(''));
   // 首行判词 + 完整解读：小六壬三宫落定后的民俗结论
   try {
-    prependVerdictLine($('#xlrsResult'), result && result.verdict, null, result && result.combo);
     const box = $('#xlrsResult');
-    if (box) box.insertAdjacentHTML('afterbegin', deepReadingHtml('xiaoliuren', result));
+    if (box) box.insertAdjacentHTML('afterbegin', deepReadingHtml('xiaoliuren', result, false));
+    prependVerdictLine($('#xlrsResult'), result && result.verdict, null, result && result.combo, statementOf('xiaoliuren', result));
   } catch (e) { /* 不影响结果 */ }
 }
 
@@ -11603,7 +11611,7 @@ async function runXiaoliurenNumbers() {
     }
     parts.push('<section class="xlrs-section"><h4 class="xlrs-section__title">起法说明</h4><p class="xlrs-god__meaning">' + esc(r.note) + '</p></section>');
     xlrsShow(parts.join(''));
-    try { prependVerdictLine($('#xlrsResult'), r.verdict, null, g.shen ? '六神：' + g.shen : ''); } catch (e) { /* 不影响 */ }
+    try { prependVerdictLine($('#xlrsResult'), r.verdict, null, g.shen ? '六神：' + g.shen : '', statementOf('xiaoliuren', r)); } catch (e) { /* 不影响 */ }
   } catch (e) {
     console.warn('数字起卦失败', e);
     xlrsShow('<div class="empty-state">起卦失败：' + esc(e && e.message ? e.message : String(e)) + '</div>');
@@ -12102,7 +12110,7 @@ function renderZiweiResult() {
       `</div></details>`;
   }
   box.innerHTML =
-    deepReadingHtml('ziwei', pan) +
+    deepReadingHtml('ziwei', pan, false) +
     `<div class="zw-meta">${meta}</div>` +
     (pan.summary ? `<p class="zw-summary">${esc(pan.summary)}</p>` : '') +
     auxHtml + patternHtml +
@@ -12113,7 +12121,7 @@ function renderZiweiResult() {
   const zwVerdict = (Array.isArray(pan.patterns) && pan.patterns[0] && pan.patterns[0].verdict)
     ? pan.patterns[0].name + '·' + pan.patterns[0].verdict
     : (pan.summary ? '见命宫详解' : '');
-  prependVerdictLine(box, zwVerdict, null, pan.summary);
+  prependVerdictLine(box, zwVerdict, null, pan.summary, statementOf('ziwei', pan));
 }
 
 /* ==========================================================================
@@ -12230,7 +12238,7 @@ function renderLiuyaoResult() {
       (ENGINE.LiuyaoYingqi && typeof ENGINE.LiuyaoYingqi.boundaryNote === 'function' ? `<small class="zw-source">${esc(ENGINE.LiuyaoYingqi.boundaryNote())}</small>` : '') + `</div>`
     : '';
   box.innerHTML =
-    deepReadingHtml('liuyao', p) +
+    deepReadingHtml('liuyao', p, false) +
     `<div class="ly-gu"><h3>${esc(gu.name || '本卦')}</h3>` +
       `<small>变卦：${esc(bian.name || '—')}</small>` +
       `<span class="ly-tag">世 ${esc(sy.shi || '—')} · 应 ${esc(sy.ying || '—')}</span>` +
@@ -12246,7 +12254,7 @@ function renderLiuyaoResult() {
     (p.note ? `<p class="hint">${esc(p.note)}</p>` : '') +
     (p.source ? `<p class="zw-source">来源：${esc(p.source)}</p>` : '') +
     `<button type="button" id="liuyaoInterpretBtn" class="btn btn--block">白话解卦</button>`;
-  prependVerdictLine(box, p.verdict, null, p.detail && p.detail.text);
+  prependVerdictLine(box, p.verdict, null, p.detail && p.detail.text, statementOf('liuyao', p));
 }
 
 function runLiuyaoInterpret() {
@@ -12530,8 +12538,8 @@ function renderNamingResult() {
   }
   box.innerHTML = html;
   if (r) {
-    prependVerdictLine(box, r.verdict, r.scores && r.scores.total, r.summary);
-    try { box.insertAdjacentHTML('afterbegin', deepReadingHtml('naming', r)); } catch (e) { /* 不影响结果 */ }
+    try { box.insertAdjacentHTML('afterbegin', deepReadingHtml('naming', r, false)); } catch (e) { /* 不影响结果 */ }
+    prependVerdictLine(box, r.verdict, r.scores && r.scores.total, r.summary, statementOf('naming', r));
   }
 }
 
@@ -12706,7 +12714,7 @@ function renderMeihuaResult() {
     }
   } catch (e) { /* 爻辞缺失不影响主结果 */ }
   box.innerHTML =
-    deepReadingHtml('meihua', r) +
+    deepReadingHtml('meihua', r, false) +
     `<div class="mh-head"><h3>梅花易数 · ${esc(methodName)}起卦</h3><span class="nm-seal">易</span><span class="nm-tag">${esc(r.verdict || '')}</span></div>` +
     `<div class="mh-score"><strong>${esc(r.verdict || '')}</strong><span>体用：${esc(ti.ti || '—')}（${esc(ti.tiElement || '—')}）· ${esc(ti.yong || '—')}（${esc(ti.yongElement || '—')}） — ${esc(ti.verdict || '')}（${esc(ti.relation || '')}）｜应期参考：${esc(r.yingqi || '')}</span></div>` +
     `<div class="mh-gu">${cells}</div>` +
@@ -12717,7 +12725,7 @@ function renderMeihuaResult() {
     (timeline ? `<div class="mh-section"><h4>起承转合</h4><ol class="mh-timeline">${timeline}</ol></div>` : '') +
     (r.note ? `<div class="mh-section"><h4>口径说明</h4><p>${esc(r.note)}</p></div>` : '') +
     (r.source ? `<p class="zw-source">来源：${esc(r.source)}</p>` : '');
-  prependVerdictLine(box, r.verdict, null, r.text);
+  prependVerdictLine(box, r.verdict, null, r.text, statementOf('meihua', r));
 }
 
 /* ==========================================================================

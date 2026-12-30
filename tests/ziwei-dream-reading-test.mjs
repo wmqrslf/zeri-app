@@ -31,7 +31,7 @@ test('overview 含紫微与梦境',()=>{
 console.log('\n[4] 前端接入');
 test('渲染函数与总览收集器已接',()=>{
   const app=fs.readFileSync('app.js','utf8');
-  assert.ok(app.includes("deepReadingHtml('ziwei', pan)"));
+  assert.ok(app.includes("deepReadingHtml('ziwei', pan, false)"));
   assert.ok(app.includes("deepReadingHtml('dream', r)"));
   assert.ok(app.includes('inputs.ziwei')&&app.includes('inputs.dream'));
 });
