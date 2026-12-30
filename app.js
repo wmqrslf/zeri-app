@@ -191,7 +191,6 @@ const state = {
     ziweiLast: null,              // 最近一次紫微排盘结果
     ziweiPalace: '',              // 当前解读宫位
     liuyaoLast: null,             // 最近一次六爻排盘结果
-    liuyaoInterpret: null,        // 最近一次白话解卦
     decisionTab: 'timing',        // 决策测算当前 Tab：timing/project/outlook
     // 阶段二五模块 UI 态（纯界面，不持久化）
     nmLast: null,                 // 起名最近一次分析结果
@@ -12162,7 +12161,6 @@ function runLiuyao() {
     return;
   }
   state.ui.liuyaoLast = pan;
-  state.ui.liuyaoInterpret = null;
   try { renderLiuyaoResult(); }
   catch (e) {
     console.warn('六爻结果渲染失败', e);
@@ -12213,13 +12211,6 @@ function renderLiuyaoResult() {
     return timeline[k] ? `<li><b>${labels[k]}：</b>${esc(timeline[k])}</li>` : '';
   }).filter(Boolean).join('');
   const reason = p.detail && p.detail.reason ? String(p.detail.reason).split('\n').filter(Boolean) : [];
-  let interpretHtml = '';
-  if (state.ui.liuyaoInterpret) {
-    const it = state.ui.liuyaoInterpret;
-    interpretHtml = '<div class="ly-interpret"><h4 class="ly-section-title">白话解卦</h4>' +
-      `<p>${esc(it.text)}</p><ul>${(it.advice || []).map((a) => `<li>${esc(a)}</li>`).join('')}</ul>` +
-      `<small class="zw-source">来源：${esc(it.source || '')}</small></div>`;
-  }
   // 应期推断先算并挂到 p，供 deepReading 白话层一同解释
   try {
     const LY = ENGINE.LiuyaoYingqi;
@@ -12237,6 +12228,17 @@ function renderLiuyaoResult() {
       (yq.summary ? `<p>${esc(yq.summary)}</p>` : '') +
       (ENGINE.LiuyaoYingqi && typeof ENGINE.LiuyaoYingqi.boundaryNote === 'function' ? `<small class="zw-source">${esc(ENGINE.LiuyaoYingqi.boundaryNote())}</small>` : '') + `</div>`
     : '';
+  // 可执行建议单独醒目呈现（非折叠），取自四段式解读，避免与排盘详解重复
+  let adviceHtml = '';
+  try {
+    const PR = ENGINE.PlainReading;
+    if (PR && typeof PR.deepReading === 'function') {
+      const rd = PR.deepReading('liuyao', p);
+      if (rd.known && rd.advice.length) {
+        adviceHtml = `<div class="ly-advice"><h4>建议你怎么做</h4><ul>${rd.advice.map(a=>`<li>${esc(a)}</li>`).join('')}</ul></div>`;
+      }
+    }
+  } catch (e) { /* 不影响主结果 */ }
   box.innerHTML =
     deepReadingHtml('liuyao', p, false) +
     `<div class="ly-gu"><h3>${esc(gu.name || '本卦')}</h3>` +
@@ -12244,27 +12246,16 @@ function renderLiuyaoResult() {
       `<span class="ly-tag">世 ${esc(sy.shi || '—')} · 应 ${esc(sy.ying || '—')}</span>` +
       `<span class="ly-tag">${esc(p.verdict || '')}</span></div>` +
     (p.gu && p.gu.changing && p.gu.changing.length ? `<p class="hint" style="margin-top:0">动爻：第 ${esc(p.gu.changing.join('、'))} 爻</p>` : '') +
+    adviceHtml +
     `<div class="ly-section"><h4>用神</h4><p>${esc(p.yongShen ? p.yongShen.name + '（' + p.yongShen.verdict + '）' : '—')}</p></div>` +
     `<div class="ly-section"><h4>六亲表 <small>变卦并列 · 含旬空/月破/暗动/进退/卦身/伏神</small></h4><table class="ly-table"><thead><tr><th>爻</th><th>六亲</th><th>地支</th><th>六神</th><th>动静</th><th>变卦</th><th>状态</th></tr></thead><tbody>${rows}</tbody></table></div>` +
     (p.detail && p.detail.text ? `<div class="ly-section"><h4>排盘详解</h4><p>${esc(p.detail.text)}</p></div>` : '') +
     (reason.length ? `<div class="ly-section"><h4>判断依据</h4><ul>${reason.map((r) => `<li>${esc(r)}</li>`).join('')}</ul></div>` : '') +
     (tl ? `<div class="ly-section"><h4>事态时间线</h4><ol>${tl}</ol></div>` : '') +
     yingqiHtml +
-    interpretHtml +
     (p.note ? `<p class="hint">${esc(p.note)}</p>` : '') +
-    (p.source ? `<p class="zw-source">来源：${esc(p.source)}</p>` : '') +
-    `<button type="button" id="liuyaoInterpretBtn" class="btn btn--block">白话解卦</button>`;
-  prependVerdictLine(box, p.verdict, null, p.detail && p.detail.text, statementOf('liuyao', p));
-}
-
-function runLiuyaoInterpret() {
-  const p = state.ui.liuyaoLast;
-  if (!p || !ENGINE.Liuyao || typeof ENGINE.Liuyao.interpretGu !== 'function') return;
-  const q = ($('#liuyaoQuestion')?.value || p.question || '').trim();
-  try {
-    state.ui.liuyaoInterpret = ENGINE.Liuyao.interpretGu(p, q);
-    renderLiuyaoResult();
-  } catch (e) { console.warn('白话解卦失败', e); }
+    (p.source ? `<p class="zw-source">来源：${esc(p.source)}</p>` : '');
+  prependVerdictLine(box, p.verdict, null, null, statementOf('liuyao', p));
 }
 
 /* ==========================================================================
@@ -14184,7 +14175,7 @@ function registerSW() {
   if ($('#liuyaoCast')) $('#liuyaoCast').addEventListener('click', runLiuyao);
   const lyResult = $('#liuyaoResult');
   if (lyResult) lyResult.addEventListener('click', (e) => {
-    if (e.target.closest('#liuyaoInterpretBtn')) runLiuyaoInterpret();
+
   });
 
   // 平台三模块：决策测算

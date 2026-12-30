@@ -4171,6 +4171,9 @@ div.hy-timing-card .hy-timing-card__head::after { content: none; }
 .ly-section h4 { margin: 0 0 6px; font-family: var(--font-serif); color: var(--accent); font-size: 14px; }
 .ly-section p { margin: 0 0 6px; font-size: 13px; line-height: 1.75; color: var(--ink-2); }
 .ly-section ol, .ly-section ul { margin: 0; padding-left: 20px; font-size: 12px; line-height: 1.8; color: var(--ink-2); }
+.ly-advice { margin-top: 12px; border-left: 3px solid var(--accent); background: var(--card-2); border-radius: var(--r-sm); padding: 10px 12px; }
+.ly-advice h4 { margin: 0 0 6px; font-family: var(--font-serif); color: var(--accent); font-size: 14px; }
+.ly-advice ul { margin: 0; padding-left: 20px; font-size: 13px; line-height: 1.8; color: var(--ink-1); }
 .ly-interpret { margin-top: 12px; border-left: 3px solid var(--ochre); background: var(--ochre-soft); border-radius: var(--r-sm); padding: 10px 12px; }
 
 /* ---------- 决策测算 ---------- */

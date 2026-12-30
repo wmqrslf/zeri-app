@@ -275,7 +275,7 @@ function pickYongShen(question, tables) {
     rule = { primary: '世爻', alternate: [], avoid: [],
       note: '未识别事项类型，按自占吉凶以世爻为主象的简化口径，解读偏中性。' };
   }
-  return { ...rule, question: q || '（未填所问事项）' };
+  return { ...rule, question: q || '自占吉凶（未指定事项，默认按世爻取象）' };
 }
 
 /** 用神旺衰与生克打分（简化：-3…+3 级） */
