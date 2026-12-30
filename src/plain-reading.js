@@ -453,27 +453,36 @@ export function deepReading(module, input) {
     out.known = true;
     const ps = Array.isArray(d.patterns) ? d.patterns : [];
     const hua = d.hua && typeof d.hua === 'object' ? d.hua : {};
-    out.verdict = ps.length ? (ps[0].verdict || '有格局') : '命盘已立';
-    out.why.push(`命宫在${d.mingGong.name || '—'}，坐${(Array.isArray(d.mingGong.stars) ? d.mingGong.stars : []).map(s=>s.name||s).join('、') || '主星'}，${d.wuxingJu || '五行局'}——格局起点`);
+    const juName = d.wuxingJu && typeof d.wuxingJu === 'object' ? (d.wuxingJu.name || '') : (d.wuxingJu || '');
+    const mgZhi = d.mingGong.zhi || '';
+    const mgStars = (Array.isArray(d.stars) ? d.stars : [])
+      .filter(s => s && s.gong === '命宫').map(s => s.name).join('、');
+    out.verdict = ps.length ? (ps[0].verdict || `${ps[0].name}格`) : (mgStars ? `${mgStars}坐命` : `${mgZhi}宫立命`);
+    out.why.push(`命宫在${mgZhi || '—'}宫，坐${mgStars || '主星'}，${juName || '五行局'}——格局起点`);
     if (ps.length) out.why.push(`主星格局：${ps.slice(0,3).map(p=>p.name + '（' + (p.verdict||'') + '）').join('、')}——据《斗数骨髓赋》可定者`);
-    if (Object.keys(hua).length) out.why.push(`四化：${Object.entries(hua).map(([k,v])=>k + (v && v.star ? v.star : '')).join('、')}——天干带动的变化`);
+    if (Object.keys(hua).length) out.why.push(`四化：${Object.entries(hua).map(([k,v])=>k + (typeof v === 'string' ? v : (v && v.star ? v.star : ''))).join('、')}——天干带动的变化`);
     if (d.auxStars && typeof d.auxStars === 'object') {
       const keys = Object.keys(d.auxStars);
       const gm = d.auxStars['天马'] && d.auxStars['天马'].zhi;
       out.why.push(`按《紫微斗数全书》卷二安出${keys.length}颗辅佐煞化星${gm ? '，天马在' + gm + '宫' : ''}——主星之外的细节参照`);
     }
     if (d.summary) out.why.push(String(d.summary).slice(0,90));
-    out.how = /吉|上等/.test(out.verdict) ? '命格民俗口径倾向顺遂' : /凶|下等/.test(out.verdict) ? '命格民俗口径提示有阻' : '格局需合三方四正与运限参看，吉凶不绝对';
+    out.how = /吉|上等/.test(out.verdict) ? `命宫${mgStars || '主星'}得${juName || '本局'}之势，民俗口径倾向顺遂，可顺势布局`
+      : /凶|下等/.test(out.verdict) ? `命宫${mgStars || '主星'}逢${out.verdict}，民俗口径提示有阻，宜先稳基础再求进`
+      : `以${mgStars || '主星'}定基调，${juName || '本局'}配合四化与${Object.keys(d.auxStars||{}).length}颗辅星细化；先按命宫特质取长避短，再合三方四正与运限看阶段重心`;
     out.advice = ['命宫是格局起点，但需合三方四正与运限同看，不凭一宫下结论', '把命盘当自我认知参考，重大决定仍看现实努力'];
   } else if (module === 'dream') {
     if (!d.symbols || !d.overall) return out;
     out.known = true;
-    out.verdict = d.overall.verdict || d.overall.tone || '民俗参考';
-    if (Array.isArray(d.symbols) && d.symbols.length) out.why.push(`梦中意象：${d.symbols.map(s=>s.image).join('、')}——按传统取象与心理双层解读`);
-    if (d.themes && Array.isArray(d.themes) && d.themes.length) out.why.push(`主题：${d.themes.map(t=>t.name||t).join('、')}`);
+    const themeTxt = Array.isArray(d.themes) && d.themes.length ? d.themes.map(t=>t.name||t).join('、') : '';
+    const imgTxt = Array.isArray(d.symbols) && d.symbols.length ? d.symbols.map(s=>s.image).join('、') : '';
+    out.verdict = d.overall.verdict || d.overall.tone || (themeTxt ? `${themeTxt}之梦` : (imgTxt ? `梦${imgTxt}` : '意象之梦'));
+    if (imgTxt) out.why.push(`梦中意象：${imgTxt}——按传统取象与心理双层解读`);
+    if (themeTxt) out.why.push(`主题：${themeTxt}`);
     if (d.overall && d.overall.summary) out.why.push(String(d.overall.summary).slice(0,90));
     if (d.dream && d.dream.text) out.why.push(`所梦：「${d.dream.text}」`);
-    out.how = '梦境解读属民俗与心理文化层，不作吉凶定论，重在情绪与现实的映照';
+    out.how = imgTxt ? `梦见「${imgTxt}」${themeTxt ? '，落在'+themeTxt+'主题上' : ''}：民俗取象常作象征提示，心理层多映照近期的压力、期待或未留意的事；把它当作一次自我提醒，对照现实里最挂心的事看看即可`
+      : '梦境是情绪与记忆的折射，对照近期最挂心的事看看即可';
     out.advice = Array.isArray(d.advice) && d.advice.length ? d.advice.slice(0,3).map(a=>typeof a==='string'?a:(a.text||'')) : ['把梦境当情绪信号，关注现实中的压力与期待'];
   } else {
     return out;

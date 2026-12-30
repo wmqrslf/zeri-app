@@ -1,6 +1,6 @@
 /** 消除模棱两可判词：金口诀/大六壬/八字给明确断语 */
 import assert from 'node:assert/strict';
-import { PlainReading as P, Liuren, Jinkoujue, Hunyin } from '../src/index.js';
+import { PlainReading as P, Liuren, Jinkoujue, Hunyin, Ziwei, Dream } from '../src/index.js';
 import fs from 'node:fs';
 Liuren.loadTables(JSON.parse(fs.readFileSync('data/liuren-tables.json','utf8')));
 let pass=0,fail=0;
@@ -29,6 +29,18 @@ test('八字命盘给喜用方向判词',()=>{
 test('判词无双句号',()=>{
   const l=Liuren.paipan({year:2026,month:12,day:29,hour:14,termName:'冬至'});
   assert.ok(!P.deepReading('liuren',l).statement.includes('。。'));
+});
+
+const zwSample=await Ziwei.paipan({year:1990,month:6,day:15,hour:6,solar:true});
+Dream.loadData(JSON.parse(fs.readFileSync('data/dream-tables.json','utf8')));
+const drSample=Dream.interpret({text:'梦到水'});
+test('紫微/梦境不给模棱两可判词',()=>{
+  const zr=P.deepReading('ziwei',zwSample);
+  assert.ok(!vague.test(zr.statement),zr.statement);
+  assert.ok(zr.statement.includes('天府坐命')&&!zr.statement.includes('[object Object]'));
+  const dr=P.deepReading('dream',drSample);
+  assert.ok(!vague.test(dr.statement),dr.statement);
+  assert.ok(dr.statement.includes('水'));
 });
 
 console.log(`\n结果：${pass} 通过 / ${fail} 失败\n`);
