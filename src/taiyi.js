@@ -4,7 +4,7 @@
  * 数据由 data/taiyi-tables.json 提供，前端 fetch 后通过 loadTables(tables) 注入；
  * 所有函数均可显式传入 tables（便于测试与多表替换）。
  *
- * 【所用口径 / 简化说明】（太乙积算流派极多，此处取一种简化口径做文化层演示）
+ * 【所用口径】（太乙积算流派极多，本模块并列通例排盘与四库本典籍起局 pan.classic）
  * 1) 积算元/局：以公历 1984（甲子）为积算基年。令 n = (year - 1984) mod 60（负年份归正）。
  *    五元：元序 = floor(n / 12)（0-4 → 上元/中元/下元/四元/五元，每段 12 年）。
  *    九局：局 = (n mod 9) + 1（1-9）。传统太乙积算起点、元/会/纪划分各家有异，
@@ -13,14 +13,14 @@
     天目 = 太乙顺三宫（+3，取模九宫），地目 = 太乙顺六宫（+6）。
  *    九宫均按洛书序 1→2→…→9→1 顺行；中五亦参与轮转，仅作占位。
  * 3) 干支数：本模块不依赖 calendar.js，按 (year-4) 与 (year-4)/12 取年干支序、
- *    按 (day+9) 取日干支序（均为简化映射，非真实历法；与权威历法无关），
+ *    按真实历法（calendar.js JDN 锚点）取日干支，
     时干由五鼠遁简化推得。日/时干支仅用于主客算取数。
   * 4) 主算/客算：主算 = (年干序+1)+(月)+(日干序+1)+(时支序+1)；
   *    客算 = (年支序+1)+(日)+(日支序+1)+(时干序+1)。以算数 mod 3 归
   *    天元(余0,吉)/人元(余1,平)/地元(余2,凶)，仅作文化层吉凶演示。
   * 5) 九宫状态：逐一标出太乙/天目/地目/计神所在宫（可多标），供择时择方参考。
   *
-  * 【边界】仅作文化层展示，不宣称权威、不作实战依据。原文待考，不编页码。
+  * 【边界】术数文化层，流派有异，不宣称权威、不作实战依据；可对照「典籍溯源」核对出处。
  */
 
 const GONG_ORDER = [1, 2, 3, 4, 5, 6, 7, 8, 9];
@@ -29,6 +29,7 @@ const ZHI = ['子', '丑', '寅', '卯', '辰', '巳', '午', '未', '申', '酉
 const GAN_INDEX = { 甲: 0, 乙: 1, 丙: 2, 丁: 3, 戊: 4, 己: 5, 庚: 6, 辛: 7, 壬: 8, 癸: 9 };
 const ZHI_INDEX = { 子: 0, 丑: 1, 寅: 2, 卯: 3, 辰: 4, 巳: 5, 午: 6, 未: 7, 申: 8, 酉: 9, 戌: 10, 亥: 11 };
 const BASE_YEAR = 1984; // 甲子年，积算基年（简化）
+import { dayGanzhiIndex as realDayGanzhi } from './calendar.js';
 import { juOfYear as taijiJuOfYear, gongYinYang as taijiGongYY, boundaryNote as taijiBoundary } from './taiyi-classic.js';
 import { yinYangHe as taijiHeOf } from './taiyi-he.js';
 import { panOf as taijiGejuOf } from './taiyi-geju.js';
@@ -67,15 +68,14 @@ function yearGanzhi(year) {
   return { gi, zi };
 }
 
-/** 时支按小时定（23-1 子…），时干按五鼠遁（日干推导，此处以年干近似） */
+/** 时支按小时定（23-1 子…），时干按真实日干五鼠遁推 */
 function hourZhiIndex(hour) {
   const h = ((Number(hour) % 24) + 24) % 24;
   return Math.floor(((h + 1) % 24) / 2); // 23→0 子, 0→0 子, 2→1 丑…
 }
-function hourGanIndex(year, hour) {
-  const dayGanApprox = yearGanzhi(year).gi; // 简化：以年干近似日干
-  const start = { 0: 0, 5: 0, 1: 2, 6: 2, 2: 4, 7: 4, 3: 6, 8: 6, 4: 8, 9: 8 }[dayGanApprox] ?? 0;
-  return (start + hourZhiIndex(hour)) % 10;
+function hourGanIndex(dayGanIdx, hourZhi) {
+  const ziShiGan = (dayGanIdx % 5) * 2; // 甲己甲子、乙庚丙子、丙辛戊子、丁壬庚子、戊癸壬子
+  return (ziShiGan + hourZhi) % 10;
 }
 
 /** 算数 → 吉凶（mod 3 归三元，简化）：0 天元吉 / 1 人元平 / 2 地元凶 */
@@ -120,16 +120,17 @@ export function paipan(opts, tables) {
   const jiEntry = (Array.isArray(t.zhuyi) ? t.zhuyi : []).find((e) => e && e.type === '计神') || {};
   const jiGongVerdict = [1, 3, 6, 9].includes(jiShenGong) ? '吉' : jiShenGong === 5 ? '平' : '凶';
 
-  // 干支数（简化）：年干序、日（公历日号）、日干序（以年干近似）、时支序、时干序
+  // 干支数：年干支与日干支均取真实历法（JDN 锚点），时干按真实日干五鼠遁
   const yg = yearGanzhi(y);
-  const dayGanApprox = yg.gi;                 // 简化：日干以年干近似
-  const dayGanNum = dayGanApprox + 1;          // 甲=1…癸=10
+  const dg = realDayGanzhi(y, mo, d);
+  const dayGanNum = dg.gi + 1;                 // 甲=1…癸=10（真实日干）
+  const dayZhiNum = dg.zi + 1;                 // 子=1…亥=12（真实日支）
   const shiZhiNum = zhiIdx + 1;                // 子=1…亥=12
-  const shiGanNum = hourGanIndex(y, h) + 1;    // 甲=1…癸=10
+  const shiGanNum = hourGanIndex(dg.gi, zhiIdx) + 1; // 真实时干
 
-  // 主算 / 客算：干支数求和（简化）
+  // 主算 / 客算：干支数求和（取数口径各家有异，典籍附加盘另见 pan.classic）
   const zhuSuan = (yg.gi + 1) + mo + dayGanNum + shiZhiNum;
-  const keSuan = (yg.zi + 1) + d + (dayGanApprox + 1) + shiGanNum;
+  const keSuan = (yg.zi + 1) + d + dayZhiNum + shiGanNum;
   const zhuVerdict = suanVerdict(zhuSuan);
   const keVerdict = suanVerdict(keSuan);
 
@@ -221,7 +222,7 @@ export function paipan(opts, tables) {
     tianmu: tianmuInfo,
     dimu: dimuInfo,
     shiShen: shen,
-    ganzhi: { yearGan: GAN[yg.gi], yearZhi: ZHI[yg.zi], dayGan: GAN[dayGanApprox], hourZhi: ZHI[zhiIdx], hourGan: GAN[hourGanIndex(y, h)] },
+    ganzhi: { yearGan: GAN[yg.gi], yearZhi: ZHI[yg.zi], dayGan: GAN[dg.gi], dayZhi: ZHI[dg.zi], hourZhi: ZHI[zhiIdx], hourGan: GAN[hourGanIndex(dg.gi, zhiIdx)] },
     // 典籍起局（《太乙金镜式经》卷二/三）：积年上元+72局立成；阳遁/阴遁按月份粗判（冬至后阳、夏至后阴，节气精确交接待考）
     classic: (() => {
       try {

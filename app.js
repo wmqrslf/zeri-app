@@ -541,7 +541,7 @@ function prefetchDataFiles() {
     'data/jiuxing-tables.json','data/rishen-tables.json','data/qili-atlas.json',
     'data/guiren-tables.json','data/xiuzao-tables.json','data/tianke-tables.json',
     'data/zhisha-tables.json','data/minggua-tables.json','data/kb-index.json',
-    'data/classics-corpus.json','data/classics-full.json','data/zaofu-gods-raw.json',
+    'data/classics-corpus.json','data/classics-full.json','data/classics-sources.json','data/zaofu-gods-raw.json',
     'data/yanjian-tables.json','data/dahui-tables.json','data/gua-shen-table.json'
   ];
   for (const f of files) {
@@ -841,6 +841,9 @@ async function loadData() {
       catch (e) { console.warn('点校本全文注入失败', e); }
     }
   } catch (e) { DATA.classicsFull = null; }
+  // 典籍溯源：35篇已落地典籍原文与校核记录
+  try { DATA.classicsSources = await fetchJson('data/classics-sources.json'); }
+  catch (e) { DATA.classicsSources = null; }
   // 知识中心索引（文档索引 + 摘要）→ 注入 Knowledge 引擎；缺失时 UI 走优雅降级，APP 内不读 md 原文
   try {
     DATA.kbIndex = await fetchJson('data/kb-index.json');
@@ -1423,7 +1426,7 @@ function renderQiliAtlas() {
       // items[].name 由引擎回传为 id（dims 的 name 是主事描述），中文名一律按 id 从 shensha-defs.json 取
       const nm = shenshaName(sid);
       const note = (x && typeof x === 'object' && x.note) ? String(x.note) : '';
-      return `<span class="qili-ss"${note ? ` title="${esc(note)}"` : ''}>${esc(nm)}<span class="qili-ss__note">·文化展示近似</span></span>`;
+      return `<span class="qili-ss"${note ? ` title="${esc(note)}"` : ''}>${esc(nm)}<span class="qili-ss__note">·文化层归类</span></span>`;
     }).join('');
     return '<details class="qili-cat"' + (i === 0 ? ' open' : '') + '>' +
         '<summary class="qili-cat__head"><span class="qili-cat__caret" aria-hidden="true">▾</span>' +
@@ -1435,7 +1438,7 @@ function renderQiliAtlas() {
   }).filter(Boolean).join('');
   box.innerHTML = `<div class="qili-group__head"><span>${esc(qiliAtlasGroup)}</span><span class="qili-group__count">共 ${cats.length} 类起例</span></div>` +
     (catHtml || '<div class="empty-state">该类暂无起例条目。</div>') +
-    '<p class="qili-atlas__tag">以上归类为文化展示近似，非通行定论</p>';
+    '<p class="qili-atlas__tag">以上按各起例归类，各派取舍有异，非通行定论</p>';
 }
 
 /** 取原文来源链接：优先命中条目的 source/url，其次按卷从 volumes() 取 url */
@@ -2407,6 +2410,7 @@ function navigate(view) {
     const inp = $('#slDate'); if (inp && !inp.value) inp.value = fmtDate(new Date());
     runSlLookup();
   }
+  if (view === 'sources') runSources();
   if (view === 'archive') {
     const sel = $('#arFilter');
     if (sel && sel.options.length <= 1) {
@@ -3597,7 +3601,7 @@ function renderSanshiEval(box, result, panSummaryHtml) {
     (result.summary ? `<p class="sanshi-eval__summary">${esc(result.summary)}</p>` : '') +
     sanshiPointsHtml(result.points) +
     (result.boundary ? `<div class="sanshi-boundary">${esc(result.boundary)}</div>` : '') +
-    `<p class="hint">三式文化层，简化口径，不作实战依据；仅供文化研究参考。</p>`;
+    `<p class="hint">三式按各典籍起例推演，属术数文化层；流派有异，可对照「典籍溯源」核对出处，不作实战依据。</p>`;
 }
 
 /** 大六壬课式精断区：据《六壬大全》课经集，文化层展示，不作实战依据 */
@@ -4209,7 +4213,7 @@ function renderTiaohouHTML(chart, baseYongshen, compact = false) {
     (base.length ? `<div class="tiaohou__base">基础喜用：${esc(fmt(base))}</div>` : '') +
     (changes.length ? `<div class="tiaohou__main">${changes.map((s) => `<div>${esc(s)}</div>`).join('')}</div>` : '') +
     adjHTML +
-    `<p class="tiaohou__note">调候、通关各派取法互有出入，为民俗文化层简化推断，不替代命理师判断。</p>` +
+    `<p class="tiaohou__note">调候、通关各派取法互有出入，按子平通例与《穷通宝鉴》取用，不替代命理师判断。</p>` +
   `</div>`;
 }
 
@@ -5057,12 +5061,12 @@ function renderXiuzaoCard(dateStr) {
 /**
  * 协纪第三轮：日游神/鹤神方位避忌（执行指南「宜向忌方」下方一行）。
  * 调 Youshen.dayGzIndex / riyouPosition / heshenPosition / avoidAdvice；引擎或日期缺失优雅降级。
- * 仅做文化层简化推演，明确「简化推演，古籍逐日表更细」。
+ * 仅做文化层通例推演，明确「简化推演，古籍逐日表更细」。
  */
 function renderYoushenRow(info) {
   const Y = ENGINE.Youshen;
   const fallback = () =>
-    `<div class="eg-youshen"><h3 class="eg-section__title">游神方位避忌 <small>日游神 · 鹤神 · 文化层简化推演</small></h3>` +
+    `<div class="eg-youshen"><h3 class="eg-section__title">游神方位避忌 <small>日游神 · 鹤神 · 文化层通例推演</small></h3>` +
     `<div class="empty-state">日游神/鹤神引擎未加载或缺少日期信息，相关避忌暂不可用（其余功能不受影响）。</div></div>`;
   if (!Y || typeof Y.dayGzIndex !== 'function' || typeof Y.riyouPosition !== 'function' ||
       typeof Y.heshenPosition !== 'function' || typeof Y.avoidAdvice !== 'function') return fallback();
@@ -5085,7 +5089,7 @@ function renderYoushenRow(info) {
         `<span class="eg-youshen__note">${esc((adv && adv.note) || '')}</span></div>`;
     };
     return `<div class="eg-youshen">` +
-      `<h3 class="eg-section__title">游神方位避忌 <small>日游神 · 鹤神 · 文化层简化推演</small></h3>` +
+      `<h3 class="eg-section__title">游神方位避忌 <small>日游神 · 鹤神 · 文化层通例推演</small></h3>` +
       `<div class="eg-youshen__grid">` +
         `<div class="eg-youshen__cell">` +
           `<div class="eg-youshen__head"><span class="eg-youshen__name">日游神</span>${badge(riyou.location)}</div>` +
@@ -5100,11 +5104,11 @@ function renderYoushenRow(info) {
           `<p class="eg-youshen__src">出处：${esc(heshen.source || '')}</p>` +
         `</div>` +
       `</div>` +
-      `<p class="eg-youshen__boundary">简化推演，古籍逐日表更细；民俗文化层，仅供了解，不作现实决策依据。</p>` +
+      `<p class="eg-youshen__boundary">按通例逐日推演，古籍逐日表更细；民俗文化层，不作现实决策依据。</p>` +
     `</div>`;
   } catch (e) {
     console.warn('日游神/鹤神方位渲染失败', e);
-    return `<div class="eg-youshen"><h3 class="eg-section__title">游神方位避忌 <small>日游神 · 鹤神 · 文化层简化推演</small></h3>` +
+    return `<div class="eg-youshen"><h3 class="eg-section__title">游神方位避忌 <small>日游神 · 鹤神 · 文化层通例推演</small></h3>` +
       `<div class="empty-state">日游神/鹤神方位计算失败：${esc(e.message || String(e))}</div></div>`;
   }
 }
@@ -7937,7 +7941,7 @@ function hyFallbackMatch(maleChart, femaleChart) {
     grade,
     items,
     summary: `按民俗口径综合评判为「${grade}」，得分 ${total} 分。合参结果仅供文化娱乐参考。`,
-    caveats: ['本结果为民俗五行合冲的简化推演，非专业命理结论。', '时辰未知或数据不全时，相关分项可能降权或省略。'],
+    caveats: ['本结果按民俗五行合冲与子平通例逐维推演，属文化层参考，非专业命理结论。', '时辰未知或数据不全时，相关分项可能降权或省略。'],
     fallback: true,
   };
 }
@@ -10069,7 +10073,7 @@ function renderScenarioForecast(info, ss, packResults, grade, affairObj) {
       `<div class="sf-phase"><span class="sf-phase__label">${label}</span><span class="sf-phase__text">${esc(timing[key])}</span></div>`
     ).join('');
   const legacyHtml = legacyPhases
-    ? `<details class="sf-legacy"><summary>简版应期（兼容口径 · 四阶段文字）</summary><div class="sf-phases sf-phases--legacy">${legacyPhases}</div></details>`
+    ? `<details class="sf-legacy"><summary>四阶段应期（起承转合 · 传统分阶段表述）</summary><div class="sf-phases sf-phases--legacy">${legacyPhases}</div></details>`
     : '';
   const windows = Array.isArray(timing.windows) ? timing.windows : [];
   const windowsHtml = windows.length
@@ -10176,7 +10180,7 @@ function renderScenarioForecast(info, ss, packResults, grade, affairObj) {
       (plain.summary ? `<p class="sf-overview__summary">${esc(plainText(plain.summary))}</p>` : '') +
     `</div>` +
     `<section class="sf-section"><h3 class="sf-section__title">白话详解 <small>按起承转合分层 · 术语 → 白话 → 判断理由（点击展开）</small></h3>${detailsHtml}</section>` +
-    `<section class="sf-section"><h3 class="sf-section__title">分阶段应期 <small>何时验证什么 · 民俗文化层简化口径，非确定性</small></h3>` +
+    `<section class="sf-section"><h3 class="sf-section__title">分阶段应期 <small>何时验证什么 · 民俗文化层分阶段口径，非确定性</small></h3>` +
       `<div class="sf-phase-list">${phasesHtml}</div>` +
       legacyHtml +
       `<h4 class="sf-section__subtitle">时辰级窗口</h4><div class="sf-wins">${windowsHtml}</div></section>` +
@@ -10292,7 +10296,7 @@ function renderLiurenScenarioCard(container, r) {
       `<div class="sf-phase"><span class="sf-phase__label">${label}</span><span class="sf-phase__text">${esc(timing[key])}</span></div>`
     ).join('');
   const legacyHtml = legacyPhases
-    ? `<details class="sf-legacy"><summary>简版应期（兼容口径 · 四阶段文字）</summary><div class="sf-phases sf-phases--legacy">${legacyPhases}</div></details>`
+    ? `<details class="sf-legacy"><summary>四阶段应期（起承转合 · 传统分阶段表述）</summary><div class="sf-phases sf-phases--legacy">${legacyPhases}</div></details>`
     : '';
   const windows = Array.isArray(timing.windows) ? timing.windows : [];
   const windowsHtml = windows.length
@@ -10400,7 +10404,7 @@ function renderLiurenScenarioCard(container, r) {
     `</div>` +
     `<p class="liuren-sf-source">来源：大六壬课盘（四课三传·六亲取象）+ scenario-forecast 文化层结构化解读，非确定性预测；三传六亲仅作文化层取象，不作实战依据。</p>` +
     `<section class="sf-section"><h3 class="sf-section__title">白话详解 <small>按起承转合分层 · 术语 → 白话 → 判断理由（点击展开）</small></h3>${detailsHtml}</section>` +
-    `<section class="sf-section"><h3 class="sf-section__title">分阶段应期 <small>何时验证什么 · 民俗文化层简化口径，非确定性</small></h3>` +
+    `<section class="sf-section"><h3 class="sf-section__title">分阶段应期 <small>何时验证什么 · 民俗文化层分阶段口径，非确定性</small></h3>` +
       `<div class="sf-phase-list">${phasesHtml}</div>` +
       legacyHtml +
       `<h4 class="sf-section__subtitle">时辰级窗口</h4><div class="sf-wins">${windowsHtml}</div></section>` +
@@ -11971,6 +11975,20 @@ function overviewBrief(name, d) {
       default: return '';
     }
   } catch (e) { return ''; }
+}
+
+/** 典籍溯源：检索35篇已落地典籍原文与校核记录 */
+function runSources() {
+  const box = $('#srcResult'); if (!box) return;
+  const data = DATA.classicsSources;
+  if (!data || !Array.isArray(data.docs)) { box.innerHTML = '<div class="empty-state">典籍原文索引未加载。</div>'; return; }
+  const kw = String(($('#srcKeyword') || {}).value || '').trim();
+  const hits = kw ? data.docs.filter(d => (d.keywords + d.text).includes(kw)) : data.docs;
+  if (!hits.length) { box.innerHTML = '<div class="empty-state">未找到匹配典籍，换个关键词试试。</div>'; return; }
+  box.innerHTML = `<div class="verdict-line__word">共 ${data.docs.length} 篇 · 命中 ${hits.length} 篇</div>` +
+    hits.map(d => `<details class="card"><summary class="card__title">${esc(d.title)} <small>${esc(d.file)}</small></summary>` +
+      `<div class="tool-card__body">${d.source ? `<p class="zw-source">${esc(d.source)}</p>` : ''}` +
+      `<pre class="sanshi-pan__raw" style="white-space:pre-wrap;max-height:420px;overflow:auto">${esc(d.text)}</pre></div></details>`).join('');
 }
 
 /** 神煞速查：汇总全APP四层神煞并按名称/吉凶筛选 */
@@ -13696,6 +13714,7 @@ function bindEvents() {
   if (jkjDateEl) jkjDateEl.addEventListener('change', autoFillJkj);
   bind('#runOverview', runOverview);
   bind('#runSlLookup', runSlLookup);
+  const srcKw = $('#srcKeyword'); if (srcKw) srcKw.addEventListener('input', runSources);
   bind('#arExport', exportArchive);
   const slDate = $('#slDate'); if (slDate) slDate.addEventListener('change', runSlLookup);
   const slKw = $('#slKeyword'); if (slKw) slKw.addEventListener('input', runSlLookup);
