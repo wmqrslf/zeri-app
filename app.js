@@ -535,7 +535,7 @@ function prefetchDataFiles() {
     'data/fenjin-tables.json','data/three-needles-tables.json','data/taiyang-tables.json',
     'data/kege-tables.json','data/qimen-tables.json','data/xuankong-tables.json','data/duanyu-tables.json',
     'data/huangli-tables.json','data/longshui-tables.json','data/liuren-tables.json',
-    'data/ziwei-tables.json','data/liuyao-tables.json','data/naming-tables.json','data/kangxi-strokes.json','data/dream-tables.json',
+    'data/ziwei-tables.json','data/ziwei-brightness.json','data/liuyao-tables.json','data/naming-tables.json','data/kangxi-strokes.json','data/dream-tables.json',
     'data/meihua-tables.json','data/liuren-jingduan-tables.json','data/bifa-100.json','data/qimen-shigan.json','data/zhouyi-yaoci.json',
     'data/taiyi-tables.json','data/cases.json','data/hour-table.json','data/ri-biao.json',
     'data/jiuxing-tables.json','data/rishen-tables.json','data/qili-atlas.json',
@@ -12167,14 +12167,19 @@ function renderZiweiResult() {
   if ($b) $b.textContent = pan.boundary || '';
   const palaces = Array.isArray(pan.palaces) ? pan.palaces : [];
   const mingName = pan.mingGong && pan.mingGong.name ? pan.mingGong.name : '命宫';
+  const brightMap = {};
+  for (const s of (pan.stars || [])) if (s.name && s.brightness) brightMap[s.name + '@' + s.zhi] = s.brightness;
   const grid = palaces.map((p) => {
     const isMing = p.name === mingName;
     const sel = state.ui.ziweiPalace === p.name ? ' is-current' : '';
+    const starTxt = (p.mainStars && p.mainStars.length)
+      ? p.mainStars.map(n => n + (brightMap[n + '@' + p.zhi] ? '(' + brightMap[n + '@' + p.zhi] + ')' : '')).join('、')
+      : '无主星';
     return `<button type="button" class="zw-palace${isMing ? ' is-ming' : ''}${sel}" data-palace="${esc(p.name)}">` +
       (isMing ? '<span class="zw-palace__seal">命</span>' : '') +
       `<span class="zw-palace__name">${esc(p.name)}</span>` +
       `<span class="zw-palace__zhi">${esc(p.zhi)}${p.verdict ? ' · ' + esc(p.verdict) : ''}</span>` +
-      `<span class="zw-palace__stars">${p.mainStars && p.mainStars.length ? esc(p.mainStars.join('、')) : '无主星'}</span>` +
+      `<span class="zw-palace__stars">${esc(starTxt)}</span>` +
     `</button>`;
   }).join('');
   const lunar = pan.lunar || {};

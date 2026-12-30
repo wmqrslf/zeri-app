@@ -503,6 +503,8 @@ export function deepReading(module, input) {
       .filter(s => s && s.gong === '命宫').map(s => s.name).join('、');
     out.verdict = ps.length ? (ps[0].verdict || `${ps[0].name}格`) : (mgStars ? `${mgStars}坐命` : `${mgZhi}宫立命`);
     out.why.push(`命宫在${mgZhi || '—'}宫，坐${mgStars || '主星'}，${juName || '五行局'}——格局起点`);
+    const mgBright = (Array.isArray(d.stars) ? d.stars : []).filter(s=>s.gong==='命宫' && s.brightness).map(s=>`${s.name}「${s.brightness}」`);
+    if (mgBright.length) out.why.push(`命宫主星亮度：${mgBright.join('、')}（令东来庙旺平陷表；入庙不一定吉、失陷不一定凶，须合宫位四化同看）`);
     if (ps.length) out.why.push(`主星格局：${ps.slice(0,3).map(p=>p.name + '（' + (p.verdict||'') + '）').join('、')}——据《斗数骨髓赋》可定者`);
     if (Object.keys(hua).length) out.why.push(`四化：${Object.entries(hua).map(([k,v])=>k + (typeof v === 'string' ? v : (v && v.star ? v.star : ''))).join('、')}——天干带动的变化`);
     if (d.auxStars && typeof d.auxStars === 'object') {
