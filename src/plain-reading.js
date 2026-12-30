@@ -387,7 +387,7 @@ export function deepReading(module, input) {
       out.why.push(`卦气应期：${d.qiYingqi.items.map(x=>x.layer + '「' + x.gu + '」' + x.relation + '→' + x.speed).join('、')}——生体之卦定迟速`);
     }
     if (d.yingqi) out.why.push(`应期参考：${d.yingqi}`);
-    out.how = /吉/.test(d.verdict) ? '体用配合得宜，事情民俗口径倾向顺' : /凶/.test(d.verdict) ? '体用相悖，事情民俗口径倾向有阻' : '体用平势，顺逆未明';
+    out.how = /吉/.test(d.verdict) ? '体用配合得宜，事情民俗口径倾向顺' : /凶/.test(d.verdict) ? '体用相悖，事情民俗口径倾向有阻' : '体用平势，无大冲克也无突出助力；按常规推进，待动爻与应期所示的时机再作调整';
     out.advice = /吉/.test(d.verdict) ? ['抓住动爻所示的时间窗口推进', '先做自己能掌控的部分，外界配合自然跟上'] : ['先调整自身（体），再看待外界（用）是否转机', '等到应期所示的时间再行动，避免硬冲'];
   } else if (module === 'naming') {
     if (!d.name) return out;
@@ -412,6 +412,7 @@ export function deepReading(module, input) {
     const items = Array.isArray(d.items) ? d.items : [];
     const good = items.filter(x=>/大吉|^吉$|宜|上等|中上/.test(String(x.verdict||'')));
     const bad = items.filter(x=>/凶|忌|恶|下等|中下/.test(String(x.verdict||'')));
+    out.why.push(`合婚综合分 ${d.totalScore} 分（各维度加权）`);
     if (good.length) out.why.push(`${good.length}项配合得好（${good.slice(0,2).map(x=>x.title||'分项').join('、')}）`);
     if (bad.length) out.why.push(`${bad.length}项需要留意（${bad.slice(0,2).map(x=>x.title||'分项').join('、')}）——这是拉低总分的主因`);
     out.how = Number(d.totalScore) >= 78 ? '传统口径两人相合度高' : Number(d.totalScore) <= 48 ? '传统口径两人分歧较明显' : '整体中等，有合有需磨合之处';
@@ -424,7 +425,9 @@ export function deepReading(module, input) {
     if (d.dayGod && d.hourGod) out.why.push(`日宫主事体（${d.dayGod.name}），时宫主去向（${d.hourGod.name}）——吉凶按两宫合看`);
     if (d.combo) out.why.push(`日加时断语：${d.combo}`);
     if (d.finalGod && d.finalGod.numbers && d.finalGod.numbers.length) out.why.push(`应期数理主 ${d.finalGod.numbers.join('、')}`);
-    out.how = /吉/.test(d.verdict) ? '民俗口径此事倾向顺遂' : /凶/.test(d.verdict) ? '民俗口径此事多阻' : '吉凶不显，随缘自处';
+    out.how = /吉/.test(d.verdict) ? `三宫落「${d.chain.join('→')}」，民俗口径此事倾向顺遂，可顺势推进`
+      : /凶|赤口|空亡|留连/.test(d.verdict) ? `三宫落「${d.chain.join('→')}」，民俗口径此事易有反复或口舌，宜缓一步并先核实`
+      : `三宫落「${d.chain.join('→')}」，属不急不滞之象：按原计划稳走，遇阻再调整，不贸然加码`;
     out.advice = ['一卦只测一事，聚焦所问，不把断辞往未问的事上套', '应期数理只作大致参考，真正进度看现实条件与沟通'];
   } else if (module === 'day') {
     // 择日候选日：grade/score 来自规则包综合，packResults 为各流派判词，keyShensha 为关键神煞
@@ -488,7 +491,9 @@ export function deepReading(module, input) {
     return out;
   }
   // 统一生成详细白话判词：判词 + 最关键的两条前因 + 后果，直接给结论不绕弯
-  const keyWhy = (out.why || []).filter(Boolean).slice(0, 2).map(s => String(s).replace(/——.*$/, '').trim());
+  // 判词只取实质前因，滤掉「原文待考/流派有异/不构成现实决策」等口径尾巴
+  const keyWhy = (out.why || []).filter(s => s && !/原文待考|流派有异|不构成现实决策|不作吉凶定论/.test(String(s)))
+    .slice(0, 2).map(s => String(s).replace(/——.*$/, '').trim());
   const stmt = [`判词：${out.verdict}`];
   if (keyWhy.length) stmt.push(keyWhy.join('；'));
   if (out.how) stmt.push(String(out.how).replace(/。$/, ''));

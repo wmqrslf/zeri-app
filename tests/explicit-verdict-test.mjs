@@ -1,8 +1,9 @@
 /** 消除模棱两可判词：金口诀/大六壬/八字给明确断语 */
 import assert from 'node:assert/strict';
-import { PlainReading as P, Liuren, Jinkoujue, Hunyin, Ziwei, Dream } from '../src/index.js';
+import { PlainReading as P, Liuren, Jinkoujue, Hunyin, Ziwei, Dream, Meihua } from '../src/index.js';
 import fs from 'node:fs';
 Liuren.loadTables(JSON.parse(fs.readFileSync('data/liuren-tables.json','utf8')));
+Meihua.loadTables(JSON.parse(fs.readFileSync('data/meihua-tables.json','utf8')));
 let pass=0,fail=0;
 const test=(n,f)=>{try{f();console.log('  ✓ '+n);pass++;}catch(e){console.log('  ✗ '+n+' → '+e.message);fail++;}};
 const vague=/课式已立|命盘已立|需细断|吉凶不显/;
@@ -41,6 +42,19 @@ test('紫微/梦境不给模棱两可判词',()=>{
   const dr=P.deepReading('dream',drSample);
   assert.ok(!vague.test(dr.statement),dr.statement);
   assert.ok(dr.statement.includes('水'));
+});
+
+test('判词不含免责/模糊尾巴',()=>{
+  const cases=[
+    ['liuren',Liuren.paipan({year:2026,month:12,day:30,hour:14,termName:'冬至'})],
+    ['meihua',Meihua.cast({date:'2026-12-30',num:30})],
+    ['hunyin',{totalScore:62,grade:'平',items:[]}],
+    ['xiaoliuren',{chain:['大安','速喜','小吉'],verdict:'平',dayGod:{name:'大安'},hourGod:{name:'小吉'}}]
+  ];
+  for(const [m,d] of cases){
+    const s=P.deepReading(m,d).statement;
+    assert.ok(!/原文待考|流派有异|吉凶不显|顺逆未明|随缘自处/.test(s),m+': '+s);
+  }
 });
 
 console.log(`\n结果：${pass} 通过 / ${fail} 失败\n`);
