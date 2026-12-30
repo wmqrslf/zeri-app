@@ -13040,10 +13040,20 @@ function runFengshui() {
   if (ENGINE.Compass && Number.isFinite(degree)) {
     try {
       const sim = ENGINE.Compass.simulate(degree);
+      let gxHtml = '';
+      try {
+        const FG = ENGINE.FenjinGuxu;
+        const gz = sim.fenjin && sim.fenjin.fenjin && sim.fenjin.fenjin.ganzhi;
+        if (FG && gz) {
+          const j = FG.fenjinGuxuOf(gz);
+          if (j.known) gxHtml = `<p class="fs-star-line"><b>孤虚旺相（《罗经顶门针》）</b>：${esc(j.kind)}${j.usable ? '（可用）' : '（忌用）'}——${esc(j.note)}</p>`;
+        }
+      } catch (e) { /* 不影响罗盘 */ }
       push('罗盘方位图',
         `<div class="fs-compass"><b>${esc(sim.shan)}山</b></div>` +
         `<p class="fs-star-line">${esc(sim.summary || '')}</p>` +
-        `<p class="fs-star-line">分金：${esc(sim.fenjin && sim.fenjin.fenjin ? sim.fenjin.fenjin.name || '—' : '—')}｜${esc(sim.jianxiang && sim.jianxiang.isJian ? '兼' + sim.jianxiang.jianShan + '山' : '下卦正位')}</p>`,
+        `<p class="fs-star-line">分金：${esc(sim.fenjin && sim.fenjin.fenjin ? sim.fenjin.fenjin.name || '—' : '—')}｜${esc(sim.jianxiang && sim.jianxiang.isJian ? '兼' + sim.jianxiang.jianShan + '山' : '下卦正位')}</p>` +
+        gxHtml,
         '', ENGINE.Compass.boundaryNote ? ENGINE.Compass.boundaryNote() : '');
       collectBoundary(ENGINE.Compass.boundaryNote ? ENGINE.Compass.boundaryNote() : '');
     } catch (e) { console.warn('罗盘模拟失败', e); }
@@ -13081,7 +13091,23 @@ function renderFengshuiResult() {
     `<p><b>理气派</b>以方位、飞星、命卦、分金起例推算——本页的方位吉凶、玄空飞星、八宅命卦、修造吉神方、罗盘分金均属此派，是可计算的文化层展示。</p>` +
     `<p class="hint">二派关系：形势为体、理气为用。本页只做理气层，形势层请实地勘验或咨询专业人士。</p>` +
     `<p class="zw-source">形势派依据：《葬经》（郭璞）气感篇/因势篇，见 docs/协纪原文/葬经-郭璞-气感因势篇.md</p></div></details>`;
-  box.innerHTML = classicsNote + (sections || '<div class="empty-state">相关方位引擎或数据未就绪；请检查引擎/数据后重试，其余功能不受影响。</div>');
+  let guxuHtml = '';
+  try {
+    const FG = ENGINE.FenjinGuxu;
+    if (FG && DATA.fenjinTables && Array.isArray(DATA.fenjinTables.fenjin120)) {
+      const a = FG.annotateFenjin120(DATA.fenjinTables.fenjin120);
+      if (a.known) {
+        const byKind = k => a.rows.filter(x=>x.kind===k).map(x=>x.shan.replace('山','')+x.ganzhi).join('、');
+        guxuHtml = `<details class="card"><summary class="card__title">分金孤虚·龟甲空亡速查 <small>《罗经顶门针》· 旺相${a.good}位 / 忌用${a.bad}位</small></summary>` +
+          `<div class="tool-card__body"><p>每山五位分金，按天干判：<b>丙丁庚辛为旺相可用</b>；<b>甲乙壬癸为孤虚</b>；<b>戊己为龟甲空亡</b>。</p>` +
+          `<p class="hint">旺相（${a.good}位）：${esc(byKind('旺相'))}</p>` +
+          `<p class="hint">孤虚（${a.rows.filter(x=>x.kind==='孤虚').length}位）：${esc(byKind('孤虚'))}</p>` +
+          `<p class="hint">龟甲空亡（${a.rows.filter(x=>x.kind==='龟甲空亡').length}位）：${esc(byKind('龟甲空亡'))}</p>` +
+          `<p class="zw-source">${esc(a.source)}｜${esc(a.boundary)}</p></div></details>`;
+      }
+    }
+  } catch (e) { /* 不影响主结果 */ }
+  box.innerHTML = classicsNote + guxuHtml + (sections || '<div class="empty-state">相关方位引擎或数据未就绪；请检查引擎/数据后重试，其余功能不受影响。</div>');
 }
 
 /**

@@ -4,7 +4,7 @@
  * 安装时全量预缓存采用分批并发，单个失败不阻塞安装。
  * ========================================================================== */
 
-const CACHE = 'zerri-v14';
+const CACHE = 'zerri-v15';
 
 const CORE = [
   './',
@@ -64,7 +64,7 @@ const OPTIONAL = [
   './src/ri-biao.js', './src/rishen-table.js',
   './src/risk-audit.js', './src/scenario-forecast.js',
   './src/score-enhance.js', './src/shensha-detail.js',
-  './src/shensha-month.js', './src/shensha-lookup.js', './src/shensha-xiong.js',
+  './src/shensha-month.js', './src/shensha-lookup.js', './src/shensha-xiong.js', './src/fenjin-guxu.js',
   './src/shensha.js', './src/shichen-jiuxing.js',
   './src/shichen.js', './src/suishen.js',
   './src/sunrise.js', './src/taiyang.js',
@@ -102,7 +102,7 @@ const OPTIONAL = [
   './data/liuyao-tables.json', './data/longshui-tables.json',
   './data/meihua-tables.json', './data/minggua-tables.json',
   './data/naming-tables.json', './data/qili-atlas.json',
-  './data/qimen-shigan.json', './data/qimen-tables.json',
+  './data/qimen-shigan.json', './data/fenjin-tables.json', './data/qimen-tables.json',
   './data/qizheng-siyu.json', './data/ri-biao.json',
   './data/rishen-tables.json', './data/rule-packs/xieji.json',
   './data/rule-packs/协纪用事.json', './data/rule-packs/通行黄历.json',
