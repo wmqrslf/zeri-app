@@ -211,7 +211,7 @@ function castByDateTime({ y, m, d }, dateStr) {
   }
   return {
     lines: vals,
-    note: `未提供 lines，按日期时间数起卦（简化口径：取年+月+日+时数字和 ${seed} 依次递推取模四；非传统铜钱摇卦/蓍草法）。占卦时刻按本机时间 ${String(hour).padStart(2, '0')} 时，日期 ${dateStr}。`,
+    note: `您未填六爻，已按当前时间（${dateStr} ${String(hour).padStart(2, '0')}时）自动排一卦，用于文化层演示；若要按传统摇铜钱起卦，请在上方「初爻～上爻」填入六次结果（6老阴/7少阳/8少阴/9老阳）。`,
   };
 }
 
@@ -609,7 +609,7 @@ export function cast(ctx = {}) {
   const notes = [];
   if (castNote) notes.push(castNote);
   if (invalidYao) notes.push('有爻值未能识别，已按少阴（阴静）处理，请检查输入。');
-  notes.push('随机起卦与时间数起卦均为简化口径，不等同于传统铜钱摇卦的随机性来源。');
+
 
   return {
     gu: pan.gu,

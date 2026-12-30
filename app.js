@@ -12212,18 +12212,26 @@ function renderLiuyaoResult() {
   }).filter(Boolean).join('');
   const reason = p.detail && p.detail.reason ? String(p.detail.reason).split('\n').filter(Boolean) : [];
   // 应期推断先算并挂到 p，供 deepReading 白话层一同解释
+  // 主事爻依次取：用神所在爻 → 世爻 → 第一个动爻（用神不上卦时也能给应期）
+  let yqBasis = '';
   try {
     const LY = ENGINE.LiuyaoYingqi;
-    const ys = p.yongShen || {}, yRow = (p.naJia || []).find(x => Number(x.yao) === Number(ys.yao));
-    if (LY && typeof LY.yingqiOf === 'function' && yRow && yRow.zhi) {
+    const ys = p.yongShen || {}, rows = p.naJia || [];
+    const yRow = rows.find(x => Number(x.yao) === Number(ys.yao) && ys.yao > 0);
+    const shiNo = p.shiYing && Number(p.shiYing.shi);
+    const shiRow = rows.find(x => Number(x.yao) === shiNo);
+    const dongRow = rows.find(x => x.dong);
+    const main = yRow || shiRow || dongRow;
+    yqBasis = yRow ? `以用神「${ys.name||'—'}」所在第${yRow.yao}爻为主事爻` : shiRow ? `用神不上卦，以世爻（第${shiRow.yao}爻）为主事爻` : '以动爻为主事爻';
+    if (LY && typeof LY.yingqiOf === 'function' && main && main.zhi) {
       const strong = /旺|得力|偏旺/.test(String(ys.verdict || '')) ? '旺' : /衰|弱|休囚/.test(String(ys.verdict || '')) ? '衰' : '平';
-      const yq = LY.yingqiOf({ yaoZhi:yRow.zhi, dong:!!yRow.dong, kong:!!yRow.kong, po:!!yRow.po, strong, scope:'近' });
+      const yq = LY.yingqiOf({ yaoZhi:main.zhi, dong:!!main.dong, kong:!!main.kong, po:!!main.po, strong, scope:'近' });
       if (yq && yq.known) { try { p.yingqi = yq; } catch (e) { /* 只读跳过 */ } }
     }
   } catch (e) { /* 不影响主结果 */ }
   const yq = p.yingqi;
   const yingqiHtml = (yq && yq.known && yq.rules && yq.rules.length)
-    ? `<div class="ly-section"><h4>应期推断 <small>《增删卜易》应期总注章</small></h4>` +
+    ? `<div class="ly-section"><h4>应期推断 <small>《增删卜易》应期总注章 · ${esc(yqBasis)}</small></h4>` +
       `<ul>${yq.rules.map(r=>`<li><b>${esc(r.name)}</b>：${esc(r.note)}（应期地支 ${esc((r.zhi||[]).join('、'))}）</li>`).join('')}</ul>` +
       (yq.summary ? `<p>${esc(yq.summary)}</p>` : '') +
       (ENGINE.LiuyaoYingqi && typeof ENGINE.LiuyaoYingqi.boundaryNote === 'function' ? `<small class="zw-source">${esc(ENGINE.LiuyaoYingqi.boundaryNote())}</small>` : '') + `</div>`
