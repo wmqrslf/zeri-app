@@ -197,7 +197,7 @@ function methodZhiriun(c, tables) {
     pan,
     zhirun: zhirun && zhirun.known ? {
       known: true, state: zhirun.state, superDays: zhirun.superDays, jieQi: zhirun.jieQi,
-      note: zhirun.note, source: zhirun.source
+      note: zhirun.note, source: zhirun.source, juGeNote: zhirun.juGeNote
     } : null,
     jieQi: jieInfo && jieInfo.known ? {
       known: true, term: jieInfo.term, jdUT: jieInfo.jdUT, localDate: jieInfo.localDate,

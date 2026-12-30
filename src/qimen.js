@@ -381,6 +381,7 @@ export function paiPan(opts, tables) {
     pan.classic = zr && zr.known ? {
       ...zr,
       juGe: juGeOfEngine(jie, '上'),
+      juGeNote: '此「起例歌」三元局数出自《奇门遁甲统宗》置闰法体系（如冬至一七四、小寒二八五），与主盘采用的拆补法三元递加表（如冬至一二三、小寒二三四）不同，属两派异说并列，非计算错误；本 APP 不裁决流派，仅并列供参。',
       boundary: zhiRunBoundary()
     } : null;
   } catch (e) { /* 典籍附加判定失败不影响主盘 */ }

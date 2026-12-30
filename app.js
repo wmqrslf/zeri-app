@@ -6761,7 +6761,7 @@ function qimenMethodsHtml(ctx) {
       `<div class="qm-method__head"><strong>${esc(m.method || '未提供')}</strong>` +
         `<span><span class="tag">${esc(m.dun || '—')}</span> <span class="tag">${esc(m.ju ?? '—')} 局</span> <span class="tag">${esc(m.yuan || '—')}元</span></span></div>` +
       (m.futou && m.futou.ganzhi ? `<div class="qm-method__futou">符头：${esc(m.futou.ganzhi)}${m.futou.note ? '　' + esc(m.futou.note) : ''}</div>` : '') +
-      (m.zhirun && m.zhirun.known ? `<div class="qm-method__futou">典籍超接（奇门统宗）：${esc(m.zhirun.state)}·符头超${esc(m.zhirun.superDays)}日${m.jieQi ? '　节交接' + esc(m.jieQi.localDate) : ''}</div>` : '') +
+      (m.zhirun && m.zhirun.known ? `<div class="qm-method__futou">典籍超接（奇门统宗）：${esc(m.zhirun.state)}·符头超${esc(m.zhirun.superDays)}日${m.jieQi ? '　节交接' + esc(m.jieQi.localDate) : ''}${m.zhirun.juGeNote ? '<br><small>' + esc(m.zhirun.juGeNote) + '</small>' : ''}</div>` : '') +
       (m.jieQi && m.jieQi.known && m.method !== '置闰法' ? `<div class="qm-method__futou">精确节气：${esc(m.jieQi.term)}交接${esc(m.jieQi.localDate)}，距节${esc(Number(m.jieQi.daysSince).toFixed(1))}日</div>` : '') +
       `<details class="qm-method__more"><summary>起局依据与盘面</summary>` +
         `<p class="qm-method__note">${esc(m.note || '')}</p>` +
