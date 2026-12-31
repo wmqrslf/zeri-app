@@ -86,6 +86,12 @@ const ZIWEI_SERIES = ['紫微', '天机', '太阳', '武曲', '天同', '廉贞'
 const TIANFU_SERIES = ['天府', '太阴', '贪狼', '巨门', '天相', '天梁', '七杀', '破军'];
 // 十四正曜庙旺平陷精确表（据用户提供的《主星.docx》，令东来整理本；七档：庙/旺/得/利/平/不/陷）
 // 同源数据见 data/ziwei-brightness.json；令东来备注：入庙不一定吉、失陷不一定凶，须合星曜/宫位/四化同看
+// 辅佐煞化星亮度（《全书》卷三成表：禄存/擎羊/陀罗/火星/铃星/文昌/文曲），
+// 由 app.js fetch data/ziwei-aux-brightness.json 后经 loadAuxBrightness 注入；未注入时辅星回退五行取象
+let AUX_BRIGHT = null;
+export function loadAuxBrightness(table) {
+  AUX_BRIGHT = table && table.table ? table.table : table;
+}
 const BRIGHT = {
   '紫微': { 子:'平', 丑:'庙', 寅:'旺', 卯:'旺', 辰:'得', 巳:'旺', 午:'庙', 未:'庙', 申:'旺', 酉:'旺', 戌:'得', 亥:'旺' },
   '天机': { 子:'庙', 丑:'陷', 寅:'得', 卯:'旺', 辰:'利', 巳:'平', 午:'庙', 未:'陷', 申:'得', 酉:'旺', 戌:'利', 亥:'平' },
@@ -179,10 +185,14 @@ const SHENG = { '木': '火', '火': '土', '土': '金', '金': '水', '水': '
 const KE = { '木': '土', '土': '水', '水': '火', '火': '金', '金': '木' };   // 我克
 const SHENG_WO = { '木': '水', '火': '木', '土': '火', '金': '土', '水': '金' }; // 宫生星
 
-/** 星曜亮度：十四正曜精确查表（令东来整理本，庙/旺/得/利/平/不/陷），辅星回退五行取象 */
+/** 星曜亮度：十四正曜精确查表（令东来整理本，庙/旺/得/利/平/不/陷），
+ *  辅佐煞化星查《全书》卷三成表辅星亮度（loadAuxBrightness 注入），
+ *  均无则回退五行取象 */
 function brightnessOf(starName, zhi) {
   const exact = BRIGHT[starName];
   if (exact && exact[zhi]) return exact[zhi];
+  const aux = AUX_BRIGHT && AUX_BRIGHT[starName];
+  if (aux && aux[zhi]) return aux[zhi];
   const starEl = (TABLES.mainStars[starName] || {}).element;
   const gongEl = ZHI_ELEMENT[zhi];
   if (!starEl || !gongEl) return '平';
@@ -389,7 +399,9 @@ export async function paipan(ctx = {}) {
     stars: starList.map(({ name, system, gong, zhi, brightness, nature }) => ({
       name, system, gong, zhi, ...(brightness ? { brightness } : {}), nature
     })),
-    auxStars: astrology ? astrology.stars : null,
+    auxStars: astrology
+      ? Object.fromEntries(Object.entries(astrology.stars).map(([k, v]) => [k, { ...v, ...(brightnessOf(v.name || k, v.zhi) ? { brightness: brightnessOf(v.name || k, v.zhi) } : {}) }]))
+      : null,
     hua: astrology ? astrology.hua : null,
     astrologySource: astrology ? astrology.source : '',
     palaces,
@@ -420,5 +432,5 @@ export function palaceReading(pan, palaceName) {
   };
 }
 
-export const Ziwei = { paipan, palaceReading, boundaryNote };
+export const Ziwei = { paipan, palaceReading, boundaryNote, loadAuxBrightness, anZiweiOf, anStarsOf };
 export default Ziwei;

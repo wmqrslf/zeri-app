@@ -716,6 +716,14 @@ async function loadData() {
   // 平台三模块数据表：紫微斗数（引擎内嵌同源回退）/ 六爻纳甲（loadTables 注入）
   try { DATA.ziweiTables = await fetchJson('data/ziwei-tables.json'); }
   catch (e) { DATA.ziweiTables = null; }
+  // 辅星亮度表（《全书》卷三成表：禄存/擎羊/陀罗/火星/铃星/文昌/文曲）→ 注入 Ziwei.loadAuxBrightness
+  try {
+    DATA.ziweiAuxBrightness = await fetchJson('data/ziwei-aux-brightness.json');
+    if (ENGINE.Ziwei && typeof ENGINE.Ziwei.loadAuxBrightness === 'function') {
+      try { ENGINE.Ziwei.loadAuxBrightness(DATA.ziweiAuxBrightness); }
+      catch (e) { console.warn('辅星亮度表注入失败', e); }
+    }
+  } catch (e) { DATA.ziweiAuxBrightness = null; }
   try {
     DATA.liuyaoTables = await fetchJson('data/liuyao-tables.json');
     if (ENGINE.Liuyao && typeof ENGINE.Liuyao.loadTables === 'function') {
@@ -12328,7 +12336,7 @@ function renderZiweiResult() {
   let auxHtml = '';
   if (pan.auxStars && typeof pan.auxStars === 'object' && Object.keys(pan.auxStars).length) {
     const items = Object.entries(pan.auxStars).map(([k, v]) =>
-      `<li><b>${esc(v.name || k)}</b>：${esc((v.zhi || '—') + '宫')}${v.basis ? ' <small>（' + esc(v.basis) + '）</small>' : ''}</li>`).join('');
+      `<li><b>${esc(v.name || k)}</b>：${esc((v.zhi || '—') + '宫')}${v.brightness ? '〔' + esc(v.brightness) + '〕' : ''}${v.basis ? ' <small>（' + esc(v.basis) + '）</small>' : ''}</li>`).join('');
     auxHtml = `<details class="card"><summary class="card__title">辅佐煞化星 <small>《紫微斗数全书》卷二安星诀 · ${Object.keys(pan.auxStars).length} 颗</small></summary>` +
       `<div class="tool-card__body"><ul>${items}</ul>` +
       (pan.astrologySource || pan.note ? `<p class="zw-source">${esc(pan.astrologySource || pan.note)}</p>` : '') +
