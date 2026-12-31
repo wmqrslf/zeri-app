@@ -11867,6 +11867,30 @@ function runTaiyiStandalone() {
             `<p class="zw-source">${esc(ja.source)}｜${esc(ja.boundary)}</p></div></details>`;
         }
       }
+      // 八门直使（卷一/卷十）：岁计直门（自例724开门/754休门）+ 时计直门（二至起门30时一移）
+      const TM = ENGINE.TaiyiMen;
+      if (TM && typeof TM.suiMenOf === 'function') {
+        const sm = TM.suiMenOf(d.getFullYear());
+        const bits = [];
+        if (sm.known) bits.push(`<li><b>岁计八门直使</b>：${esc(sm.summary)}</li>`);
+        if (typeof TM.shiMenOf === 'function') {
+          const shm = TM.shiMenOf(d.getFullYear(), d.getMonth() + 1, d.getDate(), hourVal);
+          if (shm.known) bits.push(`<li><b>时计所直门</b>：${esc(shm.summary)}</li>`);
+          if (typeof TM.zhangLiangMen === 'function') {
+            const zl = TM.zhangLiangMen(d.getFullYear(), d.getMonth() + 1, d.getDate(), hourVal);
+            if (zl.known) bits.push(`<li><b>张良旧法对照</b>：${esc(zl.summary)}</li>`);
+          }
+        }
+        if (bits.length) {
+          const zn = TM.ZE_SHI_NOTE || {};
+          classicHtml += `<details class="card"><summary class="card__title">太乙八门直使与择日择时 <small>岁计直门 · 时计直门 · 卷十择法</small></summary>` +
+            `<div class="tool-card__body"><ul>${bits.join('')}</ul>` +
+            (zn.rule ? `<p class="hint"><b>择时判据（卷十）</b>：${esc(zn.rule)}</p>` : '') +
+            (zn.zeRiNote ? `<p class="hint"><b>择日判据（卷十）</b>：${esc(zn.zeRiNote)}</p>` : '') +
+            (zn.note ? `<p class="hint">${esc(zn.note)}</p>` : '') +
+            `<p class="zw-source">${esc(sm.source || '')}${zn.source ? '｜' + esc(zn.source) : ''}</p></div></details>`;
+        }
+      }
     } catch (e) { /* 不影响主排盘 */ }
     renderSanshiStandalone(box, 'taiyi', pan, classicHtml + (res ? `<p class="sanshi-eval__summary">${esc(res.verdict || '')} ${res.score != null ? esc(res.score) + '分' : ''}</p>` : ''));
   } catch (e) { box.innerHTML = '<div class="empty-state">起局失败：' + esc(e.message || String(e)) + '</div>'; }
