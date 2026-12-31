@@ -96,6 +96,17 @@ test('原书日计自举例：周纪法360复核（识典卷一）',()=>{
   assert.equal(261%60,21);
 });
 
+test('直使法六纪锚点互证：太乙宫一六交替/计神寅（卷一推求阳遁太乙直使法）',()=>{
+  // 原文：乾一纪夜半甲子太乙在一宫武德为天目计神寅；乾二纪六宫地主；乾三纪一宫大炅；乾四纪六宫武德；乾五纪一宫地主；乾六纪六宫大炅
+  // 每纪60时辰，时实=0/60/120/180/240/300
+  const expect=[[0,1],[60,6],[120,1],[180,6],[240,1],[300,6]];
+  for(const [t,gong] of expect){
+    const L=S.shiJiLayout(t);
+    assert.equal(L.yang.gong,gong,`时实${t}`);
+    assert.equal(L.yang.jiShen,'寅',`时实${t} 计神`);
+  }
+});
+
 test('前端接入与溯源文档',()=>{
   const app=fs.readFileSync('app.js','utf8');
   assert.ok(app.includes('TaiyiSuiji')&&app.includes('太乙岁计·卷一积算'));
