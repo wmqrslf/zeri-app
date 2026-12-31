@@ -11939,6 +11939,24 @@ function runTaiyiStandalone() {
             `<p class="zw-source">${esc(ya.source)}｜${esc(ya.boundary)}</p></div></details>`;
         }
       }
+      // 月计·统宗宝鉴系（《统宗宝鉴》卷一 +《集成》688卷实算例：天皇上元甲子，实积月→360→元72→局）
+      const TYJ2 = ENGINE.TaiyiYueji;
+      if (TYJ2 && typeof TYJ2.tongZongOf === 'function') {
+        const sz = TYJ2.tongZongOf(d.getFullYear());
+        if (sz.known) {
+          const monthRows = [];
+          for (let m = 1; m <= 12; m++) {
+            const r = TYJ2.tongZongOf(d.getFullYear(), m);
+            if (r.known) monthRows.push(`<tr><td>${m}月</td><td>${esc(r.yuanName)}元</td><td>${r.ju}局</td><td>${esc(r.gua + r.gong)}宫</td></tr>`);
+          }
+          classicHtml += `<details class="card"><summary class="card__title">月计·统宗宝鉴系 <small>${esc(sz.yuanName)}元 · 天皇上元甲子系 · 与金镜式经并列</small></summary>` +
+            `<div class="tool-card__body"><p>${esc(sz.summary)}</p>` +
+            `<ul>${sz.steps.map(x=>`<li><b>${esc(x.label)}</b>（${esc(x.expr)}）：${esc(x.value)}</li>`).join('')}</ul>` +
+            `<table class="sv-table"><thead><tr><th>农历月</th><th>元</th><th>局</th><th>太乙宫</th></tr></thead><tbody>${monthRows.join('')}</tbody></table>` +
+            `<p class="hint">月计体系据《太乙统宗宝鉴》卷一「求月计入太乙纪元局法」（实积月→周纪360→元法72→命起一局）与《古今图书集成·艺术典》第688卷天启四年实算例（岁计第五壬子元十三局兑宫、正月丙寅第一甲子元三局乾一宫），两例逐字复现。与《太乙金镜式经》三约体系并列不裁决。</p>` +
+            `<p class="zw-source">${esc(sz.source)}｜${esc(sz.boundary)}</p></div></details>`;
+        }
+      }
     } catch (e) { /* 不影响主排盘 */ }
     renderSanshiStandalone(box, 'taiyi', pan, classicHtml + (res ? `<p class="sanshi-eval__summary">${esc(res.verdict || '')} ${res.score != null ? esc(res.score) + '分' : ''}</p>` : ''));
   } catch (e) { box.innerHTML = '<div class="empty-state">起局失败：' + esc(e.message || String(e)) + '</div>'; }
