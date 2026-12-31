@@ -11811,12 +11811,20 @@ function runTaiyiStandalone() {
       const C = ENGINE.TaiyiClassic;
       if (C && typeof C.juOfYear === 'function') {
         const yang = C.juOfYear(d.getFullYear(), '阳'), yin = C.juOfYear(d.getFullYear(), '阴');
-        const rowHtml = (o) => o && o.row
-          ? `<li><b>${o.dun}遁</b>：积${o.jinian}筭，周余${o.zhouYu}，第${o.ju}局，太乙${o.row.taibiGong}宫｜天目${o.row.tianMu}｜主算${o.row.zhuSuan}｜客目${o.row.keMu}｜客算${o.row.keSuan}｜计神${o.row.jiShen}</li>`
-          : '';
+        const rowHtml = (o) => {
+          if (!o || !o.row) return '';
+          const ZS = ENGINE.TaiyiZhuShi || {};
+          const g = o.row.taibiGong;
+          const gzs = (ZS.JIU_GONG_ZHU && ZS.JIU_GONG_ZHU[g]) || null;
+          const tmZs = ZS.SHEN16_ZHU && ZS.SHEN16_ZHU[o.row.tianMu] ? `｜天目${o.row.tianMu}：${esc(ZS.SHEN16_ZHU[o.row.tianMu])}` : '';
+          const keZs = ZS.SHEN16_ZHU && ZS.SHEN16_ZHU[o.row.keMu] ? `｜始击${o.row.keMu}：${esc(ZS.SHEN16_ZHU[o.row.keMu])}` : '';
+          const gongZs = gzs ? `｜${g}宫（${esc(gzs.gua)}）主${esc(gzs.zhou)}：${esc(gzs.zhan)}${gzs.te ? '｜' + esc(gzs.te) : ''}` : '';
+          return `<li><b>${o.dun}遁</b>：积${o.jinian}筭，周余${o.zhouYu}，第${o.ju}局，太乙${o.row.taibiGong}宫｜天目${o.row.tianMu}｜主算${o.row.zhuSuan}｜客目${o.row.keMu}｜客算${o.row.keSuan}｜计神${o.row.jiShen}${gongZs}${tmZs}${keZs}</li>`;
+        };
         classicHtml = `<details class="card"><summary class="card__title">金镜式经·四库本立成起局 <small>阳/阴遁并列 · 原文可严格计算</small></summary>` +
           `<div class="tool-card__body"><ul>${rowHtml(yang)}${rowHtml(yin)}</ul>` +
           `<p class="hint">${esc(yang && yang.note || '')}</p>` +
+          ((ENGINE.TaiyiZhuShi && ENGINE.TaiyiZhuShi.JIU_GONG_CHAYI) ? `<p class="hint">${esc(ENGINE.TaiyiZhuShi.JIU_GONG_CHAYI)}</p>` : '') +
           `<p class="zw-source">${esc(yang && yang.source || '')}｜${esc(C.boundaryNote())}</p></div></details>`;
         // 太乙典籍细断（阴阳和/主客算/主客相关/四势书/秘书格局，均来自 pan.classic）
         const cl = pan.classic || {};
@@ -11896,8 +11904,14 @@ function runTaiyiStandalone() {
         }
         if (bits.length) {
           const zn = TM.ZE_SHI_NOTE || {};
+          const ZS = ENGINE.TaiyiZhuShi || {};
+          const menShi = (ZS.BA_MEN_ZHU && ZS.BA_MEN_ZHU[sm.men])
+            ? `<li><b>直使门释义（卷二推八门所主法）</b>：${esc(sm.men)}门${esc(ZS.BA_MEN_ZHU[sm.men].wei)}，${esc(ZS.BA_MEN_ZHU[sm.men].zhu)}——${esc(ZS.BA_MEN_ZHU[sm.men].ji)}</li>` : '';
+          const wzShi = (ZS.WU_JIANG_ZHU)
+            ? `<li><b>五将所主（卷二）</b>：${esc(Object.entries(ZS.WU_JIANG_ZHU).map(([k,v])=>k+'（'+v.split('，')[0]+'）').join('；'))}</li>` +
+              `<li><b>乘气战法</b>：${esc(ZS.SHENG_SI_QI || '')}</li>` : '';
           classicHtml += `<details class="card"><summary class="card__title">太乙八门直使与择日择时 <small>岁计直门 · 时计直门 · 卷十择法</small></summary>` +
-            `<div class="tool-card__body"><ul>${bits.join('')}</ul>` +
+            `<div class="tool-card__body"><ul>${bits.join('')}${menShi}${wzShi}</ul>` +
             (zn.rule ? `<p class="hint"><b>择时判据（卷十）</b>：${esc(zn.rule)}</p>` : '') +
             (zn.zeRiNote ? `<p class="hint"><b>择日判据（卷十）</b>：${esc(zn.zeRiNote)}</p>` : '') +
             (zn.note ? `<p class="hint">${esc(zn.note)}</p>` : '') +
