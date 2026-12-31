@@ -11800,8 +11800,10 @@ function runTaiyiStandalone() {
   if (!T || typeof T.paipan !== 'function') { box.innerHTML = '<div class="empty-state">太乙引擎未就绪。</div>'; return; }
   const dateStr = sanshiDateOf('taiyi');
   const d = parseDate(dateStr);
+  const hourSel = $('#taiyiHour');
+  const hourVal = hourSel ? Number(hourSel.value) || 8 : 8;
   try {
-    const pan = T.paipan({ year: d.getFullYear(), month: d.getMonth() + 1, day: d.getDate(), hour: 8 });
+    const pan = T.paipan({ year: d.getFullYear(), month: d.getMonth() + 1, day: d.getDate(), hour: hourVal });
     state.ui.taiyiStandaloneLast = pan;
     const res = (typeof T.evaluateTaiyi === 'function') ? T.evaluateTaiyi(pan, '独立起局') : null;
     let classicHtml = '';
@@ -11843,6 +11845,15 @@ function runTaiyiStandalone() {
           `<p class="hint">卷二宫序：一乾、二离、三艮、四震、六兑、七坤、八坎、九巽（与洛书后天方位数不同，一宫在乾）。</p>` +
           (TS.SCALES_NOTE ? `<p class="hint"><b>四计口径</b>：${TS.SCALES_NOTE.scales.map(x=>x.name+'（'+x.status+'）').join('、')}。${esc(TS.SCALES_NOTE.note)}</p>` : '') +
           `<p class="zw-source">${esc(sj.source)}｜${esc(TS.SCALES_NOTE && TS.SCALES_NOTE.source || '')}｜${esc(sj.boundary)}</p></div></details>`;
+      }
+      // 时计（冬夏二至后）：卷一「推冬夏二至以後太乙所在法」，二至用现代天文定气
+      if (TS && typeof TS.shiJiOf === 'function') {
+        const sjt = TS.shiJiOf(d.getFullYear(), d.getMonth() + 1, d.getDate(), hourVal);
+        if (sjt.known) classicHtml += `<details class="card"><summary class="card__title">太乙时计·冬夏二至后 <small>${esc(sjt.dun)} · ${esc(sjt.gua + sjt.gong + '宫')} · 计神${esc(sjt.jiShen)} · 三时一移</small></summary>` +
+          `<div class="tool-card__body"><p>${esc(sjt.summary)}</p>` +
+          `<ul>${sjt.steps.map(x=>`<li><b>${esc(x.label)}</b>（${esc(x.expr)}）：${esc(x.value)}</li>`).join('')}</ul>` +
+          `<p class="hint">卷一另载月计（积月=积年×章月8726÷章岁657）与日计（积日=积月×月法2447÷日法49）条文，但其常数与原书天监三年自举例不合，疑传抄之误，按「不臆造」暂不落数值。</p>` +
+          `<p class="zw-source">${esc(sjt.source)}</p><p class="hint">${esc(sjt.boundary)}</p></div></details>`;
       }
     } catch (e) { /* 不影响主排盘 */ }
     renderSanshiStandalone(box, 'taiyi', pan, classicHtml + (res ? `<p class="sanshi-eval__summary">${esc(res.verdict || '')} ${res.score != null ? esc(res.score) + '分' : ''}</p>` : ''));
