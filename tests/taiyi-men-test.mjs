@@ -47,6 +47,20 @@ test('时计直门集成：与太乙时计同口径',()=>{
   assert.equal(r.men, ['开','生','惊','休'][Math.floor(sj.shiShi/30)%4]);
 });
 
+test('小游系直门原书自例（卷四三门具条文）',()=>{
+  const s=M.youMenOf(724);
+  assert.equal(s.jinian,3361);
+  assert.equal(s.r240,1);
+  assert.equal(s.men,'开');         // 「上元甲子开门为直使」
+  const s2=M.youMenOf(754);
+  assert.equal(s2.men,'休');        // 「满三十年即休门为直使」
+});
+
+test('五将发不发判定接入前端',()=>{
+  const app=fs.readFileSync('app.js','utf8');
+  assert.ok(app.includes('五将发不发')&&app.includes('掩|击|迫|囚'));
+});
+
 test('择日择时条文展示与边界',()=>{
   assert.ok(M.ZE_SHI_NOTE.rule.includes('门具将发'));
   assert.ok(M.ZE_SHI_NOTE.zeRiNote.includes('掩迫关击'));

@@ -11823,14 +11823,23 @@ function runTaiyiStandalone() {
         const su = cl.suan || {}, he = cl.he || {}, zk = cl.zhuke || {}, mj = cl.mishuGeju || {};
         const suanItems = ['guDan','duoShao','changDuan','sanCai','eHui','neiGong','suoZhu','wuYin']
           .filter(k => su[k] && su[k].note).map(k => `<li><b>${esc(k)}</b>：${esc(su[k].note)}${su[k].win ? '（' + esc(su[k].win) + '）' : ''}</li>`).join('');
+        // 五将发不发（卷四·推五将发不发）：始击无掩击、文昌无囚迫、主客大小将无相关
+        let jfHtml = '';
+        if (mj.patterns) {
+          const bad = mj.patterns.filter(p => /掩|击|迫|囚|關|关/.test(p.name || ''));
+          jfHtml = bad.length
+            ? `<li><b>五将发不发</b>：不发（${esc(bad.map(p => p.name).join('、'))}）——三门不具不可出兵，五将不发不可临战（卷四）</li>`
+            : `<li><b>五将发不发</b>：发（始击无掩击、文昌无囚迫、主客大小将无相关）</li>`;
+        }
         const detailBits = [
           he.known ? `<li><b>阴阳和</b>：${esc(he.verdict || he.relation || '')} ${esc(he.note || '')}</li>` : '',
           zk && zk.neiWai && zk.neiWai.known ? `<li><b>主客相关·内外宫</b>：${esc(zk.neiWai.note)}</li>` : '',
           mj.patterns && mj.patterns.length ? `<li><b>《太乙秘书》格局</b>：${esc(mj.patterns.map(p=>p.name).join('、'))}——${esc(mj.note || '')}</li>` : '',
-          cl.geju && cl.geju.known ? `<li><b>四势书格局</b>：${esc(cl.geju.note || cl.geju.name || '')}</li>` : ''
+          cl.geju && cl.geju.known ? `<li><b>四势书格局</b>：${esc(cl.geju.note || cl.geju.name || '')}</li>` : '',
+          jfHtml
         ].filter(Boolean).join('');
         if (suanItems || detailBits) {
-          classicHtml += `<details class="card"><summary class="card__title">太乙典籍细断 <small>阴阳和 / 主客算 / 主客相关 / 秘书格局</small></summary>` +
+          classicHtml += `<details class="card"><summary class="card__title">太乙典籍细断 <small>阴阳和 / 主客算 / 五将发不发 / 秘书格局</small></summary>` +
             `<div class="tool-card__body"><ul>${detailBits}${suanItems}</ul>` +
             `<p class="zw-source">${esc(cl.boundary || '')}</p></div></details>`;
         }
@@ -11873,6 +11882,10 @@ function runTaiyiStandalone() {
         const sm = TM.suiMenOf(d.getFullYear());
         const bits = [];
         if (sm.known) bits.push(`<li><b>岁计八门直使</b>：${esc(sm.summary)}</li>`);
+        if (typeof TM.youMenOf === 'function') {
+          const ym = TM.youMenOf(d.getFullYear());
+          if (ym.known) bits.push(`<li><b>小游系直门（卷四三门具用）</b>：${esc(ym.summary)}</li>`);
+        }
         if (typeof TM.shiMenOf === 'function') {
           const shm = TM.shiMenOf(d.getFullYear(), d.getMonth() + 1, d.getDate(), hourVal);
           if (shm.known) bits.push(`<li><b>时计所直门</b>：${esc(shm.summary)}</li>`);

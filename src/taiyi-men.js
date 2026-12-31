@@ -88,6 +88,28 @@ export function zhangLiangMen(year, month, day, hour, opts = {}) {
     source: '《太乙金镜式经》卷一·推八门用法所引张良旧法（识典 SK1615）' };
 }
 
+/**
+ * 小游系直门（卷四·推三门具不具）：置演纪上元甲子所求积年与小游同（3361），
+ * 以二百四十去之，不尽以三十约之为直门数，不尽筭外即直门所入年，命起开门次休生左行八门。
+ * 原书自例：「假令上元甲子开门为直使，满三十年即休门为直使」。
+ * 注：与卷一岁计直门（积1937281、去720）为两套口径，卷四三门具判定用本系。
+ */
+export function youMenOf(year, opts = {}) {
+  const bY = Number.isFinite(Number(opts.baseYear)) ? Number(opts.baseYear) : 724;
+  const bJ = Number.isFinite(Number(opts.jinian)) ? Number(opts.jinian) : 3361;
+  const y = Number(year);
+  const j = bJ + (y - bY);
+  if (!Number.isFinite(j) || j < 1) return { known: false, note: '需有效年份。' };
+  const r240 = j % 240;
+  const menShu = Math.floor(r240 / 30);
+  const ruMen = r240 % 30;
+  const men = SUI_MEN[menShu % 8];
+  return { known: true, name: '小游系直门', year: y, jinian: j, r240, menShu, ruMen, men,
+    summary: `积${j}（演纪甲子系）：去240余${r240}，直门数${menShu} ⇒ 直使${men}门，入直第${ruMen + 1}年（每门30年）`,
+    source: '《太乙金镜式经》卷四·推三门具不具（识典 SK1615）：置演纪上元甲子所求积年与小游同，以二百四十去之不尽以三十约之为直门数，命起开门次休生左行八门；原书自例「上元甲子开门为直使，满三十年即休门为直使」',
+    rule: '演纪甲子积年去240、三十约之为直门数；年月日时直使同此法' };
+}
+
 /** 择时法判据说明（卷十·推太乙择时法，规则展示不判定） */
 export const ZE_SHI_NOTE = {
   known: true,
@@ -97,5 +119,5 @@ export const ZE_SHI_NOTE = {
   source: '《太乙金镜式经》卷十·推太乙择日/推太乙择时法（识典 SK1615，2026-12-31）'
 };
 
-export const TaiyiMen = { suiMenOf, shiMenOf, zhangLiangMen, ZE_SHI_NOTE, MEN_JI, SUI_MEN, YANG_MEN, YIN_MEN };
+export const TaiyiMen = { suiMenOf, youMenOf, shiMenOf, zhangLiangMen, ZE_SHI_NOTE, MEN_JI, SUI_MEN, YANG_MEN, YIN_MEN };
 export default TaiyiMen;
