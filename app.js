@@ -11855,6 +11855,18 @@ function runTaiyiStandalone() {
           `<p class="hint">卷一另载月计（积月=积年×章月8726÷章岁657）与日计（积日=积月×月法2447÷日法49）条文，但其常数与原书天监三年自举例不合，疑传抄之误，按「不臆造」暂不落数值。</p>` +
           `<p class="zw-source">${esc(sjt.source)}</p><p class="hint">${esc(sjt.boundary)}</p></div></details>`;
       }
+      // 诸基太乙（卷五）：君臣民基/五福/大游/小游/四神/天乙/直符
+      const TJ = ENGINE.TaiyiJi;
+      if (TJ && typeof TJ.allOf === 'function') {
+        const ja = TJ.allOf(d.getFullYear());
+        if (ja.known) {
+          const jiRows = ja.items.map((x) => `<li><b>${esc(x.name)}</b>：${esc(x.summary)}</li>`).join('');
+          classicHtml += `<details class="card"><summary class="card__title">诸基太乙·卷五 <small>君臣民基 / 五福 / 大游 / 小游 / 四神 / 天乙 / 直符</small></summary>` +
+            `<div class="tool-card__body"><ul>${jiRows}</ul>` +
+            `<p class="hint">君臣民基用甲寅上元积285,011（近元611，去360同余）；五福/大游用甲寅积13,331；小游/四神/天乙/直符用演纪甲子积3,361——三套积年体系并列。五福开元十二年自例「辽东十一年」已复核吻合。</p>` +
+            `<p class="zw-source">${esc(ja.source)}｜${esc(ja.boundary)}</p></div></details>`;
+        }
+      }
     } catch (e) { /* 不影响主排盘 */ }
     renderSanshiStandalone(box, 'taiyi', pan, classicHtml + (res ? `<p class="sanshi-eval__summary">${esc(res.verdict || '')} ${res.score != null ? esc(res.score) + '分' : ''}</p>` : ''));
   } catch (e) { box.innerHTML = '<div class="empty-state">起局失败：' + esc(e.message || String(e)) + '</div>'; }
