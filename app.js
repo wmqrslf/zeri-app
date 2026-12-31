@@ -12238,9 +12238,6 @@ function renderZiweiResult() {
       }
     } catch (e) { /* 格局判定失败不影响排盘展示 */ }
   }
-  const brightNoteHtml = `<details class="card"><summary class="card__title">亮度口径与流派对照 <small>默认令东来整理本 · 异说并列</small></summary>` +
-    `<div class="tool-card__body"><p>命宫与主星亮度默认按《主星.docx》令东来整理本（14星×12宫七档完整表）。另有四档「十四主星庙旺速查表」与本表 168 格中同 32、异 79、缺 57 格（且天府卯自相矛盾），属不同流派异说，本 APP 不裁决、不臆补缺宫；详见「典籍溯源」。</p>` +
-    `<p class="hint">入庙不一定吉、失陷不一定凶，须合宫位、四化与辅煞同看。</p></div></details>`;
   let auxHtml = '';
   if (pan.auxStars && typeof pan.auxStars === 'object' && Object.keys(pan.auxStars).length) {
     const items = Object.entries(pan.auxStars).map(([k, v]) =>
@@ -12254,7 +12251,7 @@ function renderZiweiResult() {
     deepReadingHtml('ziwei', pan, false) +
     `<div class="zw-meta">${meta}</div>` +
     (pan.summary ? `<p class="zw-summary">${esc(pan.summary)}</p>` : '') +
-    brightNoteHtml + auxHtml + patternHtml +
+    auxHtml + patternHtml +
     `<div class="zw-grid">${grid}</div>` +
     readingHtml +
     (pan.source ? `<p class="zw-source">来源：${esc(pan.source)}</p>` : '');

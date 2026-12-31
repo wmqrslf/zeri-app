@@ -155,7 +155,7 @@ const SHENG = { '木': '火', '火': '土', '土': '金', '金': '水', '水': '
 const KE = { '木': '土', '土': '水', '水': '火', '火': '金', '金': '木' };   // 我克
 const SHENG_WO = { '木': '水', '火': '木', '土': '火', '金': '土', '水': '金' }; // 宫生星
 
-/** 星曜亮度：十四正曜精确查表（庙/旺/得/利/平/不/陷），辅星回退五行取象 */
+/** 星曜亮度：十四正曜精确查表（令东来整理本，庙/旺/得/利/平/不/陷），辅星回退五行取象 */
 function brightnessOf(starName, zhi) {
   const exact = BRIGHT[starName];
   if (exact && exact[zhi]) return exact[zhi];
