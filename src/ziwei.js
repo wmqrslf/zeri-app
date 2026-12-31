@@ -20,7 +20,9 @@ import { anXing as ziweiAnXing, mergeStars as ziweiMergeStars } from './ziwei-as
  * 【排盘算法（通行简化口径，流派有异）】
  *   1) 命宫：寅宫起正月，顺数至生月，再从该宫子时起逆数至生时。
  *   2) 五行局：由命宫干支纳音定（水二、木三、金四、土五、火六）。
- *   3) 紫微星：按「局数 × 商 + 余数」简化推宫（详见 locateZiwei，精确起法请用专业软件）。
+ *   3) 紫微星：按《紫微斗数全书》卷二安紫微星诀通用算法精确定宫（除尽顺数商格；除不尽添补数、
+ *      补数偶顺奇逆），水二/木三/火六局三十日全表复核吻合；十四主星按安南北斗诸星诀安放
+ *      （紫微系隔一/又隔二偏移、天府寅申轴对称、破军空三=府+10）。
  *   4) 十四主星：紫微星系与天府星系各按固定相对次序顺逆安放。
  *
  * 【边界】术数文化层，非确定性预测，不构成现实决策依据。
@@ -101,7 +103,7 @@ const BRIGHT = {
   '破军': { 子:'庙', 丑:'旺', 寅:'得', 卯:'陷', 辰:'旺', 巳:'平', 午:'庙', 未:'旺', 申:'得', 酉:'陷', 戌:'旺', 亥:'平' }
 };
 
-const SOURCE = 'luckclub.cn 紫微斗数古籍《斗数发微论》《斗数骨髓赋》《玄微论》《增补太微赋》原文（见 docs/协纪原文/紫微斗数-典籍摘录.md）；排盘起例据通行简化口径';
+const SOURCE = 'luckclub.cn 紫微斗数古籍《斗数发微论》《斗数骨髓赋》《玄微论》《增补太微赋》原文（见 docs/协纪原文/紫微斗数-典籍摘录.md）；安紫微星诀与安南北斗诸星诀据《紫微斗数全书》卷二（维基文库四库本+明医岛白话本，见 docs/协纪原文/紫微-安星诀落地.md）';
 const BOUNDARY = '术数文化层，非确定性预测，不构成现实决策依据；简化排盘，流派有异，精确排盘请用专业软件。';
 
 /** 统一边界说明（可单独调用） */
@@ -133,17 +135,39 @@ function wuxingJuFromGanzhi(gzIndex) {
 }
 
 /**
- * 紫微星落宫（简化口径，流派有异）：
- * 取「局数 × 商 + 余数」定位：商取生日除局数向下取整，余数即余数；
- * 自命宫顺行 (商 + (余数>0 ? 余数 : 局数)) 宫，对宫亦纳入参考，取通行定宫。
- * 精确起法请用专业软件。
+ * 紫微星落宫（《紫微斗数全书》卷二安紫微星诀，明医岛白话本通用算法，2026-12-31）：
+ *   以生日数除局数：除得尽，自寅宫起顺数商数格安紫微；
+ *   除不尽，添补数 B=局数−余数 凑整除，商 q=(生日+B)/局数，
+ *   自寅宫顺数 q 格后，补数偶数顺行 B 宫、奇数逆退 B 宫。
+ * 验证：水二/木三/火六局三十日全表逐格吻合（明医岛白话本）；
+ *   口诀首句「六五四三二，酉午亥辰丑」（火土金木水局初一落宫）全合；
+ *   白话自例木三局十四日→巳、火六局廿三日→辰 ✓。
  */
-function locateZiwei(mingIdx, juNum, lunarDay) {
+function locateZiwei(juNum, lunarDay) {
   const day = Math.max(1, Math.min(30, Math.round(Number(lunarDay) || 1)));
-  const quotient = Math.floor(day / juNum);
-  const remainder = day % juNum;
-  const steps = mod(quotient + remainder, 12);
-  return mod(mingIdx + steps, 12);
+  const J = juNum;
+  const B = (J - (day % J)) % J;
+  const q = (day + B) / J;
+  const idx = 2 + q - 1 + (B % 2 === 1 ? -B : B); // 寅=2（ZHI 序）
+  return mod(idx, 12);
+}
+
+/** 安紫微星（按局数与农历日）——供测试与前端核对 */
+export function anZiweiOf(juNum, lunarDay) {
+  return ZHI[locateZiwei(juNum, lunarDay)];
+}
+
+/** 安十四主星（按紫微落宫地支）——安南北斗诸星诀，供测试与前端核对 */
+export function anStarsOf(ziweiZhi) {
+  const z = ZHI.indexOf(ziweiZhi);
+  if (z < 0) return null;
+  const ZW_OFFSET = [0, -1, -3, -4, -5, -8];
+  const TF_OFFSET = [0, 1, 2, 3, 4, 5, 6, 10];
+  const tianfuIdx = mod(4 - z, 12);
+  const out = {};
+  ZIWEI_SERIES.forEach((name, i) => { out[name] = ZHI[mod(z + ZW_OFFSET[i], 12)]; });
+  TIANFU_SERIES.forEach((name, i) => { out[name] = ZHI[mod(tianfuIdx + TF_OFFSET[i], 12)]; });
+  return out;
 }
 
 // 地支五行（墓库从土、四生四败从本气）——用于星级「得垣/失垣」简化推定
@@ -273,11 +297,14 @@ export async function paipan(ctx = {}) {
   }
   const juName = wuxingJuFromGanzhi(gzIdx);
   const juNum = TABLES.wuxingJu[juName].number;
-  const ziweiIdx = locateZiwei(mingIdx, juNum, lunar.day);
+  const ziweiIdx = locateZiwei(juNum, lunar.day);
 
+  // 紫微系（《全书》安南北斗诸星诀：「紫微天机逆行旁，隔一阳武天同当，又隔二位廉贞地，空三复见紫微郎」）
+  // 偏移：紫微0、天机−1、太阳−3（隔一）、武曲−4、天同−5、廉贞−8（又隔二）
+  const ZW_OFFSET = [0, -1, -3, -4, -5, -8];
   const starList = [];
   ZIWEI_SERIES.forEach((name, i) => {
-    const zhiIdx = mod(ziweiIdx - i, 12);
+    const zhiIdx = mod(ziweiIdx + ZW_OFFSET[i], 12);
     const def = TABLES.mainStars[name];
     starList.push({
       name, system: '紫微系', zhi: ZHI[zhiIdx],
@@ -285,10 +312,12 @@ export async function paipan(ctx = {}) {
       nature: def.nature
     });
   });
-  // 天府系：以紫微的对宫起天府（寅申、卯酉…对冲），顺行安八星
-  const tianfuIdx = mod(ziweiIdx + 6, 12);
+  // 天府（《全书》安天府星：与紫微寅申轴对称，紫微寅/申盘与天府同宫）+ 天府系顺行
+  // 「天府太阴与贪狼，巨门天相及天梁，七杀空三破军位」：破军=天府+10（七杀后空三宫）
+  const tianfuIdx = mod(4 - ziweiIdx, 12);
+  const TF_OFFSET = [0, 1, 2, 3, 4, 5, 6, 10];
   TIANFU_SERIES.forEach((name, i) => {
-    const zhiIdx = mod(tianfuIdx + i, 12);
+    const zhiIdx = mod(tianfuIdx + TF_OFFSET[i], 12);
     const def = TABLES.mainStars[name];
     starList.push({
       name, system: '天府系', zhi: ZHI[zhiIdx],

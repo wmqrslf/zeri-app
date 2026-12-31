@@ -38,7 +38,9 @@ const drSample=Dream.interpret({text:'梦到水'});
 test('紫微/梦境不给模棱两可判词',()=>{
   const zr=P.deepReading('ziwei',zwSample);
   assert.ok(!vague.test(zr.statement),zr.statement);
-  assert.ok(zr.statement.includes('天府坐命')&&!zr.statement.includes('[object Object]'));
+  // 命宫主星按新安星诀（1990-06-15 命宫卯，紫微贪狼同宫）动态断言，防判词漏主星/漏对象
+  const mingStar=(zwSample.stars||[]).find(s=>s.gong==='命宫');
+  assert.ok(mingStar&&zr.statement.includes(mingStar.name)&&zr.statement.includes('坐命')&&!zr.statement.includes('[object Object]'),zr.statement);
   const dr=P.deepReading('dream',drSample);
   assert.ok(!vague.test(dr.statement),dr.statement);
   assert.ok(dr.statement.includes('水'));
