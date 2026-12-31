@@ -76,6 +76,16 @@ test('时计集成：定二至/时实链/落宫与纯算一致',()=>{
   assert.ok(r.steps.some(x=>x.label==='二至以来'&&Number(x.value.split(' ')[0])>=0));
 });
 
+test('岁计入纪与计神：条文落地且与卷三复现吻合',()=>{
+  const r=S.suijiOf(724);
+  assert.equal(r.jiShen,'丑');           // 卷三复现：724→计神丑
+  assert.equal(r.jiXu,3);                // r360=121 → 纪数2 → 第三纪
+  assert.equal(r.ruJi,1);                // 入纪1年
+  const r2=S.suijiOf(723);
+  assert.equal(r2.jiShen,'寅');          // 卷三复现：723→计神寅
+  assert.ok(r.summary.includes('计神丑')&&r.summary.includes('第3纪'));
+});
+
 test('原书日计自举例：周纪法360复核（识典卷一）',()=>{
   // 识典原文：积至梁天监三年六月八日凡得707,501,061日，以周纪法除之得1,965,280不尽（261）
   const total=707501061;
