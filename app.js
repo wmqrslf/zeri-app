@@ -11904,6 +11904,19 @@ function runTaiyiStandalone() {
             `<p class="zw-source">${esc(sm.source || '')}${zn.source ? '｜' + esc(zn.source) : ''}</p></div></details>`;
         }
       }
+      // 阳九百六（卷七）：太岁阳九之灾/太乙百六之厄，五处阳九锚点+四处百六锚点复核吻合
+      const TYJ = ENGINE.TaiyiYangjiu;
+      if (TYJ && typeof TYJ.allOf === 'function') {
+        const ya = TYJ.allOf(d.getFullYear());
+        if (ya.known) {
+          classicHtml += `<details class="card"><summary class="card__title">阳九百六·卷七 <small>太岁阳九之灾 · 太乙百六之厄</small></summary>` +
+            `<div class="tool-card__body"><ul>` +
+            `<li><b>阳九</b>：${esc(ya.yangJiu.summary)}</li>` +
+            `<li><b>百六</b>：${esc(ya.baiLiu.summary)}</li>` +
+            `</ul><p class="hint">阳九：四千五百六十为一元、四百五十六岁为一阳九；百六：二百八十八年一周、十五周为一元、二十四年移一邦。原书历元锚点（隋义宁二年入第十阳九、东晋永和十年入第二元一百六、唐贞观十六年入第二元二百六等）已逐处复核吻合。</p>` +
+            `<p class="zw-source">${esc(ya.source)}｜${esc(ya.boundary)}</p></div></details>`;
+        }
+      }
     } catch (e) { /* 不影响主排盘 */ }
     renderSanshiStandalone(box, 'taiyi', pan, classicHtml + (res ? `<p class="sanshi-eval__summary">${esc(res.verdict || '')} ${res.score != null ? esc(res.score) + '分' : ''}</p>` : ''));
   } catch (e) { box.innerHTML = '<div class="empty-state">起局失败：' + esc(e.message || String(e)) + '</div>'; }
