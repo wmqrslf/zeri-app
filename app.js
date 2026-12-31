@@ -11833,7 +11833,17 @@ function runTaiyiStandalone() {
             `<p class="zw-source">${esc(cl.boundary || '')}</p></div></details>`;
         }
       }
-    } catch (e) { /* 不影响简化排盘 */ }
+      // 卷一积算口径（开元十二年1937281基准，逐级约360/72/24/3 + 卷二宫序），与卷三31001异说并列
+      const TS = ENGINE.TaiyiSuiji;
+      if (TS && typeof TS.suijiOf === 'function') {
+        const sj = TS.suijiOf(d.getFullYear());
+        if (sj.known) classicHtml += `<details class="card"><summary class="card__title">太乙岁计·卷一积算 <small>${esc(sj.gua + sj.gong + '宫')} · 与卷三31001异说并列</small></summary>` +
+          `<div class="tool-card__body"><p>${esc(sj.summary)}</p>` +
+          `<ul>${sj.steps.map(x=>`<li><b>${esc(x.label)}</b>（${esc(x.expr)}）：${esc(x.value)}</li>`).join('')}</ul>` +
+          `<p class="hint">卷二宫序：一乾、二离、三艮、四震、六兑、七坤、八坎、九巽（与洛书后天方位数不同，一宫在乾）。</p>` +
+          `<p class="zw-source">${esc(sj.source)}｜${esc(sj.boundary)}</p></div></details>`;
+      }
+    } catch (e) { /* 不影响主排盘 */ }
     renderSanshiStandalone(box, 'taiyi', pan, classicHtml + (res ? `<p class="sanshi-eval__summary">${esc(res.verdict || '')} ${res.score != null ? esc(res.score) + '分' : ''}</p>` : ''));
   } catch (e) { box.innerHTML = '<div class="empty-state">起局失败：' + esc(e.message || String(e)) + '</div>'; }
 }

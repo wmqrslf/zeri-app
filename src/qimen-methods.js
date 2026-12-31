@@ -216,16 +216,19 @@ function methodZhiriun(c, tables) {
  */
 function methodMaoshan(c, tables) {
   const dayNum = dayNumber(c.year, c.month, c.day);
-  // 三元通例：一节十五日分上中下三元，每元五日（节后 0-4 上、5-9 中、10-14 下）
-  // 用天文引擎算出的「节」交接精确时刻定元；失败则回落旧 %3 近似。
-  let idx = ((dayNum % 3) + 3) % 3;
+  // 茅山法（据用户提供的《茅山法起局的核心是.docx》）：交节即用该节上元，
+  // 连续 60 个时辰（5 日）换中元，再 60 个时辰换下元；下元用尽仍沿用至新节，
+  // 下元未用尽而新节至则立即换新节上元。不以甲己符头定元，不置闰。
+  let idx = ((dayNum % 3) + 3) % 3; // 天文失败兜底
   let jieInfo = null;
+  let elapsedShichen = null;
   try {
     jieInfo = jieOfDateEngine(c.year, c.month, c.day);
     if (jieInfo && jieInfo.known && Number.isFinite(jieInfo.daysSince)) {
-      idx = Math.min(2, Math.max(0, Math.floor(jieInfo.daysSince / 5)));
+      elapsedShichen = Math.floor(Math.max(0, jieInfo.daysSince) * 12 + 1e-6); // 每日12时辰
+      idx = Math.min(2, Math.floor(elapsedShichen / 60)); // 0-59上、60-119中、≥120下
     }
-  } catch (e) { /* 天文推算失败时保留 %3 近似 */ }
+  } catch (e) { /* 天文推算失败时保留兜底 */ }
   const yuan = YUANS[idx];
   const rule = ruleFor(c.termName, yuan, tables);
   const pan = Qimen.paiPan({
@@ -238,18 +241,21 @@ function methodMaoshan(c, tables) {
     ju: rule.ju,
     yuan,
     futou: {
-      ganzhi: GAN[dayNum % 10] + ZHI[dayNum % 12],
+      ganzhi: '不以符头定元',
       dayNumber: dayNum,
       yuan,
-      note: `日干支序 ${dayNum}（${GAN[dayNum % 10]}${ZHI[dayNum % 12]}），%3=${idx} → ${yuan}元；节气交接时刻定三元细则各家有异，原文待考。`,
+      note: elapsedShichen != null
+        ? `交节后第 ${elapsedShichen} 个时辰 → ${yuan}元（每 60 时辰换元，不以甲己符头定元、不置闰）`
+        : `天文交接时刻不可用，按 %3 兜底 → ${yuan}元`,
     },
+    shichenSinceJie: elapsedShichen,
     pan,
     jieQi: jieInfo && jieInfo.known ? {
       known: true, term: jieInfo.term, jdUT: jieInfo.jdUT, localDate: jieInfo.localDate,
       daysSince: jieInfo.daysSince, nextTerm: jieInfo.nextTerm, note: jieInfo.note
     } : null,
-    note: `茅山法：本节「${jieInfo && jieInfo.known ? jieInfo.term : c.termName}」精确交接后 ${jieInfo && jieInfo.known ? jieInfo.daysSince.toFixed(2) : '—'} 日（每元5日）→ ${yuan}元；节气「${c.termName}」${rule.dun}${rule.ju}局。流派有异，不作实战依据。`,
-    source: '茅山奇门「节气交接定三元」：一节十五日分上中下三元每元五日，节交接时刻由 astro.solarTermsUT 天文推算；各家细则有异，原文待考',
+    note: `茅山法：本节「${jieInfo && jieInfo.known ? jieInfo.term : c.termName}」交节后第 ${elapsedShichen != null ? elapsedShichen : '—'} 个时辰（每 60 时辰换元，下元用尽仍沿用至新节、遇新节即换上元）→ ${yuan}元；「${c.termName}」${rule.dun}${rule.ju}局。`,
+    source: '用户提供的《茅山法起局的核心是.docx》：交节起上元、六十时辰换中元、再六十换下元，不以甲己符头定元也不置闰；局数表与《奇门统宗》起例歌一致，交节时刻由 astro.solarTermsUT 天文推算',
   };
 }
 

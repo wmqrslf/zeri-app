@@ -4,7 +4,7 @@
  * 安装时全量预缓存采用分批并发，单个失败不阻塞安装。
  * ========================================================================== */
 
-const CACHE = 'zerri-v19';
+const CACHE = 'zerri-v20';
 
 const CORE = [
   './',
@@ -64,7 +64,7 @@ const OPTIONAL = [
   './src/ri-biao.js', './src/rishen-table.js',
   './src/risk-audit.js', './src/scenario-forecast.js',
   './src/score-enhance.js', './src/shensha-detail.js',
-  './src/shensha-month.js', './src/shensha-lookup.js', './src/shensha-xiong.js', './src/fenjin-guxu.js',
+  './src/shensha-month.js', './src/shensha-lookup.js', './src/shensha-xiong.js', './src/fenjin-guxu.js', './src/taiyi-suiji.js',
   './src/shensha.js', './src/shichen-jiuxing.js',
   './src/shichen.js', './src/suishen.js',
   './src/sunrise.js', './src/taiyang.js',
