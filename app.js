@@ -6795,7 +6795,7 @@ function qimenMethodsHtml(ctx) {
 }
 function renderQimenMethods(ctx) {
   const box = $('#qimenMethodsResult');
-  if (box) box.innerHTML = qimenMethodsHtml(ctx);
+  if (box) box.innerHTML = qimenMethodsHtml(ctx).replaceAll('<p class="qm-method__source">', '<p class="qm-method__source"><button type="button" class="tag sv-go" data-sv="奇门遁甲" title="在典籍溯源中检索出处">溯源</button> ');
 }
 
 /** 排玄空盘，展示旺山旺向（文化层） */
@@ -11969,7 +11969,7 @@ function runTaiyiStandalone() {
         }
       }
     } catch (e) { /* 不影响主排盘 */ }
-    renderSanshiStandalone(box, 'taiyi', pan, classicHtml + (res ? `<p class="sanshi-eval__summary">${esc(res.verdict || '')} ${res.score != null ? esc(res.score) + '分' : ''}</p>` : ''));
+    renderSanshiStandalone(box, 'taiyi', pan, classicHtml.replaceAll('<p class="zw-source">', '<p class="zw-source"><button type="button" class="tag sv-go" data-sv="太乙金镜式经" title="在典籍溯源中检索出处">溯源</button> ') + (res ? `<p class="sanshi-eval__summary">${esc(res.verdict || '')} ${res.score != null ? esc(res.score) + '分' : ''}</p>` : ''));
   } catch (e) { box.innerHTML = '<div class="empty-state">起局失败：' + esc(e.message || String(e)) + '</div>'; }
 }
 
@@ -13843,6 +13843,19 @@ function bindEvents() {
   bind('#runLiurenStandalone', runLiurenStandalone);
   bind('#runQimenStandalone', runQimenStandalone);
   bind('#runTaiyiStandalone', runTaiyiStandalone);
+  // 典籍溯源直达：结果页典籍卡「溯源」按钮 → sources 视图预填关键词（事件委托）
+  document.addEventListener('click', (e) => {
+    const b = e.target && e.target.closest && e.target.closest('.sv-go');
+    if (!b) return;
+    const kw = b.dataset.sv || '';
+    const view = $('#view-sources');
+    if (!view) return;
+    navigate('sources');
+    const kwInput = $('#srcKeyword');
+    if (kwInput) { kwInput.value = kw; }
+    if (typeof runSources === 'function') runSources();
+    view.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
   bind('#runBaziStandalone', runBaziStandalone);
   bind('#runJkjStandalone', runJkjStandalone);
   const jkjDateEl = $('#jkjDate');
