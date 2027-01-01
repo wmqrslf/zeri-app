@@ -544,7 +544,7 @@ function prefetchDataFiles() {
     'data/fenjin-tables.json','data/three-needles-tables.json','data/taiyang-tables.json',
     'data/kege-tables.json','data/qimen-tables.json','data/xuankong-tables.json','data/duanyu-tables.json',
     'data/huangli-tables.json','data/longshui-tables.json','data/liuren-tables.json',
-    'data/ziwei-tables.json','data/ziwei-brightness.json','data/liuyao-tables.json','data/naming-tables.json','data/kangxi-strokes.json','data/dream-tables.json',
+    'data/ziwei-tables.json','data/ziwei-brightness.json','data/ziwei-aux-brightness.json','data/taiyi-shiji-72.json','data/taiyi-shiji-yang72.json','data/liuyao-tables.json','data/naming-tables.json','data/kangxi-strokes.json','data/dream-tables.json',
     'data/meihua-tables.json','data/liuren-jingduan-tables.json','data/bifa-100.json','data/qimen-shigan.json','data/zhouyi-yaoci.json',
     'data/taiyi-tables.json','data/cases.json','data/hour-table.json','data/ri-biao.json',
     'data/jiuxing-tables.json','data/rishen-tables.json','data/qili-atlas.json',
@@ -736,11 +736,12 @@ async function loadData() {
   // 太乙时计阴遁七十二局立成（《古今图书集成》689-692卷）→ 注入 TaiyiShiji.loadShiji72
   try {
     DATA.taiyiShiji72 = await fetchJson('data/taiyi-shiji-72.json');
+    DATA.taiyiShijiYang72 = await fetchJson('data/taiyi-shiji-yang72.json');
     if (ENGINE.TaiyiShiji && typeof ENGINE.TaiyiShiji.loadShiji72 === 'function') {
-      try { ENGINE.TaiyiShiji.loadShiji72(DATA.taiyiShiji72); }
+      try { ENGINE.TaiyiShiji.loadShiji72(DATA.taiyiShiji72, DATA.taiyiShijiYang72); }
       catch (e) { console.warn('时计立成注入失败', e); }
     }
-  } catch (e) { DATA.taiyiShiji72 = null; }
+  } catch (e) { DATA.taiyiShiji72 = null; DATA.taiyiShijiYang72 = null; }
   try {
     DATA.liuyaoTables = await fetchJson('data/liuyao-tables.json');
     if (ENGINE.Liuyao && typeof ENGINE.Liuyao.loadTables === 'function') {
@@ -12037,20 +12038,24 @@ function runTaiyiStandalone() {
             `<p class="zw-source">${esc(rj.source)}｜${esc(rj.boundary)}</p></div></details>`;
         }
       }
-      // 时计阴遁七十二局立成（《古今图书集成》689-692卷）
+      // 时计阴阳遁七十二局立成（《古今图书集成》689-696卷）
       const TSJ = ENGINE.TaiyiShiji;
       if (TSJ && typeof TSJ.shijiJuOf === 'function' && DATA.taiyiShiji72) {
-        const list = [];
-        for (let ju = 1; ju <= 72; ju++) {
-          const r = TSJ.shijiJuOf(ju);
-          list.push(r.known
-            ? `<li><b>阴遁第${ju}局</b>：${esc(r.summary.replace(/^阴遁第\d+局：/, ''))}${r.yuan && r.yuan.length ? ' <small>（五子元：' + esc(r.yuan.map(y => y.ganzhi + '〈' + y.total + '局〉').join('、')) + '）</small>' : ''}</li>`
-            : `<li><b>阴遁第${ju}局</b>：${esc(r.note)}</li>`);
-        }
-        classicHtml += `<details class="card"><summary class="card__title">时计阴遁·集成72局立成 <small>689-692卷 · 五子元干支 → 局 · 原文占辞</small></summary>` +
-          `<div class="tool-card__body"><p class="hint">时计立成直接按《古今图书集成·艺术典》689-692卷逐局查表，绕开统宗系「六甲日夜半第一局」与 mod72 局法的公式歧异；本立成为阴遁成局，阳遁时计待考。占辞属古代军国语境原文，文化层参考。</p>` +
-          `<ul>${list.join('')}</ul>` +
-          `<p class="zw-source"><button type="button" class="tag sv-go" data-sv="太乙局" title="在典籍溯源中检索出处">溯源</button> 《钦定古今图书集成·博物汇编·艺术典》第689-692卷《太乙局》时计阴遁成局（维基文库四库本）。</p></div></details>`;
+        const activeDun = (state.ui.taiyiStandaloneLast && state.ui.taiyiStandaloneLast.dun === '阴') ? '阴' : '阳';
+        const dunCards = ['阳', '阴'].map((dun) => {
+          const list = [];
+          for (let ju = 1; ju <= 72; ju++) {
+            const r = TSJ.shijiJuOf(ju, dun);
+            list.push(r.known
+              ? `<li><b>${dun}遁第${ju}局</b>：${esc(r.summary.replace(new RegExp('^' + dun + '遁第\\\\d+局：'), ''))}${r.yuan && r.yuan.length ? ' <small>（五子元：' + esc(r.yuan.map(y => y.ganzhi + '〈' + y.total + '局〉').join('、')) + '）</small>' : ''}</li>`
+              : `<li><b>${dun}遁第${ju}局</b>：${esc(r.note)}</li>`);
+          }
+          return `<details class="card"${dun === activeDun ? ' open' : ''}><summary class="card__title">时计${dun}遁·集成72局立成 <small>${dun === '阳' ? '693-696卷' : '689-692卷'} · 五子元干支 → 局 · 原文占辞${dun === activeDun ? ' · 当前所得' : ''}</small></summary><div class="tool-card__body"><ul>${list.join('')}</ul></div></details>`;
+        }).join('');
+        classicHtml += `<details class="card"><summary class="card__title">时计阴阳遁·集成144局立成 <small>689-696卷 · 阳遁72局＋阴遁72局 · 查表绕开公式歧异</small></summary>` +
+          `<div class="tool-card__body"><p class="hint">时计立成直接按《古今图书集成·艺术典》689-696卷逐局查表，绕开统宗系「六甲日夜半第一局」与 mod72 局法的公式歧异；冬至后阳遁、夏至后阴遁，当前所得为「${esc(activeDun)}遁」。占辞属古代军国语境原文，文化层参考。</p>` +
+          dunCards +
+          `<p class="zw-source"><button type="button" class="tag sv-go" data-sv="太乙局" title="在典籍溯源中检索出处">溯源</button> 《钦定古今图书集成·博物汇编·艺术典》第689-692卷（阴遁）、第693-696卷（阳遁）《太乙局》时计成局（维基文库四库本）。</p></div></details>`;
       }
     } catch (e) { /* 不影响主排盘 */ }
     renderSanshiStandalone(box, 'taiyi', pan, classicHtml.replaceAll('<p class="zw-source">', '<p class="zw-source"><button type="button" class="tag sv-go" data-sv="太乙金镜式经" title="在典籍溯源中检索出处">溯源</button> ') + (res ? `<p class="sanshi-eval__summary">${esc(res.verdict || '')} ${res.score != null ? esc(res.score) + '分' : ''}</p>` : ''));

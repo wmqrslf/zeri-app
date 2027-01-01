@@ -4,7 +4,7 @@
  * 安装时全量预缓存采用分批并发，单个失败不阻塞安装。
  * ========================================================================== */
 
-const CACHE = 'zerri-v45';
+const CACHE = 'zerri-v46';
 
 const CORE = [
   './',
@@ -114,7 +114,7 @@ const OPTIONAL = [
   './data/xiuzao-tables.json', './data/xuankong-tables.json',
   './data/yanjian-tables.json', './data/yuejiang.json',
   './data/zaofu-gods-raw.json', './data/zhisha-tables.json',
-  './data/zhouyi-yaoci.json', './data/ziwei-tables.json', './data/ziwei-brightness.json', './data/ziwei-aux-brightness.json', './data/taiyi-shiji-72.json', './data/classics-sources.json',
+  './data/zhouyi-yaoci.json', './data/ziwei-tables.json', './data/ziwei-brightness.json', './data/ziwei-aux-brightness.json', './data/taiyi-shiji-72.json', './data/taiyi-shiji-yang72.json', './data/classics-sources.json',
 ];
 
 self.addEventListener('install', (event) => {
