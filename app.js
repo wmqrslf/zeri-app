@@ -11997,9 +11997,20 @@ function runTaiyiStandalone() {
   } catch (e) { box.innerHTML = '<div class="empty-state">起局失败：' + esc(e.message || String(e)) + '</div>'; }
 }
 
+/** 引擎未就绪时自动重试一次并给出可见反馈（网络慢/离线时避免「打不开」无提示） */
+async function ensureEngine(names, box) {
+  if (names.every((n) => ENGINE[n])) return true;
+  if (box) box.innerHTML = '<div class="empty-state">引擎加载中，正在重试…</div>';
+  try { await loadEngine(); } catch (e) { /* 重试失败由下方提示 */ }
+  if (names.every((n) => ENGINE[n])) return true;
+  if (box) box.innerHTML = `<div class="empty-state">${esc(names.join('、'))}引擎未就绪（网络较慢或离线）。<button type="button" class="chip" data-retry-engine="1">重试加载引擎</button></div>`;
+  return false;
+}
+
 /** 全年运程：八字独立页排盘结果 + 流年年份 → 流年总论 + 十二节气月逐月判词 */
-function runNianYun() {
+async function runNianYun() {
   const box = $('#nianYunResult'); if (!box) return;
+  if (!(await ensureEngine(['NianYun'], box))) return;
   const NY = ENGINE.NianYun;
   if (!NY || typeof NY.nianYunOf !== 'function') { box.innerHTML = '<div class="empty-state">全年运程引擎未就绪。</div>'; return; }
   const chart = state.ui.baziStandaloneLast;
@@ -12032,8 +12043,9 @@ function runNianYun() {
   } catch (e) { box.innerHTML = '<div class="empty-state">全年运程推算失败：' + esc(e.message || String(e)) + '</div>'; }
 }
 
-function runBaziStandalone() {
+async function runBaziStandalone() {
   const box = $('#baziStandaloneResult'); if (!box) return;
+  if (!(await ensureEngine(['Hunyin'], box))) return;
   const H = ENGINE.Hunyin;
   if (!H || typeof H.paipan !== 'function') { box.innerHTML = '<div class="empty-state">八字引擎未就绪。</div>'; return; }
   const dateStr = $('#baziDate').value || fmtDate(new Date());
@@ -13903,6 +13915,14 @@ function bindEvents() {
   bind('#runLiurenStandalone', runLiurenStandalone);
   bind('#runQimenStandalone', runQimenStandalone);
   bind('#runTaiyiStandalone', runTaiyiStandalone);
+  // 引擎重试按钮
+  document.addEventListener('click', async (e) => {
+    const b = e.target && e.target.closest && e.target.closest('[data-retry-engine]');
+    if (!b) return;
+    await loadEngine();
+    if (ENGINE.Hunyin) runBaziStandalone();
+    if (ENGINE.NianYun) runNianYun();
+  });
   // 典籍溯源直达：结果页典籍卡「溯源」按钮 → sources 视图预填关键词（事件委托）
   document.addEventListener('click', (e) => {
     const b = e.target && e.target.closest && e.target.closest('.sv-go');
