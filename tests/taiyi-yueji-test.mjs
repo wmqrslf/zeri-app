@@ -38,9 +38,21 @@ test('月序映射：天正十一月起（11月→1、12月→2、正月→3）'
   assert.equal(TJ.yueXuOf(10),12);
 });
 
+test('集成688日计实算例：天启三年十一月初八甲子日第三戊子元三十七局兑六宫',()=>{
+  const r=TJ.riJiOf(1623,12,29);
+  assert.ok(r.known);
+  assert.equal(r.shiJiRi,438301);
+  assert.equal(r.r360,181);            // 原文「余一百八十一算」
+  assert.equal(r.yuanIdx,2); assert.equal(r.yuanName,'戊子'); // 第三戊子元
+  assert.equal(r.ju,37);               // 「三十七局」
+  assert.equal(r.gongStep,13);         // 宫法「剩十三」
+  assert.equal(r.gong,6); assert.equal(r.gua,'兑'); // 兑六宫
+  assert.equal(r.riGanZhi,'甲子');     // 初八甲子日
+});
+
 test('前端接入与溯源文档',()=>{
   const app=fs.readFileSync('app.js','utf8');
-  assert.ok(app.includes('TaiyiYueji')&&app.includes('月计·统宗宝鉴系'));
+  assert.ok(app.includes('TaiyiYueji')&&app.includes('月计·统宗宝鉴系')&&app.includes('日计·统宗宝鉴系'));
   const sw=fs.readFileSync('sw.js','utf8');
   assert.ok(sw.includes('./src/taiyi-yueji.js'), 'sw.js 必须收录 taiyi-yueji.js');
   assert.ok(fs.readdirSync('docs/协纪原文',{recursive:true}).some(f=>f.includes('太乙统宗宝鉴-月计纪元局法')));

@@ -11957,6 +11957,17 @@ function runTaiyiStandalone() {
             `<p class="zw-source">${esc(sz.source)}｜${esc(sz.boundary)}</p></div></details>`;
         }
       }
+      // 日计·统宗宝鉴系（《集成》688卷日计实算例：天启三年十一月初八甲子日锚）
+      if (TYJ2 && typeof TYJ2.riJiOf === 'function') {
+        const rj = TYJ2.riJiOf(d.getFullYear(), d.getMonth() + 1, d.getDate());
+        if (rj.known) {
+          classicHtml += `<details class="card"><summary class="card__title">日计·统宗宝鉴系 <small>${esc(rj.yuanName)}元 · 截法历元 · 集成688实算例锚定</small></summary>` +
+            `<div class="tool-card__body"><p>${esc(rj.summary)}</p>` +
+            `<ul>${rj.steps.map(x=>`<li><b>${esc(x.label)}</b>（${esc(x.expr)}）：${esc(x.value)}</li>`).join('')}</ul>` +
+            `<p class="hint">日计体系据《太乙统宗宝鉴》卷一「求日计入太乙纪元局法」（置气朔积日加所求日为实，所求同月计）与《集成》688卷日计实算例（天启三年十一月初八甲子日：余181、第三戊子元三十七局、宫法剩十三兑六宫），逐字复现。</p>` +
+            `<p class="zw-source">${esc(rj.source)}｜${esc(rj.boundary)}</p></div></details>`;
+        }
+      }
     } catch (e) { /* 不影响主排盘 */ }
     renderSanshiStandalone(box, 'taiyi', pan, classicHtml + (res ? `<p class="sanshi-eval__summary">${esc(res.verdict || '')} ${res.score != null ? esc(res.score) + '分' : ''}</p>` : ''));
   } catch (e) { box.innerHTML = '<div class="empty-state">起局失败：' + esc(e.message || String(e)) + '</div>'; }
