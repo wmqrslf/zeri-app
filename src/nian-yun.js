@@ -42,6 +42,81 @@ function nayin(ganZhi) {
 function mod(a, b) { return ((a % b) + b) % b; }
 function inPairs(a, b, pairs) { return pairs.some(([x, y]) => (x === a && y === b) || (x === b && y === a)); }
 
+/** 驿马：申子辰马寅、寅午戌马申、巳酉丑马亥、亥卯未马巳（以流年支或日支起） */
+const YIMA = { '申': '寅', '子': '寅', '辰': '寅', '寅': '申', '午': '申', '戌': '申', '巳': '亥', '酉': '亥', '丑': '亥', '亥': '巳', '卯': '巳', '未': '巳' };
+
+/* ============ 涉及面判定（八领域） ============
+ * 领域映射（子平取象，文化层）：正官七杀→事业官禄；正偏财→财运（劫财破耗）；印星→学业文书贵人；
+ * 食伤→健康口舌表达；财星→感情机会（男命财为妻之通例简化）；官杀→女命感情（简化统示）；
+ * 冲日支→自身婚姻宫动；冲年支→长辈家庭；驿马→出行变动；月令囚死→体能注意。
+ */
+function domainVerdict(score) { return score >= 3 ? '顺' : score >= 0 ? '平' : score >= -4 ? '注意' : '谨慎'; }
+
+function domainsOf(ctx) {
+  const { mShiShen, monthZhi, relLN, chartHits, yongHit, state, chartZ, dayZhi, yearZhi, lnZhi, isTaiSuiYear } = ctx;
+  const D = [];
+  const hitTypes = chartHits.map((h) => h.rel.type);
+  const hitsDay = chartHits.find((h) => h.zhi === dayZhi);
+  const hitsYear = chartZ.includes(yearZhi) ? chartHits.find((h) => h.zhi === yearZhi) : null;
+  // 事业官禄
+  let s = 0, notes = [], adv = [];
+  if (mShiShen === '正官') { s += 4; notes.push('正官当值，职守名分明朗'); adv.push('推进升迁、考试、签约等名分之事'); }
+  if (mShiShen === '七杀') { s -= 3; notes.push('七杀当值，竞争压力大'); adv.push('避免与人硬碰，重要决定留缓冲期'); }
+  if (hitsDay && hitsDay.rel.type === '冲') { s -= 2; notes.push('月支冲日支，自身环境易变动'); adv.push('变动宜主动规划，勿被动应对'); }
+  if (yongHit === '喜') { s += 2; notes.push('月令入喜用，做事得力'); }
+  if (yongHit === '忌') { s -= 2; notes.push('月令入忌神，事多阻滞'); }
+  D.push({ name: '事业官禄', state: domainVerdict(s), note: notes.join('；') || '常规节奏', advice: adv.join('；') || '按既定计划推进即可' });
+  // 财运
+  s = 0; notes = []; adv = [];
+  if (mShiShen === '正财') { s += 4; notes.push('正财当值，财禄稳进'); adv.push('按计划理财进账'); }
+  if (mShiShen === '偏财') { s += 2; notes.push('偏财现，机会财'); adv.push('小额尝试，见好即收'); }
+  if (mShiShen === '劫财') { s -= 4; notes.push('劫财当值，破耗竞争'); adv.push('守住钱包，忌借贷担保与大额支出'); }
+  if (mShiShen === '比肩') { s -= 1; notes.push('比肩分财'); adv.push('合作账目分明'); }
+  if (hitsDay && hitsDay.rel.type === '冲') { s -= 1; }
+  D.push({ name: '财运', state: domainVerdict(s), note: notes.join('；') || '财平', advice: adv.join('；') || '常规收支即可' });
+  // 健康
+  s = 0; notes = []; adv = [];
+  if (state.state === '囚' || state.state === '死') { s -= 4; notes.push(`日主处${state.state}地，体能精力偏弱`); adv.push('规律作息，避免熬夜与过劳'); }
+  if (hitsDay && (hitsDay.rel.type === '冲' || hitsDay.rel.type === '刑')) { s -= 3; notes.push(`月支${hitsDay.rel.type}日支（自身宫）`); adv.push('注意旧疾复发与意外磕碰，驾车出行谨慎'); }
+  if (mShiShen === '伤官') { s -= 1; notes.push('伤官旺易耗神'); adv.push('控制情绪与言语，防口舌伤身'); }
+  if (yongHit === '喜') { s += 2; }
+  D.push({ name: '健康', state: domainVerdict(s), note: notes.join('；') || '无明显警示', advice: adv.join('；') || '保持常规锻炼作息' });
+  // 感情婚姻
+  s = 0; notes = []; adv = [];
+  const heDay = LIUHE.some(([x, y]) => (x === monthZhi && y === dayZhi) || (x === dayZhi && y === monthZhi));
+  if (heDay) { s += 3; notes.push('月支与日支（夫妻宫）六合，感情和合'); adv.push('宜增进沟通、安排相处或订婚嫁娶之事'); }
+  if (hitsDay && hitsDay.rel.type === '冲') { s -= 4; notes.push('月支冲夫妻宫，感情易生波折'); adv.push('多体谅少争执，重大感情决定避开本月'); }
+  if (mShiShen === '财' || mShiShen === '正财' || mShiShen === '偏财') { s += 1; notes.push('财星现（传统男命财为妻星之象）'); }
+  if (mShiShen === '正官' || mShiShen === '七杀') { s += 1; notes.push('官杀现（传统女命官星为夫星之象）'); }
+  D.push({ name: '感情婚姻', state: domainVerdict(s), note: notes.join('；') || '感情平稳', advice: adv.join('；') || '真诚沟通即可' });
+  // 家庭六亲
+  s = 0; notes = []; adv = [];
+  if (hitsYear && (hitsYear.rel.type === '冲' || hitsYear.rel.type === '刑')) { s -= 3; notes.push(`月支${hitsYear.rel.type}年支（长辈宫）`); adv.push('多关心长辈健康，家事多商量'); }
+  if (mShiShen === '正印') { s += 2; notes.push('印星护宅'); }
+  if (isTaiSuiYear && relLN && relLN.type === '值') { s -= 1; notes.push('值太岁之年家宅宜静'); adv.push('传统有拜太岁安太岁之俗，属民俗，可作心理安顿'); }
+  D.push({ name: '家庭六亲', state: domainVerdict(s), note: notes.join('；') || '家宅平稳', advice: adv.join('；') || '常联系多陪伴' });
+  // 人际口舌
+  s = 0; notes = []; adv = [];
+  if (mShiShen === '伤官') { s -= 3; notes.push('伤官当值，口舌是非易发'); adv.push('慎言慎评，避免与人争辩签约争执'); }
+  if (mShiShen === '比肩') { s += 1; notes.push('比肩当值，同辈往来多'); }
+  if (hitsDay && hitsDay.rel.type === '刑') { s -= 2; notes.push('月支刑日支，易生龃龉'); adv.push('遇纠纷退一步，书面留痕'); }
+  D.push({ name: '人际口舌', state: domainVerdict(s), note: notes.join('；') || '人际平顺', advice: adv.join('；') || '广结善缘即可' });
+  // 学业文书
+  s = 0; notes = []; adv = [];
+  if (mShiShen === '正印' || mShiShen === '偏印') { s += 4; notes.push('印星当值，学业文书顺'); adv.push('宜考试、进修、签约、申请等文书之事'); }
+  if (mShiShen === '食神') { s += 2; notes.push('食神吐秀，利于创作产出'); }
+  if (mShiShen === '伤官') { s += 1; notes.push('伤官才华外露，利创作、考试发挥但防言多必失'); }
+  D.push({ name: '学业文书', state: domainVerdict(s), note: notes.join('；') || '学业文书平稳', advice: adv.join('；') || '按学习计划推进' });
+  // 出行变动
+  s = 0; notes = []; adv = [];
+  const yima = YIMA[yearZhi] || YIMA[dayZhi];
+  if (monthZhi === yima) { s += 2; notes.push(`月支${monthZhi}为驿马（马在${yima}），出行变动多`); adv.push('出差旅行宜早定行程，变动中藏机会'); }
+  if (hitsYear && hitsYear.rel.type === '冲') { s -= 2; notes.push('月支冲年支，远行注意长辈安顿'); }
+  if (relLN && relLN.type === '冲') { s -= 1; }
+  D.push({ name: '出行变动', state: domainVerdict(s), note: notes.join('；') || '出行常规', advice: adv.join('；') || '行程照常安排' });
+  return D;
+}
+
 /** 地支关系（优先级：冲>刑>害>合），返回 {type, note} */
 export function zhiRel(a, b) {
   if (!a || !b) return null;
@@ -195,19 +270,43 @@ export function nianYunOf(chart, targetYear, opts = {}) {
       relLN, ganHeLN, chartHits, yongHit, state: state.state, score, verdict,
       localDate: localDate ? `${localDate.y}-${localDate.m}-${localDate.d}` : null,
       nextDate: nextDate ? `${nextDate.y}-${nextDate.m}-${nextDate.d}` : null,
+      domains: domainsOf({
+        mShiShen, monthZhi, relLN, chartHits, yongHit, state: state.state,
+        chartZ, dayZhi: chart.ganzhi.day ? chart.ganzhi.day.name.slice(-1) : '',
+        yearZhi: chart.ganzhi.year ? chart.ganzhi.year.name.slice(-1) : '',
+        lnZhi: ZHI[ln.zi], isTaiSuiYear: zhiTaiSui
+      }),
       statement: parts.join('\n')
     });
   }
 
   const avg = scoreSum / 12;
   const yearTrend = avg >= 4 ? '全年月运偏旺，前半年与后半年各有高点，宜把握节气旺月' : avg <= -4 ? '全年月运偏弱，冲刑与忌月较多，宜以守为主、择吉月行动' : '全年月运平稳起伏，按节气月吉凶分布安排节奏';
+
+  // 全年涉及面重点提示
+  const best = [...months].sort((a, b) => b.score - a.score)[0];
+  const worst = [...months].sort((a, b) => a.score - b.score)[0];
+  const yima = YIMA[chart.ganzhi.year ? chart.ganzhi.year.name.slice(-1) : ''] || YIMA[chart.ganzhi.day ? chart.ganzhi.day.name.slice(-1) : ''];
+  const highlights = [];
+  highlights.push(`最旺月：${best.gz}月（评「${best.verdict}」）——宜把全年最重要的推进安排在此月前后`);
+  highlights.push(`最需谨慎月：${worst.gz}月（评「${worst.verdict}」）——重大决定避开，出行签约格外留心`);
+  const hunGongChong = months.filter((m) => m.chartHits.some((h) => h.zhi === (chart.ganzhi.day ? chart.ganzhi.day.name.slice(-1) : '') && h.rel.type === '冲'));
+  if (hunGongChong.length) highlights.push(`婚姻宫受冲月份：${hunGongChong.map((m) => m.gz + '月').join('、')}——感情易生波折，多沟通少争执，重大感情决定避开`);
+  const yimaMonths = months.filter((m) => m.monthZhi === yima);
+  if (yimaMonths.length) highlights.push(`驿马月：${yimaMonths.map((m) => m.gz + '月').join('、')}——出行变动多，差旅远行集中安排此段`);
+  if (zhiTaiSui) highlights.push('值太岁之年（传统称本命年）：民俗有拜太岁安太岁之俗（文化层，可作心理安顿），行事以稳为主，忌大额投资与人保');
+  if (chongTaiSui) highlights.push('冲太岁之年：传统视为变动之年，主动求变（换岗搬迁）好过被动受冲，年内健康与出行多留意');
+  const cautionMonths = months.filter((m) => m.verdict === '凶' || m.verdict === '慎');
+  if (cautionMonths.length && cautionMonths.length < 6) highlights.push(`谨慎月分布：${cautionMonths.map((m) => m.gz + '月').join('、')}——这些月份凡事务必留缓冲`);
+
   return {
     known: true, year: targetYear,
     liuNian: { gz: ln.gz, nayin: nayin(ln.gz), gi: ln.gi, zi: ln.zi, shiShen: lnShiShen, wx: lnWx, yong: lnYong, zhiTaiSui, chongTaiSui, rel: lnRel, verdict: lnVerdict, score: lnScoreBase },
     summary: lnSummary + '。' + yearTrend,
     months,
-    source: '子平通例：流年按立春换年、月干支按五虎遁节气月（与 calendar.ganzhiMonthIndex 同款公式）、月令旺相休囚据《协纪辨方书》卷三十四·用日法、十神据《渊海子平》·十神、地支合冲刑害为通行表',
-    boundary: '全年运程为子平民俗文化层结构化推演：流年应期与体用细则各派有异，评分权重为本模块口径，非确定性预测，不构成现实决策依据；重大决定请综合现实条件判断。'
+    highlights,
+    source: '子平通例：流年按立春换年、月干支按五虎遁节气月（与 calendar.ganzhiMonthIndex 同款公式）、月令旺相休囚据《协纪辨方书》卷三十四·用日法、十神据《渊海子平》·十神、地支合冲刑害为通行表、驿马为通行起法（申子辰马寅等）',
+    boundary: '全年运程为子平民俗文化层结构化推演：流年应期与体用细则各派有异，评分权重为本模块口径，非确定性预测，不构成现实决策依据；涉及面判词为传统取象提示而非医疗/法律/投资建议，重大决定请综合现实条件判断。'
   };
 }
 

@@ -58,6 +58,29 @@ test('端到端：Hunyin 排盘 + 2027 流年（跨模块）',async()=>{
   assert.ok(r.summary.length>30);
 });
 
+test('涉及面：八领域俱全、注意事项与解决办法非空',()=>{
+  const chart={ganzhi:{year:{name:'庚午'},month:{name:'壬午'},day:{name:'甲寅'},hour:{name:'甲子'}},dayMaster:'甲',yongshen:['水'],jishen:['土']};
+  const r=NianYun.nianYunOf(chart,2027);
+  const names=['事业官禄','财运','健康','感情婚姻','家庭六亲','人际口舌','学业文书','出行变动'];
+  for(const m of r.months){
+    assert.deepEqual(m.domains.map(d=>d.name),names,m.gz);
+    for(const d of m.domains){
+      assert.ok(['顺','平','注意','谨慎'].includes(d.state),`${m.gz}${d.name}`);
+      assert.ok(d.note&&d.note.length>=2,`${m.gz}${d.name} note`);
+      assert.ok(d.advice&&d.advice.length>=2,`${m.gz}${d.name} advice`);
+    }
+  }
+});
+
+test('全年重点提示：最旺/最慎月、驿马月、太岁提示',()=>{
+  const chart={ganzhi:{year:{name:'辛未'},month:{name:'甲午'},day:{name:'丙寅'},hour:{name:'戊子'}},dayMaster:'丙',yongshen:['木'],jishen:['金']};
+  const r=NianYun.nianYunOf(chart,2027); // 未年值太岁
+  assert.ok(r.highlights.some(h=>h.includes('最旺月')));
+  assert.ok(r.highlights.some(h=>h.includes('最需谨慎月')));
+  assert.ok(r.highlights.some(h=>h.includes('值太岁')));
+  assert.ok(r.highlights.some(h=>h.includes('驿马月')||h.includes('驿马'))); // 午日?? 年支未→驿马巳
+});
+
 test('前端接入（八字页入口）',()=>{
   const html=fs.readFileSync('index.html','utf8');
   assert.ok(html.includes('runNianYun')&&html.includes('nianYunYear')&&html.includes('nianYunResult'));

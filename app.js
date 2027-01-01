@@ -11985,16 +11985,23 @@ function runNianYun() {
   try {
     const r = NY.nianYunOf(chart, year);
     if (!r.known) { box.innerHTML = '<div class="empty-state">' + esc(r.note || '排盘数据不足。') + '</div>'; return; }
-    const monthCards = r.months.map((m) =>
-      `<details class="card${m.verdict === '吉' ? '' : ''}"${m.score >= 5 ? ' open' : ''}><summary class="card__title">${esc(m.gz)}月 <span class="tag ${m.verdict === '吉' ? 'tag--good' : m.verdict === '凶' || m.verdict === '慎' ? 'tag--bad' : ''}">${esc(m.verdict)}</span> <small>${esc(m.localDate || '')}起 · ${esc(m.shiShen)}（${esc(m.tag)}）· 月令${esc(m.state)} · 喜用「${esc(m.yongHit)}」</small></summary>` +
-      `<div class="tool-card__body"><pre class="sanshi-pan__raw" style="white-space:pre-wrap">${esc(m.statement)}</pre></div></details>`).join('');
+    const monthCards = r.months.map((m) => {
+      const domRows = (m.domains || []).map((d) =>
+        `<tr><td>${esc(d.name)}</td><td><span class="tag ${d.state === '顺' ? 'tag--good' : d.state === '平' ? '' : 'tag--bad'}">${esc(d.state)}</span></td><td>${esc(d.note)}</td><td>${esc(d.advice)}</td></tr>`).join('');
+      return `<details class="card"${m.score >= 5 ? ' open' : ''}><summary class="card__title">${esc(m.gz)}月 <span class="tag ${m.verdict === '吉' ? 'tag--good' : m.verdict === '凶' || m.verdict === '慎' ? 'tag--bad' : ''}">${esc(m.verdict)}</span> <small>${esc(m.localDate || '')}起 · ${esc(m.shiShen)}（${esc(m.tag)}）· 月令${esc(m.state)} · 喜用「${esc(m.yongHit)}」</small></summary>` +
+      `<div class="tool-card__body"><pre class="sanshi-pan__raw" style="white-space:pre-wrap">${esc(m.statement)}</pre>` +
+      `<table class="sv-table"><thead><tr><th>涉及面</th><th>状态</th><th>注意事项</th><th>解决办法</th></tr></thead><tbody>${domRows}</tbody></table></div></details>`;
+    }).join('');
+    const hlItems = (r.highlights || []).map((h) => `<li>${esc(h)}</li>`).join('');
     const ln = r.liuNian;
     box.innerHTML =
       `<div class="verdict-line"><span class="verdict-line__word">${esc(String(year))} 年全年运程 · ${esc(ln.gz)}年（纳音${esc(ln.nayin)}）</span>` +
       `<span class="tag ${ln.verdict === '吉' ? 'tag--good' : ln.verdict === '慎' ? 'tag--bad' : ''}">${esc(ln.verdict)}</span></div>` +
       `<p class="sanshi-eval__summary">${esc(r.summary)}</p>` +
+      ((r.highlights && r.highlights.length) ? `<details class="card" open><summary class="card__title">全年涉及面重点提示 <small>八大领域 · 注意事项汇总</small></summary><div class="tool-card__body"><ul>${hlItems}</ul>` +
+      `<p class="hint">涉及面判定为传统取象提示（十神配事业财运健康等），非医疗/法律/投资建议；解决办法属民俗文化层应对思路。</p></div></details>` : '') +
       `<div class="sanshi-boundary">${esc(r.boundary)}</div>` +
-      `<details class="card" open><summary class="card__title">逐月运程 <small>十二节气月 · 立春起正月 · 点开逐月判词与建议</small></summary><div class="tool-card__body">${monthCards}</div></details>` +
+      `<details class="card" open><summary class="card__title">逐月运程 <small>十二节气月 · 立春起正月 · 点开逐月判词与涉及面</small></summary><div class="tool-card__body">${monthCards}</div></details>` +
       `<p class="zw-source"><button type="button" class="tag sv-go" data-sv="子平十神" title="在典籍溯源中检索出处">溯源</button> ${esc(r.source)}</p>`;
   } catch (e) { box.innerHTML = '<div class="empty-state">全年运程推算失败：' + esc(e.message || String(e)) + '</div>'; }
 }
