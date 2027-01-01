@@ -90,6 +90,7 @@
           <button type="button" class="nav-item" data-go="profile" data-focus="knowledge"><span>典籍知识中心</span><small>原文检索 · 知识索引</small></button>
           <button type="button" class="nav-item" data-go="shensha-lookup"><span>神煞速查</span><small>输日期查全部命中 · 附典籍出处</small></button>
           <button type="button" class="nav-item" data-go="archive"><span>我的测算归档</span><small>自动存档 · 回看 · 导出</small></button>
+          <button type="button" class="nav-item" data-go="sources"><span>典籍溯源</span><small>35篇典籍原文 · 按书名/关键词检索</small></button>
         </div>
       </section>
     </nav>
@@ -1754,6 +1755,11 @@
             </div>
             <button type="button" id="runBaziStandalone" class="btn btn--primary btn--block">排盘并解读</button>
             <div id="baziStandaloneResult" class="sanshi-result"><div class="empty-state">填生日时辰后点「排盘并解读」。</div></div>
+            <div class="field-row">
+              <label class="field">全年运程·流年<input type="number" id="nianYunYear" min="1900" max="2100" placeholder="如 2027"></label>
+              <button type="button" id="runNianYun" class="btn btn--block">查全年运程</button>
+            </div>
+            <div id="nianYunResult" class="sanshi-result"><div class="empty-state">先排盘，再输入流年年份点「查全年运程」（流年按立春换年）。</div></div>
           </div>
         </details>
       </div>
@@ -1839,6 +1845,20 @@
             <button type="button" id="arClear" class="btn btn--block">清空归档</button>
           </div>
           <div id="arResult" class="sanshi-result"><div class="empty-state">还没有归档记录，起一盘即自动存入。</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 典籍溯源 ============ -->
+    <section id="view-sources" class="view" data-view="sources" aria-label="典籍溯源">
+      <header class="topbar"><div><p class="topbar__eyebrow">35篇典籍原文 · 起例有据</p><h1 class="topbar__title">典籍溯源</h1></div></header>
+      <div class="scroll-body">
+        <div class="card">
+          <p class="hint">检索本 APP 已落地的典籍原文与校核记录（含《协纪辨方书》《罗经顶门针》《奇门统宗》《紫微全书》、毕法赋、金口诀、周易爻辞等），可核对每条算法的出处与来源等级。</p>
+          <div class="field-row">
+            <label class="field">按书名/关键词检索<input type="text" id="srcKeyword" placeholder="如 罗经顶门针 / 孤虚 / 置闰 / 庙旺"></label>
+          </div>
+          <div id="srcResult" class="sanshi-result"><div class="empty-state">输入关键词或点「全部典籍」查看。</div></div>
         </div>
       </div>
     </section>

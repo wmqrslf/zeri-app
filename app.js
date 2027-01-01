@@ -11973,6 +11973,32 @@ function runTaiyiStandalone() {
   } catch (e) { box.innerHTML = '<div class="empty-state">起局失败：' + esc(e.message || String(e)) + '</div>'; }
 }
 
+/** 全年运程：八字独立页排盘结果 + 流年年份 → 流年总论 + 十二节气月逐月判词 */
+function runNianYun() {
+  const box = $('#nianYunResult'); if (!box) return;
+  const NY = ENGINE.NianYun;
+  if (!NY || typeof NY.nianYunOf !== 'function') { box.innerHTML = '<div class="empty-state">全年运程引擎未就绪。</div>'; return; }
+  const chart = state.ui.baziStandaloneLast;
+  if (!chart || !chart.ganzhi) { box.innerHTML = '<div class="empty-state">请先点「排盘并解读」取得命盘，再查全年运程。</div>'; return; }
+  const yearInput = Number(($('#nianYunYear') || {}).value);
+  const year = Number.isFinite(yearInput) && yearInput >= 1900 ? yearInput : new Date().getFullYear();
+  try {
+    const r = NY.nianYunOf(chart, year);
+    if (!r.known) { box.innerHTML = '<div class="empty-state">' + esc(r.note || '排盘数据不足。') + '</div>'; return; }
+    const monthCards = r.months.map((m) =>
+      `<details class="card${m.verdict === '吉' ? '' : ''}"${m.score >= 5 ? ' open' : ''}><summary class="card__title">${esc(m.gz)}月 <span class="tag ${m.verdict === '吉' ? 'tag--good' : m.verdict === '凶' || m.verdict === '慎' ? 'tag--bad' : ''}">${esc(m.verdict)}</span> <small>${esc(m.localDate || '')}起 · ${esc(m.shiShen)}（${esc(m.tag)}）· 月令${esc(m.state)} · 喜用「${esc(m.yongHit)}」</small></summary>` +
+      `<div class="tool-card__body"><pre class="sanshi-pan__raw" style="white-space:pre-wrap">${esc(m.statement)}</pre></div></details>`).join('');
+    const ln = r.liuNian;
+    box.innerHTML =
+      `<div class="verdict-line"><span class="verdict-line__word">${esc(String(year))} 年全年运程 · ${esc(ln.gz)}年（纳音${esc(ln.nayin)}）</span>` +
+      `<span class="tag ${ln.verdict === '吉' ? 'tag--good' : ln.verdict === '慎' ? 'tag--bad' : ''}">${esc(ln.verdict)}</span></div>` +
+      `<p class="sanshi-eval__summary">${esc(r.summary)}</p>` +
+      `<div class="sanshi-boundary">${esc(r.boundary)}</div>` +
+      `<details class="card" open><summary class="card__title">逐月运程 <small>十二节气月 · 立春起正月 · 点开逐月判词与建议</small></summary><div class="tool-card__body">${monthCards}</div></details>` +
+      `<p class="zw-source"><button type="button" class="tag sv-go" data-sv="子平十神" title="在典籍溯源中检索出处">溯源</button> ${esc(r.source)}</p>`;
+  } catch (e) { box.innerHTML = '<div class="empty-state">全年运程推算失败：' + esc(e.message || String(e)) + '</div>'; }
+}
+
 function runBaziStandalone() {
   const box = $('#baziStandaloneResult'); if (!box) return;
   const H = ENGINE.Hunyin;
@@ -13857,6 +13883,7 @@ function bindEvents() {
     view.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
   bind('#runBaziStandalone', runBaziStandalone);
+  bind('#runNianYun', runNianYun);
   bind('#runJkjStandalone', runJkjStandalone);
   const jkjDateEl = $('#jkjDate');
   if (jkjDateEl) jkjDateEl.addEventListener('change', autoFillJkj);

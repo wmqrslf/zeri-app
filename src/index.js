@@ -143,6 +143,7 @@ import { TaiyiMen as TaiyiMenEngine } from './taiyi-men.js';
 import { TaiyiYangjiu as TaiyiYangjiuEngine } from './taiyi-yangjiu.js';
 import { TaiyiZhuShi as TaiyiZhuShiEngine } from './taiyi-zhushi.js';
 import { TaiyiYueji as TaiyiYuejiEngine } from './taiyi-yueji.js';
+import { NianYun as NianYunEngine } from './nian-yun.js';
 import { TiaohouClassic as TiaohouClassicEngine } from './tiaohou-classic.js';
 import { TaiyiClassic as TaiyiClassicEngine } from './taiyi-classic.js';
 import { TaiyiHe as TaiyiHeEngine } from './taiyi-he.js';
@@ -587,6 +588,8 @@ export const TaiyiYangjiu = TaiyiYangjiuEngine;
 export const TaiyiZhuShi = TaiyiZhuShiEngine;
 /** 太乙岁计/月计（统宗宝鉴系：天皇上元甲子，集成688卷实算例） */
 export const TaiyiYueji = TaiyiYuejiEngine;
+/** 全年运程（流年总论+十二节气月逐月，子平通例） */
+export const NianYun = NianYunEngine;
 
 /** 十干逐月调候用神（《穷通宝鉴》） */
 export const TiaohouClassic = TiaohouClassicEngine;
