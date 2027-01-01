@@ -535,6 +535,34 @@ export function deepReading(module, input) {
     out.how = imgTxt ? `梦见「${imgTxt}」${themeTxt ? '，落在'+themeTxt+'主题上' : ''}：民俗取象常作象征提示，心理层多映照近期的压力、期待或未留意的事；把它当作一次自我提醒，对照现实里最挂心的事看看即可`
       : '梦境是情绪与记忆的折射，对照近期最挂心的事看看即可';
     out.advice = Array.isArray(d.advice) && d.advice.length ? d.advice.slice(0,3).map(a=>typeof a==='string'?a:(a.text||'')) : ['把梦境当情绪信号，关注现实中的压力与期待'];
+  } else if (module === 'nianYun') {
+    // 全年运程结果（nian-yun.js）：只翻译已算出的流年总论与逐月涉及面，不新增结论
+    if (!d.liuNian || !Array.isArray(d.months)) return out;
+    out.known = true;
+    const ln = d.liuNian;
+    out.verdict = `${d.year}年${ln.gz}全年基调「${ln.verdict}」`;
+    const why = [];
+    why.push(`流年${ln.gz}（纳音${ln.nayin}），干为日主之${ln.shiShen}，五行属${ln.wx}，于喜用为「${ln.yong}」`);
+    if (ln.zhiTaiSui) why.push('命局年支值太岁（本命年），传统宜稳不宜进');
+    if (ln.chongTaiSui) why.push('命局有支冲太岁，传统宜守不宜攻');
+    if (Array.isArray(ln.rel) && ln.rel.length) why.push('与命局地支' + ln.rel.map(x => x.rel.note).join('、'));
+    const best = [...d.months].sort((a, b) => b.score - a.score)[0];
+    const worst = [...d.months].sort((a, b) => a.score - b.score)[0];
+    if (best) why.push(`最旺为${best.gz}月（${best.verdict}），最需谨慎为${worst.gz}月（${worst.verdict}）`);
+    out.why = why;
+    const cautions = (d.months || []).filter(m => Array.isArray(m.domains) && m.domains.some(x => x.state === '注意' || x.state === '谨慎'));
+    out.how = `全年十二节气月按十神、合冲刑害与月令喜忌分布起伏${cautions.length ? `，其中${cautions.length}个月有涉及面警示，需按领域提前留意` : '，各月无突出警示'}；此判词为传统取象提示而非确定性预测`;
+    const adv = [];
+    if (best) adv.push(`重要推进尽量安排在${best.gz}月前后`);
+    if (worst && (worst.verdict === '凶' || worst.verdict === '慎')) adv.push(`重大决定与签约避开${worst.gz}月`);
+    if (ln.zhiTaiSui) adv.push('值太岁之年行事以稳为主，忌大额冒险投资');
+    if (ln.chongTaiSui) adv.push('冲太岁之年主动求变好过被动受冲，出行健康多留意');
+    const domainsHit = [...new Set((d.months || []).flatMap(m => (m.domains || []).filter(x => x.state === '注意' || x.state === '谨慎').map(x => x.name)))];
+    if (domainsHit.length) adv.push(`全年需重点留意领域：${domainsHit.join('、')}（详见逐月注意事项与解决办法）`);
+    adv.push('涉及面判词属民俗文化层提示，非医疗/法律/投资建议，重大决定请综合现实条件');
+    out.advice = adv;
+    out.verdictKind = ln.verdict === '吉' ? 'good' : ln.verdict === '慎' ? 'caution' : 'neutral';
+    out.note = '全年运程为子平民俗文化层结构化推演，评分权重为本模块口径，各派细则有异，不构成现实决策依据。';
   } else {
     return out;
   }
@@ -542,6 +570,7 @@ export function deepReading(module, input) {
   // 判词只取实质前因，滤掉「原文待考/流派有异/不构成现实决策」等口径尾巴
   const keyWhy = (out.why || []).filter(s => s && !/原文待考|流派有异|不构成现实决策|不作吉凶定论/.test(String(s)))
     .slice(0, 2).map(s => String(s).replace(/——.*$/, '').trim());
+
   const stmt = [`判词：${out.verdict}`];
   if (keyWhy.length) stmt.push(keyWhy.join('；'));
   if (out.how) stmt.push(String(out.how).replace(/。$/, ''));
@@ -565,7 +594,8 @@ export function overview(inputs = {}) {
   const defs = [
     ['奇门','qimen'], ['大六壬','liuren'], ['太乙','taiyi'], ['六爻','liuyao'],
     ['梅花','meihua'], ['八字命盘','bazi'], ['起名','naming'], ['合婚','hunyin'],
-    ['小六壬','xiaoliuren'], ['金口诀','jinkoujue'], ['紫微','ziwei'], ['梦境','dream']
+    ['小六壬','xiaoliuren'], ['金口诀','jinkoujue'], ['紫微','ziwei'], ['梦境','dream'],
+    ['全年运程','nianYun']
   ];
   const readings = [];
   for (const [name, mod] of defs) {

@@ -134,7 +134,7 @@ const state = {
   // 四个内置包并列默认勾选（新用户）；老存档缺项时在 loadPersisted 中补齐
   packIds: ['xieji', 'tongxing', 'chenzixing', 'xieji-yongshi'],
   profile: { name: '', birthDate: '', birthHour: '', ming: '', zuoshan: '', longitude: '', latitude: '' },
-  settings: { trueSolarTime: false, ziShiMode: 'ziChu', theme: 'light', termMode: 'dingqi', a11y: { large: false, contrast: false, speak: false } },
+  settings: { trueSolarTime: false, ziShiMode: 'ziChu', theme: 'light', termMode: 'dingqi', cascadeDate: false, a11y: { large: false, contrast: false, speak: false } },
   recWeights: {}, // 推荐维度权重（0-20），由 Recommend.DEFAULT_WEIGHTS 提供默认值
   hunyinHistory: [],
   cache: {},
@@ -2373,6 +2373,29 @@ function ensureWeights() {
 }
 
 /* ------------------------------------------------------------------ 导航 */
+
+/** 主日期统一入口：可选开关 state.settings.cascadeDate 控制是否级联刷新已起盘模块 */
+function setSelectedDate(day, opts = {}) {
+  const s = String(day || '');
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return;
+  state.selectedDate = s;
+  persist();
+  if (!state.settings.cascadeDate && !opts.force) return;
+  const sync = (sel, cacheKey, fn) => {
+    const el = $(sel);
+    if (el) el.value = s;
+    if (state.ui[cacheKey] && typeof fn === 'function') { try { fn(); } catch (e) { console.warn('级联刷新失败', sel, e); } }
+  };
+  sync('#qimenDate', 'qimenStandaloneLast', runQimenStandalone);
+  sync('#liurenDate', 'liurenStandaloneLast', runLiurenStandalone);
+  sync('#taiyiDate', 'taiyiStandaloneLast', runTaiyiStandalone);
+  sync('#baziDate', 'baziStandaloneLast', runBaziStandalone);
+  sync('#jkjDate', 'jkjStandaloneLast', runJkjStandalone);
+  try { renderDay(); } catch (e) { /* 日详情刷新失败不影响 */ }
+  if (state.ui.overviewLast) { try { runOverview(); } catch (e) { /* 总览刷新失败不影响 */ } }
+  if (state.ui.nianYunLast) { try { runNianYun(); } catch (e) { /* 运程刷新失败不影响 */ } }
+  toast(`已按 ${s} 级联刷新已起盘模块`);
+}
 
 function navigate(view) {
   state.view = view;
@@ -9144,6 +9167,7 @@ function renderProfileForm() {
   const tn = $('#termModeNotice');
   if (tn) tn.textContent = `当前口径：${termModeLabel()}。定气按太阳视黄经等分节气（今法）；平气按回归年等分（古法）。保存后清缓存并重算，黄历页与日详情显示当前口径。`;
   $('#setDarkTheme').checked = state.settings.theme === 'dark';
+  const cas = $('#setCascadeDate'); if (cas) cas.checked = Boolean(state.settings.cascadeDate);
 }
 
 function renderProfileLists() {
@@ -10465,7 +10489,7 @@ const ARCHIVE_KEY = 'zerri.archive.v1';
 const MODULE_LABELS = {
   qimen:'奇门遁甲', liuren:'大六壬', taiyi:'太乙', liuyao:'六爻', meihua:'梅花易数',
   bazi:'八字命盘', naming:'起名', hunyin:'八字合婚', xiaoliuren:'诸葛亮行军课',
-  jinkoujue:'金口诀', ziwei:'紫微斗数', dream:'梦境解读', day:'择日候选日'
+  jinkoujue:'金口诀', ziwei:'紫微斗数', dream:'梦境解读', day:'择日候选日', nianYun:'全年运程'
 };
 function loadArchive() {
   try { const a = JSON.parse(localStorage.getItem(ARCHIVE_KEY) || '[]'); return Array.isArray(a) ? a : []; }
@@ -11985,6 +12009,8 @@ function runNianYun() {
   try {
     const r = NY.nianYunOf(chart, year);
     if (!r.known) { box.innerHTML = '<div class="empty-state">' + esc(r.note || '排盘数据不足。') + '</div>'; return; }
+    state.ui.nianYunLast = r;
+    try { archiveFromReading('nianYun', r); } catch (e) { /* 归档失败不影响测算 */ }
     const monthCards = r.months.map((m) => {
       const domRows = (m.domains || []).map((d) =>
         `<tr><td>${esc(d.name)}</td><td><span class="tag ${d.state === '顺' ? 'tag--good' : d.state === '平' ? '' : 'tag--bad'}">${esc(d.state)}</span></td><td>${esc(d.note)}</td><td>${esc(d.advice)}</td></tr>`).join('');
@@ -12121,7 +12147,7 @@ function runJkjStandalone() {
 function briefKeyOf(name) {
   return ({ '奇门':'qimen','大六壬':'liuren','太乙':'taiyi','六爻':'liuyao','梅花':'meihua',
     '八字命盘':'bazi','起名':'naming','合婚':'hunyin','小六壬':'xiaoliuren','金口诀':'jinkoujue',
-    '紫微':'ziwei','梦境':'dream' })[name] || '';
+    '紫微':'ziwei','梦境':'dream','全年运程':'nianYun' })[name] || '';
 }
 /** 为总览每个模块提取一行关键盘面数据（纯展示，不参与任何计算） */
 function overviewBrief(name, d) {
@@ -12140,6 +12166,7 @@ function overviewBrief(name, d) {
       case '金口诀': return Array.isArray(d.four) ? '四位 ' + d.four.map(x=>x.value).join('·') + (d.yongYao ? ' · 用 ' + d.yongYao.value : '') : '';
       case '紫微': return d.mingGong ? `命宫${d.mingGong.zhi || ''} · ${(d.mingGong.stars||[]).map(s=>s.name||s).join('、') || '—'}` : '';
       case '梦境': return Array.isArray(d.symbols) ? '意象 ' + d.symbols.map(s=>s.image).join('、') : '';
+      case '全年运程': return d.liuNian ? `${d.year}年${d.liuNian.gz}（${d.liuNian.nayin}）· ${d.liuNian.verdict} · 最旺${(d.months||[]).slice().sort((a,b)=>b.score-a.score)[0]?.gz || '—'}月` : '';
       default: return '';
     }
   } catch (e) { return ''; }
@@ -12202,6 +12229,7 @@ function runOverview() {
   if (ui.jkjStandaloneLast) inputs.jinkoujue = ui.jkjStandaloneLast;
   if (ui.ziweiLast) inputs.ziwei = ui.ziweiLast;
   if (ui.drLast) inputs.dream = ui.drLast;
+  if (ui.nianYunLast) inputs.nianYun = ui.nianYunLast;
   try {
     const r = PR.overview(inputs);
     if (!r.known) { box.innerHTML = '<div class="empty-state">还没有起出任何盘。先到各测算模块起盘，再回来生成总览。</div>'; return; }
@@ -13414,14 +13442,13 @@ function bindEvents() {
   $('#backToday').addEventListener('click', () => {
     const now = new Date();
     state.ui.calYear = now.getFullYear(); state.ui.calMonth = now.getMonth();
-    state.selectedDate = fmtDate(now);
+    setSelectedDate(fmtDate(now));
     renderCalendar();
   });
   $('#calendarGrid').addEventListener('click', (e) => {
     const cell = e.target.closest('[data-date]');
     if (!cell) return;
-    state.selectedDate = cell.dataset.date;
-    persist();
+    setSelectedDate(cell.dataset.date);
     renderCalendar();
     navigate('day');
   });
@@ -13817,7 +13844,7 @@ function bindEvents() {
       return;
     }
     const open = e.target.closest('[data-open-day]');
-    if (open) { state.selectedDate = open.dataset.openDay; persist(); navigate('day'); }
+    if (open) { setSelectedDate(open.dataset.openDay); navigate('day'); }
   });
 
   // 择时向导（二级步骤）
@@ -14228,6 +14255,7 @@ function bindEvents() {
     state.settings.ziShiMode = $('#setZiShiMode').value;
     const termSel = $('#setTermMode');
     state.settings.termMode = termSel && termSel.value === 'pingqi' ? 'pingqi' : 'dingqi';
+    const cas = $('#setCascadeDate'); if (cas) state.settings.cascadeDate = cas.checked;
     applyTheme($('#setDarkTheme').checked ? 'dark' : 'light');
     saveA11yFromForm();
     state.cache = {}; // 设置变化（含节气口径）会影响推算，清缓存避免串档
@@ -14251,7 +14279,7 @@ function bindEvents() {
     const open = e.target.closest('[data-open-fav]');
     if (open) {
       const fav = state.favorites.find((f) => f.date === open.dataset.openFav);
-      if (fav) { state.affairId = fav.affairId || state.affairId; state.selectedDate = fav.date; persist(); navigate('day'); }
+      if (fav) { state.affairId = fav.affairId || state.affairId; setSelectedDate(fav.date); navigate('day'); }
     }
   });
   $('#historyList').addEventListener('click', (e) => {
