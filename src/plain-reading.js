@@ -546,6 +546,7 @@ export function deepReading(module, input) {
     if (ln.zhiTaiSui) why.push('命局年支值太岁（本命年），传统宜稳不宜进');
     if (ln.chongTaiSui) why.push('命局有支冲太岁，传统宜守不宜攻');
     if (Array.isArray(ln.rel) && ln.rel.length) why.push('与命局地支' + ln.rel.map(x => x.rel.note).join('、'));
+    if (d.daYun) why.push(`虚岁${d.daYun.xuAge}，当前大运${d.daYun.ganzhi}（${d.daYun.age}岁起，十年基调于喜用「${d.daYun.yong}」）`);
     const best = [...d.months].sort((a, b) => b.score - a.score)[0];
     const worst = [...d.months].sort((a, b) => a.score - b.score)[0];
     if (best) why.push(`最旺为${best.gz}月（${best.verdict}），最需谨慎为${worst.gz}月（${worst.verdict}）`);

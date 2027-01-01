@@ -186,21 +186,14 @@ const KE = { '木': '土', '土': '水', '水': '火', '火': '金', '金': '木
 const SHENG_WO = { '木': '水', '火': '木', '土': '火', '金': '土', '水': '金' }; // 宫生星
 
 /** 星曜亮度：十四正曜精确查表（令东来整理本，庙/旺/得/利/平/不/陷），
- *  辅佐煞化星查《全书》卷三成表辅星亮度（loadAuxBrightness 注入），
- *  均无则回退五行取象 */
+ *  辅佐煞化星查《全书》卷三成表（loadAuxBrightness 注入）；
+ *  成表未列之星（左辅右弼天魁天钺天马及杂曜，通行口径无庙陷之分）返回空串，不臆造档位 */
 function brightnessOf(starName, zhi) {
   const exact = BRIGHT[starName];
   if (exact && exact[zhi]) return exact[zhi];
   const aux = AUX_BRIGHT && AUX_BRIGHT[starName];
   if (aux && aux[zhi]) return aux[zhi];
-  const starEl = (TABLES.mainStars[starName] || {}).element;
-  const gongEl = ZHI_ELEMENT[zhi];
-  if (!starEl || !gongEl) return '平';
-  if (starEl === gongEl) return '旺';           // 同气得垣
-  if (SHENG_WO[starEl] === gongEl) return '利'; // 宫生星，得生扶
-  if (SHENG[starEl] === gongEl) return '平';    // 星生宫，泄气
-  if (KE[starEl] === gongEl || KE[gongEl] === starEl) return '陷'; // 相克失垣
-  return '平';
+  return '';
 }
 
 /**

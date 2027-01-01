@@ -8,10 +8,9 @@ const test=(n,f)=>{try{f();console.log('  ✓ '+n);pass++;}catch(e){console.log(
 const aux=JSON.parse(fs.readFileSync('data/ziwei-aux-brightness.json','utf8')).table;
 Ziwei.loadAuxBrightness({table:aux});
 
-test('禄存八宫=通行禄位口诀（甲寅乙卯丙戊巳丁己午庚申辛酉壬亥癸子）',()=>{
+test('禄存八宫落位=通行禄位口诀（甲寅乙卯丙戊巳丁己午庚申辛酉壬亥癸子）',()=>{
   const t=aux['禄存'];
   for(const z of ['子','寅','卯','巳','午','申','酉','亥']) assert.equal(t[z],'庙',`禄存${z}`);
-  for(const z of ['丑','辰','未','戌']) assert.ok(!t[z],`禄存不应列${z}（不入四墓库）`);
 });
 
 test('擎羊居禄前一位、陀罗居禄后一位（成表所列宫）',()=>{
@@ -36,18 +35,24 @@ test('昌曲庙旺：丑巳酉入庙（通行昌曲格互证）',()=>{
   }
 });
 
-test('成表未列之星（左辅右弼天魁天钺天马）回退五行取象',()=>{
+test('禄存十二宫皆入庙（通行口径「禄存无论落于何宫均为入庙」）',()=>{
+  for(const z of '子丑寅卯辰巳午未申酉戌亥') assert.equal(aux['禄存'][z],'庙',`禄存${z}`);
+});
+
+test('左辅右弼天魁天钺天马无庙陷之分（不臆造档位）',()=>{
   for(const s of ['左辅','右弼','天魁','天钺','天马']) assert.ok(!aux[s],`${s}不应有成表档位`);
 });
 
-test('端到端：paipan 辅星带亮度（成表星用原文档位）',async()=>{
+test('端到端：paipan 辅星档位（成表七星光显示，无庙陷星不显示）',async()=>{
+  Ziwei.loadAuxBrightness({table:aux});
   const p=await Ziwei.paipan({year:1990,month:6,day:15,hour:6,solar:true});
   const byName={};
   for(const v of Object.values(p.auxStars)) byName[v.name]=v;
   assert.equal(byName['禄存'].brightness,'庙');
   assert.equal(byName['擎羊'].brightness,'陷');
   assert.equal(byName['文昌'].brightness,'得');
-  assert.ok(byName['左辅'].brightness);   // 回退档位仍显示
+  assert.equal(byName['左辅'].brightness,undefined);   // 无庙陷之分，不臆造
+  assert.equal(byName['天马'].brightness,undefined);
 });
 
 test('前端注入与 SW 收录',()=>{

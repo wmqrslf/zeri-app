@@ -13,7 +13,9 @@
  */
 
 import { shiShen } from './hunyin.js';
-import { LIUHE, CHONG, HAI, XING, WUHE } from './yingqi.js';
+import { daYunAtAge } from './da-yun-liunian.js';
+import { dayGanzhiIndex } from './calendar.js';
+import { LIUHE, CHONG, HAI, XING, WUHE, SANHE } from './yingqi.js';
 import { solarTermsUT, dateFromJDWithTZ, CHINA_TZ } from './astro.js';
 import { dayGanState } from './wangxiang.js';
 
@@ -44,6 +46,44 @@ function inPairs(a, b, pairs) { return pairs.some(([x, y]) => (x === a && y === 
 
 /** 驿马：申子辰马寅、寅午戌马申、巳酉丑马亥、亥卯未马巳（以流年支或日支起） */
 const YIMA = { '申': '寅', '子': '寅', '辰': '寅', '寅': '申', '午': '申', '戌': '申', '巳': '亥', '酉': '亥', '丑': '亥', '亥': '巳', '卯': '巳', '未': '巳' };
+/** 三煞（年支三合局之绝墓养位）：申子辰煞巳午未、寅午戌煞亥子丑、巳酉丑煞寅卯辰、亥卯未煞申酉戌 */
+const SAN_SHA = {
+  '申': ['巳','午','未'], '子': ['巳','午','未'], '辰': ['巳','午','未'],
+  '寅': ['亥','子','丑'], '午': ['亥','子','丑'], '戌': ['亥','子','丑'],
+  '巳': ['寅','卯','辰'], '酉': ['寅','卯','辰'], '丑': ['寅','卯','辰'],
+  '亥': ['申','酉','戌'], '卯': ['申','酉','戌'], '未': ['申','酉','戌']
+};
+
+/** 节气月内逐日干支：标六合/三合可用日、月破/岁破/三煞避开日（通行合冲口径） */
+function monthDayHints(startStr, endStr, monthZhi, lnZhi, sanShaSet) {
+  if (!startStr || !endStr) return { goodDays: [], avoidDays: [] };
+  const [sy, sm, sd] = startStr.split('-').map(Number);
+  const [ey, em, ed] = endStr.split('-').map(Number);
+  const cur = new Date(Date.UTC(sy, sm - 1, sd));
+  const end = new Date(Date.UTC(ey, em - 1, ed));
+  const goodDays = [], avoidDays = [];
+  let guard = 0;
+  while (cur < end && guard++ < 35 && (goodDays.length < 2 || avoidDays.length < 2)) {
+    const y = cur.getUTCFullYear(), m = cur.getUTCMonth() + 1, d = cur.getUTCDate();
+    const g = dayGanzhiIndex(y, m, d);
+    const dz = ZHI[g.zi];
+    const he = inPairs(dz, monthZhi, LIUHE);
+    const sanhe = SANHE.some((p) => p.includes(dz) && p.includes(monthZhi) && dz !== monthZhi);
+    const yuePo = inPairs(dz, monthZhi, CHONG);
+    const suiPo = inPairs(dz, lnZhi, CHONG);
+    const inSha = sanShaSet.has(dz);
+    const dateStr = `${y}-${m}-${d}`;
+    const gz = GAN[g.gi] + dz;
+    if (goodDays.length < 2 && (he || sanhe) && !yuePo && !suiPo && !inSha) {
+      goodDays.push({ date: dateStr, gz, reason: he ? '日支与月支六合' : '日支与月支三合' });
+    }
+    if (avoidDays.length < 2 && (yuePo || suiPo || inSha)) {
+      avoidDays.push({ date: dateStr, gz, reason: yuePo ? '月破日（日支冲月支）' : suiPo ? '岁破日（日支冲太岁）' : '三煞日' });
+    }
+    cur.setUTCDate(cur.getUTCDate() + 1);
+  }
+  return { goodDays, avoidDays };
+}
 
 /* ============ 涉及面判定（八领域） ============
  * 领域映射（子平取象，文化层）：正官七杀→事业官禄；正偏财→财运（劫财破耗）；印星→学业文书贵人；
@@ -183,12 +223,26 @@ export function nianYunOf(chart, targetYear, opts = {}) {
   const lnWx = GAN_WX[GAN[ln.gi]];
   const lnYong = yongSet.has(lnWx) ? '喜' : jiSet.has(lnWx) ? '忌' : '中';
 
+  // 大运（十年基调，复用 da-yun-liunian.daYunAtAge；起运干支来自 hunyin.paipan）
+  const birthYear = chart.solar && chart.solar.y ? Number(chart.solar.y) : null;
+  const xuAge = birthYear != null ? targetYear - birthYear + 1 : null;
+  const dyStep = xuAge != null ? daYunAtAge(chart.daYun, xuAge) : null;
+  const dyEl = dyStep ? { gan: GAN_WX[dyStep.ganzhi[0]], zhi: ZHI_WX[dyStep.ganzhi[1]] } : null;
+  const dyYong = dyEl ? (yongSet.has(dyEl.gan) || yongSet.has(dyEl.zhi) ? '有助' : jiSet.has(dyEl.gan) || jiSet.has(dyEl.zhi) ? '耗损' : '中性') : '未详';
+  const dyRelLN = dyStep ? zhiRel(dyStep.ganzhi[1], ZHI[ln.zi]) : null;
+  const dyNext = chart.daYun && Array.isArray(chart.daYun.sequence)
+    ? chart.daYun.sequence.find((s) => xuAge != null && Number(s.age) > Number(dyStep ? dyStep.age : -Infinity)) : null;
+  const dySwitch = dyNext && xuAge != null && Number(dyNext.age) - xuAge <= 1;
+
   // 太岁总论判词
   const lnScoreBase = (lnYong === '喜' ? 6 : lnYong === '忌' ? -6 : 0) + shiShenScore(lnShiShen).v
     - (chongTaiSui ? 6 : 0) + (zhiTaiSui ? -2 : 0)
-    + (lnRel.some((x) => x.rel.type === '合') ? 3 : 0);
+    + (lnRel.some((x) => x.rel.type === '合') ? 3 : 0)
+    + (dyYong === '有助' ? 3 : dyYong === '耗损' ? -3 : 0)
+    + (dyRelLN && dyRelLN.type === '冲' ? -3 : 0);
   const lnVerdict = lnScoreBase >= 5 ? '吉' : lnScoreBase >= 0 ? '平' : '慎';
   const lnSummary = `${targetYear} 年为${ln.gz}年（纳音${nayin(ln.gz)}），流年${GAN[ln.gi]}干为日主之${lnShiShen}（${shiShenScore(lnShiShen).tag}），流年五行属${lnWx}，于喜用为「${lnYong}」` +
+    (dyStep ? `；虚岁${xuAge}，当前大运${dyStep.ganzhi}（${dyStep.age}岁起，十年基调，于喜用「${dyYong}」）${dyRelLN ? '，大运与流年支' + dyRelLN.note : ''}${dySwitch ? '，临近换运之年，变动宜提前规划' : ''}` : '') +
     (zhiTaiSui ? '；命局年支值太岁，传统视为本命年，宜稳不宜进' : '') +
     (chongTaiSui ? '；命局有支冲太岁，传统视为冲太岁之年，宜守不宜攻' : '') +
     (lnRel.length ? `；与命局地支${lnRel.map((x) => x.rel.note).join('、')}` : '') +
@@ -203,14 +257,14 @@ export function nianYunOf(chart, targetYear, opts = {}) {
     const monthGanIdx = mod(firstGan + i, 10);
     const monthGan = GAN[monthGanIdx];
     const gz = monthGan + monthZhi;
-    // 节气区间：i=0..10 用本年节（index 2i），i=11（丑月）用次年小寒（index 22）
+    // 节气区间：i=0..11 依次取本年节气 index 0,2,...,22（index 22 小寒落次年1月，
+    // 故子月结束与丑月起始都用本年 index 22；丑月结束用次年立春 index 0）
     let jdStart, jdEnd;
     try {
       const termIdx = i === 11 ? 22 : 2 * i;
-      const termYear = i === 11 ? targetYear + 1 : targetYear;
-      jdStart = solarTermsUT(termYear)[termIdx];
-      const nextIdx = i === 10 ? 22 : 2 * (i + 1);
-      const nextYear = i === 10 ? targetYear + 1 : termYear;
+      jdStart = solarTermsUT(targetYear)[termIdx];
+      const nextIdx = i === 11 ? 0 : 2 * (i + 1);
+      const nextYear = i === 11 ? targetYear + 1 : targetYear;
       jdEnd = solarTermsUT(nextYear)[nextIdx];
     } catch (e) { jdStart = null; jdEnd = null; }
     const localDate = jdStart ? dateFromJDWithTZ(jdStart, tz) : null;
@@ -265,11 +319,25 @@ export function nianYunOf(chart, targetYear, opts = {}) {
     };
     const dir = verdict === '凶' || verdict === '慎' ? '，凡事以稳为主，重大决定宜避开本月' : verdict === '吉' ? '，宜乘势推进重要事项' : '，按常规节奏安排即可';
     parts.push('建议：' + (adviceMap[mShiShen] || '按常规节奏安排') + dir + '。');
+    // 本月神煞与可用/避开日（通行合冲/破日/三煞口径）
+    const sanShaSet = new Set(SAN_SHA[ZHI[ln.zi]] || []);
+    const shenSha = {
+      suiPo: inPairs(monthZhi, ZHI[ln.zi], CHONG),
+      sanSha: sanShaSet.has(monthZhi),
+      sanShaZhis: SAN_SHA[ZHI[ln.zi]] || [],
+      yima: monthZhi === (YIMA[chart.ganzhi.year ? chart.ganzhi.year.name.slice(-1) : ''] || YIMA[chart.ganzhi.day ? chart.ganzhi.day.name.slice(-1) : ''])
+    };
+    const dayHints = monthDayHints(
+      localDate ? `${localDate.y}-${localDate.m}-${localDate.d}` : null,
+      nextDate ? `${nextDate.y}-${nextDate.m}-${nextDate.d}` : null,
+      monthZhi, ZHI[ln.zi], sanShaSet
+    );
     months.push({
       order: i + 1, gz, monthGan, monthZhi, shiShen: mShiShen, tag: mTag.tag,
       relLN, ganHeLN, chartHits, yongHit, state: state.state, score, verdict,
       localDate: localDate ? `${localDate.y}-${localDate.m}-${localDate.d}` : null,
       nextDate: nextDate ? `${nextDate.y}-${nextDate.m}-${nextDate.d}` : null,
+      shenSha, dayHints,
       domains: domainsOf({
         mShiShen, monthZhi, relLN, chartHits, yongHit, state: state.state,
         chartZ, dayZhi: chart.ganzhi.day ? chart.ganzhi.day.name.slice(-1) : '',
@@ -288,6 +356,7 @@ export function nianYunOf(chart, targetYear, opts = {}) {
   const worst = [...months].sort((a, b) => a.score - b.score)[0];
   const yima = YIMA[chart.ganzhi.year ? chart.ganzhi.year.name.slice(-1) : ''] || YIMA[chart.ganzhi.day ? chart.ganzhi.day.name.slice(-1) : ''];
   const highlights = [];
+  if (dyStep) highlights.push(`当前大运：${dyStep.ganzhi}（${dyStep.age}岁起，${chart.daYun && chart.daYun.direction || ''}，十年基调于喜用「${dyYong}」）${dyNext ? `；下一步${dyNext.ganzhi}自${dyNext.age}岁起` : ''}${dySwitch ? '——本年临近换运，宜提前规划变动' : ''}`);
   highlights.push(`最旺月：${best.gz}月（评「${best.verdict}」）——宜把全年最重要的推进安排在此月前后`);
   highlights.push(`最需谨慎月：${worst.gz}月（评「${worst.verdict}」）——重大决定避开，出行签约格外留心`);
   const hunGongChong = months.filter((m) => m.chartHits.some((h) => h.zhi === (chart.ganzhi.day ? chart.ganzhi.day.name.slice(-1) : '') && h.rel.type === '冲'));
@@ -302,10 +371,11 @@ export function nianYunOf(chart, targetYear, opts = {}) {
   return {
     known: true, year: targetYear,
     liuNian: { gz: ln.gz, nayin: nayin(ln.gz), gi: ln.gi, zi: ln.zi, shiShen: lnShiShen, wx: lnWx, yong: lnYong, zhiTaiSui, chongTaiSui, rel: lnRel, verdict: lnVerdict, score: lnScoreBase },
+    daYun: dyStep ? { ganzhi: dyStep.ganzhi, age: dyStep.age, xuAge, yong: dyYong, relLN: dyRelLN, next: dyNext ? { ganzhi: dyNext.ganzhi, age: dyNext.age } : null, isSwitchYear: dySwitch, direction: chart.daYun && chart.daYun.direction || '' } : null,
     summary: lnSummary + '。' + yearTrend,
     months,
     highlights,
-    source: '子平通例：流年按立春换年、月干支按五虎遁节气月（与 calendar.ganzhiMonthIndex 同款公式）、月令旺相休囚据《协纪辨方书》卷三十四·用日法、十神据《渊海子平》·十神、地支合冲刑害为通行表、驿马为通行起法（申子辰马寅等）',
+    source: '子平通例：流年按立春换年、月干支按五虎遁节气月（与 calendar.ganzhiMonthIndex 同款公式）、月令旺相休囚据《协纪辨方书》卷三十四·用日法、十神据《渊海子平》·十神、地支合冲刑害为通行表、驿马为通行起法（申子辰马寅等）、三煞为年支三合局绝墓养位通行起法；逐月可用日按日支与月支六合/三合、避开月破岁破三煞日（通行合冲口径，具体宜忌以黄历与择日页为准）',
     boundary: '全年运程为子平民俗文化层结构化推演：流年应期与体用细则各派有异，评分权重为本模块口径，非确定性预测，不构成现实决策依据；涉及面判词为传统取象提示而非医疗/法律/投资建议，重大决定请综合现实条件判断。'
   };
 }

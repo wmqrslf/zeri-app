@@ -81,6 +81,27 @@ test('全年重点提示：最旺/最慎月、驿马月、太岁提示',()=>{
   assert.ok(r.highlights.some(h=>h.includes('驿马月')||h.includes('驿马'))); // 午日?? 年支未→驿马巳
 });
 
+test('大运接入：十年基调×流年触发（复用 daYunAtAge）',async()=>{
+  const c=await Hunyin.paipan({year:1990,month:6,day:15,hour:6,gender:'男'});
+  const r=NianYun.nianYunOf(c,2027);
+  assert.ok(r.daYun);
+  assert.equal(r.daYun.ganzhi,'乙酉');       // 37岁起（虚岁38）
+  assert.equal(r.daYun.xuAge,38);
+  assert.ok(r.summary.includes('当前大运乙酉'));
+  assert.ok(r.highlights.some(h=>h.includes('当前大运')));
+});
+
+test('逐月神煞与可用/避开日（六合三合/月破岁破三煞）',()=>{
+  const c={ganzhi:{year:{name:'庚午'},month:{name:'壬午'},day:{name:'甲寅'},hour:{name:'甲子'}},dayMaster:'甲',yongshen:['水'],jishen:['土']};
+  const r=NianYun.nianYunOf(c,2027);
+  for(const m of r.months){
+    assert.ok(m.shenSha&&Array.isArray(m.shenSha.sanShaZhis)&&m.shenSha.sanShaZhis.length===3,m.gz);
+    assert.ok(m.dayHints&&Array.isArray(m.dayHints.goodDays)&&Array.isArray(m.dayHints.avoidDays),m.gz);
+    assert.ok(m.dayHints.avoidDays.length>=1,m.gz);
+    for(const d of m.dayHints.goodDays) assert.ok(!d.reason.includes('三合')||d.gz[1]!==m.monthZhi,`${m.gz} 同支误判三合`);
+  }
+});
+
 test('前端接入（八字页入口）',()=>{
   const html=fs.readFileSync('index.html','utf8');
   assert.ok(html.includes('runNianYun')&&html.includes('nianYunYear')&&html.includes('nianYunResult'));

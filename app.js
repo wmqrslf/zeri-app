@@ -2405,6 +2405,27 @@ function setSelectedDate(day, opts = {}) {
   toast(`已按 ${s} 级联刷新已起盘模块`);
 }
 
+/** 时辰级联（复用 cascadeDate 开关）：核心五模块时辰同步并刷新已起盘模块 */
+function cascadeShichen(srcId) {
+  if (!state.settings.cascadeDate) return;
+  const el = $(srcId); if (!el) return;
+  const val = el.value;
+  const ZHS = '子丑寅卯辰巳午未申酉戌亥';
+  const isZhi = srcId === '#jkjHour';
+  const evenHour = isZhi ? ZHS.indexOf(val) * 2 : Number(val);
+  if (!Number.isFinite(evenHour) || evenHour < 0 || evenHour > 22) return;
+  const zhi = isZhi ? val : ZHS[Math.floor(((evenHour + 1) % 24) / 2)];
+  const targets = [['#liurenHour', String(evenHour)], ['#qimenHour', String(evenHour)], ['#taiyiHour', String(evenHour)], ['#baziHour', String(evenHour)], ['#jkjHour', zhi]];
+  for (const [sel, v] of targets) { const t = $(sel); if (t && sel !== srcId) t.value = v; }
+  if (state.ui.qimenStandaloneLast) runQimenStandalone();
+  if (state.ui.liurenStandaloneLast) runLiurenStandalone();
+  if (state.ui.taiyiStandaloneLast) runTaiyiStandalone();
+  if (state.ui.baziStandaloneLast) runBaziStandalone();
+  if (state.ui.jkjStandaloneLast) runJkjStandalone();
+  if (state.ui.overviewLast) runOverview();
+  toast(`已按 ${zhi} 时级联刷新已起盘模块`);
+}
+
 function navigate(view) {
   state.view = view;
   $$('.view').forEach((v) => v.classList.toggle('is-active', v.dataset.view === view));
@@ -10499,6 +10520,12 @@ const MODULE_LABELS = {
   bazi:'八字命盘', naming:'起名', hunyin:'八字合婚', xiaoliuren:'诸葛亮行军课',
   jinkoujue:'金口诀', ziwei:'紫微斗数', dream:'梦境解读', day:'择日候选日', nianYun:'全年运程'
 };
+/** 各模块在「典籍溯源」中的检索关键词（供结果页一键溯源） */
+const SV_KEYWORDS = {
+  qimen:'奇门遁甲', liuren:'大六壬', taiyi:'太乙金镜式经', liuyao:'六爻', meihua:'梅花易数',
+  bazi:'子平', naming:'起名', hunyin:'合婚', xiaoliuren:'诸葛亮行军课',
+  jinkoujue:'金口诀', ziwei:'紫微斗数', dream:'梦境', day:'协纪辨方书', nianYun:'子平十神'
+};
 function loadArchive() {
   try { const a = JSON.parse(localStorage.getItem(ARCHIVE_KEY) || '[]'); return Array.isArray(a) ? a : []; }
   catch (e) { return []; }
@@ -10570,6 +10597,7 @@ function deepReadingHtml(module, input, showStatement = true) {
         (r.how ? `<div class="deep-reading__block"><h5>意味着什么（后果）</h5><p>${esc(r.how)}</p></div>` : '') +
         (r.advice.length ? `<div class="deep-reading__block"><h5>建议你怎么做</h5><ul>${r.advice.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>` : '') +
         (r.note ? `<p class="deep-reading__note">${esc(r.note)}</p>` : '') +
+        `<p class="zw-source"><button type="button" class="tag sv-go" data-sv="${esc(SV_KEYWORDS[module] || '典籍')}" title="在典籍溯源中检索出处">溯源</button> ${esc(SV_KEYWORDS[module] || '相关典籍')}原文与校核记录，可在「典籍溯源」逐条核对</p>` +
       `</div></details>`;
   } catch (e) { return ''; }
 }
@@ -12035,6 +12063,13 @@ async function runNianYun() {
         `<tr><td>${esc(d.name)}</td><td><span class="tag ${d.state === '顺' ? 'tag--good' : d.state === '平' ? '' : 'tag--bad'}">${esc(d.state)}</span></td><td>${esc(d.note)}</td><td>${esc(d.advice)}</td></tr>`).join('');
       return `<details class="card"${m.score >= 5 ? ' open' : ''}><summary class="card__title">${esc(m.gz)}月 <span class="tag ${m.verdict === '吉' ? 'tag--good' : m.verdict === '凶' || m.verdict === '慎' ? 'tag--bad' : ''}">${esc(m.verdict)}</span> <small>${esc(m.localDate || '')}起 · ${esc(m.shiShen)}（${esc(m.tag)}）· 月令${esc(m.state)} · 喜用「${esc(m.yongHit)}」</small></summary>` +
       `<div class="tool-card__body"><pre class="sanshi-pan__raw" style="white-space:pre-wrap">${esc(m.statement)}</pre>` +
+      ((m.shenSha || m.dayHints) ? `<p class="hint"><b>本月神煞与择日提示</b>：${esc([
+        m.shenSha && m.shenSha.suiPo ? '岁破月（月支冲太岁）' : '',
+        m.shenSha && m.shenSha.sanSha ? `月支逢三煞（${(m.shenSha.sanShaZhis || []).join('、')}）` : '',
+        m.shenSha && m.shenSha.yima ? '驿马月' : '',
+        m.dayHints && m.dayHints.goodDays && m.dayHints.goodDays.length ? '可用日：' + m.dayHints.goodDays.map(d => `${d.date} ${d.gz}（${d.reason}）`).join('、') : '本月无六合/三合可用日，宜以稳为主（具体宜忌参见黄历与择日页）',
+        m.dayHints && m.dayHints.avoidDays && m.dayHints.avoidDays.length ? '避开日：' + m.dayHints.avoidDays.map(d => `${d.date} ${d.gz}（${d.reason}）`).join('、') : ''
+      ].filter(Boolean).join('；'))}（通行合冲/破日口径，具体宜忌以黄历与择日页为准）</p>` : '') +
       `<table class="sv-table"><thead><tr><th>涉及面</th><th>状态</th><th>注意事项</th><th>解决办法</th></tr></thead><tbody>${domRows}</tbody></table></div></details>`;
     }).join('');
     const hlItems = (r.highlights || []).map((h) => `<li>${esc(h)}</li>`).join('');
@@ -12448,7 +12483,7 @@ function renderZiweiResult() {
     const items = Object.entries(pan.auxStars).map(([k, v]) =>
       `<li><b>${esc(v.name || k)}</b>：${esc((v.zhi || '—') + '宫')}${v.brightness ? '〔' + esc(v.brightness) + '〕' : ''}${v.basis ? ' <small>（' + esc(v.basis) + '）</small>' : ''}</li>`).join('');
     auxHtml = `<details class="card"><summary class="card__title">辅佐煞化星 <small>《紫微斗数全书》卷二安星诀 · ${Object.keys(pan.auxStars).length} 颗</small></summary>` +
-      `<div class="tool-card__body"><ul>${items}</ul>` +
+      `<div class="tool-card__body"><p class="hint">亮度口径：十四正曜用令东来整理本七档；辅星按《全书》卷三成表（禄存/擎羊/陀罗/火星/铃星/文昌/文曲），禄存十二宫皆入庙；左辅、右弼、天魁、天钺、天马及杂曜无庙陷之分，不臆造档位。</p><ul>${items}</ul>` +
       (pan.astrologySource || pan.note ? `<p class="zw-source">${esc(pan.astrologySource || pan.note)}</p>` : '') +
       `</div></details>`;
   }
@@ -13946,6 +13981,9 @@ function bindEvents() {
   });
   bind('#runBaziStandalone', runBaziStandalone);
   bind('#runNianYun', runNianYun);
+  ['#liurenHour', '#qimenHour', '#taiyiHour', '#baziHour', '#jkjHour'].forEach((sel) => {
+    const el = $(sel); if (el) el.addEventListener('change', () => cascadeShichen(sel));
+  });
   bind('#runJkjStandalone', runJkjStandalone);
   const jkjDateEl = $('#jkjDate');
   if (jkjDateEl) jkjDateEl.addEventListener('change', autoFillJkj);
