@@ -73,7 +73,7 @@ export function shenFromText(txt) {
   const zhiRules = [['乾','阴德'],['坤','大武'],['艮','和德'],['巽','太炅'],['震','高丛'],['离','大威'],['兑','太蔟'],['坎','地主']];
   for (const [k, v] of zhiRules) if (s.includes(k)) return v;
   const Z = '子丑寅卯辰巳午未申酉戌亥';
-  for (const ch of Z) if (s.includes(ch)) return SHEN16.find(x => x.zhi === ch)?.name || '';
+  for (const ch of Z) if (s.includes(ch)) return SEQ.find(x => x.zhi === ch)?.name || '';
   return '';
 }
 

@@ -208,7 +208,7 @@ const state = {
 };
 
 const DATA = { affairs: [], shenshaDefs: [], packs: [], missing: [], yiji: { jianshu: [], xiu: [], huangdao: [], shichen: [] }, hourTable: null, jiuxingTables: null };
-const ENGINE = { ZR: null, Shensha: null, ShenshaDetail: null, RuleEngine: null, Hunyin: null, HunyinSchools: null, CalendarModes: null, QimenMethods: null, Compass: null, Shichen: null, Yiji: null, Fangwei: null, Yuejiang: null, Qizheng: null, QizhengApp: null, ScoreEnhance: null, Fenjin: null, Zaozang: null, Bulong: null, Master: null, Taiyang: null, Kege: null, Zaoming: null, Ephemeris: null, Report: null, Recommend: null, Qimen: null, Xuankong: null, Wuhuang: null, Applicability: null, Duanyu: null, Huangli: null, Longshui: null, Liuren: null, LiurenJingduan: null, Taiyi: null, Cases: null, Auditor: null, Dashboard: null, Plugins: null, Exporter: null, ICS: null, PackIO: null, Backup: null, Explanation: null, Document: null, MultiChart: null, Yingqi: null, Tiaohou: null, KesiDiagnosis: null, RiskAudit: null, ExecutionGuide: null, PlainTerms: null, Canonical: null, AnnualCustoms: null, Sunrise: null, GeneralTaboo: null, Youshen: null, HourTable: null, Suishen: null, Chunniu: null, ShichenJiuxing: null, RishenTable: null, QiliAtlas: null, Classics: null, KeArchive: null, Knowledge: null, Dahui: null, Yanjian: null, Guiren: null, Xiuzao: null, RiBiao: null, Tianke: null, Zhisha: null, Wangxiang: null, Hongfan: null, Minggua: null, YouNian: null, NajiaSanhe: null, CompassSensorMath: null, YingqiPrecision: null, HunyinTiming: null, AnnualOverview: null, ZaofuGods: null, Xiaoliuren: null, ScenarioForecast: null, DateScreener: null, CalendarHeatmap: null, MultiAffair: null, LunarConvert: null, WeddingSchedule: null, DecisionAdvisor: null, Ziwei: null, ZiweiPatterns: null, Liuyao: null, Naming: null, Dream: null, Meihua: null, MeihuaYao: null, ThreeNeedles: null, Yancuo: null, LiuyaoEnhance: null, LiuyaoFushen: null, LiuyaoFushenDetail: null, GuaShen: null, DaYunLiunian: null, TaiyiSuiji: null, TaiyiJi: null, TaiyiMen: null, TaiyiYangjiu: null, TaiyiZhuShi: null, TaiyiYueji: null, NianYun: null, TaiyiShiji: null, TaiyiTianmu: null, TaiyiTuiBu: null, ready: false, error: null };
+const ENGINE = { ZR: null, Shensha: null, ShenshaDetail: null, RuleEngine: null, Hunyin: null, HunyinSchools: null, CalendarModes: null, QimenMethods: null, Compass: null, Shichen: null, Yiji: null, Fangwei: null, Yuejiang: null, Qizheng: null, QizhengApp: null, ScoreEnhance: null, Fenjin: null, Zaozang: null, Bulong: null, Master: null, Taiyang: null, Kege: null, Zaoming: null, Ephemeris: null, Report: null, Recommend: null, Qimen: null, Xuankong: null, Wuhuang: null, Applicability: null, Duanyu: null, Huangli: null, Longshui: null, Liuren: null, LiurenJingduan: null, Taiyi: null, Cases: null, Auditor: null, Dashboard: null, Plugins: null, Exporter: null, ICS: null, PackIO: null, Backup: null, Explanation: null, Document: null, MultiChart: null, Yingqi: null, Tiaohou: null, KesiDiagnosis: null, RiskAudit: null, ExecutionGuide: null, PlainTerms: null, Canonical: null, AnnualCustoms: null, Sunrise: null, GeneralTaboo: null, Youshen: null, HourTable: null, Suishen: null, Chunniu: null, ShichenJiuxing: null, RishenTable: null, QiliAtlas: null, Classics: null, KeArchive: null, Knowledge: null, Dahui: null, Yanjian: null, Guiren: null, Xiuzao: null, RiBiao: null, Tianke: null, Zhisha: null, Wangxiang: null, Hongfan: null, Minggua: null, YouNian: null, NajiaSanhe: null, CompassSensorMath: null, YingqiPrecision: null, HunyinTiming: null, AnnualOverview: null, ZaofuGods: null, Xiaoliuren: null, ScenarioForecast: null, DateScreener: null, CalendarHeatmap: null, MultiAffair: null, LunarConvert: null, WeddingSchedule: null, DecisionAdvisor: null, Ziwei: null, ZiweiPatterns: null, Liuyao: null, Naming: null, Dream: null, Meihua: null, MeihuaYao: null, ThreeNeedles: null, Yancuo: null, LiuyaoEnhance: null, LiuyaoFushen: null, LiuyaoFushenDetail: null, GuaShen: null, DaYunLiunian: null, TaiyiSuiji: null, TaiyiJi: null, TaiyiMen: null, TaiyiYangjiu: null, TaiyiZhuShi: null, TaiyiYueji: null, NianYun: null, TaiyiShiji: null, TaiyiTianmu: null, TaiyiTuiBu: null, TaiyiHe: null, ready: false, error: null };
 
 const PACK_SOURCES = [
   { id: 'xieji', name: '协纪辩方书', file: 'data/rule-packs/xieji.json' },
@@ -502,6 +502,7 @@ async function loadEngine() {
         ENGINE.TaiyiShiji = mod.TaiyiShiji || null;
         ENGINE.TaiyiTianmu = mod.TaiyiTianmu || null;
         ENGINE.TaiyiTuiBu = mod.TaiyiTuiBu || null;
+        ENGINE.TaiyiHe = mod.TaiyiHe || null;
         if (ENGINE.Document && typeof ENGINE.Document.loadTables === 'function' && DATA.documentTables) {
           try { ENGINE.Document.loadTables(DATA.documentTables); } catch (e) { console.warn('文书模板注入失败', e); }
         }
@@ -12094,6 +12095,33 @@ function runTaiyiStandalone() {
           `<div class="tool-card__body"><p class="hint">《淘金歌》：「天目文昌，自上元甲子岁起武德，顺行十六神，阳遁至乾坤重留一算，阴局至艮巽重留一算，俱十八年一周天。以太乙入局之数，用十八累除之。」此表即十六神顺行＋阴阳重留的完整展开；已用《集成》144局立成文昌逐局反证吻合。查某局天目：以该局号取 (局−1) mod 18 查下表。</p>` +
           dunTables +
           `<p class="zw-source"><button type="button" class="tag sv-go" data-sv="太乙淘金歌" title="在典籍溯源中检索出处">溯源</button> 《太乙淘金歌》（《古今图书集成》艺术典第687卷）；《太乙统宗宝鉴》卷一「阴局天目命起吕申，遇艮巽重留一算」。</p></div></details>`;
+      }
+      // 卷二·推阴阳和不和（原典数值表 + 当前所得）
+      const THE = ENGINE.TaiyiHe;
+      if (THE && typeof THE.yinYangHe === 'function') {
+        let curHe = null;
+        const heDun = (state.ui.taiyiStandaloneLast && state.ui.taiyiStandaloneLast.dun === '阴') ? '阴' : '阳';
+        try {
+          const cd = (C && typeof C.juOfYear === 'function') ? C.juOfYear(d.getFullYear(), heDun) : null;
+          if (cd && cd.row) curHe = THE.yinYangHe({ taiyiGong: cd.row.taibiGong, tianMu: cd.row.tianMu,
+            xiaMu: cd.row.tianMu, zhuSuan: cd.row.zhuSuan, keSuan: cd.row.keSuan });
+        } catch (e) { curHe = null; }
+        const th = THE;
+        const curHtml = curHe && curHe.known
+          ? `<p><b>当前所得（${esc(heDun)}遁岁计）</b>：${esc(curHe.note)}</p>`
+          : `<p class="hint">当前局主客算不全，和否从略；下表为卷二原典完整判据。</p>`;
+        classicHtml += `<details class="card"><summary class="card__title">卷二·阴阳和否 <small>《太乙金镜式经》 · 张良经／王希明表 · 正宫间神＋奇偶</small></summary>` +
+          `<div class="tool-card__body">${curHtml}` +
+          `<ul>` +
+          `<li><b>太乙宫阴阳</b>：阳宫八、三、四、九；阴宫二、七、六、一（阳宫算奇为重阳、阴宫算偶为重阴，皆不和）</li>` +
+          `<li><b>下目阴阳</b>：正宫为阳、间神为阴（立阳算奇为重阳、立阴算偶为重阴，则不和）。正宫神：太蔟(6)、阴德(1)、地主(8)、和德(3)、高丛(4)、太炅(9)、大威(2)、大武(7)；间神：武德、阴主、大义、阳德、吕申、太阳、太神、天道（卷二算例「后大义一算，地主八算，和德三，高丛四，计得十六」自证）</li>` +
+          `<li><b>阳数（重阳之数）</b>：${th.YANG_NUMS.join('、')}；<b>阴数</b>：${th.YIN_NUMS.join('、')}</li>` +
+          `<li><b>和之等级</b>：上和 ${th.SHANG_HE.join('、')}；次和 ${th.CI_HE.join('、')}；下和 ${th.XIA_HE.join('、')}</li>` +
+          `<li><b>主客倾向</b>：「太乙天目立阴阳位而算阳多者利为客，阴多者利为主，更须考其深浅以明胜负」</li>` +
+          `<li><b>两源异文（如实并存）</b>：${esc(th.HETERODOXY_12)}</li>` +
+          `</ul>` +
+          `<p class="hint">${esc(th.boundaryNote())}</p>` +
+          `<p class="zw-source"><button type="button" class="tag sv-go" data-sv="推阴阳和不和" title="在典籍溯源中检索出处">溯源</button> 《太乙金镜式经》卷二·推阴阳和不和（维基文库四库本）；《古今图书集成》艺术典第689–696卷时计立成互校。</p></div></details>`;
       }
     } catch (e) { /* 不影响主排盘 */ }
     renderSanshiStandalone(box, 'taiyi', pan, classicHtml.replaceAll('<p class="zw-source">', '<p class="zw-source"><button type="button" class="tag sv-go" data-sv="太乙金镜式经" title="在典籍溯源中检索出处">溯源</button> ') + (res ? `<p class="sanshi-eval__summary">${esc(res.verdict || '')} ${res.score != null ? esc(res.score) + '分' : ''}</p>` : ''));
