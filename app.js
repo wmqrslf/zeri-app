@@ -208,7 +208,7 @@ const state = {
 };
 
 const DATA = { affairs: [], shenshaDefs: [], packs: [], missing: [], yiji: { jianshu: [], xiu: [], huangdao: [], shichen: [] }, hourTable: null, jiuxingTables: null };
-const ENGINE = { ZR: null, Shensha: null, ShenshaDetail: null, RuleEngine: null, Hunyin: null, HunyinSchools: null, CalendarModes: null, QimenMethods: null, Compass: null, Shichen: null, Yiji: null, Fangwei: null, Yuejiang: null, Qizheng: null, QizhengApp: null, ScoreEnhance: null, Fenjin: null, Zaozang: null, Bulong: null, Master: null, Taiyang: null, Kege: null, Zaoming: null, Ephemeris: null, Report: null, Recommend: null, Qimen: null, Xuankong: null, Wuhuang: null, Applicability: null, Duanyu: null, Huangli: null, Longshui: null, Liuren: null, LiurenJingduan: null, Taiyi: null, Cases: null, Auditor: null, Dashboard: null, Plugins: null, Exporter: null, ICS: null, PackIO: null, Backup: null, Explanation: null, Document: null, MultiChart: null, Yingqi: null, Tiaohou: null, KesiDiagnosis: null, RiskAudit: null, ExecutionGuide: null, PlainTerms: null, Canonical: null, AnnualCustoms: null, Sunrise: null, GeneralTaboo: null, Youshen: null, HourTable: null, Suishen: null, Chunniu: null, ShichenJiuxing: null, RishenTable: null, QiliAtlas: null, Classics: null, KeArchive: null, Knowledge: null, Dahui: null, Yanjian: null, Guiren: null, Xiuzao: null, RiBiao: null, Tianke: null, Zhisha: null, Wangxiang: null, Hongfan: null, Minggua: null, YouNian: null, NajiaSanhe: null, CompassSensorMath: null, YingqiPrecision: null, HunyinTiming: null, AnnualOverview: null, ZaofuGods: null, Xiaoliuren: null, ScenarioForecast: null, DateScreener: null, CalendarHeatmap: null, MultiAffair: null, LunarConvert: null, WeddingSchedule: null, DecisionAdvisor: null, Ziwei: null, ZiweiPatterns: null, Liuyao: null, Naming: null, Dream: null, Meihua: null, MeihuaYao: null, ThreeNeedles: null, Yancuo: null, LiuyaoEnhance: null, LiuyaoFushen: null, LiuyaoFushenDetail: null, GuaShen: null, DaYunLiunian: null, TaiyiSuiji: null, TaiyiJi: null, TaiyiMen: null, TaiyiYangjiu: null, TaiyiZhuShi: null, TaiyiYueji: null, NianYun: null, TaiyiShiji: null, ready: false, error: null };
+const ENGINE = { ZR: null, Shensha: null, ShenshaDetail: null, RuleEngine: null, Hunyin: null, HunyinSchools: null, CalendarModes: null, QimenMethods: null, Compass: null, Shichen: null, Yiji: null, Fangwei: null, Yuejiang: null, Qizheng: null, QizhengApp: null, ScoreEnhance: null, Fenjin: null, Zaozang: null, Bulong: null, Master: null, Taiyang: null, Kege: null, Zaoming: null, Ephemeris: null, Report: null, Recommend: null, Qimen: null, Xuankong: null, Wuhuang: null, Applicability: null, Duanyu: null, Huangli: null, Longshui: null, Liuren: null, LiurenJingduan: null, Taiyi: null, Cases: null, Auditor: null, Dashboard: null, Plugins: null, Exporter: null, ICS: null, PackIO: null, Backup: null, Explanation: null, Document: null, MultiChart: null, Yingqi: null, Tiaohou: null, KesiDiagnosis: null, RiskAudit: null, ExecutionGuide: null, PlainTerms: null, Canonical: null, AnnualCustoms: null, Sunrise: null, GeneralTaboo: null, Youshen: null, HourTable: null, Suishen: null, Chunniu: null, ShichenJiuxing: null, RishenTable: null, QiliAtlas: null, Classics: null, KeArchive: null, Knowledge: null, Dahui: null, Yanjian: null, Guiren: null, Xiuzao: null, RiBiao: null, Tianke: null, Zhisha: null, Wangxiang: null, Hongfan: null, Minggua: null, YouNian: null, NajiaSanhe: null, CompassSensorMath: null, YingqiPrecision: null, HunyinTiming: null, AnnualOverview: null, ZaofuGods: null, Xiaoliuren: null, ScenarioForecast: null, DateScreener: null, CalendarHeatmap: null, MultiAffair: null, LunarConvert: null, WeddingSchedule: null, DecisionAdvisor: null, Ziwei: null, ZiweiPatterns: null, Liuyao: null, Naming: null, Dream: null, Meihua: null, MeihuaYao: null, ThreeNeedles: null, Yancuo: null, LiuyaoEnhance: null, LiuyaoFushen: null, LiuyaoFushenDetail: null, GuaShen: null, DaYunLiunian: null, TaiyiSuiji: null, TaiyiJi: null, TaiyiMen: null, TaiyiYangjiu: null, TaiyiZhuShi: null, TaiyiYueji: null, NianYun: null, TaiyiShiji: null, TaiyiTianmu: null, ready: false, error: null };
 
 const PACK_SOURCES = [
   { id: 'xieji', name: '协纪辩方书', file: 'data/rule-packs/xieji.json' },
@@ -500,6 +500,7 @@ async function loadEngine() {
         ENGINE.TaiyiYueji = mod.TaiyiYueji || null;
         ENGINE.NianYun = mod.NianYun || null;
         ENGINE.TaiyiShiji = mod.TaiyiShiji || null;
+        ENGINE.TaiyiTianmu = mod.TaiyiTianmu || null;
         if (ENGINE.Document && typeof ENGINE.Document.loadTables === 'function' && DATA.documentTables) {
           try { ENGINE.Document.loadTables(DATA.documentTables); } catch (e) { console.warn('文书模板注入失败', e); }
         }
@@ -12056,6 +12057,21 @@ function runTaiyiStandalone() {
           `<div class="tool-card__body"><p class="hint">时计立成直接按《古今图书集成·艺术典》689-696卷逐局查表，绕开统宗系「六甲日夜半第一局」与 mod72 局法的公式歧异；冬至后阳遁、夏至后阴遁，当前所得为「${esc(activeDun)}遁」。占辞属古代军国语境原文，文化层参考。</p>` +
           dunCards +
           `<p class="zw-source"><button type="button" class="tag sv-go" data-sv="太乙局" title="在典籍溯源中检索出处">溯源</button> 《钦定古今图书集成·博物汇编·艺术典》第689-692卷（阴遁）、第693-696卷（阳遁）《太乙局》时计成局（维基文库四库本）。</p></div></details>`;
+      }
+      // 天目文昌·十八周法（《淘金歌》＋144局立成反证）
+      const TTM = ENGINE.TaiyiTianmu;
+      if (TTM && typeof TTM.tianMuOf === 'function') {
+        const dunTables = ['阳', '阴'].map((dun) => {
+          const rows = TTM.tianMuTable(dun).map((t, i) =>
+            `<li><b>第${i + 1}算</b>：${esc(t.name)}${t.gong ? '（' + esc(t.gong) + '宫）' : '（' + esc(t.zhi) + '间神）'}${t.isDouble ? '〔重留一算〕' : ''}</li>`).join('');
+          return `<details class="card"${dun === '阳' ? ' open' : ''}><summary class="card__title">${dun}遁十八算 <small>${dun === '阳' ? '起武德 · 乾坤（阴德/大武）重留' : '起吕申 · 艮巽（和德/太炅）重留'}</small></summary><div class="tool-card__body"><ul>${rows}</ul></div></details>`;
+        }).join('');
+        const curJu = 1;
+        const cur = TTM.tianMuOf(curJu, '阳');
+        classicHtml += `<details class="card"><summary class="card__title">天目文昌·十八周法 <small>《淘金歌》 · 144局立成反证 · 入局数 mod 18</small></summary>` +
+          `<div class="tool-card__body"><p class="hint">《淘金歌》：「天目文昌，自上元甲子岁起武德，顺行十六神，阳遁至乾坤重留一算，阴局至艮巽重留一算，俱十八年一周天。以太乙入局之数，用十八累除之。」此表即十六神顺行＋阴阳重留的完整展开；已用《集成》144局立成文昌逐局反证吻合。查某局天目：以该局号取 (局−1) mod 18 查下表。</p>` +
+          dunTables +
+          `<p class="zw-source"><button type="button" class="tag sv-go" data-sv="太乙淘金歌" title="在典籍溯源中检索出处">溯源</button> 《太乙淘金歌》（《古今图书集成》艺术典第687卷）；《太乙统宗宝鉴》卷一「阴局天目命起吕申，遇艮巽重留一算」。</p></div></details>`;
       }
     } catch (e) { /* 不影响主排盘 */ }
     renderSanshiStandalone(box, 'taiyi', pan, classicHtml.replaceAll('<p class="zw-source">', '<p class="zw-source"><button type="button" class="tag sv-go" data-sv="太乙金镜式经" title="在典籍溯源中检索出处">溯源</button> ') + (res ? `<p class="sanshi-eval__summary">${esc(res.verdict || '')} ${res.score != null ? esc(res.score) + '分' : ''}</p>` : ''));
