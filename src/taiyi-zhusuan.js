@@ -59,6 +59,24 @@ export function suanOf(startShen, taiyiGong) {
     duSaiHint: false };
 }
 
+/** 文昌/始击原文片段 → 十六神名归一化 */
+export function shenFromText(txt) {
+  const s = String(txt || '');
+  const rules = [
+    ['太簇','太蔟'],['太蔟','太蔟'],['大炅','太炅'],['太炅','太炅'],['太阳','太阳'],['地主','地主'],
+    ['阳德','阳德'],['和德','和德'],['吕申','吕申'],['高丛','高丛'],['太神','太神'],['大威','大威'],
+    ['天道','天道'],['大武','大武'],['阴德','阴德'],['阴主','阴主'],['武德','武德'],['大义','大义']
+  ];
+  for (const [k, v] of rules) if (s.includes(k)) return v;
+  const gongRules = [['一宫','阴德'],['二宫','大威'],['三宫','和德'],['四宫','高丛'],['六宫','太蔟'],['七宫','大武'],['八宫','地主'],['九宫','太炅']];
+  for (const [k, v] of gongRules) if (s.includes(k)) return v;
+  const zhiRules = [['乾','阴德'],['坤','大武'],['艮','和德'],['巽','太炅'],['震','高丛'],['离','大威'],['兑','太蔟'],['坎','地主']];
+  for (const [k, v] of zhiRules) if (s.includes(k)) return v;
+  const Z = '子丑寅卯辰巳午未申酉戌亥';
+  for (const ch of Z) if (s.includes(ch)) return SHEN16.find(x => x.zhi === ch)?.name || '';
+  return '';
+}
+
 export const SEQ16 = SEQ;
-export const TaiyiTuiBu = { suanOf, SEQ16 };
+export const TaiyiTuiBu = { suanOf, shenFromText, SEQ16 };
 export default TaiyiTuiBu;

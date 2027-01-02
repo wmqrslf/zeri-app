@@ -12051,25 +12051,23 @@ function runTaiyiStandalone() {
             const r = TSJ.shijiJuOf(ju, dun);
             let extra = '';
             if (r.known && TTB && typeof TTB.suanOf === 'function') {
-              const shen = (r.wenchang || '').includes('太簇') || (r.wenchang || '').includes('太蔟') ? '太蔟'
-                : (r.wenchang || '').includes('大炅') || (r.wenchang || '').includes('太炅') ? '太炅'
-                : (r.wenchang || '').includes('太阳') ? '太阳' : (r.wenchang || '').includes('地主') ? '地主'
-                : (r.wenchang || '').includes('阳德') ? '阳德' : (r.wenchang || '').includes('和德') ? '和德'
-                : (r.wenchang || '').includes('吕申') ? '吕申' : (r.wenchang || '').includes('高丛') ? '高丛'
-                : (r.wenchang || '').includes('太神') ? '太神' : (r.wenchang || '').includes('大威') ? '大威'
-                : (r.wenchang || '').includes('天道') ? '天道' : (r.wenchang || '').includes('大武') ? '大武'
-                : (r.wenchang || '').includes('阴德') || (r.wenchang || '').includes('一宫') || (r.wenchang || '').includes('在干') ? '阴德'
-                : (r.wenchang || '').includes('阴主') || (r.wenchang || '').includes('戍') || (r.wenchang || '').includes('戌') ? '阴主'
-                : (r.wenchang || '').includes('大义') || (r.wenchang || '').includes('亥') ? '大义'
-                : (r.wenchang || '').includes('武德') || (r.wenchang || '').includes('申') ? '武德' : '';
-              const zsRaw = (r.zhuSuan || '').replace('单','').replace('重','');
-              const CNn={'一':1,'二':2,'三':3,'四':4,'五':5,'六':6,'七':7,'八':8,'九':9};
-              const zsN = zsRaw==='十'?10:zsRaw.startsWith('十')?10+(CNn[zsRaw[1]]||0):zsRaw.includes('十')?(CNn[zsRaw.split('十')[0]]||1)*10+(CNn[zsRaw.split('十')[1]]||0):(CNn[zsRaw]||null);
-              if (shen && zsN) {
-                const m = TTB.suanOf(shen, Number(r.taibiGong));
-                if (m.known) extra = m.suan === zsN ? `〔推步${m.suan}＝原文${zsN} ✓〕` : `〔推步${m.suan}≠原文${zsN}，待考〕`;
-                else extra = '〔' + esc(m.note || '') + '〕';
+              const CNn = {'一':1,'二':2,'三':3,'四':4,'五':5,'六':6,'七':7,'八':8,'九':9};
+              const cn2n = (str) => { const s = String(str || '').replace('单','').replace('重','');
+                return s==='十'?10:s.startsWith('十')?10+(CNn[s[1]]||0):s.includes('十')?(CNn[s.split('十')[0]]||1)*10+(CNn[s.split('十')[1]]||0):(CNn[s]||null); };
+              const bits = [];
+              const wshen = TTB.shenFromText(r.wenchang || '');
+              const zsN = cn2n(r.zhuSuan);
+              if (wshen && zsN) {
+                const m = TTB.suanOf(wshen, Number(r.taibiGong));
+                if (m.known) bits.push(`主算推步${m.suan}${m.suan===zsN?'＝原文'+zsN+' ✓':'≠原文'+zsN+' 待考'}`);
               }
+              const sshen = TTB.shenFromText(r.shiJi || '');
+              const ksN = cn2n(r.keSuan);
+              if (sshen && ksN) {
+                const m2 = TTB.suanOf(sshen, Number(r.taibiGong));
+                if (m2.known) bits.push(`客算推步${m2.suan}${m2.suan===ksN?'＝原文'+ksN+' ✓':'≠原文'+ksN+' 待考'}`);
+              }
+              extra = bits.length ? `〔${bits.join('；')}〕` : '';
             }
             list.push(r.known
               ? `<li><b>${dun}遁第${ju}局</b>：${esc(r.summary.replace(new RegExp('^' + dun + '遁第\\\\d+局：'), ''))} ${extra}${r.yuan && r.yuan.length ? ' <small>（五子元：' + esc(r.yuan.map(y => y.ganzhi + '〈' + y.total + '局〉').join('、')) + '）</small>' : ''}</li>`
