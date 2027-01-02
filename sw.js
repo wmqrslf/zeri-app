@@ -64,7 +64,7 @@ const OPTIONAL = [
   './src/ri-biao.js', './src/rishen-table.js',
   './src/risk-audit.js', './src/scenario-forecast.js',
   './src/score-enhance.js', './src/shensha-detail.js',
-  './src/shensha-month.js', './src/shensha-lookup.js', './src/shensha-xiong.js', './src/fenjin-guxu.js', './src/taiyi-suiji.js', './src/taiyi-ji.js', './src/taiyi-men.js', './src/taiyi-yangjiu.js', './src/taiyi-zhushi.js', './src/taiyi-yueji.js', './src/nian-yun.js', './src/taiyi-shiji.js', './src/taiyi-tianmu.js',
+  './src/shensha-month.js', './src/shensha-lookup.js', './src/shensha-xiong.js', './src/fenjin-guxu.js', './src/taiyi-suiji.js', './src/taiyi-ji.js', './src/taiyi-men.js', './src/taiyi-yangjiu.js', './src/taiyi-zhushi.js', './src/taiyi-yueji.js', './src/nian-yun.js', './src/taiyi-shiji.js', './src/taiyi-tianmu.js', './src/taiyi-zhusuan.js',
   './src/shensha.js', './src/shichen-jiuxing.js',
   './src/shichen.js', './src/suishen.js',
   './src/sunrise.js', './src/taiyang.js',

@@ -208,7 +208,7 @@ const state = {
 };
 
 const DATA = { affairs: [], shenshaDefs: [], packs: [], missing: [], yiji: { jianshu: [], xiu: [], huangdao: [], shichen: [] }, hourTable: null, jiuxingTables: null };
-const ENGINE = { ZR: null, Shensha: null, ShenshaDetail: null, RuleEngine: null, Hunyin: null, HunyinSchools: null, CalendarModes: null, QimenMethods: null, Compass: null, Shichen: null, Yiji: null, Fangwei: null, Yuejiang: null, Qizheng: null, QizhengApp: null, ScoreEnhance: null, Fenjin: null, Zaozang: null, Bulong: null, Master: null, Taiyang: null, Kege: null, Zaoming: null, Ephemeris: null, Report: null, Recommend: null, Qimen: null, Xuankong: null, Wuhuang: null, Applicability: null, Duanyu: null, Huangli: null, Longshui: null, Liuren: null, LiurenJingduan: null, Taiyi: null, Cases: null, Auditor: null, Dashboard: null, Plugins: null, Exporter: null, ICS: null, PackIO: null, Backup: null, Explanation: null, Document: null, MultiChart: null, Yingqi: null, Tiaohou: null, KesiDiagnosis: null, RiskAudit: null, ExecutionGuide: null, PlainTerms: null, Canonical: null, AnnualCustoms: null, Sunrise: null, GeneralTaboo: null, Youshen: null, HourTable: null, Suishen: null, Chunniu: null, ShichenJiuxing: null, RishenTable: null, QiliAtlas: null, Classics: null, KeArchive: null, Knowledge: null, Dahui: null, Yanjian: null, Guiren: null, Xiuzao: null, RiBiao: null, Tianke: null, Zhisha: null, Wangxiang: null, Hongfan: null, Minggua: null, YouNian: null, NajiaSanhe: null, CompassSensorMath: null, YingqiPrecision: null, HunyinTiming: null, AnnualOverview: null, ZaofuGods: null, Xiaoliuren: null, ScenarioForecast: null, DateScreener: null, CalendarHeatmap: null, MultiAffair: null, LunarConvert: null, WeddingSchedule: null, DecisionAdvisor: null, Ziwei: null, ZiweiPatterns: null, Liuyao: null, Naming: null, Dream: null, Meihua: null, MeihuaYao: null, ThreeNeedles: null, Yancuo: null, LiuyaoEnhance: null, LiuyaoFushen: null, LiuyaoFushenDetail: null, GuaShen: null, DaYunLiunian: null, TaiyiSuiji: null, TaiyiJi: null, TaiyiMen: null, TaiyiYangjiu: null, TaiyiZhuShi: null, TaiyiYueji: null, NianYun: null, TaiyiShiji: null, TaiyiTianmu: null, ready: false, error: null };
+const ENGINE = { ZR: null, Shensha: null, ShenshaDetail: null, RuleEngine: null, Hunyin: null, HunyinSchools: null, CalendarModes: null, QimenMethods: null, Compass: null, Shichen: null, Yiji: null, Fangwei: null, Yuejiang: null, Qizheng: null, QizhengApp: null, ScoreEnhance: null, Fenjin: null, Zaozang: null, Bulong: null, Master: null, Taiyang: null, Kege: null, Zaoming: null, Ephemeris: null, Report: null, Recommend: null, Qimen: null, Xuankong: null, Wuhuang: null, Applicability: null, Duanyu: null, Huangli: null, Longshui: null, Liuren: null, LiurenJingduan: null, Taiyi: null, Cases: null, Auditor: null, Dashboard: null, Plugins: null, Exporter: null, ICS: null, PackIO: null, Backup: null, Explanation: null, Document: null, MultiChart: null, Yingqi: null, Tiaohou: null, KesiDiagnosis: null, RiskAudit: null, ExecutionGuide: null, PlainTerms: null, Canonical: null, AnnualCustoms: null, Sunrise: null, GeneralTaboo: null, Youshen: null, HourTable: null, Suishen: null, Chunniu: null, ShichenJiuxing: null, RishenTable: null, QiliAtlas: null, Classics: null, KeArchive: null, Knowledge: null, Dahui: null, Yanjian: null, Guiren: null, Xiuzao: null, RiBiao: null, Tianke: null, Zhisha: null, Wangxiang: null, Hongfan: null, Minggua: null, YouNian: null, NajiaSanhe: null, CompassSensorMath: null, YingqiPrecision: null, HunyinTiming: null, AnnualOverview: null, ZaofuGods: null, Xiaoliuren: null, ScenarioForecast: null, DateScreener: null, CalendarHeatmap: null, MultiAffair: null, LunarConvert: null, WeddingSchedule: null, DecisionAdvisor: null, Ziwei: null, ZiweiPatterns: null, Liuyao: null, Naming: null, Dream: null, Meihua: null, MeihuaYao: null, ThreeNeedles: null, Yancuo: null, LiuyaoEnhance: null, LiuyaoFushen: null, LiuyaoFushenDetail: null, GuaShen: null, DaYunLiunian: null, TaiyiSuiji: null, TaiyiJi: null, TaiyiMen: null, TaiyiYangjiu: null, TaiyiZhuShi: null, TaiyiYueji: null, NianYun: null, TaiyiShiji: null, TaiyiTianmu: null, TaiyiTuiBu: null, ready: false, error: null };
 
 const PACK_SOURCES = [
   { id: 'xieji', name: '协纪辩方书', file: 'data/rule-packs/xieji.json' },
@@ -501,6 +501,7 @@ async function loadEngine() {
         ENGINE.NianYun = mod.NianYun || null;
         ENGINE.TaiyiShiji = mod.TaiyiShiji || null;
         ENGINE.TaiyiTianmu = mod.TaiyiTianmu || null;
+        ENGINE.TaiyiTuiBu = mod.TaiyiTuiBu || null;
         if (ENGINE.Document && typeof ENGINE.Document.loadTables === 'function' && DATA.documentTables) {
           try { ENGINE.Document.loadTables(DATA.documentTables); } catch (e) { console.warn('文书模板注入失败', e); }
         }
@@ -12043,12 +12044,35 @@ function runTaiyiStandalone() {
       const TSJ = ENGINE.TaiyiShiji;
       if (TSJ && typeof TSJ.shijiJuOf === 'function' && DATA.taiyiShiji72) {
         const activeDun = (state.ui.taiyiStandaloneLast && state.ui.taiyiStandaloneLast.dun === '阴') ? '阴' : '阳';
-        const dunCards = ['阳', '阴'].map((dun) => {
-          const list = [];
+        const TTB = ENGINE.TaiyiTuiBu;
+      const dunCards = ['阳', '阴'].map((dun) => {
+        const list = [];
           for (let ju = 1; ju <= 72; ju++) {
             const r = TSJ.shijiJuOf(ju, dun);
+            let extra = '';
+            if (r.known && TTB && typeof TTB.suanOf === 'function') {
+              const shen = (r.wenchang || '').includes('太簇') || (r.wenchang || '').includes('太蔟') ? '太蔟'
+                : (r.wenchang || '').includes('大炅') || (r.wenchang || '').includes('太炅') ? '太炅'
+                : (r.wenchang || '').includes('太阳') ? '太阳' : (r.wenchang || '').includes('地主') ? '地主'
+                : (r.wenchang || '').includes('阳德') ? '阳德' : (r.wenchang || '').includes('和德') ? '和德'
+                : (r.wenchang || '').includes('吕申') ? '吕申' : (r.wenchang || '').includes('高丛') ? '高丛'
+                : (r.wenchang || '').includes('太神') ? '太神' : (r.wenchang || '').includes('大威') ? '大威'
+                : (r.wenchang || '').includes('天道') ? '天道' : (r.wenchang || '').includes('大武') ? '大武'
+                : (r.wenchang || '').includes('阴德') || (r.wenchang || '').includes('一宫') || (r.wenchang || '').includes('在干') ? '阴德'
+                : (r.wenchang || '').includes('阴主') || (r.wenchang || '').includes('戍') || (r.wenchang || '').includes('戌') ? '阴主'
+                : (r.wenchang || '').includes('大义') || (r.wenchang || '').includes('亥') ? '大义'
+                : (r.wenchang || '').includes('武德') || (r.wenchang || '').includes('申') ? '武德' : '';
+              const zsRaw = (r.zhuSuan || '').replace('单','').replace('重','');
+              const CNn={'一':1,'二':2,'三':3,'四':4,'五':5,'六':6,'七':7,'八':8,'九':9};
+              const zsN = zsRaw==='十'?10:zsRaw.startsWith('十')?10+(CNn[zsRaw[1]]||0):zsRaw.includes('十')?(CNn[zsRaw.split('十')[0]]||1)*10+(CNn[zsRaw.split('十')[1]]||0):(CNn[zsRaw]||null);
+              if (shen && zsN) {
+                const m = TTB.suanOf(shen, Number(r.taibiGong));
+                if (m.known) extra = m.suan === zsN ? `〔推步${m.suan}＝原文${zsN} ✓〕` : `〔推步${m.suan}≠原文${zsN}，待考〕`;
+                else extra = '〔' + esc(m.note || '') + '〕';
+              }
+            }
             list.push(r.known
-              ? `<li><b>${dun}遁第${ju}局</b>：${esc(r.summary.replace(new RegExp('^' + dun + '遁第\\\\d+局：'), ''))}${r.yuan && r.yuan.length ? ' <small>（五子元：' + esc(r.yuan.map(y => y.ganzhi + '〈' + y.total + '局〉').join('、')) + '）</small>' : ''}</li>`
+              ? `<li><b>${dun}遁第${ju}局</b>：${esc(r.summary.replace(new RegExp('^' + dun + '遁第\\\\d+局：'), ''))} ${extra}${r.yuan && r.yuan.length ? ' <small>（五子元：' + esc(r.yuan.map(y => y.ganzhi + '〈' + y.total + '局〉').join('、')) + '）</small>' : ''}</li>`
               : `<li><b>${dun}遁第${ju}局</b>：${esc(r.note)}</li>`);
           }
           return `<details class="card"${dun === activeDun ? ' open' : ''}><summary class="card__title">时计${dun}遁·集成72局立成 <small>${dun === '阳' ? '693-696卷' : '689-692卷'} · 五子元干支 → 局 · 原文占辞${dun === activeDun ? ' · 当前所得' : ''}</small></summary><div class="tool-card__body"><ul>${list.join('')}</ul></div></details>`;
