@@ -4970,7 +4970,31 @@ function renderJuan4Card(dateStr) {
       `</div>`;
   }
 
-  box.innerHTML = dahuiHtml + yanjianHtml + `<p class="j4-boundary">${esc(boundary)}</p>`;
+  // —— 厌建·阳错／阴错／阴阳俱错（《协纪辨方书》卷四逐月推演，按节气月） ——
+  let yancuoHtml = '';
+  const YC = ENGINE.Yancuo;
+  if (YC && typeof YC.ofDate === 'function') {
+    try {
+      const oc = YC.ofDate(y, m, day);
+      const months = typeof YC.allMonths === 'function' ? YC.allMonths() : [];
+      if (oc && oc.known) {
+        const list = months.map((r) =>
+          `<li><b>${r.month}月</b>（阳建${esc(r.yangJian)}、阴建${esc(r.yinJian)}）：` +
+          `${r.juCuo.length ? '阴阳俱错 ' + esc(r.juCuo.join('、')) : '阳错 ' + esc(r.yangCuo.join('、') || '无') + '；阴错 ' + esc(r.yinCuo.join('、') || '无')}</li>`).join('');
+        yancuoHtml =
+          `<div class="j4-section">` +
+            `<h4 class="j4-title${oc.hit ? ' j4-title--bad' : ''}">阳错／阴错／阴阳俱错 <small>${esc(oc.monthNo)}月（阳建${esc(oc.monthZhi)}） · ${esc(oc.dayGanZhi)}日${oc.hit ? ' · 犯' + esc(oc.hit) : ' · 未犯'}</small></h4>` +
+            `<p class="${oc.hit ? 'j4-veto' : 'j4-none'}">${esc(oc.note)}</p>` +
+            `<p class="j4-note">据《协纪辨方书》卷四·义例二：阳建正月寅顺行、阴建（月厌）正月戌逆行，各配所近之干；五月十一月二建会于子午，无阳错阴错，另出阴阳俱错丙午／壬子。此层按节气月逐月判定，与上方不区分月份的二十种厌建硬凶日表口径不同，并列供考。</p>` +
+            `<details class="j4-hit"><summary class="j4-hit__head"><strong>十二月阳错／阴错／阴阳俱错全表</strong></summary><div class="j4-hit__body"><ul>${list}</ul>` +
+              `<p class="j4-hit__source">出处：《协纪辨方书》卷四·义例二；逐月结果与原文列表 12 月吻合</p></div></details>` +
+            `<p class="j4-hit__source"><button type="button" class="tag sv-go" data-sv="阳错" title="在典籍溯源中检索出处">溯源</button> ${esc(YC.boundaryNote())}</p>` +
+          `</div>`;
+      }
+    } catch (e) { console.warn('阳错阴错逐月推演失败', e); }
+  }
+
+  box.innerHTML = dahuiHtml + yanjianHtml + yancuoHtml + `<p class="j4-boundary">${esc(boundary)}</p>`;
 
   const veto = Boolean(yjEv && yjEv.veto);
   const parts = [];

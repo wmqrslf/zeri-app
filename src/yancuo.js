@@ -24,6 +24,8 @@
  */
 
 const ZHI = '子丑寅卯辰巳午未申酉戌亥';
+import { ganzhiMonthIndex } from './calendar.js';
+import { dayGanZhi } from './yanjian.js';
 
 /** 近干表：地支 → 所近之天干（可多个，如巳/未近丁又近己） */
 export const NEAR_GAN = {
@@ -79,6 +81,37 @@ export function allYinCuo() {
   return out;
 }
 
+/** 十二月总表（月序 1=正月寅 … 12=十二月丑，节气月） */
+export function allMonths() {
+  const out = [];
+  for (let m = 1; m <= 12; m++) out.push({
+    month: m, yangJian: yangJian(m), yinJian: yinJian(m),
+    yangCuo: yangCuo(m), yinCuo: yinCuo(m), juCuo: yinYangJuCuo(m)
+  });
+  return out;
+}
+
+/**
+ * 公历日期 → 所属节气月的厌建错日与当日命中判定。
+ * 月序由 calendar.ganzhiMonthIndex 定（立春起正月寅），日干支由 yanjian.dayGanZhi 定。
+ */
+export function ofDate(y, m, d) {
+  const G = ganzhiMonthIndex(Number(y), Number(m), Number(d));
+  if (!G || !Number.isInteger(G.zi)) return { known: false, note: '节气月无法计算。' };
+  const monthNo = ((G.zi - 2 + 12) % 12) + 1; // 寅=正月
+  const gz = dayGanZhi(Number(y), Number(m), Number(d));
+  const yc = yangCuo(monthNo), ic = yinCuo(monthNo), jc = yinYangJuCuo(monthNo);
+  const hit = jc.includes(gz) ? '阴阳俱错' : yc.includes(gz) ? '阳错' : ic.includes(gz) ? '阴错' : null;
+  return {
+    known: true, date: `${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`,
+    monthNo, monthZhi: yangJian(monthNo), yinJianZhi: yinJian(monthNo),
+    dayGanZhi: gz, yangCuo: yc, yinCuo: ic, juCuo: jc, hit,
+    note: `${monthNo}月（阳建${yangJian(monthNo)}、阴建${yinJian(monthNo)}）：` +
+      (jc.length ? `阴阳俱错${jc.join('、')}` : `阳错${yc.join('、') || '无'}、阴错${ic.join('、') || '无'}`) +
+      `；当日${gz}${hit ? '犯「' + hit + '」' : '未犯阳错/阴错/阴阳俱错'}。`
+  };
+}
+
 export function boundaryNote() {
   return '阳错/阴错/阴阳俱错据《协纪辨方书》卷四·义例二起例推演：阳建正月寅顺行、阴建（月厌）正月戌逆行，' +
     '各配以所近之干；五月十一月二建会于子午故无阴阳错，另出阴阳俱错丙午/壬子。' +
@@ -88,6 +121,6 @@ export function boundaryNote() {
 
 export const Yancuo = {
   NEAR_GAN, yangJian, yinJian, yangCuo, yinCuo, yinYangJuCuo,
-  allYangCuo, allYinCuo, boundaryNote
+  allYangCuo, allYinCuo, allMonths, ofDate, boundaryNote
 };
 export default Yancuo;
